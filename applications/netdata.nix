@@ -51,6 +51,31 @@ in
       [${secrets.netdata.streamKey}]
       enabled = yes
     '';
+
+    "netdata/statsd.d/mumble.conf".text = ''
+      [app]
+        name = mumble
+        metrics = 0uptime.mumble.*
+
+      [connections]
+        name = connections
+        title = Connections
+        family = connections
+        type = stacked
+        dimension = pattern 0uptime.mumble.connections.* "" last 1 1
+    '';
+
+    "netdata/statsd.d/wireguard.conf".text = ''
+      [app]
+        name = wireguard
+        metrics = 0uptime.wg.connections
+
+      [connections]
+        name = connections
+        title = Connections
+        family = connections
+        dimension = 0uptime.wg.connections total
+    '';
   };
 
   # create a user for monitoring postgres
