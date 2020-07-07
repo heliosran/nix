@@ -28,16 +28,6 @@ in
   i18n.defaultLocale = "en_US.UTF-8";
   time.timeZone = "UTC";
 
-  system = {
-    autoUpgrade = {
-      enable = true;
-      # upgrade earlier to adjust for most of our users being in Eastern Europe
-      dates = "02:30";
-    };
-
-    stateVersion = "20.03";
-  };
-
   nix.gc = {
     automatic = true;
     dates = "daily";
@@ -58,6 +48,7 @@ in
     keychain
     gitAndTools.delta
     bat
+    fd
 
     # misc utilities
     htop
