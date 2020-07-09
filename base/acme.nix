@@ -7,9 +7,6 @@
     preliminarySelfsigned = false;
     acceptTerms = true;
 
-    # TODO remove this when deploying to prod
-    server = "https://acme-staging-v02.api.letsencrypt.org/directory";
-
     certs = {
       main = {
         domain = "0upti.me";
