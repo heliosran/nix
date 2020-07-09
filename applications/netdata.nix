@@ -147,6 +147,7 @@ in
         title = Traffic
         family = traffic
         units = mbit/s
+        type = area
         dimension = pattern 0uptime.wg.traffic.*.received "rx - " last 1 1048576
         dimension = pattern 0uptime.wg.traffic.*.sent "tx - " last -1 1048576
     '';
