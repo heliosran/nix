@@ -10,6 +10,7 @@ in
     ./base/acme.nix
     ./base/nginx.nix
     ./base/postgres.nix
+    ./base/scw-ipv6.nix
     ./base/ssh.nix
     ./base/sysctl.nix
 
