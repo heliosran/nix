@@ -45,7 +45,6 @@ in
     broot
     fzf
     jq
-    keychain
     gitAndTools.delta
     bat
     fd
