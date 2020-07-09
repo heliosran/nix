@@ -18,6 +18,7 @@
           "mail.0upti.me" = null;
           "mumble.0upti.me" = null;
           "netdata.0upti.me" = null;
+          "static.0upti.me" = null;
           "www.0upti.me" = null;
         };
 
