@@ -3,6 +3,8 @@ let
   unstable = import <nixos-unstable>;
 in
 {
+  imports = [<nixos-unstable/nixos/modules/services/monitoring/netdata.nix>];
+
   services.netdata = {
     enable = true;
     package = unstable.netdata;
