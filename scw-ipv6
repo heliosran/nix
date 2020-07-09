@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -u
+
+echo "Downloading metadata..."
+export $(curl -s http://169.254.42.42/conf | grep IPV6_)
+
+echo "Adding address..."
+ip addr add ${IPV6_ADDRESS}/${IPV6_NETMASK} dev $1
+
+echo "Adding routes..."
+ip -6 r add default via ${IPV6_GATEWAY} dev $1
+
+echo "Done!"
+
