@@ -12,7 +12,7 @@
     )
   ];
 
-  services.nginx.virtualHosts."ui.0upti.me" = {
+  services.nginx.virtualHosts."0upti.me" = {
     forceSSL = true;
     useACMEHost = "main";
 
