@@ -18,6 +18,9 @@ in
       web = {
         "bind to" = "localhost:19999 *:18888=streaming";
       };
+      statsd = {
+        "update every" = 5;
+      };
     };
 
     python.extraPackages = ps: [ps.psycopg2];
@@ -131,13 +134,20 @@ in
     "netdata/statsd.d/wireguard.conf".text = ''
       [app]
         name = wireguard
-        metrics = 0uptime.wg.connections
+        metrics = 0uptime.wg.*
 
       [connections]
         name = connections
         title = Connections
         family = connections
         dimension = 0uptime.wg.connections total
+
+      [traffic]
+        name = traffic
+        title = Traffic
+        family = traffic
+        dimension = pattern 0uptime.wg.traffic.*.received "rx - " last 1 1
+        dimension = pattern 0uptime.wg.traffic.*.sent "tx - " last -1 1
     '';
   };
 
