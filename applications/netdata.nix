@@ -4,6 +4,7 @@ let
 in
 {
   imports = [<nixos-unstable/nixos/modules/services/monitoring/netdata.nix>];
+  disabledModules = [ "services/monitoring/netdata.nix" ];
 
   services.netdata = {
     enable = true;
