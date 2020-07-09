@@ -5,7 +5,6 @@ let
 in
 {
   imports = [
-    /etc/nixos/hardware-configuration.nix
     ./machine.nix
 
     ./base/acme.nix
