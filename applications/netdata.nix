@@ -1,6 +1,6 @@
 let
   secrets = import (../secrets.nix);
-  unstable = import <nixos-unstable>;
+  unstable = import <nixos-unstable> {};
 in
 {
   imports = [<nixos-unstable/nixos/modules/services/monitoring/netdata.nix>];
