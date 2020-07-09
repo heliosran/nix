@@ -33,7 +33,7 @@ in
       DEFAULT_RECIPIENT_DISCORD="${secrets.netdata.discord.chat}"
     '';
 
-    "netdata/health_net.conf".text = ''
+    "netdata/health.d/net.conf".text = ''
       template: inbound_packets_dropped
             on: net.drops
             os: linux
