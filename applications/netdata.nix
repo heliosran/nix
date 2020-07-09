@@ -146,8 +146,9 @@ in
         name = traffic
         title = Traffic
         family = traffic
-        dimension = pattern 0uptime.wg.traffic.*.received "rx - " last 1 1
-        dimension = pattern 0uptime.wg.traffic.*.sent "tx - " last -1 1
+        units = mbit/s
+        dimension = pattern 0uptime.wg.traffic.*.received "rx - " last 1 1048576
+        dimension = pattern 0uptime.wg.traffic.*.sent "tx - " last -1 1048576
     '';
   };
 
