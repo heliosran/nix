@@ -1,9 +1,11 @@
 let
   secrets = import (../secrets.nix);
+  unstable = import <nixos-unstable>;
 in
 {
   services.netdata = {
     enable = true;
+    package = unstable.netdata;
 
     config = {
       global = {
