@@ -7,7 +7,7 @@
   };
 
   networking = {
-    hostName = "nyxnyxnyx";
+    hostName = "vendetta";
     useDHCP = false;
     interfaces.enp1s0.useDHCP = true;
   };
