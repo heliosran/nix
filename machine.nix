@@ -31,8 +31,8 @@
   networking = {
     hostName = "konata";
     useDHCP = false;
-    interfaces.enp2s0.useDHCP = true;
+    interfaces.ens2.useDHCP = true;
   };
 
-  networking.nat.externalInterface = "enp2s0";
+  networking.nat.externalInterface = "ens2";
 }
