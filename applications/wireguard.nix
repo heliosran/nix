@@ -8,7 +8,10 @@ in
       internalInterfaces = ["wg0"];
     };
 
-    firewall.allowedUDPPorts = [51820];
+    firewall = {
+      allowedUDPPorts = [51820];
+      trustedInterfaces = ["wg0"];
+    };
     
     wireguard.interfaces.wg0 = {
       ips = ["10.10.0.1/16" "fdb0:6e09:474b::1/48"];
