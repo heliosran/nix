@@ -35,6 +35,9 @@ in
     ];
   };
 
+  # make sure we don't crash because postgres isn't read
+  systemd.services.bitwarden_rs.after = ["postgresql.service"];
+
   services.nginx.virtualHosts."bw.0upti.me" = {
     forceSSL = true;
     useACMEHost = "main";
