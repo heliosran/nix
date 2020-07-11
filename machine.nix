@@ -28,6 +28,11 @@
     };
   };
 
+  swapDevices = [{
+    device = "/swap";
+    size = 2048;
+  }];
+
   networking = {
     hostName = "konata";
     useDHCP = false;
