@@ -12,7 +12,7 @@
 
   services.zero-uptime-api = {
     enable = true;
-    listenAddress = "127.0.0.1:8000";
+    listenAddress = "0.0.0.0:8000";
   };
 
   services.nginx.virtualHosts."api.0upti.me" = {

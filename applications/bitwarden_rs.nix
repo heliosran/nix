@@ -8,11 +8,11 @@ in
     dbBackend = "postgresql";
 
     config = {
-      rocketAddress = "127.0.0.1";
+      rocketAddress = "0.0.0.0";
       rocketPort = 8881;
       
       websocketEnabled = true;
-      websocketAddress = "127.0.0.1";
+      websocketAddress = "0.0.0.0";
       websocketPort = 3012;
 
       databaseUrl = "postgresql://bitwarden_rs@/bitwarden_rs";
