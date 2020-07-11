@@ -34,6 +34,9 @@ in
       "8.8.8.8"
     ];
 
-    extraConfig = "cache-size=5000";
+    extraConfig = ''
+      cache-size=5000
+      hostsdir=/run/chinatsu/hosts
+    '';
   };
 }
