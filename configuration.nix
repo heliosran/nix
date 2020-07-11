@@ -51,6 +51,7 @@ in
 
     # misc utilities
     htop
+    ldns  # drill
   ];
 
   users.users = {
