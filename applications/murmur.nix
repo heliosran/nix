@@ -9,7 +9,7 @@ in
       murmur = pkgs.murmur.overrideAttrs (oldAttrs: rec {
         qmakeFlags = oldAttrs.qmakeFlags ++ ["CONFIG+=grpc"];
         buildInputs = with pkgs; oldAttrs.buildInputs ++ [
-          grpc protobuf c-ares
+          grpc protobuf c-ares abseil-cpp
         
           # used to detect protoc or something?
           which
