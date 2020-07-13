@@ -131,12 +131,6 @@ in
         name = wireguard
         metrics = 0uptime.wg.*
 
-      [connections]
-        name = connections
-        title = Connections
-        family = connections
-        dimension = 0uptime.wg.connections total
-
       [traffic]
         name = traffic
         title = Traffic
