@@ -31,6 +31,9 @@ in
       DEFAULT_RECIPIENT_DISCORD="${secrets.netdata.discord.chat}"
     '';
 
+    # this is a disgusting hack - all that's changed is the
+    # families: line, because we don't want netdata to scream
+    # about dropped wireguard packets all the time
     "netdata/health.d/net.conf".text = ''
       template: inbound_packets_dropped
             on: net.drops
