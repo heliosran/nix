@@ -6,7 +6,7 @@ in
     (
       import (
         builtins.fetchGit {
-          url = "git@gitlab.com:bredsky/0upti.me/chinatsu.git";
+          url = "git@gitlab.com:0upti.me/chinatsu.git";
           ref = "master";
         }
       )
