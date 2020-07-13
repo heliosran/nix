@@ -35,7 +35,6 @@ in
     };
 
     hearthstone = secrets.chinatsu.hearthstone;
-    proxy = secrets.chinatsu.proxy;
   };
 
   services.postgresql = {
