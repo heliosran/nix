@@ -47,7 +47,7 @@ in
 
     locations = {
       "/" = {
-        extraConfig = "return 301 mumble://0upti.me$request_uri;";
+        return = "301 mumble://0upti.me$request_uri";
       };
     };
   };

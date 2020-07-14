@@ -23,6 +23,8 @@ in
     ./applications/0uptime-api.nix
     ./applications/0uptime-ui.nix
     ./applications/chinatsu.nix
+
+    ./applications/proxy-redirect.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
