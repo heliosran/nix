@@ -10,7 +10,10 @@
     certs = {
       main = {
         domain = "0upti.me";
-        extraDomains = { "*.0upti.me" = null; };
+        extraDomains = {
+	  "*.0upti.me" = null;
+	  "0uptime.club" = null;
+	};
 
         dnsProvider = "cloudflare";
         credentialsFile = "/etc/cloudflare.ini";
