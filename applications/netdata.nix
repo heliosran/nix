@@ -11,7 +11,7 @@ in
         "dbengine disk space" = 512;
       };
       web = {
-        "bind to" = "localhost:19999 *:18888=streaming";
+        "bind to" = "localhost:19999";
       };
       statsd = {
         "update every" = 5;
@@ -111,11 +111,6 @@ in
         database_poll: 'bitwarden_rs chinatsu postgres'
     '';
 
-    "netdata/stream.conf".text = ''
-      [${secrets.netdata.streamKey}]
-      enabled = yes
-    '';
-
     "netdata/statsd.d/mumble.conf".text = ''
       [app]
         name = mumble
@@ -148,10 +143,7 @@ in
   # create a user for monitoring postgres
   services.postgresql.ensureUsers = [{ name = "netdata"; }];
 
-  # allow streaming port
-  networking.firewall.allowedTCPPorts = [18888];
-
-  # forward everything else through nginx
+  # forward everything through nginx
   services.nginx.virtualHosts."netdata.0upti.me" = {
     forceSSL = true;
     useACMEHost = "main";
