@@ -5,6 +5,7 @@
   imports = [
     <nixpkgs/nixos/modules/profiles/qemu-guest.nix>
     ./common.nix
+    ./host/scw-ipv6.nix
   ];
 
   boot = {
