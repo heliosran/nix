@@ -31,8 +31,28 @@
 
   networking = {
     hostName = "konata";
-    useDHCP = false;
-    interfaces.enp1s0.useDHCP = true;
+
+    defaultGateway = {
+      address = "172.31.1.1";
+      interface = "enp1s0";
+    };
+
+    defaultGateway6 = {
+      address = "fe80::1";
+      interface = "enp1s0";
+    };
+
+    interfaces.enp1s0 = {
+      ipv4.addresses = [{
+        address = "95.216.204.176";
+	prefixLength = 32;
+      }];
+
+      ipv6.addresses = [{
+        address = "2a01:4f9:c010:45c2::";
+	prefixLength = 64;
+      }];
+    };
   };
 
   networking.nat.externalInterface = "enp1s0";
