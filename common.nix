@@ -5,8 +5,6 @@ let
 in
 {
   imports = [
-    ./machine.nix
-
     ./base/acme.nix
     ./base/nginx.nix
     ./base/postgres.nix
