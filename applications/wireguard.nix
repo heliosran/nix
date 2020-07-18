@@ -47,7 +47,12 @@ in
     listen = [
       { addr = "${ipv4}"; port = 80; }
       { addr = "[${ipv6}]"; port = 80; }
+      { addr = "${ipv4}"; port = 443; ssl = true; }
+      { addr = "[${ipv6}]"; port = 443; ssl = true; }
     ];
+
+    forceSSL = true;
+    useACMEHost = "main";
 
     locations = {
       "/check" = {
