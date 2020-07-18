@@ -1,5 +1,7 @@
 let
   secrets = import (../secrets.nix);
+  ipv4 = "10.10.0.1";
+  ipv6 = "fdb0:6e09:474b::1";
 in
 {
   networking = {
@@ -14,7 +16,7 @@ in
     };
     
     wireguard.interfaces.wg0 = {
-      ips = ["10.10.0.1/16" "fdb0:6e09:474b::1/48"];
+      ips = ["${ipv4}/16" "${ipv6}/48"];
       listenPort = 51820;
       privateKey = secrets.wireguard.privateKey;
     };
@@ -37,6 +39,20 @@ in
     extraConfig = ''
       cache-size=5000
       hostsdir=/run/chinatsu/hosts
+      host-record=server.vpn.0upti.me,${ipv4},${ipv6}
     '';
+  };
+
+  services.nginx.virtualHosts."server.vpn.0upti.me" = {
+    listen = [
+      { addr = "${ipv4}"; port = 80; }
+      { addr = "[${ipv6}]"; port = 80; }
+    ];
+
+    locations = {
+      "/check" = {
+        return = "200";
+      };
+    };
   };
 }
