@@ -40,7 +40,10 @@ in
     '';
   };
 
-  networking.firewall.interfaces.wg0.allowedUDPPorts = [53];
+  networking.firewall.interfaces.wg0 = {
+    allowedTCPPorts = [53];
+    allowedUDPPorts = [53];
+  };
 
   services.nginx.virtualHosts."server.vpn.0upti.me" = {
     listen = [
