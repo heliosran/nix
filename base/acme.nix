@@ -11,9 +11,10 @@
       main = {
         domain = "0upti.me";
         extraDomains = {
-	  "*.0upti.me" = null;
-	  "0uptime.club" = null;
-	};
+          "*.0upti.me" = null;
+          "0uptime.club" = null;
+          "server.vpn.0upti.me" = null;
+        };
 
         dnsProvider = "cloudflare";
         credentialsFile = "/etc/cloudflare.ini";
