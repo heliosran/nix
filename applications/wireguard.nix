@@ -10,10 +10,7 @@ in
       internalInterfaces = ["wg0"];
     };
 
-    firewall = {
-      allowedUDPPorts = [51820];
-      trustedInterfaces = ["wg0"];
-    };
+    firewall.allowedUDPPorts = [51820];
     
     wireguard.interfaces.wg0 = {
       ips = ["${ipv4}/16" "${ipv6}/48"];
@@ -42,6 +39,8 @@ in
       host-record=server.vpn.0upti.me,${ipv4},${ipv6}
     '';
   };
+
+  networking.firewall.interfaces.wg0.allowedUDPPorts = [53];
 
   services.nginx.virtualHosts."server.vpn.0upti.me" = {
     listen = [
