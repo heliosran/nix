@@ -8,7 +8,6 @@ in
     nat = {
       enable = true;
       internalInterfaces = ["wg0"];
-      internalIPs = ["${ipv4}/16" "${ipv6}/48"];
     };
 
     firewall.allowedUDPPorts = [51820];
