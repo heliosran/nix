@@ -8,6 +8,11 @@ in
     nat = {
       enable = true;
       internalInterfaces = ["wg0"];
+
+      extraCommands = ''
+        ip6tables -w -t nat -A nixos-nat-pre -i wg0 -j MARK --set-mark 1
+        ip6tables -w -t nat -A nixos-nat-post -m mark --mark 1 -o enp1s0 -j MASQUERADE	
+      '';
     };
 
     firewall.allowedUDPPorts = [51820];
