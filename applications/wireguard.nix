@@ -8,14 +8,10 @@ in
     nat = {
       enable = true;
       internalInterfaces = ["wg0"];
+      internalIPs = ["${ipv4}/16" "${ipv6}/48"];
     };
 
-    firewall = {
-      allowedUDPPorts = [51820];
-
-      # FIXME: this is somehow necessary, when it really shouldn't be
-      trustedInterfaces = ["wg0"];
-    };
+    firewall.allowedUDPPorts = [51820];
 
     wireguard.interfaces.wg0 = {
       ips = ["${ipv4}/16" "${ipv6}/48"];
