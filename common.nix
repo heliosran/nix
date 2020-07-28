@@ -53,7 +53,9 @@ in
     # misc utilities
     htop
     ldns  # drill
+    tmux
   ];
+
 
   users.users = {
     root = {
