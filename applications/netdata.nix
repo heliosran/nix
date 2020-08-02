@@ -16,6 +16,9 @@ in
       statsd = {
         "update every" = 5;
       };
+      health = {
+        "silencers file" = "/etc/netdata/silencers.json";
+      };
     };
 
     python.extraPackages = ps: [ps.psycopg2];
@@ -31,65 +34,15 @@ in
       DEFAULT_RECIPIENT_DISCORD="${secrets.netdata.discord.chat}"
     '';
 
-    # this is a disgusting hack - all that's changed is the
-    # families: line, because we don't want netdata to scream
-    # about dropped wireguard packets all the time
-    "netdata/health.d/net.conf".text = ''
-      template: inbound_packets_dropped
-            on: net.drops
-            os: linux
-         hosts: *
-      families: !wg0 *
-        lookup: sum -10m unaligned absolute of inbound
-         units: packets
-         every: 1m
-          warn: $this >= 5
-         delay: down 1h multiplier 1.5 max 2h
-          info: interface inbound dropped packets in the last 10 minutes
-            to: sysadmin
-
-      template: outbound_packets_dropped
-            on: net.drops
-            os: linux
-         hosts: *
-      families: !wg0 *
-        lookup: sum -10m unaligned absolute of outbound
-         units: packets
-         every: 1m
-          warn: $this >= 5
-         delay: down 1h multiplier 1.5 max 2h
-          info: interface outbound dropped packets in the last 10 minutes
-            to: sysadmin
-
-      template: inbound_packets_dropped_ratio
-            on: net.packets
-            os: linux
-         hosts: *
-      families: !wg0 *
-        lookup: sum -10m unaligned absolute of received
-          calc: (($inbound_packets_dropped != nan AND $this > 0) ? ($inbound_packets_dropped * 100 / $this) : (0))
-         units: %
-         every: 1m
-          warn: $this >= 0.1
-          crit: $this >= 2
-         delay: down 1h multiplier 1.5 max 2h
-          info: the ratio of inbound dropped packets vs the total number of received packets of the network interface, during the last 10 minutes
-            to: sysadmin
-
-      template: outbound_packets_dropped_ratio
-            on: net.packets
-            os: linux
-         hosts: *
-      families: !wg0 *
-        lookup: sum -10m unaligned absolute of sent
-          calc: (($outbound_packets_dropped != nan AND $this > 0) ? ($outbound_packets_dropped * 100 / $this) : (0))
-         units: %
-         every: 1m
-          warn: $this >= 0.1
-          crit: $this >= 2
-         delay: down 1h multiplier 1.5 max 2h
-          info: the ratio of outbound dropped packets vs the total number of sent packets of the network interface, during the last 10 minutes
-            to: sysadmin
+    "netdata/silencers.json".text = ''
+      {
+        "all": false,
+        "type": "SILENCE",
+        "silencers": [
+          {"alarm": "web_service_slow"},
+          {"alarm": "*packets_dropped*", "families": "wg0"}
+        ]
+      }
     '';
 
     "netdata/python.d/httpcheck.conf".text = ''
