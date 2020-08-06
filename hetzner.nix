@@ -32,6 +32,8 @@
   networking = {
     hostName = "konata";
 
+    useDHCP = false;
+
     defaultGateway = {
       address = "172.31.1.1";
       interface = "enp1s0";
@@ -43,6 +45,8 @@
     };
 
     interfaces.enp1s0 = {
+      useDHCP = false;
+
       ipv4.addresses = [{
         address = "95.216.204.176";
         prefixLength = 32;
