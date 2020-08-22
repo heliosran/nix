@@ -50,6 +50,9 @@ in
     bat
     fd
 
+    # wtf
+    perl
+
     # misc utilities
     htop
     ldns  # drill
