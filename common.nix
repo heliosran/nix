@@ -49,6 +49,7 @@ in
     gitAndTools.delta
     bat
     fd
+    diskonaut
 
     # wtf
     perl
