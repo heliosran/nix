@@ -35,7 +35,7 @@ in
     ];
   };
 
-  # make sure we don't crash because postgres isn't read
+  # make sure we don't crash because postgres isn't ready
   systemd.services.bitwarden_rs.after = ["postgresql.service"];
 
   services.nginx.virtualHosts."bw.0upti.me" = {
