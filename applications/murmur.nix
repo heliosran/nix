@@ -4,19 +4,6 @@ let
   certsDirectory = config.security.acme.certs.main.directory;
 in
 {
-  # rebuild Murmur with gRPC support
-  nixpkgs.config.packageOverrides = pkgs: {
-      murmur = pkgs.murmur.overrideAttrs (oldAttrs: rec {
-        qmakeFlags = oldAttrs.qmakeFlags ++ ["CONFIG+=grpc"];
-        buildInputs = with pkgs; oldAttrs.buildInputs ++ [
-          grpc protobuf c-ares abseil-cpp
-        
-          # used to detect protoc or something?
-          which
-        ];
-      });
-  };
-
   services.murmur = {
     enable = true;
 
