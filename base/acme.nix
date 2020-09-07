@@ -10,17 +10,9 @@
     certs = {
       main = {
         domain = "0upti.me";
-        extraDomains = {
-          "*.0upti.me" = null;
-          "0uptime.club" = null;
-          "server.vpn.0upti.me" = null;
-        };
-
+        extraDomainNames = ["*.0upti.me" "0uptime.club" "server.vpn.0upti.me"];
         dnsProvider = "cloudflare";
         credentialsFile = "/etc/cloudflare.ini";
-
-        group = "acme";
-        allowKeysForGroup = true;
       };
     };
   };
