@@ -4,11 +4,6 @@ let
   certsDirectory = config.security.acme.certs.main.directory;
 in
 {
-  nixpkgs.config.packageOverrides = pkgs: {
-      # workaround https://github.com/NixOS/nixpkgs/issues/98581
-      murmur = pkgs.murmur.override { iceSupport = false; };
-  };
-
   services.murmur = {
     enable = true;
 
