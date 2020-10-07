@@ -50,6 +50,7 @@ in
     bat
     fd
     diskonaut
+    procs
 
     # wtf
     perl
