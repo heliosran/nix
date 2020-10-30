@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 let
   certsDirectory = config.security.acme.certs.main.directory;
@@ -20,7 +20,7 @@ in
   };
 
   # allow Murmur to access our certs
-  systemd.services.murmur.serviceConfig.Group = "acme";
+  systemd.services.murmur.serviceConfig.Group = lib.mkForce "acme";
 
   networking.firewall = {
     allowedTCPPorts = [64738];
