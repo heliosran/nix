@@ -7,12 +7,8 @@ in
   networking = {
     nat = {
       enable = true;
+      enableIPv6 = true;
       internalInterfaces = ["wg0"];
-
-      extraCommands = ''
-        ip6tables -w -t nat -A nixos-nat-pre -i wg0 -j MARK --set-mark 1
-        ip6tables -w -t nat -A nixos-nat-post -m mark --mark 1 -o enp1s0 -j MASQUERADE	
-      '';
     };
 
     firewall.allowedUDPPorts = [51820];
@@ -22,11 +18,6 @@ in
       listenPort = 51820;
       privateKey = secrets.wireguard.privateKey;
     };
-  };
-
-  boot.kernel.sysctl = {
-    "net.ipv6.conf.all.forwarding" = 1;
-    "net.ipv6.conf.default.forwarding" = 1;
   };
 
   services.dnsmasq = {
