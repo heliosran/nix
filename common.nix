@@ -23,7 +23,7 @@ in
 
     ./applications/proxy-redirect.nix
 
-    ./utils/upgrade-postgres.nix
+    # ./utils/upgrade-postgres.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;

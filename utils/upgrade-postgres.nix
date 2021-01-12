@@ -1,3 +1,4 @@
+{ config, pkgs, ... }:
 {
   containers.temp-pg.config.services.postgresql = {
     enable = true;
