@@ -22,6 +22,8 @@ in
     ./applications/chinatsu.nix
 
     ./applications/proxy-redirect.nix
+
+    ./utils/upgrade-postgres.nix
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
