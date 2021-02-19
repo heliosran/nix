@@ -63,6 +63,7 @@ in
     tmux
   ];
 
+  services.journald.extraConfig = "SystemMaxUse=100M";
 
   users.users = {
     root = {
