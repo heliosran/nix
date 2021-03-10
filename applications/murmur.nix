@@ -4,6 +4,13 @@ let
   certsDirectory = config.security.acme.certs.main.directory;
 in
 {
+  # workaround https://github.com/NixOS/nixpkgs/issues/115745
+  nixpkgs.config.packageOverrides = pkgs: {
+      murmur = pkgs.murmur.overrideAttrs (oldAttrs: rec {
+        buildInputs = oldAttrs.buildInputs ++ [pkgs.re2];
+      });
+  };
+
   services.murmur = {
     enable = true;
 
