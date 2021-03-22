@@ -21,8 +21,6 @@ in
     ./applications/0uptime-ui.nix
     ./applications/chinatsu.nix
 
-    ./applications/proxy-redirect.nix
-
     # ./utils/upgrade-postgres.nix
   ];
 
