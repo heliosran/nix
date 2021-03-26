@@ -26,7 +26,7 @@
 
   swapDevices = [{
     device = "/swap";
-    size = 2048;
+    size = 8192;
   }];
 
   networking = {
