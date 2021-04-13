@@ -21,6 +21,8 @@ in
     ./applications/0uptime-ui.nix
     ./applications/chinatsu.nix
 
+    ./applications/factorio.nix
+
     # ./utils/upgrade-postgres.nix
   ];
 
