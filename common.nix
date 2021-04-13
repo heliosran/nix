@@ -26,6 +26,8 @@ in
     # ./utils/upgrade-postgres.nix
   ];
 
+  nixpkgs.config.allowUnfree = true;
+
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   i18n.defaultLocale = "en_US.UTF-8";
