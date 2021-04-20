@@ -19,6 +19,10 @@ in
       health = {
         "silencers file" = "/etc/netdata/silencers.json";
       };
+      "plugin:cgroups" = {
+	      "use unified cgroups" = "yes";
+	      "path to unified cgroups" = "/sys/fs/cgroup";
+      };
     };
 
     python.extraPackages = ps: [ps.psycopg2];
