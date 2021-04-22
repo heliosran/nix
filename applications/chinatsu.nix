@@ -35,6 +35,10 @@ in
     };
 
     hearthstone = secrets.chinatsu.hearthstone;
+
+    joke = {
+      chats = [(-1001269054636)];
+    };
   };
 
   services.postgresql = {
