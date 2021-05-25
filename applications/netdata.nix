@@ -8,7 +8,7 @@ in
     config = {
       global = {
         "memory mode" = "dbengine";
-        "dbengine disk space" = 512;
+        "dbengine multihost disk space" = "512";
       };
       web = {
         "bind to" = "localhost:19999";
