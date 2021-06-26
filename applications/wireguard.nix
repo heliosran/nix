@@ -8,13 +8,13 @@ in
     nat = {
       enable = true;
       enableIPv6 = true;
-      internalInterfaces = ["wg0"];
+      internalInterfaces = [ "wg0" ];
     };
 
-    firewall.allowedUDPPorts = [51820];
+    firewall.allowedUDPPorts = [ 51820 ];
 
     wireguard.interfaces.wg0 = {
-      ips = ["${ipv4}/16" "${ipv6}/48"];
+      ips = [ "${ipv4}/16" "${ipv6}/48" ];
       listenPort = 51820;
       privateKey = secrets.wireguard.privateKey;
     };
@@ -42,8 +42,8 @@ in
   };
 
   networking.firewall.interfaces.wg0 = {
-    allowedTCPPorts = [53];
-    allowedUDPPorts = [53];
+    allowedTCPPorts = [ 53 ];
+    allowedUDPPorts = [ 53 ];
   };
 
   services.nginx.virtualHosts."server.vpn.0upti.me" = {

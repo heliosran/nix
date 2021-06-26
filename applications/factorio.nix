@@ -3,7 +3,7 @@
     enable = true;
 
     openFirewall = true;
-    
+
     game-name = "IPT";
     description = "Go away.";
 

@@ -37,7 +37,7 @@ in
     hearthstone = secrets.chinatsu.hearthstone;
 
     joke = {
-      chats = [(-1001269054636)];
+      chats = [ (-1001269054636) ];
     };
   };
 
@@ -45,7 +45,7 @@ in
     authentication = "local chinatsu chinatsu peer map=allow-root-chinatsu";
     identMap = "allow-root-chinatsu root chinatsu";
 
-    ensureDatabases = ["chinatsu"];
+    ensureDatabases = [ "chinatsu" ];
     ensureUsers = [
       {
         name = "chinatsu";

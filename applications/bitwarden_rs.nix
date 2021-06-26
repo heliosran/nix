@@ -4,13 +4,13 @@ in
 {
   services.bitwarden_rs = {
     enable = true;
-    
+
     dbBackend = "postgresql";
 
     config = {
       rocketAddress = "0.0.0.0";
       rocketPort = 8881;
-      
+
       websocketEnabled = true;
       websocketAddress = "0.0.0.0";
       websocketPort = 3012;
@@ -24,7 +24,7 @@ in
   };
 
   services.postgresql = {
-    ensureDatabases = ["bitwarden_rs"];
+    ensureDatabases = [ "bitwarden_rs" ];
     ensureUsers = [
       {
         name = "bitwarden_rs";
@@ -36,7 +36,7 @@ in
   };
 
   # make sure we don't crash because postgres isn't ready
-  systemd.services.bitwarden_rs.after = ["postgresql.service"];
+  systemd.services.bitwarden_rs.after = [ "postgresql.service" ];
 
   services.nginx.virtualHosts."bw.0upti.me" = {
     forceSSL = true;

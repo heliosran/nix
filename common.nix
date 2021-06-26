@@ -62,7 +62,7 @@ in
 
     # misc utilities
     htop
-    ldns  # drill
+    ldns # drill
     tmux
   ];
 
@@ -75,11 +75,10 @@ in
     k900 = {
       isNormalUser = true;
       hashedPassword = secrets.userPasswordHash;
-      extraGroups = ["wheel"];
+      extraGroups = [ "wheel" ];
       shell = pkgs.zsh;
     };
   };
 
   programs.zsh.enable = true;
 }
-
