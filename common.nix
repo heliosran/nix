@@ -64,6 +64,7 @@ in
     htop
     ldns # drill
     tmux
+    nix-tree
   ];
 
   services.journald.extraConfig = "SystemMaxUse=100M";
