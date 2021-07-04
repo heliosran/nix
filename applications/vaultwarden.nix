@@ -2,7 +2,7 @@ let
   secrets = import (../secrets.nix);
 in
 {
-  services.bitwarden_rs = {
+  services.vaultwarden = {
     enable = true;
 
     dbBackend = "postgresql";
@@ -19,7 +19,7 @@ in
 
       domain = "https://bw.0upti.me";
       signupsAllowed = false;
-      adminToken = secrets.bitwarden_rs.token;
+      adminToken = secrets.vaultwarden.token;
     };
   };
 
@@ -36,7 +36,7 @@ in
   };
 
   # make sure we don't crash because postgres isn't ready
-  systemd.services.bitwarden_rs.after = [ "postgresql.service" ];
+  systemd.services.vaultwarden.after = [ "postgresql.service" ];
 
   services.nginx.virtualHosts."bw.0upti.me" = {
     forceSSL = true;

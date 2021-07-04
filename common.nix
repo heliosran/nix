@@ -11,10 +11,10 @@ in
     ./base/ssh.nix
     ./base/sysctl.nix
 
-    ./applications/bitwarden_rs.nix
     ./applications/fileserver.nix
     ./applications/murmur.nix
     ./applications/netdata.nix
+    ./applications/vaultwarden.nix
     ./applications/wireguard.nix
 
     ./applications/0uptime-api.nix
