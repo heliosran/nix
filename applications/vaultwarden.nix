@@ -15,7 +15,7 @@ in
       websocketAddress = "0.0.0.0";
       websocketPort = 3012;
 
-      databaseUrl = "postgresql://bitwarden_rs@/bitwarden_rs";
+      databaseUrl = "postgresql://vaultwarden@/vaultwarden";
 
       domain = "https://bw.0upti.me";
       signupsAllowed = false;
@@ -24,12 +24,12 @@ in
   };
 
   services.postgresql = {
-    ensureDatabases = [ "bitwarden_rs" ];
+    ensureDatabases = [ "vaultwarden" ];
     ensureUsers = [
       {
-        name = "bitwarden_rs";
+        name = "vaultwarden";
         ensurePermissions = {
-          "DATABASE bitwarden_rs" = "ALL PRIVILEGES";
+          "DATABASE vaultwarden" = "ALL PRIVILEGES";
         };
       }
     ];
