@@ -29,7 +29,7 @@ in
   nixpkgs.config.allowUnfree = true;
 
   # temporary, hopefully
-  boot.kernelPackages = pkgs.linuxPackages_5_12;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   i18n.defaultLocale = "en_US.UTF-8";
   time.timeZone = "UTC";
