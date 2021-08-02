@@ -41,6 +41,7 @@ in
     ldns # drill
     tmux
     nix-tree
+    atuin
   ];
 
   services.journald.extraConfig = "SystemMaxUse=100M";
