@@ -1,9 +1,12 @@
+{ pkgs, ... }:
 {
   imports = [
     <nixpkgs/nixos/modules/profiles/qemu-guest.nix>
   ];
 
   boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
+
     loader = {
       grub = {
         enable = true;
