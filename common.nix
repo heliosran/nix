@@ -46,15 +46,19 @@ in
 
   services.journald.extraConfig = "SystemMaxUse=100M";
 
-  users.users = {
-    root = {
-      shell = pkgs.zsh;
-    };
-    k900 = {
-      isNormalUser = true;
-      hashedPassword = secrets.userPasswordHash;
-      extraGroups = [ "wheel" ];
-      shell = pkgs.zsh;
+  users = {
+    mutableUsers = false;
+
+    users = {
+      root = {
+        shell = pkgs.zsh;
+      };
+      k900 = {
+        isNormalUser = true;
+        hashedPassword = secrets.userPasswordHash;
+        extraGroups = [ "wheel" ];
+        shell = pkgs.zsh;
+      };
     };
   };
 
