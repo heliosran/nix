@@ -4,6 +4,13 @@
     domain = "yui.local";
     port = 2342;
     addr = "127.0.0.1";
+
+    auth = {
+      anonymous = {
+        enable = true;
+        org_role = "Admin";
+      };
+    };
   };
 
   services.nginx.virtualHosts."yui.local" = {
