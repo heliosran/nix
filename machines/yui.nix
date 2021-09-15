@@ -7,8 +7,16 @@ in
     ../common.nix
     ../base/rpi4.nix
 
+    ../base/nginx.nix
+    ../base/postgres.nix
     ../base/ssh.nix
+
+    ../applications/grafana.nix
+    ../applications/prometheus.nix
+    ../applications/node_exporter.nix
   ];
+
+  users.groups.acme = { };
 
   networking = {
     hostName = "yui";
