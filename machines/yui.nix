@@ -14,6 +14,8 @@ in
     ../applications/grafana.nix
     ../applications/prometheus.nix
     ../applications/node_exporter.nix
+
+    ../applications/scrape_router.nix
     ../applications/scrape_sayaka.nix
   ];
 
