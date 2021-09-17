@@ -5,7 +5,6 @@
     ../base/rpi4.nix
 
     ../base/nginx.nix
-    ../base/postgres.nix
     ../base/ssh.nix
 
     ../applications/grafana.nix
