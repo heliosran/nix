@@ -32,4 +32,6 @@
       };
     };
   };
+
+  services.resolved.enable = true;
 }
