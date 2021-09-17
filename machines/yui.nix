@@ -22,6 +22,9 @@
   networking = {
     hostName = "yui";
 
+    # iwd will dhcp for us
+    dhcpcd.enable = false;
+
     wireless.iwd = {
       enable = true;
       settings = {
