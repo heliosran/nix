@@ -1,7 +1,4 @@
 { config, pkgs, ... }:
-let
-  secrets = import (../secrets.nix);
-in
 {
   imports = [
     ../common.nix
@@ -25,9 +22,12 @@ in
   networking = {
     hostName = "yui";
 
-    wireless = {
+    wireless.iwd = {
       enable = true;
-      networks."${secrets.wireless.ssid}".psk = secrets.wireless.psk;
+      settings = {
+        General.EnableNetworkConfiguration = true;
+        Network.EnableIPv6 = true;
+      };
     };
   };
 }
