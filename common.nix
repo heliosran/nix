@@ -31,9 +31,6 @@ in
     fd
     diskonaut
 
-    # wtf
-    perl
-
     # misc utilities
     htop
     ldns # drill
@@ -41,6 +38,11 @@ in
     nix-tree
     atuin
   ];
+
+  # slim down
+  boot.enableContainers = false;
+  environment.defaultPackages = [ ];
+  system.disableInstallerTools = true;
 
   services.journald.extraConfig = "SystemMaxUse=100M";
 
