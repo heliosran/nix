@@ -1,4 +1,5 @@
 .PHONY: update deploy deploy-native init
+.DEFAULT_GOAL := deploy
 
 update:
 	nix-channel --update
