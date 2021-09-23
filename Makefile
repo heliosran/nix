@@ -1,4 +1,4 @@
-.PHONY: update deploy deploy-native init
+.PHONY: update deploy deploy-native clean init
 .DEFAULT_GOAL := deploy
 
 update:
@@ -9,6 +9,10 @@ deploy: update
 
 deploy-native: update
 	nixops deploy -j0 --include yui --show-trace --option tarball-ttl 0 --option builders 'ssh://root@yui.local aarch64-linux - 4 1000'
+
+clean:
+	nixops reboot
+	nixops ssh-for-each 'nix-collect-garbage -d'
 
 init:
 	nixops create ./deployment.nix -d konata
