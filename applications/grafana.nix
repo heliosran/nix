@@ -14,6 +14,10 @@
   };
 
   services.nginx.virtualHosts."yui.local" = {
+    addSSL = true;
+    sslCertificate = "/etc/nginx/ssl.cer";
+    sslCertificateKey = "/etc/nginx/ssl.key";
+
     locations."/" = {
       proxyPass = "http://localhost:2342";
       proxyWebsockets = true;
