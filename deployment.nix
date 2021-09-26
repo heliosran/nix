@@ -10,7 +10,7 @@
   };
 
   yui = { ... }: {
-    deployment.targetHost = "yui.local";
+    deployment.targetHost = "yui.home";
     imports = [ ./machines/yui.nix ];
   };
 }

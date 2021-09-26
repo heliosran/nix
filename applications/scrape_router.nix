@@ -3,7 +3,7 @@
     {
       job_name = "router";
       static_configs = [{
-        targets = [ "openwrt.local:9100" ];
+        targets = [ "openwrt.home:9100" ];
       }];
     }
   ];

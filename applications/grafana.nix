@@ -1,7 +1,7 @@
 {
   services.grafana = {
     enable = true;
-    domain = "yui.local";
+    domain = "yui.home";
     port = 2342;
     addr = "127.0.0.1";
 
@@ -13,7 +13,7 @@
     };
   };
 
-  services.nginx.virtualHosts."yui.local" = {
+  services.nginx.virtualHosts."yui.home" = {
     addSSL = true;
     sslCertificate = "/etc/nginx/ssl.cer";
     sslCertificateKey = "/etc/nginx/ssl.key";

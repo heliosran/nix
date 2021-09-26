@@ -3,7 +3,7 @@
     {
       job_name = "sayaka";
       static_configs = [{
-        targets = [ "sayaka.local:9182" "sayaka.local:9183" ];
+        targets = [ "sayaka.home:9182" "sayaka.home:9183" ];
       }];
     }
   ];
