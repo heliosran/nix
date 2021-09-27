@@ -2,7 +2,7 @@
   network = {
     description = "0upti.me infra";
     enableRollback = true;
-    storage.memory = { };
+    storage.legacy = { };
   };
 
   konata = {

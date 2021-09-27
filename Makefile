@@ -13,3 +13,6 @@ deploy-native: update
 clean:
 	nixops reboot
 	nixops ssh-for-each 'nix-collect-garbage -d'
+
+init:
+	nixops create -d konata
