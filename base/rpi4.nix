@@ -9,6 +9,11 @@
       fsType = "ext4";
       options = [ "noatime" ];
     };
+
+    "/mnt/firmware" = {
+      device = "/dev/disk/by-label/FIRMWARE";
+      fsType = "vfat";
+    };
   };
 
   hardware.raspberry-pi."4".fkms-3d.enable = true;
