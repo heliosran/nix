@@ -2,17 +2,6 @@ let
   secrets = import (../secrets.nix);
 in
 {
-  imports = [
-    (
-      import (
-        builtins.fetchGit {
-          url = "git@gitlab.com:0upti.me/chinatsu.git";
-          ref = "master";
-        }
-      )
-    )
-  ];
-
   services.chinatsu = {
     enable = true;
 

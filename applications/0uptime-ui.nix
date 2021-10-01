@@ -1,17 +1,6 @@
 { pkgs, ... }:
 
 {
-  imports = [
-    (
-      import (
-        builtins.fetchGit {
-          url = "git@gitlab.com:0upti.me/ui.git";
-          ref = "master";
-        }
-      )
-    )
-  ];
-
   services.nginx.virtualHosts."0upti.me" = {
     forceSSL = true;
     useACMEHost = "main";

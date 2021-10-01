@@ -1,8 +1,4 @@
 {
-  imports = [
-    <nixos-hardware/raspberry-pi/4>
-  ];
-
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/NIXOS_SD";

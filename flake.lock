@@ -1,0 +1,91 @@
+{
+  "nodes": {
+    "chinatsu": {
+      "locked": {
+        "lastModified": 1633116462,
+        "narHash": "sha256-XeP+nCOftm6MdXPYF3H01GkQ2K05ioPJUnAX4y3vjWE=",
+        "ref": "master",
+        "rev": "5a448806d67f64dfae1c1b5abfb8919e476a7685",
+        "revCount": 1451,
+        "type": "git",
+        "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
+      }
+    },
+    "nixos-hardware": {
+      "locked": {
+        "lastModified": 1632990363,
+        "narHash": "sha256-SNqz+9Vt4yDHqw8u/CMFdzMQTulKoMlVGJdshfcb5O0=",
+        "owner": "NixOS",
+        "repo": "nixos-hardware",
+        "rev": "0a8b8054c9920368a3c15e6d766188fdf04b736f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixos-hardware",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1633028618,
+        "narHash": "sha256-TzosYJZB/wD49zohgAxd4ISc765lOqSxiYDJLk1uDig=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "8e3b899626f353fee56fbb518d277c7d337f2100",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable-small",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "chinatsu": "chinatsu",
+        "nixos-hardware": "nixos-hardware",
+        "nixpkgs": "nixpkgs",
+        "zero-uptime-api": "zero-uptime-api",
+        "zero-uptime-ui": "zero-uptime-ui"
+      }
+    },
+    "zero-uptime-api": {
+      "locked": {
+        "lastModified": 1633116310,
+        "narHash": "sha256-Y85DcCiOx4CahEVl7FRMSc+3riRv4FC8ebVvoQdCHxs=",
+        "ref": "master",
+        "rev": "44073548c799cfd4d58b0cbce3791460e8334e4f",
+        "revCount": 86,
+        "type": "git",
+        "url": "ssh://git@gitlab.com/0upti.me/api"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@gitlab.com/0upti.me/api"
+      }
+    },
+    "zero-uptime-ui": {
+      "locked": {
+        "lastModified": 1633116421,
+        "narHash": "sha256-B0YG0ERITQGR1LP3XMT8j1S3jYhRlkhEP+aJiCl0PIM=",
+        "ref": "master",
+        "rev": "b0e2851bd47776e9be10fd7e1cc42bf9fc22051e",
+        "revCount": 287,
+        "type": "git",
+        "url": "ssh://git@gitlab.com/0upti.me/ui"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@gitlab.com/0upti.me/ui"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

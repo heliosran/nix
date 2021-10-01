@@ -1,15 +1,4 @@
 {
-  imports = [
-    (
-      import (
-        builtins.fetchGit {
-          url = "git@gitlab.com:0upti.me/api.git";
-          ref = "master";
-        }
-      )
-    )
-  ];
-
   services.zero-uptime-api = {
     enable = true;
     listenAddress = "0.0.0.0:8000";
