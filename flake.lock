@@ -2,11 +2,11 @@
   "nodes": {
     "chinatsu": {
       "locked": {
-        "lastModified": 1633160846,
-        "narHash": "sha256-aygdI2bNVmvRm/Yft+ehwsoJ+sz4OPqhTB+Pl8Z8eH8=",
+        "lastModified": 1633361475,
+        "narHash": "sha256-MsbT7NZkXZFYGvlityFhwAVTkFgyiq32JgKNAMxi4vs=",
         "ref": "master",
-        "rev": "a15bb85f2821df18ee74ea7e6bf6b701b83ee9e1",
-        "revCount": 1452,
+        "rev": "5a9eac2f6d2aaa4f3befc8d285aa8933d04cf6dc",
+        "revCount": 1453,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
