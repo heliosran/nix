@@ -1,19 +1,14 @@
-.PHONY: update deploy deploy-native clean init
+.PHONY: update deploy deploy-native clean
 .DEFAULT_GOAL := deploy
 
 update:
 	nix flake update
 
 deploy: update
-	nixops deploy -j12 --show-trace
+	deploy path:. --keep-result -- --verbose -j12 --show-trace --impure
 
 deploy-native: update
-	nixops deploy -j0 --include yui --show-trace --option builders 'ssh://root@yui.home aarch64-linux - 4 1000'
+	deploy path:.#yui --keep-result -- --verbose -j0 --show-trace --impure --option builders 'ssh://root@yui.home aarch64-linux - 4 1000'
 
 clean:
-	nixops reboot
-	nixops ssh-for-each 'nix-collect-garbage -d'
 	nix-collect-garbage -d
-
-init:
-	nixops create -d konata
