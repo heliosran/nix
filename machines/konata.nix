@@ -14,6 +14,7 @@
     ../applications/fileserver.nix
     ../applications/murmur.nix
     ../applications/netdata.nix
+    ../applications/synapse.nix
     ../applications/vaultwarden.nix
     ../applications/wireguard.nix
 
