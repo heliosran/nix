@@ -1,2 +1,3 @@
 secrets.nix
 cloudflare.ini
+.deploy-gc/
