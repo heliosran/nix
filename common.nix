@@ -9,10 +9,13 @@ in
   i18n.defaultLocale = "en_US.UTF-8";
   time.timeZone = "UTC";
 
-  nix.gc = {
-    automatic = true;
-    dates = "daily";
-    options = "--delete-older-than 14d";
+  nix = {
+    package = pkgs.nixUnstable;
+    gc = {
+      automatic = true;
+      dates = "daily";
+      options = "--delete-older-than 1d";
+    };
   };
 
   environment.systemPackages = with pkgs; [
