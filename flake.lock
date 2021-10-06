@@ -32,11 +32,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1633416617,
-        "narHash": "sha256-M/zZIaGD9JUXnF4OvJvTRdjbRCZ2UX7/NEyCH9Bnhk4=",
+        "lastModified": 1633492624,
+        "narHash": "sha256-Wm3KnGdrLZI7BAvqHZcNDGPmPI4zQ0GImluXtOAuIFs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f91fec348dd7e6da0bb222c9470c7d1046dcec78",
+        "rev": "01bd5f8e0dc866e28808bd6acc6e1fe65e08cf34",
         "type": "github"
       },
       "original": {
@@ -57,11 +57,11 @@
     },
     "zero-uptime-api": {
       "locked": {
-        "lastModified": 1633116310,
-        "narHash": "sha256-Y85DcCiOx4CahEVl7FRMSc+3riRv4FC8ebVvoQdCHxs=",
+        "lastModified": 1633456083,
+        "narHash": "sha256-G67mknOn4dqjaOGtMqz25RM9B6tbOcs1lORGf8XOdlY=",
         "ref": "master",
-        "rev": "44073548c799cfd4d58b0cbce3791460e8334e4f",
-        "revCount": 86,
+        "rev": "66bab1565b8379c50287f47ab073aea589ef883f",
+        "revCount": 87,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
@@ -72,11 +72,11 @@
     },
     "zero-uptime-ui": {
       "locked": {
-        "lastModified": 1633116421,
-        "narHash": "sha256-B0YG0ERITQGR1LP3XMT8j1S3jYhRlkhEP+aJiCl0PIM=",
+        "lastModified": 1633456149,
+        "narHash": "sha256-SzvwD+4VbFygdWYtCdsWRzlSoQo9NT1nUmqxUgvklE0=",
         "ref": "master",
-        "rev": "b0e2851bd47776e9be10fd7e1cc42bf9fc22051e",
-        "revCount": 287,
+        "rev": "2706e3d1583c2ed332eab7d2198c85234583ce2b",
+        "revCount": 288,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },
