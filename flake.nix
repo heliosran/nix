@@ -16,12 +16,17 @@
       flake = false;
     };
 
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     chinatsu.url = "git+ssh://git@gitlab.com/0upti.me/chinatsu";
     zero-uptime-api.url = "git+ssh://git@gitlab.com/0upti.me/api";
     zero-uptime-ui.url = "git+ssh://git@gitlab.com/0upti.me/ui";
   };
 
-  outputs = { self, nixpkgs, nixos-hardware, nixos-wsl, nixos-vscode-server, chinatsu, zero-uptime-api, zero-uptime-ui, ... }: {
+  outputs = { self, nixpkgs, nixos-hardware, nixos-wsl, nixos-vscode-server, agenix, chinatsu, zero-uptime-api, zero-uptime-ui, ... }: {
     nixosConfigurations =
       let
         syschdemdOverlay = ({ config, lib, pkgs, ... }: {
@@ -39,6 +44,7 @@
             ./base/wsl.nix
             syschdemdOverlay
             "${nixos-vscode-server}/modules/vscode-server/default.nix"
+            agenix.nixosModules.age
           ];
         };
 
@@ -59,6 +65,7 @@
         deployment.targetHost = "0upti.me";
         imports = [
           ./machines/konata.nix
+          agenix.nixosModules.age
           chinatsu.nixosModule
           zero-uptime-api.nixosModule
           zero-uptime-ui.nixosModule
@@ -70,6 +77,7 @@
         imports = [
           ./machines/yui.nix
           nixos-hardware.nixosModules.raspberry-pi-4
+          agenix.nixosModules.age
         ];
       };
     };

@@ -1,0 +1,4 @@
+{
+  k900 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOi9vgVGs+S5kEsUqHPvyMMh1Q9gqL4TcbHoe5d73tun";
+  sayaka = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAGVNROGfY1Wp8F4pdAm8k+u8Iw8kxaim/A1xRxDuwcA";
+}

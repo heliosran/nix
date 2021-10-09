@@ -10,7 +10,6 @@
     ../base/acme.nix
     ../base/nginx.nix
     ../base/postgres.nix
-    ../base/ssh.nix
     ../base/sysctl.nix
 
     ../applications/fileserver.nix

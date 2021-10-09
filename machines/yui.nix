@@ -7,7 +7,6 @@
     ../base/rpi4.nix
 
     ../base/nginx.nix
-    ../base/ssh.nix
 
     ../applications/grafana.nix
     ../applications/prometheus.nix

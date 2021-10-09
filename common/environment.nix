@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-  secrets = import (../secrets.nix);
+  keys = import ../keys.nix;
 in
 {
   nixpkgs.config.allowUnfree = true;
@@ -44,18 +44,27 @@ in
     atuin
   ];
 
+  services.openssh = {
+    enable = true;
+    passwordAuthentication = false;
+  };
+
+  age.secrets.password.file = ../secrets/password.age;
+
   users = {
     mutableUsers = false;
 
     users = {
       root = {
         shell = pkgs.zsh;
+        openssh.authorizedKeys.keys = [ keys.k900 ];
       };
       k900 = {
         isNormalUser = true;
-        hashedPassword = secrets.userPasswordHash;
+        passwordFile = "/run/secrets/password";
         extraGroups = [ "wheel" ];
         shell = pkgs.zsh;
+        openssh.authorizedKeys.keys = [ keys.k900 ];
       };
     };
   };
