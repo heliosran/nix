@@ -2,7 +2,9 @@
 
 {
   imports = [
-    ../common.nix
+    ../common/environment.nix
+    ../common/slim.nix
+
     ../base/hetzner.nix
 
     ../base/acme.nix

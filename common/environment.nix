@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-  secrets = import (./secrets.nix);
+  secrets = import (../secrets.nix);
 in
 {
   nixpkgs.config.allowUnfree = true;
@@ -16,6 +16,7 @@ in
       dates = "daily";
       options = "--delete-older-than 1d";
     };
+    extraOptions = "experimental-features = nix-command flakes";
   };
 
   environment.systemPackages = with pkgs; [
@@ -33,6 +34,7 @@ in
     bat
     fd
     diskonaut
+    keychain
 
     # misc utilities
     htop
@@ -41,14 +43,6 @@ in
     nix-tree
     atuin
   ];
-
-  # slim down
-  boot.enableContainers = false;
-  environment.defaultPackages = [ ];
-  system.disableInstallerTools = true;
-  documentation.enable = false;
-
-  services.journald.extraConfig = "SystemMaxUse=100M";
 
   users = {
     mutableUsers = false;

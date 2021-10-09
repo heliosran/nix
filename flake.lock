@@ -30,6 +30,22 @@
         "type": "github"
       }
     },
+    "nixos-wsl": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1632771165,
+        "narHash": "sha256-D2ezvv/x8eyNkkVdqFiN3n2RVfPEZKVBh6kTm7jTuG0=",
+        "owner": "Trundle",
+        "repo": "NixOS-WSL",
+        "rev": "0b30e5d03b76ec5a51b5240074afc8f303a81237",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Trundle",
+        "repo": "NixOS-WSL",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1633799007,
@@ -50,6 +66,7 @@
       "inputs": {
         "chinatsu": "chinatsu",
         "nixos-hardware": "nixos-hardware",
+        "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"

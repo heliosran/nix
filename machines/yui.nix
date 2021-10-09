@@ -1,7 +1,9 @@
 { config, pkgs, ... }:
 {
   imports = [
-    ../common.nix
+    ../common/environment.nix
+    ../common/slim.nix
+
     ../base/rpi4.nix
 
     ../base/nginx.nix
