@@ -5,4 +5,7 @@
   ];
 
   networking.hostName = "sayaka";
+
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+  systemd.suppressedSystemUnits = [ "proc-sys-fs-binfmt_misc.automount" ];
 }
