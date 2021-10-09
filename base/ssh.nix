@@ -15,6 +15,4 @@ in
       openssh.authorizedKeys.keys = secrets.sshKeys;
     };
   };
-
-  networking.firewall.allowedTCPPorts = [ 22 ];
 }
