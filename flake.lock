@@ -30,18 +30,34 @@
         "type": "github"
       }
     },
-    "nixos-wsl": {
+    "nixos-vscode-server": {
       "flake": false,
       "locked": {
-        "lastModified": 1632771165,
-        "narHash": "sha256-D2ezvv/x8eyNkkVdqFiN3n2RVfPEZKVBh6kTm7jTuG0=",
-        "owner": "Trundle",
-        "repo": "NixOS-WSL",
-        "rev": "0b30e5d03b76ec5a51b5240074afc8f303a81237",
+        "lastModified": 1630612185,
+        "narHash": "sha256-5XcEx3nY4DMcv0tBPxMjDPrYr9fM3tomhKocU7Vc+JM=",
+        "owner": "msteen",
+        "repo": "nixos-vscode-server",
+        "rev": "4ff559b20c2f9200ae59b4516bbc7c0cbc04b22d",
         "type": "github"
       },
       "original": {
-        "owner": "Trundle",
+        "owner": "msteen",
+        "repo": "nixos-vscode-server",
+        "type": "github"
+      }
+    },
+    "nixos-wsl": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1628567083,
+        "narHash": "sha256-D5/ydk2yFFqPrQ+MTqvCHxUmG2Ig7rJ426s/dHjAJ7w=",
+        "owner": "Hajitorus",
+        "repo": "NixOS-WSL",
+        "rev": "57f5b9731d9452a868cda0a4c14d856ff4dc66fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Hajitorus",
         "repo": "NixOS-WSL",
         "type": "github"
       }
@@ -66,6 +82,7 @@
       "inputs": {
         "chinatsu": "chinatsu",
         "nixos-hardware": "nixos-hardware",
+        "nixos-vscode-server": "nixos-vscode-server",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "zero-uptime-api": "zero-uptime-api",

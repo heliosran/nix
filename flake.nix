@@ -6,8 +6,13 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
     nixos-wsl = {
-      url = "github:Trundle/NixOS-WSL";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # https://github.com/Trundle/NixOS-WSL/pull/41
+      url = "github:Hajitorus/NixOS-WSL";
+      flake = false;
+    };
+
+    nixos-vscode-server = {
+      url = "github:msteen/nixos-vscode-server";
       flake = false;
     };
 
@@ -16,23 +21,27 @@
     zero-uptime-ui.url = "git+ssh://git@gitlab.com/0upti.me/ui";
   };
 
-  outputs = { self, nixpkgs, nixos-hardware, nixos-wsl, chinatsu, zero-uptime-api, zero-uptime-ui, ... }: {
+  outputs = { self, nixpkgs, nixos-hardware, nixos-wsl, nixos-vscode-server, chinatsu, zero-uptime-api, zero-uptime-ui, ... }: {
     nixosConfigurations =
       let
+        syschdemdOverlay = ({ config, lib, pkgs, ... }: {
+          nixpkgs.overlays = [
+            (self: super: {
+              syschdemd = import "${nixos-wsl}/syschdemd.nix" { defaultUser = "k900"; inherit config lib pkgs; };
+            })
+          ];
+        });
+
         buildWslConfig = hostname: nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
-            ./common/environment.nix
+            ./machines/${hostname}.nix
             ./base/wsl.nix
+            syschdemdOverlay
+            "${nixos-vscode-server}/modules/vscode-server/default.nix"
           ];
-
-          pkgs = nixpkgs.legacyPackages.x86_64-linux // {
-            syschdemd = nixpkgs.legacyPackages.x86_64-linux.callPackage "${nixos-wsl}/syschdemd.nix" {
-              config = self.nixosConfigurations.${hostname}.config;
-              defaultUser = "k900";
-            };
-          };
         };
+
         buildWslConfigs = hostnames: nixpkgs.lib.genAttrs hostnames buildWslConfig;
       in
       buildWslConfigs [ "sayaka" ];
