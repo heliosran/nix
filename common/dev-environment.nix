@@ -1,7 +1,13 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    wget
+    wget # vscode server
+
+    poetry
     rustup
+    yarn
+
+    gnumake
+    nixopsUnstable
   ];
 }
