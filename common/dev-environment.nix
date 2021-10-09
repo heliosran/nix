@@ -6,6 +6,7 @@
     poetry
     rustup
     yarn
+    pre-commit
 
     gnumake
     nixopsUnstable
