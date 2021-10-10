@@ -1,6 +1,3 @@
-let
-  secrets = import (../secrets.nix);
-in
 {
   services.matrix-synapse = {
     enable = true;
@@ -23,7 +20,6 @@ in
     ];
 
     url_preview_enabled = true;
-    registration_shared_secret = secrets.matrix.registrationSecret;
 
     enable_metrics = true;
     verbose = "3";
