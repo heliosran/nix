@@ -55,6 +55,12 @@
         specialArgs = { inherit agenix deploy-rs nixos-wsl nixos-vscode-server; };
       };
 
+      yuki = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [ ./machines/yuki.nix ];
+        specialArgs = { inherit agenix deploy-rs nixos-wsl nixos-vscode-server; };
+      };
+
       konata = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [ ./machines/konata.nix ];
