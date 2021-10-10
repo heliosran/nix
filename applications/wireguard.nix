@@ -1,5 +1,4 @@
 let
-  secrets = import (../secrets.nix);
   ipv4 = "10.10.0.1";
   ipv6 = "fdb0:6e09:474b::1";
 in
@@ -16,9 +15,11 @@ in
     wireguard.interfaces.wg0 = {
       ips = [ "${ipv4}/16" "${ipv6}/48" ];
       listenPort = 51820;
-      privateKey = secrets.wireguard.privateKey;
+      privateKeyFile = "/run/secrets/wireguard";
     };
   };
+
+  age.secrets.wireguard.file = ../secrets/wireguard.age;
 
   services.dnsmasq = {
     enable = true;
