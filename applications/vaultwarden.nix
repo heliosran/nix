@@ -1,6 +1,3 @@
-let
-  secrets = import (../secrets.nix);
-in
 {
   services.vaultwarden = {
     enable = true;
@@ -19,9 +16,12 @@ in
 
       domain = "https://bw.0upti.me";
       signupsAllowed = false;
-      adminToken = secrets.vaultwarden.token;
     };
+
+    environmentFile = "/run/secrets/vaultwarden";
   };
+
+  age.secrets.vaultwarden.file = ../secrets/vaultwarden.age;
 
   services.postgresql = {
     ensureDatabases = [ "vaultwarden" ];
