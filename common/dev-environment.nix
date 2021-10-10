@@ -10,5 +10,10 @@
 
     gnumake
     nixopsUnstable
+
+    rnix-lsp
   ];
+
+  documentation.enable = true;
+  documentation.nixos.enable = true;
 }
