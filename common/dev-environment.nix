@@ -4,6 +4,7 @@
     systemPackages = with pkgs; [
       wget # vscode server
 
+      python39
       poetry
       rustup
       yarn
