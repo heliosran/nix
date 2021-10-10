@@ -50,7 +50,7 @@ in
     enableEmergencyMode = false;
 
     targets.systemd-user = {
-      wants = [ "user@k900.service" ];
+      wants = [ "user@k900.service" "user-runtime-dir@k900.service" ];
       wantedBy = [ "multi-user.target" ];
     };
 
