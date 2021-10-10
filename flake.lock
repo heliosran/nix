@@ -127,11 +127,11 @@
     },
     "zero-uptime-ui": {
       "locked": {
-        "lastModified": 1633637558,
-        "narHash": "sha256-AqrVKr//I4pqi/+gTtPN2GYOhnnnhR5W+tViPA2Z1rs=",
+        "lastModified": 1633851223,
+        "narHash": "sha256-7CuYGgLJZYQqOjmyF/d0oFjJZ2gbJdHg8mKow1U7y00=",
         "ref": "master",
-        "rev": "7ac8fadb74cc11e4664661c6a6d65d22ccae547a",
-        "revCount": 291,
+        "rev": "1237652630c8f45957a870a522eec08399bafa89",
+        "revCount": 292,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },
