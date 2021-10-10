@@ -1,4 +1,4 @@
-{ pkgs, deploy-rs, ... }:
+{ pkgs, agenix, deploy-rs, ... }:
 {
   environment = {
     systemPackages = with pkgs; [
@@ -12,6 +12,7 @@
       gnumake
       nixopsUnstable
       deploy-rs.defaultPackage.x86_64-linux
+      agenix.defaultPackage.x86_64-linux
 
       rnix-lsp
 
