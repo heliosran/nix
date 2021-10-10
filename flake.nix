@@ -2,8 +2,15 @@
   description = "Flook?";
 
   inputs = {
+    deploy-rs = {
+      url = "github:serokell/deploy-rs";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.utils.follows = "flake-utils";
+    };
+
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
+    flake-utils.url = "github:numtide/flake-utils";
 
     nixos-wsl = {
       # https://github.com/Trundle/NixOS-WSL/pull/41
@@ -21,65 +28,60 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    chinatsu.url = "git+ssh://git@gitlab.com/0upti.me/chinatsu";
-    zero-uptime-api.url = "git+ssh://git@gitlab.com/0upti.me/api";
-    zero-uptime-ui.url = "git+ssh://git@gitlab.com/0upti.me/ui";
+    chinatsu = {
+      url = "git+ssh://git@gitlab.com/0upti.me/chinatsu";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+    };
+
+    zero-uptime-api = {
+      url = "git+ssh://git@gitlab.com/0upti.me/api";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+    };
+
+    zero-uptime-ui = {
+      url = "git+ssh://git@gitlab.com/0upti.me/ui";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+    };
   };
 
-  outputs = { self, nixpkgs, nixos-hardware, nixos-wsl, nixos-vscode-server, agenix, chinatsu, zero-uptime-api, zero-uptime-ui, ... }: {
-    nixosConfigurations =
-      let
-        syschdemdOverlay = ({ config, lib, pkgs, ... }: {
-          nixpkgs.overlays = [
-            (self: super: {
-              syschdemd = import "${nixos-wsl}/syschdemd.nix" { defaultUser = "k900"; inherit config lib pkgs; };
-            })
-          ];
-        });
-
-        buildWslConfig = hostname: nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
-            ./machines/${hostname}.nix
-            ./base/wsl.nix
-            syschdemdOverlay
-            "${nixos-vscode-server}/modules/vscode-server/default.nix"
-            agenix.nixosModules.age
-          ];
-        };
-
-        buildWslConfigs = hostnames: nixpkgs.lib.genAttrs hostnames buildWslConfig;
-      in
-      buildWslConfigs [ "sayaka" ];
-
-    nixopsConfigurations.default = {
-      nixpkgs = nixpkgs;
-
-      network = {
-        description = "0upti.me infra";
-        enableRollback = true;
-        storage.legacy = { };
+  outputs = { self, deploy-rs, nixpkgs, agenix, nixos-wsl, nixos-vscode-server, chinatsu, zero-uptime-api, zero-uptime-ui, nixos-hardware, ... }: {
+    nixosConfigurations = {
+      sayaka = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [ ./machines/sayaka.nix ];
+        specialArgs = { inherit agenix deploy-rs nixos-wsl nixos-vscode-server; };
       };
 
+      konata = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [ ./machines/konata.nix ];
+        specialArgs = { inherit agenix chinatsu zero-uptime-api zero-uptime-ui; };
+      };
+
+      yui = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        modules = [ ./machines/yui.nix ];
+        specialArgs = { inherit agenix nixos-hardware; };
+      };
+    };
+
+    deploy.nodes = {
       konata = {
-        deployment.targetHost = "0upti.me";
-        imports = [
-          ./machines/konata.nix
-          agenix.nixosModules.age
-          chinatsu.nixosModule
-          zero-uptime-api.nixosModule
-          zero-uptime-ui.nixosModule
-        ];
+        hostname = "0upti.me";
+        sshUser = "root";
+        profiles.system.path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.konata;
       };
 
       yui = {
-        deployment.targetHost = "yui.home";
-        imports = [
-          ./machines/yui.nix
-          nixos-hardware.nixosModules.raspberry-pi-4
-          agenix.nixosModules.age
-        ];
+        hostname = "yui.home";
+        sshUser = "root";
+        profiles.system.path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.yui;
       };
     };
+
+    checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
   };
 }

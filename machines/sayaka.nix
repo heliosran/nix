@@ -9,6 +9,7 @@ let
 in
 {
   imports = [
+    ../base/wsl.nix
     ../common/environment.nix
     ../common/dev-environment.nix
   ];

@@ -1,4 +1,7 @@
+{ nixos-hardware, ... }:
 {
+  imports = [ nixos-hardware.nixosModules.raspberry-pi-4 ];
+
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/NIXOS_SD";

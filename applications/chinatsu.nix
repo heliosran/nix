@@ -1,7 +1,10 @@
+{ chinatsu, ... }:
 let
   secrets = import (../secrets.nix);
 in
 {
+  imports = [ chinatsu.nixosModule ];
+
   services.chinatsu = {
     enable = true;
 

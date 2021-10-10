@@ -21,18 +21,81 @@
       }
     },
     "chinatsu": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1633816813,
-        "narHash": "sha256-GtMIypabAUiVtr54949kI+M5I4TAhy8E1bRCmmvo6so=",
+        "lastModified": 1633861835,
+        "narHash": "sha256-H0gVCfl2TBuPO19ffr/tZaSWDPRyZfQwJwBImbCmkyM=",
         "ref": "master",
-        "rev": "22cfad54edd3996de226314533c36387145f6cfc",
-        "revCount": 1457,
+        "rev": "3e151b2831eecdc7c3b402845b921b10e6fc9e34",
+        "revCount": 1459,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
       "original": {
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
+      }
+    },
+    "deploy-rs": {
+      "inputs": {
+        "flake-compat": "flake-compat",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "utils": [
+          "flake-utils"
+        ]
+      },
+      "locked": {
+        "lastModified": 1632822684,
+        "narHash": "sha256-lt7eayYmgsD5OQwpb1XYfHpxttn43bWo7G7hIJs+zJw=",
+        "owner": "serokell",
+        "repo": "deploy-rs",
+        "rev": "9a02de4373e0ec272d08a417b269a28ac8b961b4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "serokell",
+        "repo": "deploy-rs",
+        "type": "github"
+      }
+    },
+    "flake-compat": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1627913399,
+        "narHash": "sha256-hY8g6H2KFL8ownSiFeMOjwPC8P0ueXpCVEbxgda3pko=",
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "rev": "12c64ca55c1014cdc1b16ed5a804aa8576601ff2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "flake-utils": {
+      "locked": {
+        "lastModified": 1631561581,
+        "narHash": "sha256-3VQMV5zvxaVLvqqUrNz3iJelLw30mIVSfZmAaauM3dA=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "7e5bf3925f6fbdfaf50a2a7ca0be2879c4261d19",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
       }
     },
     "nixos-hardware": {
@@ -102,6 +165,8 @@
       "inputs": {
         "agenix": "agenix",
         "chinatsu": "chinatsu",
+        "deploy-rs": "deploy-rs",
+        "flake-utils": "flake-utils",
         "nixos-hardware": "nixos-hardware",
         "nixos-vscode-server": "nixos-vscode-server",
         "nixos-wsl": "nixos-wsl",
@@ -111,12 +176,20 @@
       }
     },
     "zero-uptime-api": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1633637521,
-        "narHash": "sha256-XsfIexkkQABSwSD+kdBiV4XJy0JAlBDvq0yeFYOKeJY=",
+        "lastModified": 1633862194,
+        "narHash": "sha256-Q2wcZiLtZUXI3DpiQHzZWA2yjjTLSXEeC4rbpCMu7Y4=",
         "ref": "master",
-        "rev": "9cd0423458ce2783e28eb83f41611bf925625849",
-        "revCount": 89,
+        "rev": "a3cda88c5cf9c1676f6d3f77b9b52c21827196b8",
+        "revCount": 90,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
@@ -126,12 +199,20 @@
       }
     },
     "zero-uptime-ui": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1633851223,
-        "narHash": "sha256-7CuYGgLJZYQqOjmyF/d0oFjJZ2gbJdHg8mKow1U7y00=",
+        "lastModified": 1633862768,
+        "narHash": "sha256-ywKB8Cg5wK5WB8+bIy+1wO45z/N7JSqG0x151jw8+IE=",
         "ref": "master",
-        "rev": "1237652630c8f45957a870a522eec08399bafa89",
-        "revCount": 292,
+        "rev": "f1dcdff2bacbd2e1475e99612011a69fce08872a",
+        "revCount": 293,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },

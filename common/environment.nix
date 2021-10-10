@@ -1,9 +1,13 @@
-{ config, pkgs, ... }:
+{ config, pkgs, agenix, ... }:
 
 let
   keys = import ../keys.nix;
 in
 {
+  imports = [
+    agenix.nixosModules.age
+  ];
+
   nixpkgs.config.allowUnfree = true;
 
   i18n.defaultLocale = "en_US.UTF-8";

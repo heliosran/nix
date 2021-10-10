@@ -1,17 +1,29 @@
-{ pkgs, ... }:
+{ pkgs, deploy-rs, ... }:
 {
-  environment.systemPackages = with pkgs; [
-    wget # vscode server
+  environment = {
+    systemPackages = with pkgs; [
+      wget # vscode server
 
-    poetry
-    rustup
-    yarn
-    pre-commit
+      poetry
+      rustup
+      yarn
+      pre-commit
 
-    gnumake
-    nixopsUnstable
+      gnumake
+      nixopsUnstable
+      deploy-rs.defaultPackage.x86_64-linux
 
-    rnix-lsp
+      rnix-lsp
+
+      direnv
+      nix-direnv
+    ];
+
+    pathsToLink = [ "/share/nix-direnv" ];
+  };
+
+  nixpkgs.overlays = [
+    (self: super: { nix-direnv = super.nix-direnv.override { enableFlakes = true; }; })
   ];
 
   documentation.enable = true;

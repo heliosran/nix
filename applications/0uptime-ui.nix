@@ -1,11 +1,11 @@
-{ pkgs, ... }:
+{ zero-uptime-ui, ... }:
 
 {
   services.nginx.virtualHosts."0upti.me" = {
     forceSSL = true;
     useACMEHost = "main";
 
-    root = pkgs.zero-uptime-ui;
+    root = zero-uptime-ui.defaultPackage.${builtins.currentSystem};
 
     locations = {
       "/" = {
