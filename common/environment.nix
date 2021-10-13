@@ -24,28 +24,22 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    git
     neovim
 
-    # dotfiles and misc niceness
+    # dotfiles
     chezmoi
     ripgrep
     exa
-    broot
-    fzf
-    jq
-    gitAndTools.delta
     bat
     fd
-    diskonaut
-    keychain
+    jq
+    atuin
 
-    # misc utilities
+    # utils
     htop
     ldns # drill
     tmux
     nix-tree
-    atuin
   ];
 
   services.openssh = {

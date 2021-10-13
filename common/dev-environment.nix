@@ -2,6 +2,14 @@
 {
   environment = {
     systemPackages = with pkgs; [
+      git
+      gitAndTools.delta
+
+      broot
+      fzf
+      diskonaut
+      keychain
+
       wget # vscode server
 
       python39
