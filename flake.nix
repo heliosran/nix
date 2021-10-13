@@ -14,7 +14,7 @@
 
     nixos-wsl = {
       # https://github.com/Trundle/NixOS-WSL/pull/41
-      url = "github:Hajitorus/NixOS-WSL";
+      url = "github:ajgrf/NixOS-WSL/env-passthru";
       flake = false;
     };
 

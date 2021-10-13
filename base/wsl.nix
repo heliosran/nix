@@ -49,11 +49,6 @@ in
     # Don't allow emergency mode, because we don't have a console.
     enableEmergencyMode = false;
 
-    targets.systemd-user = {
-      wants = [ "user@k900.service" "user-runtime-dir@k900.service" ];
-      wantedBy = [ "multi-user.target" ];
-    };
-
     # hacks to make binfmt work
     suppressedSystemUnits = [ "proc-sys-fs-binfmt_misc.automount" "systemd-binfmt.service" ];
 

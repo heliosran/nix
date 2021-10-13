@@ -132,26 +132,27 @@
     "nixos-wsl": {
       "flake": false,
       "locked": {
-        "lastModified": 1628567083,
-        "narHash": "sha256-D5/ydk2yFFqPrQ+MTqvCHxUmG2Ig7rJ426s/dHjAJ7w=",
-        "owner": "Hajitorus",
+        "lastModified": 1634137719,
+        "narHash": "sha256-KQmPXGy3sHAqEgn/obNmxDCWH7Vg6nBBagBeQKVJyQU=",
+        "owner": "ajgrf",
         "repo": "NixOS-WSL",
-        "rev": "57f5b9731d9452a868cda0a4c14d856ff4dc66fc",
+        "rev": "7b80b7ee832b5b471ab92a24b9edc30cb5b149f5",
         "type": "github"
       },
       "original": {
-        "owner": "Hajitorus",
+        "owner": "ajgrf",
+        "ref": "env-passthru",
         "repo": "NixOS-WSL",
         "type": "github"
       }
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1633971123,
-        "narHash": "sha256-WmI4NbH1IPGFWVkuBkKoYgOnxgwSfWDgdZplJlQ93vA=",
+        "lastModified": 1634103478,
+        "narHash": "sha256-XZkSSvKqce2vDe4jhdTzS+o6I5aEciHUMID3Qm5gG10=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e4ef597edfd8a0ba5f12362932fc9b1dd01a0aef",
+        "rev": "2ae14350dd34a0795ec418a03c076ad6205c0962",
         "type": "github"
       },
       "original": {
