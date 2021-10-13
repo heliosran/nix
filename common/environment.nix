@@ -25,6 +25,8 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    git
+    gitAndTools.delta
     neovim
 
     # dotfiles
@@ -46,6 +48,7 @@ in
   services.openssh = {
     enable = true;
     passwordAuthentication = false;
+    extraConfig = "AllowAgentForwarding yes";
   };
 
   age.secrets.password.file = ../secrets/password.age;

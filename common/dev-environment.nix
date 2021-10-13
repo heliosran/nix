@@ -2,9 +2,6 @@
 {
   environment = {
     systemPackages = with pkgs; [
-      git
-      gitAndTools.delta
-
       broot
       fzf
       diskonaut
