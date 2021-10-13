@@ -15,6 +15,7 @@ in
 
   nix = {
     package = pkgs.nixUnstable;
+    distributedBuilds = true;
     gc = {
       automatic = true;
       dates = "daily";
