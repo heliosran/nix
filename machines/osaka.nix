@@ -13,4 +13,6 @@
     youtube-dl
     rtmpdump
   ];
+
+  networking.hostName = "osaka";
 }
