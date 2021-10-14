@@ -1,7 +1,7 @@
 {
   imports = [
     ../platform/wsl.nix
-    ../profiles/dev-box.nix
+    ../profiles/dev-box-linux.nix
   ];
 
   networking.hostName = "sayaka";

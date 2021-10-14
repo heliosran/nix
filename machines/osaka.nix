@@ -1,7 +1,8 @@
+{ pkgs, ... }:
 {
   imports = [
     ../platform/darwin.nix
-    ../profiles/dev-box.nix
+    ../profiles/dev-box-darwin.nix
   ];
 
   environment.systemPackages = with pkgs; [

@@ -1,7 +1,5 @@
 { pkgs, agenix, deploy-rs, ... }:
 {
-  imports = [ ./base.nix ];
-
   time.timeZone = "Europe/Moscow";
 
   environment = {
@@ -21,8 +19,8 @@
 
       gnumake
       nixopsUnstable
-      deploy-rs.defaultPackage.x86_64-linux
-      agenix.defaultPackage.x86_64-linux
+      deploy-rs.defaultPackage.${builtins.currentSystem}
+      agenix.defaultPackage.${builtins.currentSystem}
 
       rnix-lsp
 
@@ -38,5 +36,5 @@
   ];
 
   documentation.enable = true;
-  documentation.nixos.enable = true;
+  # documentation.nixos.enable = true;
 }

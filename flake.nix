@@ -9,6 +9,7 @@
     };
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
 
@@ -20,7 +21,7 @@
 
     nix-darwin = {
       url = "github:lnl7/nix-darwin";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
     nixos-vscode-server = {
@@ -79,9 +80,10 @@
       };
     };
 
-    darwinConfigurations.osaka = inputs.darwin.lib.darwinSystem {
+    darwinConfigurations.osaka = inputs.nix-darwin.lib.darwinSystem {
       system = "x86_64-darwin";
       modules = [ ./machines/osaka.nix ];
+      specialArgs = { inherit (inputs) agenix deploy-rs; };
     };
 
     deploy.nodes = with inputs.deploy-rs.lib; {

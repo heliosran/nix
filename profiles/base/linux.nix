@@ -1,46 +1,13 @@
-{ config, pkgs, agenix, ... }:
+{ agenix, pkgs, ... }:
 
 let
-  keys = import ../keys.nix;
+  keys = import ../../keys.nix;
 in
 {
   imports = [ agenix.nixosModules.age ];
 
-  nixpkgs.config.allowUnfree = true;
-
   i18n.defaultLocale = "en_US.UTF-8";
-
-  nix = {
-    package = pkgs.nixUnstable;
-    distributedBuilds = true;
-    gc = {
-      automatic = true;
-      dates = "daily";
-      options = "--delete-older-than 1d";
-    };
-    extraOptions = "experimental-features = nix-command flakes";
-  };
-
-  environment.systemPackages = with pkgs; [
-    git
-    gitAndTools.delta
-    neovim
-
-    # dotfiles
-    chezmoi
-    ripgrep
-    exa
-    bat
-    fd
-    jq
-    atuin
-
-    # utils
-    htop
-    ldns # drill
-    tmux
-    nix-tree
-  ];
+  nix.gc.dates = "daily";
 
   services.openssh = {
     enable = true;
@@ -67,6 +34,4 @@ in
       };
     };
   };
-
-  programs.zsh.enable = true;
 }
