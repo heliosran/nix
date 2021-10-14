@@ -1,8 +1,7 @@
 {
   imports = [
-    ../base/wsl.nix
-    ../common/environment.nix
-    ../common/dev-environment.nix
+    ../platform/wsl.nix
+    ../profiles/dev-box.nix
   ];
 
   networking.hostName = "yuki";

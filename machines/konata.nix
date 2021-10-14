@@ -1,14 +1,11 @@
 {
   imports = [
-    ../common/environment.nix
-    ../common/slim.nix
+    ../platform/hetzner.nix
+    ../profiles/server.nix
 
-    ../base/hetzner.nix
-
-    ../base/acme.nix
-    ../base/nginx.nix
-    ../base/postgres.nix
-    ../base/sysctl.nix
+    ../applications/base/acme.nix
+    ../applications/base/nginx.nix
+    ../applications/base/postgres.nix
 
     ../applications/fileserver.nix
     ../applications/murmur.nix

@@ -1,11 +1,9 @@
 {
   imports = [
-    ../common/environment.nix
-    ../common/slim.nix
+    ../platform/rpi4.nix
+    ../profiles/server.nix
 
-    ../base/rpi4.nix
-
-    ../base/nginx.nix
+    ../applications/base/nginx.nix
 
     ../applications/grafana.nix
     ../applications/prometheus.nix

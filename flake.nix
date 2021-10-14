@@ -18,6 +18,11 @@
       flake = false;
     };
 
+    nix-darwin = {
+      url = "github:lnl7/nix-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixos-vscode-server = {
       url = "github:msteen/nixos-vscode-server";
       flake = false;
@@ -47,47 +52,52 @@
     };
   };
 
-  outputs = { self, deploy-rs, nixpkgs, agenix, nixos-wsl, nixos-vscode-server, chinatsu, zero-uptime-api, zero-uptime-ui, nixos-hardware, ... }: {
-    nixosConfigurations = {
-      sayaka = nixpkgs.lib.nixosSystem {
+  outputs = inputs: {
+    nixosConfigurations = with inputs.nixpkgs.lib; {
+      sayaka = nixosSystem {
         system = "x86_64-linux";
         modules = [ ./machines/sayaka.nix ];
-        specialArgs = { inherit agenix deploy-rs nixos-wsl nixos-vscode-server; };
+        specialArgs = { inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server; };
       };
 
-      yuki = nixpkgs.lib.nixosSystem {
+      yuki = nixosSystem {
         system = "x86_64-linux";
         modules = [ ./machines/yuki.nix ];
-        specialArgs = { inherit agenix deploy-rs nixos-wsl nixos-vscode-server; };
+        specialArgs = { inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server; };
       };
 
-      konata = nixpkgs.lib.nixosSystem {
+      konata = nixosSystem {
         system = "x86_64-linux";
         modules = [ ./machines/konata.nix ];
-        specialArgs = { inherit agenix chinatsu zero-uptime-api zero-uptime-ui; };
+        specialArgs = { inherit (inputs) agenix chinatsu zero-uptime-api zero-uptime-ui; };
       };
 
-      yui = nixpkgs.lib.nixosSystem {
+      yui = nixosSystem {
         system = "aarch64-linux";
         modules = [ ./machines/yui.nix ];
-        specialArgs = { inherit agenix nixos-hardware; };
+        specialArgs = { inherit (inputs) agenix nixos-hardware; };
       };
     };
 
-    deploy.nodes = {
+    darwinConfigurations.osaka = inputs.darwin.lib.darwinSystem {
+      system = "x86_64-darwin";
+      modules = [ ./machines/osaka.nix ];
+    };
+
+    deploy.nodes = with inputs.deploy-rs.lib; {
       konata = {
         hostname = "0upti.me";
         sshUser = "root";
-        profiles.system.path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.konata;
+        profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.konata;
       };
 
       yui = {
         hostname = "yui.home";
         sshUser = "root";
-        profiles.system.path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.yui;
+        profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
       };
     };
 
-    checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
+    checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks inputs.self.deploy) inputs.deploy-rs.lib;
   };
 }

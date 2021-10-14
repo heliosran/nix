@@ -1,4 +1,17 @@
 {
+  imports = [ ./base.nix ];
+
+  time.timeZone = "UTC";
+
+  # save some space on servers
+  boot.enableContainers = false;
+  environment.defaultPackages = [ ];
+  system.disableInstallerTools = true;
+  documentation.enable = false;
+
+  services.journald.extraConfig = "SystemMaxUse=100M";
+
+  # optimized network settings
   boot.kernel.sysctl = {
     # buffer limits: 32M max, 16M default
     "net.core.rmem_max" = 33554432;

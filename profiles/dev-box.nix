@@ -1,5 +1,9 @@
 { pkgs, agenix, deploy-rs, ... }:
 {
+  imports = [ ./base.nix ];
+
+  time.timeZone = "Europe/Moscow";
+
   environment = {
     systemPackages = with pkgs; [
       broot

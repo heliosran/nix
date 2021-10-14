@@ -4,14 +4,11 @@ let
   keys = import ../keys.nix;
 in
 {
-  imports = [
-    agenix.nixosModules.age
-  ];
+  imports = [ agenix.nixosModules.age ];
 
   nixpkgs.config.allowUnfree = true;
 
   i18n.defaultLocale = "en_US.UTF-8";
-  time.timeZone = "UTC";
 
   nix = {
     package = pkgs.nixUnstable;
