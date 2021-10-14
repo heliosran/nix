@@ -34,4 +34,6 @@ in
       };
     };
   };
+
+  documentation.nixos.enable = true;
 }

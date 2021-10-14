@@ -1,4 +1,4 @@
-{ pkgs, agenix, deploy-rs, ... }:
+{ pkgs, ... }:
 {
   time.timeZone = "Europe/Moscow";
 
@@ -17,11 +17,6 @@
       yarn
       pre-commit
 
-      gnumake
-      nixopsUnstable
-      deploy-rs.defaultPackage.${builtins.currentSystem}
-      agenix.defaultPackage.${builtins.currentSystem}
-
       rnix-lsp
 
       direnv
@@ -36,5 +31,4 @@
   ];
 
   documentation.enable = true;
-  # documentation.nixos.enable = true;
 }

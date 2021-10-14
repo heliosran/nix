@@ -83,7 +83,6 @@
     darwinConfigurations.osaka = inputs.nix-darwin.lib.darwinSystem {
       system = "x86_64-darwin";
       modules = [ ./machines/osaka.nix ];
-      specialArgs = { inherit (inputs) agenix deploy-rs; };
     };
 
     deploy.nodes = with inputs.deploy-rs.lib; {
