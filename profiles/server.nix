@@ -1,6 +1,6 @@
 {
   imports = [
-    ./base/common.nix
+    ./base/base.nix
     ./base/linux.nix
   ];
 

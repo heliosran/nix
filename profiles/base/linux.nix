@@ -15,7 +15,7 @@ in
     extraConfig = "AllowAgentForwarding yes";
   };
 
-  age.secrets.password.file = ../secrets/password.age;
+  age.secrets.password.file = ../../secrets/password.age;
 
   users = {
     mutableUsers = false;
