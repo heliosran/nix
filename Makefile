@@ -5,7 +5,7 @@ update:
 	nix flake update
 
 deploy: update
-	deploy 'path:.' --keep-result -- --verbose -j12 --show-trace --impure
+	deploy . --keep-result -- --verbose -j12 --show-trace
 
 deploy-native: update
-	deploy 'path:.#yui' --keep-result -- --verbose -j0 --show-trace --impure --option builders 'ssh://root@yui.home aarch64-linux - 4 1000'
+	deploy .#yui --keep-result -- --verbose -j0 --show-trace --option builders 'ssh://root@yui.home aarch64-linux - 4 1000'

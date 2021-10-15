@@ -54,31 +54,34 @@
   };
 
   outputs = inputs: {
-    nixosConfigurations = with inputs.nixpkgs.lib; {
-      sayaka = nixosSystem {
-        system = "x86_64-linux";
-        modules = [ ./machines/sayaka.nix ];
-        specialArgs = { inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server; };
-      };
+    nixosConfigurations = with inputs.nixpkgs.lib;
+      let
+        mkWslSystem = { hostname, extraModules ? [ ] }: nixosSystem rec {
+          system = "x86_64-linux";
+          modules = [
+            ./platform/wsl.nix
+            ./profiles/dev-box-linux.nix
+            { networking.hostName = hostname; }
+          ] ++ extraModules;
+          specialArgs = { inherit system; inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server; };
+        };
+      in
+      {
+        sayaka = mkWslSystem { hostname = "sayaka"; extraModules = [ ./machines/sayaka.nix ]; };
+        yuki = mkWslSystem { hostname = "yuki"; };
 
-      yuki = nixosSystem {
-        system = "x86_64-linux";
-        modules = [ ./machines/yuki.nix ];
-        specialArgs = { inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server; };
-      };
+        konata = nixosSystem rec {
+          system = "x86_64-linux";
+          modules = [ ./machines/konata.nix ];
+          specialArgs = { inherit system; inherit (inputs) agenix chinatsu zero-uptime-api zero-uptime-ui; };
+        };
 
-      konata = nixosSystem {
-        system = "x86_64-linux";
-        modules = [ ./machines/konata.nix ];
-        specialArgs = { inherit (inputs) agenix chinatsu zero-uptime-api zero-uptime-ui; };
+        yui = nixosSystem rec {
+          system = "aarch64-linux";
+          modules = [ ./machines/yui.nix ];
+          specialArgs = { inherit system; inherit (inputs) agenix nixos-hardware; };
+        };
       };
-
-      yui = nixosSystem {
-        system = "aarch64-linux";
-        modules = [ ./machines/yui.nix ];
-        specialArgs = { inherit (inputs) agenix nixos-hardware; };
-      };
-    };
 
     darwinConfigurations.osaka = inputs.nix-darwin.lib.darwinSystem {
       system = "x86_64-darwin";
