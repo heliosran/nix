@@ -1,6 +1,3 @@
-let
-  secrets = import (../secrets.nix);
-in
 {
   services.netdata = {
     enable = true;
@@ -28,15 +25,15 @@ in
     python.extraPackages = ps: [ ps.psycopg2 ];
   };
 
-  environment.etc = {
-    "netdata/health_alarm_notify.conf".text = ''
-      TELEGRAM_BOT_TOKEN="${secrets.netdata.telegram.token}"
-      DEFAULT_RECIPIENT_TELEGRAM="${secrets.netdata.telegram.chat}"
+  age.secrets.netdata-auth = {
+    file = ../secrets/netdata-auth.age;
+    owner = "nginx";
+  };
 
-      SEND_DISCORD="YES"
-      DISCORD_WEBHOOK_URL="${secrets.netdata.discord.webhookUrl}"
-      DEFAULT_RECIPIENT_DISCORD="${secrets.netdata.discord.chat}"
-    '';
+  age.secrets.netdata-notifications.file = ../secrets/netdata-notifications.age;
+
+  environment.etc = {
+    "netdata/health_alarm_notify.conf".source = "/run/secrets/netdata-notifications";
 
     "netdata/silencers.json".text = ''
       {
@@ -105,7 +102,7 @@ in
     forceSSL = true;
     useACMEHost = "main";
 
-    basicAuth = secrets.netdata.auth;
+    basicAuthFile = "/run/secrets/netdata-auth";
 
     locations = {
       "/" = {
