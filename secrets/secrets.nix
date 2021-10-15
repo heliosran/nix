@@ -3,6 +3,7 @@ let
 in
 with keys;
 {
+  "chinatsu.age".publicKeys = [ k900 konata ];
   "dns.age".publicKeys = [ k900 konata ];
   "netdata-auth.age".publicKeys = [ k900 konata ];
   "netdata-notifications.age".publicKeys = [ k900 konata ];
