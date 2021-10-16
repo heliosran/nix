@@ -15,7 +15,7 @@
   environment.systemPackages = with pkgs; [
     git
     gitAndTools.delta
-    neovim
+    micro
 
     # dotfiles
     chezmoi

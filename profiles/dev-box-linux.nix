@@ -8,7 +8,7 @@
 
   environment.systemPackages = with pkgs; [
     gnumake
-    nixopsUnstable
+
     agenix.defaultPackage.x86_64-linux
     deploy-rs.defaultPackage.x86_64-linux
   ];
