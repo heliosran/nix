@@ -30,11 +30,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1634839148,
-        "narHash": "sha256-Ol2HWc0fHj5ZQhQ08B9CWbYNFwQhSci3gMbvwHPQV8Y=",
+        "lastModified": 1635102513,
+        "narHash": "sha256-HqM6HOQZLKfbA3TBZKnKqWxoHX1KKH09TaDwmAh09mA=",
         "ref": "master",
-        "rev": "995c5a565c60f23a4a8e66ec2e63c0231efb8f48",
-        "revCount": 1467,
+        "rev": "0f236fd402ad3ff8b09895611856af770eb8384e",
+        "revCount": 1468,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -184,11 +184,11 @@
     },
     "nixpkgs-darwin": {
       "locked": {
-        "lastModified": 1635040645,
-        "narHash": "sha256-03rjG21EQKIPS804/EQrwb42WqdwHAPHYn6lsa695LQ=",
+        "lastModified": 1635070701,
+        "narHash": "sha256-vlwezyDsGFRKcaffprIXx4dfcyeR30bON1yZiSZTMDc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "ce24ebd3dcd557d87f115283180051d4af0e7f6e",
+        "rev": "0920efc96dc2474295f17ae9f71da5baf621246e",
         "type": "github"
       },
       "original": {
@@ -224,11 +224,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1634806774,
-        "narHash": "sha256-5j00GkDq9XgrxLXubLo5Cmjsj28PiRI7xAScrp3Urvg=",
+        "lastModified": 1635102233,
+        "narHash": "sha256-eyGoflK/2Kj+ziHf+sGbqwgnQtSrNYrQDI19CbxPyiQ=",
         "ref": "master",
-        "rev": "032733873bad5618cee262bb24a7b43edd20e148",
-        "revCount": 97,
+        "rev": "801f0dd6d211a74ce8050cff4d7305e58a07fc77",
+        "revCount": 98,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
@@ -247,11 +247,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1634839414,
-        "narHash": "sha256-WeRIVCjB9MO2AWmB1k6tNNll+wMMiWJcylDxzwAKAm8=",
+        "lastModified": 1635102412,
+        "narHash": "sha256-nZz43Vn/OmzPJl7PAvD+Is5bgz769ferxW3EMK6gr5k=",
         "ref": "master",
-        "rev": "cdd293504a8be3e93617e9a23fb5dc6f385eb1a2",
-        "revCount": 298,
+        "rev": "cbb682a54470194c217f0fced4a6974db9644e93",
+        "revCount": 299,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },
