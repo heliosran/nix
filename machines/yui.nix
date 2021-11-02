@@ -35,4 +35,10 @@
   };
 
   environment.systemPackages = [ pkgs.iw ];
+
+  # make console font readable on 27" 1440p
+  console = {
+    font = "ter-i32b";
+    packages = [ pkgs.terminus_font ];
+  };
 }
