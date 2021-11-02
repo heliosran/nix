@@ -26,6 +26,10 @@
   powerManagement.cpuFreqGovernor = "ondemand";
 
   boot.kernelModules = [ "g_serial" ];
+  systemd.services."serial-getty@ttyGS0" = {
+    wantedBy = [ "getty.target" ];
+    serviceConfig.Restart = "always";
+  };
 
   nixpkgs.localSystem = {
     system = "aarch64-linux";
