@@ -20,15 +20,12 @@
   networking = {
     hostName = "yui";
 
-    # iwd will dhcp for us
-    dhcpcd.enable = false;
-
-    wireless.iwd = {
+    wireless = {
       enable = true;
-      settings = {
-        General.EnableNetworkConfiguration = true;
-        Network.EnableIPv6 = true;
+      networks.SERN_5GHz = {
+        psk = "omegagoodjob";
       };
+      extraConfig = "country=RU";
     };
   };
 
