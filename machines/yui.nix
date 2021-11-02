@@ -34,7 +34,7 @@
     dnssec = "false";
   };
 
-  environment.systemPackages = [ pkgs.iw ];
+  environment.systemPackages = with pkgs; [ iw iotop ];
 
   # make console font readable on 27" 1440p
   console = {
