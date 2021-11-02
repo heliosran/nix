@@ -15,9 +15,17 @@
     };
   };
 
-  hardware.raspberry-pi."4".fkms-3d.enable = true;
+  hardware = {
+    raspberry-pi."4" = {
+      fkms-3d.enable = true;
+      dwc2.enable = true;
+    };
+    wirelessRegulatoryDatabase = true;
+  };
 
   powerManagement.cpuFreqGovernor = "ondemand";
+
+  boot.kernelModules = [ "g_serial" ];
 
   nixpkgs.localSystem = {
     system = "aarch64-linux";
