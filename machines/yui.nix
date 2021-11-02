@@ -40,5 +40,6 @@
   console = {
     font = "ter-i32b";
     packages = [ pkgs.terminus_font ];
+    earlySetup = true;
   };
 }
