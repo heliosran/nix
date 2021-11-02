@@ -32,6 +32,7 @@
     ldns # drill
     tmux
     nix-tree
+    iotop
   ];
 
   programs.zsh.enable = true;

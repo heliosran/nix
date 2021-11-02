@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   imports = [
     ../platform/rpi4.nix
@@ -35,4 +36,6 @@
     enable = true;
     dnssec = "false";
   };
+
+  environment.systemPackages = [ pkgs.iw ];
 }
