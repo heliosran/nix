@@ -10,6 +10,7 @@
       options = "--delete-older-than 1d";
     };
     extraOptions = "experimental-features = nix-command flakes";
+    trustedUsers = [ "k900" ];
   };
 
   environment.systemPackages = with pkgs; [
