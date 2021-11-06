@@ -13,8 +13,6 @@
 
       python39
       poetry
-      rustup
-      yarn
       pre-commit
 
       rnix-lsp
