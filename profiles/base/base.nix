@@ -3,7 +3,7 @@
   nixpkgs.config.allowUnfree = true;
 
   nix = {
-    package = pkgs.nixUnstable;
+    package = pkgs.nixFlakes;
     distributedBuilds = true;
     gc = {
       automatic = true;
