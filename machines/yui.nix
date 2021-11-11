@@ -29,10 +29,7 @@
     };
   };
 
-  services.resolved = {
-    enable = true;
-    dnssec = "false";
-  };
+  networking.resolvconf.enable = true;
 
   environment.systemPackages = with pkgs; [ iw iotop ];
 
