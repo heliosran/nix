@@ -9,7 +9,10 @@
       automatic = true;
       options = "--delete-older-than 1d";
     };
-    extraOptions = "experimental-features = nix-command flakes";
+    extraOptions = ''
+      experimental-features = nix-command flakes
+      narinfo-cache-negative-ttl = 0
+    '';
     trustedUsers = [ "k900" ];
   };
 
