@@ -63,7 +63,7 @@
             ./profiles/dev-box-linux.nix
             { networking.hostName = hostname; }
           ] ++ extraModules;
-          specialArgs = { inherit system; inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server; };
+          specialArgs = { inherit system inputs; inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server; };
         };
       in
       {
@@ -73,13 +73,13 @@
         konata = nixosSystem rec {
           system = "x86_64-linux";
           modules = [ ./machines/konata.nix ];
-          specialArgs = { inherit system; inherit (inputs) agenix chinatsu zero-uptime-api zero-uptime-ui; };
+          specialArgs = { inherit system inputs; inherit (inputs) agenix chinatsu zero-uptime-api zero-uptime-ui; };
         };
 
         yui = nixosSystem rec {
           system = "aarch64-linux";
           modules = [ ./machines/yui.nix ];
-          specialArgs = { inherit system; inherit (inputs) agenix nixos-hardware; };
+          specialArgs = { inherit system inputs; inherit (inputs) agenix nixos-hardware; };
         };
       };
 

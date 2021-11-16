@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   nixpkgs.config.allowUnfree = true;
 
@@ -9,10 +9,16 @@
       automatic = true;
       options = "--delete-older-than 1d";
     };
-    extraOptions = ''
-      experimental-features = nix-command flakes
-      narinfo-cache-negative-ttl = 0
-    '';
+
+    extraOptions = let empty_registry = builtins.toFile "empty-flake-registry.json" ''{"flakes":[],"version":2}''; in
+      ''
+        experimental-features = nix-command flakes
+        narinfo-cache-negative-ttl = 0
+        flake-registry = ${empty_registry}
+      '';
+
+    registry.nixpkgs.flake = inputs.nixpkgs;
+    nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     trustedUsers = [ "k900" ];
   };
 
