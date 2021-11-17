@@ -1,12 +1,8 @@
-{ pkgs, ... }:
 {
   services.vaultwarden = {
     enable = true;
 
     dbBackend = "postgresql";
-    package = pkgs.vaultwarden.overrideAttrs (old: {
-      preBuild = ''sed -i s/1.57/1.56/ Cargo.toml'';
-    });
 
     config = {
       rocketAddress = "0.0.0.0";
