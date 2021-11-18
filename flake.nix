@@ -86,7 +86,7 @@
     darwinConfigurations.osaka = inputs.nix-darwin.lib.darwinSystem {
       system = "x86_64-darwin";
       modules = [ ./machines/osaka.nix ];
-      specialArgs = { inputs = inputs // { nixpkgs = inputs.nixpkgs-darwin; }; };
+      specialArgs = { inputs = inputs // { nixpkgs = inputs.nixpkgs-darwin; darwin = inputs.nix-darwin; }; };
     };
 
     deploy.nodes = with inputs.deploy-rs.lib; {
