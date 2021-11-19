@@ -1,4 +1,4 @@
-{ nixos-hardware, ... }:
+{ pkgs, nixos-hardware, ... }:
 {
   imports = [ nixos-hardware.nixosModules.raspberry-pi-4 ];
 
@@ -16,16 +16,17 @@
   };
 
   hardware = {
-    raspberry-pi."4" = {
-      fkms-3d.enable = true;
-      dwc2.enable = true;
-    };
+    raspberry-pi."4".dwc2.enable = true;
     wirelessRegulatoryDatabase = true;
   };
 
   powerManagement.cpuFreqGovernor = "ondemand";
 
-  boot.kernelModules = [ "g_serial" ];
+  boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
+    kernelModules = [ "g_serial" ];
+  };
+
   systemd.services."serial-getty@ttyGS0" = {
     wantedBy = [ "getty.target" ];
     serviceConfig.Restart = "always";
