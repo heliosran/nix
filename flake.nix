@@ -34,6 +34,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    winhibit = {
+      url = "gitlab:K900/winhibit";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     chinatsu = {
       url = "git+ssh://git@gitlab.com/0upti.me/chinatsu";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -63,7 +68,7 @@
             ./profiles/dev-box-linux.nix
             { networking.hostName = hostname; }
           ] ++ extraModules;
-          specialArgs = { inherit system inputs; inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server; };
+          specialArgs = { inherit system inputs; inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server winhibit; };
         };
       in
       {

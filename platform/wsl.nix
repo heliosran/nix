@@ -1,4 +1,4 @@
-{ config, lib, modulesPath, pkgs, nixos-wsl, nixos-vscode-server, ... }:
+{ config, lib, modulesPath, pkgs, nixos-wsl, nixos-vscode-server, winhibit, ... }:
 let
   syschdemd = import "${nixos-wsl}/syschdemd.nix" {
     defaultUser = "k900";
@@ -31,9 +31,13 @@ in
     };
   };
 
-  environment.etc = {
-    hosts.enable = false;
-    "resolv.conf".enable = false;
+  environment = {
+    etc = {
+      hosts.enable = false;
+      "resolv.conf".enable = false;
+    };
+
+    systemPackages = [ winhibit.defaultPackage.x86_64-linux ];
   };
 
   networking.dhcpcd.enable = false;
