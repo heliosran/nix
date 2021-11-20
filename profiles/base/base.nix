@@ -10,6 +10,16 @@
       options = "--delete-older-than 1d";
     };
 
+    binaryCaches = [
+      "https://nix-community.cachix.org"
+      "https://cache.nixos.org/"
+    ];
+
+    binaryCachePublicKeys = [
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
+
+    # pin all the nixpkgs to the version in the flake
     extraOptions = let empty_registry = builtins.toFile "empty-flake-registry.json" ''{"flakes":[],"version":2}''; in
       ''
         experimental-features = nix-command flakes
@@ -19,6 +29,7 @@
 
     registry.nixpkgs.flake = inputs.nixpkgs;
     nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
+
     trustedUsers = [ "k900" ];
   };
 
