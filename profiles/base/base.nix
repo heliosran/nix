@@ -43,8 +43,5 @@
     nix-tree
   ];
 
-  programs.zsh = {
-    enable = true;
-    enableCompletion = false;
-  };
+  programs.zsh.enable = true;
 }
