@@ -21,7 +21,14 @@ in
   boot = {
     isContainer = true;
     tmpOnTmpfs = true;
-    binfmt.emulatedSystems = [ "aarch64-linux" ];
+    binfmt = {
+      emulatedSystems = [ "aarch64-linux" ];
+      registrations.wsl = {
+        magicOrExtension = "MZ";
+        interpreter = "/init";
+        fixBinary = true;
+      };
+    };
   };
 
   environment.etc = {
