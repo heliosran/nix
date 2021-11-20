@@ -33,7 +33,7 @@
   age.secrets.netdata-notifications.file = ../secrets/netdata-notifications.age;
 
   environment.etc = {
-    "netdata/health_alarm_notify.conf".source = "/run/secrets/netdata-notifications";
+    "netdata/health_alarm_notify.conf".source = "/run/agenix/netdata-notifications";
 
     "netdata/silencers.json".text = ''
       {
@@ -102,7 +102,7 @@
     forceSSL = true;
     useACMEHost = "main";
 
-    basicAuthFile = "/run/secrets/netdata-auth";
+    basicAuthFile = "/run/agenix/netdata-auth";
 
     locations = {
       "/" = {

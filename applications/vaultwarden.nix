@@ -18,7 +18,7 @@
       signupsAllowed = false;
     };
 
-    environmentFile = "/run/secrets/vaultwarden";
+    environmentFile = "/run/agenix/vaultwarden";
   };
 
   age.secrets.vaultwarden.file = ../secrets/vaultwarden.age;

@@ -6,7 +6,7 @@
 
   services.chinatsu = {
     enable = true;
-    configFile = "/run/secrets/chinatsu";
+    configFile = "/run/agenix/chinatsu";
   };
 
   services.postgresql = {

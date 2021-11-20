@@ -15,7 +15,7 @@ in
     wireguard.interfaces.wg0 = {
       ips = [ "${ipv4}/16" "${ipv6}/48" ];
       listenPort = 51820;
-      privateKeyFile = "/run/secrets/wireguard";
+      privateKeyFile = "/run/agenix/wireguard";
     };
   };
 

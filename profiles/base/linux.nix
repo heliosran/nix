@@ -27,7 +27,7 @@ in
       };
       k900 = {
         isNormalUser = true;
-        passwordFile = "/run/secrets/password";
+        passwordFile = "/run/agenix/password";
         extraGroups = [ "wheel" ];
         shell = pkgs.zsh;
         openssh.authorizedKeys.keys = [ keys.k900 ];
