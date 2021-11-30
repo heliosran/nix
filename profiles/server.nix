@@ -12,6 +12,9 @@
   system.disableInstallerTools = true;
   documentation.enable = false;
 
+  # reduce logspam
+  networking.firewall.logRefusedConnections = false;
+
   services.journald.extraConfig = "SystemMaxUse=100M";
 
   # optimized network settings
