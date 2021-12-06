@@ -8,10 +8,15 @@
       inputs.utils.follows = "flake-utils";
     };
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
+
+    nixpkgs-mozilla = {
+      url = "github:mozilla/nixpkgs-mozilla";
+      flake = false;
+    };
 
     nixos-wsl = {
       # https://github.com/Trundle/NixOS-WSL/pull/41
@@ -72,8 +77,14 @@
         };
       in
       {
-        sayaka = mkWslSystem { hostname = "sayaka"; extraModules = [ ./machines/sayaka.nix ]; };
-        yuki = mkWslSystem { hostname = "yuki"; };
+        sayaka = nixosSystem rec {
+          system = "x86_64-linux";
+          modules = [ ./machines/sayaka.nix ];
+          specialArgs = { inherit system inputs; inherit (inputs) agenix deploy-rs; };
+        };
+
+        sayaka_wsl = mkWslSystem { hostname = "sayaka"; extraModules = [ ./machines/sayaka_wsl.nix ]; };
+        yuki_wsl = mkWslSystem { hostname = "yuki"; };
 
         konata = nixosSystem rec {
           system = "x86_64-linux";

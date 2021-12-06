@@ -1,0 +1,114 @@
+{ inputs, pkgs, ... }:
+{
+  boot.tmpOnTmpfs = true;
+
+  hardware = {
+    bluetooth = {
+      enable = true;
+      package = pkgs.bluezFull;
+    };
+
+    steam-hardware.enable = true;
+    uinput.enable = true;
+  };
+
+  networking = {
+    networkmanager.enable = true;
+    firewall.enable = false;
+  };
+
+  sound.enable = true;
+
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    extraLocaleSettings = {
+      LC_TIME = "en_DK.UTF-8";
+      LC_NUMERIC = "ru_RU.UTF-8";
+      LC_MONETARY = "ru_RU.UTF-8";
+      LC_TELEPHONE = "ru_RU.UTF-8";
+    };
+  };
+
+  services = {
+    xserver = {
+      enable = true;
+
+      desktopManager.plasma5 = {
+        enable = true;
+        runUsingSystemd = true;
+      };
+
+      displayManager = {
+        sddm.enable = true;
+        autoLogin = {
+          enable = true;
+          user = "k900";
+        };
+      };
+
+      libinput.enable = true;
+      layout = "us,ru";
+      xkbOptions = "grp:caps_toggle,grp_led:scroll";
+    };
+
+    pipewire = {
+      enable = true;
+      media-session.enable = true;
+      pulse.enable = true;
+      alsa = {
+        enable = true;
+        support32Bit = true;
+      };
+    };
+
+    printing.enable = true;
+    pcscd.enable = true;
+
+    resolved.enable = true;
+
+    gnome.gnome-keyring.enable = true;
+  };
+
+  console.useXkbConfig = true;
+
+  xdg.portal = {
+    enable = true;
+    gtkUsePortal = true;
+  };
+
+  fonts.fonts = [ pkgs.fira-code ];
+
+  nixpkgs.overlays = [
+    (import "${inputs.nixpkgs-mozilla}/firefox-overlay.nix")
+  ];
+
+  environment = {
+    systemPackages = with pkgs; [
+      latest.firefox-nightly-bin
+      vscode
+      yakuake
+
+      tdesktop
+
+      rbw
+      pinentry
+      (
+        openconnect.overrideAttrs (old: {
+          buildInputs = old.buildInputs ++ [ p11-kit ];
+        })
+      )
+
+      steam
+      mpv
+
+      arc-kde-theme
+      papirus-icon-theme
+    ];
+
+    etc."gnutls/pkcs11.conf" = {
+      text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
+    };
+  };
+
+  programs.kdeconnect.enable = true;
+}
