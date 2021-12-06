@@ -84,7 +84,7 @@
         };
 
         sayaka-wsl = mkWslSystem { hostname = "sayaka-wsl"; extraModules = [ ./machines/sayaka_wsl.nix ]; };
-        yuki_wsl = mkWslSystem { hostname = "yuki"; };
+        yuki-wsl = mkWslSystem { hostname = "yuki-wsl"; };
 
         konata = nixosSystem rec {
           system = "x86_64-linux";
