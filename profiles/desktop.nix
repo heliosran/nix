@@ -62,6 +62,7 @@
     };
 
     printing.enable = true;
+    avahi.enable = true;
     pcscd.enable = true;
 
     resolved.enable = true;
@@ -76,7 +77,24 @@
     gtkUsePortal = true;
   };
 
-  fonts.fonts = [ pkgs.fira-code ];
+  fonts = {
+    fonts = with pkgs; [
+      fira-code
+      noto-fonts-emoji-blob-bin
+    ];
+    fontconfig.localConf = ''
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+      <fontconfig>
+        <match>
+          <test name="family"><string>monospace</string></test>
+          <edit name="family" mode="append_last" binding="strong">
+            <string>Blobmoji</string>
+          </edit>
+        </match>
+      </fontconfig>
+    '';
+  };
 
   nixpkgs.overlays = [
     (import "${inputs.nixpkgs-mozilla}/firefox-overlay.nix")
