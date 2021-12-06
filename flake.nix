@@ -83,7 +83,7 @@
           specialArgs = { inherit system inputs; inherit (inputs) agenix deploy-rs; };
         };
 
-        sayaka_wsl = mkWslSystem { hostname = "sayaka"; extraModules = [ ./machines/sayaka_wsl.nix ]; };
+        sayaka-wsl = mkWslSystem { hostname = "sayaka-wsl"; extraModules = [ ./machines/sayaka_wsl.nix ]; };
         yuki_wsl = mkWslSystem { hostname = "yuki"; };
 
         konata = nixosSystem rec {
