@@ -25,6 +25,8 @@ in
       };
       efi.canTouchEfiVariables = false;
     };
+
+    binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
 
   networking.hostName = "sayaka";
