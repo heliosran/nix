@@ -33,10 +33,7 @@
     xserver = {
       enable = true;
 
-      desktopManager.plasma5 = {
-        enable = true;
-        runUsingSystemd = true;
-      };
+      desktopManager.plasma5.enable = true;
 
       displayManager = {
         sddm.enable = true;
