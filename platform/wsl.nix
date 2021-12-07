@@ -1,6 +1,6 @@
-{ config, lib, modulesPath, pkgs, nixos-wsl, nixos-vscode-server, winhibit, ... }:
+{ config, lib, modulesPath, pkgs, inputs, ... }:
 let
-  syschdemd = import "${nixos-wsl}/syschdemd.nix" {
+  syschdemd = import "${inputs.nixos-wsl}/syschdemd.nix" {
     defaultUser = "k900";
     inherit config lib pkgs;
   };
@@ -14,7 +14,7 @@ in
 {
   imports = [
     "${modulesPath}/profiles/minimal.nix"
-    "${nixos-vscode-server}/modules/vscode-server/default.nix"
+    "${inputs.nixos-vscode-server}/modules/vscode-server/default.nix"
   ];
 
   # WSL is closer to a container than anything else
@@ -37,7 +37,7 @@ in
       "resolv.conf".enable = false;
     };
 
-    systemPackages = [ winhibit.defaultPackage.x86_64-linux ];
+    systemPackages = [ inputs.winhibit.defaultPackage."${config.nixpkgs.system}" ];
   };
 
   networking.dhcpcd.enable = false;

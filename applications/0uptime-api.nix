@@ -1,6 +1,6 @@
-{ zero-uptime-api, ... }:
+{ inputs, ... }:
 {
-  imports = [ zero-uptime-api.nixosModule ];
+  imports = [ inputs.zero-uptime-api.nixosModule ];
 
   services.zero-uptime-api = {
     enable = true;

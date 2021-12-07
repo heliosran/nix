@@ -66,36 +66,36 @@
   outputs = inputs: {
     nixosConfigurations = with inputs.nixpkgs.lib;
       let
-        mkWslSystem = { hostname, extraModules ? [ ] }: nixosSystem rec {
+        mkWslSystem = { hostname, extraModules ? [ ] }: nixosSystem {
           system = "x86_64-linux";
           modules = [
             ./platform/wsl.nix
             ./profiles/dev-box-linux.nix
             { networking.hostName = hostname; }
           ] ++ extraModules;
-          specialArgs = { inherit system inputs; inherit (inputs) agenix deploy-rs nixos-wsl nixos-vscode-server winhibit; };
+          specialArgs = { inherit inputs; };
         };
       in
       {
-        sayaka = nixosSystem rec {
+        sayaka = nixosSystem {
           system = "x86_64-linux";
           modules = [ ./machines/sayaka.nix ];
-          specialArgs = { inherit system inputs; inherit (inputs) agenix deploy-rs; };
+          specialArgs = { inherit inputs; };
         };
 
         sayaka-wsl = mkWslSystem { hostname = "sayaka"; extraModules = [ ./machines/sayaka_wsl.nix ]; };
         yuki-wsl = mkWslSystem { hostname = "yuki"; };
 
-        konata = nixosSystem rec {
+        konata = nixosSystem {
           system = "x86_64-linux";
           modules = [ ./machines/konata.nix ];
-          specialArgs = { inherit system inputs; inherit (inputs) agenix chinatsu zero-uptime-api zero-uptime-ui; };
+          specialArgs = { inherit inputs; };
         };
 
-        yui = nixosSystem rec {
+        yui = nixosSystem {
           system = "aarch64-linux";
           modules = [ ./machines/yui.nix ];
-          specialArgs = { inherit system inputs; inherit (inputs) agenix nixos-hardware; };
+          specialArgs = { inherit inputs; };
         };
       };
 

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 {
   time.timeZone = "Europe/Moscow";
 
@@ -19,6 +19,11 @@
 
       direnv
       nix-direnv
+
+      gnumake
+
+      inputs.agenix.defaultPackage."${config.nixpkgs.system}"
+      inputs.deploy-rs.defaultPackage."${config.nixpkgs.system}"
     ];
 
     pathsToLink = [ "/share/nix-direnv" ];

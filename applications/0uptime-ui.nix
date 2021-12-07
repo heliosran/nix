@@ -1,11 +1,11 @@
-{ system, zero-uptime-ui, ... }:
+{ config, inputs, ... }:
 
 {
   services.nginx.virtualHosts."0upti.me" = {
     forceSSL = true;
     useACMEHost = "main";
 
-    root = zero-uptime-ui.defaultPackage.${system};
+    root = inputs.zero-uptime-ui.defaultPackage.${config.nixpkgs.system};
 
     locations = {
       "/" = {

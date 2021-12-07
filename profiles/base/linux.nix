@@ -1,10 +1,10 @@
-{ agenix, pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 let
   keys = import ../../keys.nix;
 in
 {
-  imports = [ agenix.nixosModules.age ];
+  imports = [ inputs.agenix.nixosModules.age ];
 
   i18n.defaultLocale = "en_US.UTF-8";
   nix.gc.dates = "daily";

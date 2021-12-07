@@ -1,6 +1,6 @@
-{ nixos-hardware, ... }:
+{ inputs, ... }:
 {
-  imports = [ nixos-hardware.nixosModules.raspberry-pi-4 ];
+  imports = [ inputs.nixos-hardware.nixosModules.raspberry-pi-4 ];
 
   fileSystems = {
     "/" = {

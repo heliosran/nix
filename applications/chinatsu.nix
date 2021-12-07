@@ -1,6 +1,6 @@
-{ chinatsu, ... }:
+{ inputs, ... }:
 {
-  imports = [ chinatsu.nixosModule ];
+  imports = [ inputs.chinatsu.nixosModule ];
 
   age.secrets.chinatsu.file = ../secrets/chinatsu.age;
 
