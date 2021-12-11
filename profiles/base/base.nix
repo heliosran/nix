@@ -45,7 +45,6 @@
     bat
     fd
     jq
-    atuin
 
     # utils
     htop
