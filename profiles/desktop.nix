@@ -1,5 +1,9 @@
 { inputs, pkgs, ... }:
 {
+  imports = [
+    ../applications/wireplumber.nix
+  ];
+
   boot.tmpOnTmpfs = true;
 
   hardware = {
@@ -50,7 +54,6 @@
 
     pipewire = {
       enable = true;
-      media-session.enable = true;
       pulse.enable = true;
       alsa = {
         enable = true;
