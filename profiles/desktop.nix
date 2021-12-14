@@ -128,5 +128,10 @@
     };
   };
 
-  programs.kdeconnect.enable = true;
+  programs = {
+    kdeconnect.enable = true;
+    adb.enable = true;
+  };
+
+  users.users.k900.extraGroups = [ "adbusers" ];
 }
