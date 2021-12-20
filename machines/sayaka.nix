@@ -1,24 +1,27 @@
-{ pkgs, ... }:
-let mapNtfs = pkgs.lib.mapAttrs' (
-  name: value: pkgs.lib.nameValuePair "/mnt/${name}" {
-    device = "/dev/disk/by-label/${value}";
-    fsType = "ntfs3";
-    options = [ "nofail" ];
-  }
-);
+{ pkgs, inputs, ... }:
+let
+  mapNtfs = pkgs.lib.mapAttrs' (
+    name: value: pkgs.lib.nameValuePair "/mnt/${name}" {
+      device = "/dev/disk/by-label/${value}";
+      fsType = "ntfs3";
+      options = [ "nofail" ];
+    }
+  );
+
+  nh = inputs.nixos-hardware.nixosModules;
 in
 {
   imports = [
     ../profiles/desktop.nix
     ../profiles/dev-box-linux.nix
+    nh.common-pc
+    nh.common-cpu-amd
+    nh.common-gpu-amd
   ];
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
-    initrd = {
-      availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
-      kernelModules = [ "amdgpu" ];
-    };
+    initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
     kernelModules = [ "kvm-amd" ];
 
     loader = {
@@ -34,10 +37,7 @@ in
 
   networking.hostName = "sayaka";
 
-  hardware = {
-    cpu.amd.updateMicrocode = true;
-    enableRedistributableFirmware = true;
-  };
+  hardware.enableRedistributableFirmware = true;
 
   services.xserver = {
     dpi = 120;
