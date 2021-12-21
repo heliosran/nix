@@ -33,11 +33,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1640102365,
-        "narHash": "sha256-V/rpljrBjGum8cJzOy72spDLt4vGY+MhoASnuj7dAVM=",
+        "lastModified": 1640115381,
+        "narHash": "sha256-8PdxJHJiwATb0zcjHvGUMI2ukIXp+uHoWwt6XTAw2Ws=",
         "ref": "master",
-        "rev": "8c283292800da4aeff91a7e3c10705ac0ac3ec20",
-        "revCount": 1485,
+        "rev": "ff81511e3d399cbf8bb3034887e893d419e93270",
+        "revCount": 1486,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -230,11 +230,11 @@
     },
     "nixpkgs-darwin": {
       "locked": {
-        "lastModified": 1640044964,
-        "narHash": "sha256-ECsnOoOdWYqULksuFTo736jfJp9Hs7gS/xJhhVmVtv4=",
+        "lastModified": 1640090545,
+        "narHash": "sha256-6qiF46uBGoSQmjDTFl8ilT+d1DuK39IRHlj0jE5gqZE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "14f3576475069686ed963ddd8d20f1a79e723b07",
+        "rev": "1dd151f0c0c216f416e9553af08f724a2499c795",
         "type": "github"
       },
       "original": {
