@@ -72,10 +72,7 @@
     },
     "fenix": {
       "inputs": {
-        "nixpkgs": [
-          "winhibit",
-          "nixpkgs"
-        ],
+        "nixpkgs": "nixpkgs_2",
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
@@ -125,10 +122,7 @@
     },
     "naersk": {
       "inputs": {
-        "nixpkgs": [
-          "winhibit",
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
         "lastModified": 1639947939,
@@ -258,6 +252,35 @@
         "owner": "mozilla",
         "repo": "nixpkgs-mozilla",
         "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1640053112,
+        "narHash": "sha256-7C0UQssCdAMyCNSv8szLJfZ5xYMBr9mh27zYUmo8wHQ=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "c478eaf416411a7dedf773185b6d5bfc966a80ae",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1640124121,
+        "narHash": "sha256-f4w8iYGda4YDtcTMPfsTyShGeKmAf9PjRJJdP6tx8i4=",
+        "path": "/nix/store/gc5g7j105sfh1yydv7gfpn6wfchif8wy-source",
+        "rev": "9e1b85b91fe00e267fcc2d9fe1aafa1715e51d42",
+        "type": "path"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "type": "indirect"
       }
     },
     "poetry2nix": {
