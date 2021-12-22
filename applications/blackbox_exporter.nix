@@ -1,3 +1,25 @@
+let
+  makeJobConfig = { name, module, targets }: {
+    job_name = name;
+    metrics_path = "/probe";
+    params.module = [ module ];
+    static_configs = [{ targets = targets; }];
+    relabel_configs = [
+      {
+        source_labels = [ "__address__" ];
+        target_label = "__param_target";
+      }
+      {
+        source_labels = [ "__param_target" ];
+        target_label = "instance";
+      }
+      {
+        target_label = "__address__";
+        replacement = "localhost:9003";
+      }
+    ];
+  };
+in
 {
   services.prometheus = {
     exporters.blackbox = {
@@ -7,31 +29,26 @@
     };
 
     scrapeConfigs = [
-      {
-        job_name = "blackbox";
-        metrics_path = "/probe";
-        params.module = [ "http_2xx" ];
-        static_configs = [{
-          targets = [
-            "https://google.com/"
-            "https://api.telegram.org/"
-          ];
-        }];
-        relabel_configs = [
-          {
-            source_labels = [ "__address__" ];
-            target_label = "__param_target";
-          }
-          {
-            source_labels = [ "__param_target" ];
-            target_label = "instance";
-          }
-          {
-            target_label = "__address__";
-            replacement = "localhost:9003";
-          }
+      (makeJobConfig {
+        name = "blackbox";
+        module = "http_2xx";
+        targets = [
+          "https://google.com/"
+          "https://api.telegram.org/"
         ];
-      }
+      })
+
+      (makeJobConfig {
+        name = "ipv4";
+        module = "icmp_v4";
+        targets = [ "google.com" ];
+      })
+
+      (makeJobConfig {
+        name = "ipv6";
+        module = "icmp_v6";
+        targets = [ "google.com" ];
+      })
     ];
   };
 }
