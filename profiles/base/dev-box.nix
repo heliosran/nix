@@ -18,15 +18,12 @@
       rnix-lsp
 
       direnv
-      nix-direnv
 
       gnumake
 
       inputs.agenix.defaultPackage."${config.nixpkgs.system}"
       inputs.deploy-rs.defaultPackage."${config.nixpkgs.system}"
     ];
-
-    pathsToLink = [ "/share/nix-direnv" ];
   };
 
   documentation.enable = true;
