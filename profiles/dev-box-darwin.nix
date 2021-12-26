@@ -7,6 +7,8 @@
 
   environment = {
     systemPackages = with pkgs; [
+      fira-code
+
       podman
       qemu
       xz
