@@ -18,6 +18,7 @@
       rnix-lsp
 
       direnv
+      nix-direnv
 
       gnumake
 
@@ -26,6 +27,8 @@
 
       nix-index
     ];
+
+    pathsToLink = [ "/share/nix-direnv" ];
   };
 
   documentation.enable = true;
