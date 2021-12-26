@@ -23,6 +23,8 @@
 
       inputs.agenix.defaultPackage."${config.nixpkgs.system}"
       inputs.deploy-rs.defaultPackage."${config.nixpkgs.system}"
+
+      nix-index
     ];
   };
 

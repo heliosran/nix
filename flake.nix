@@ -111,7 +111,10 @@
 
         yui = nixosSystem {
           system = "aarch64-linux";
-          modules = [ ./machines/yui.nix ];
+          modules = [
+            ./machines/yui.nix
+            { nixpkgs.overlays = [ (final: prev: { nodejs = prev.nodejs-14_x; }) ]; }
+          ];
           specialArgs = { inherit inputs; };
         };
       };
