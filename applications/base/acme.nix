@@ -5,7 +5,7 @@
   age.secrets.dns.file = ../../secrets/dns.age;
 
   security.acme = {
-    email = "me@0upti.me";
+    defaults.email = "me@0upti.me";
     preliminarySelfsigned = false;
     acceptTerms = true;
 
