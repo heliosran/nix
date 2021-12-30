@@ -44,7 +44,7 @@
   boot.extraModulePackages = [
     (
       let kernel = pkgs.linux_rpi4; in
-      stdenv.mkDerivation rec {
+      pkgs.stdenv.mkDerivation rec {
         pname = "scd4x";
         version = "5.16-rc6";
 
