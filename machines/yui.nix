@@ -39,4 +39,25 @@
     packages = [ pkgs.terminus_font ];
     earlySetup = true;
   };
+
+  # sensor fuckery
+  boot.extraModulePackages = [
+    (
+      let kernel = pkgs.linux_rpi4; in
+      stdenv.mkDerivation rec {
+        pname = "scd4x";
+        version = "5.16-rc6";
+
+        src = ../scd4x;
+
+        hardeningDisable = [ "pic" ];
+        makeFlags = [
+          "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+          "INSTALL_MOD_PATH=$(out)"
+        ];
+
+        nativeBuildInputs = kernel.moduleBuildDependencies;
+      }
+    )
+  ];
 }
