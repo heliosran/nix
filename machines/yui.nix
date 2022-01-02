@@ -13,6 +13,8 @@
     ../applications/blackbox_exporter.nix
     ../applications/scrape_router.nix
     ../applications/scrape_sayaka.nix
+
+    ../applications/n8n.nix
   ];
 
   users.groups.acme = { };
