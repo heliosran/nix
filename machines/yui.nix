@@ -15,6 +15,7 @@
     ../applications/scrape_sayaka.nix
 
     ../applications/n8n.nix
+    ../applications/redis.nix
   ];
 
   users.groups.acme = { };
