@@ -5,10 +5,13 @@
     ./base/dev-box.nix
   ];
 
+  fonts = {
+    fonts = [ pkgs.fira-code ];
+    enableFontDir = true;
+  };
+
   environment = {
     systemPackages = with pkgs; [
-      fira-code
-
       podman
       qemu
       xz
