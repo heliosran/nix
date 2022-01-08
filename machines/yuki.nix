@@ -27,7 +27,14 @@ in
     binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
 
-  hardware.enableRedistributableFirmware = true;
+  hardware = {
+    enableRedistributableFirmware = true;
+    nvidia.prime = {
+      offload.enable = true;
+      nvidiaBusId = "PCI:1:0:0";
+      intelBusId = "PCI:0:2:0";
+    };
+  };
 
   services.xserver = {
     dpi = 120;
