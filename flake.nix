@@ -93,7 +93,7 @@
           specialArgs = { inherit inputs; };
         };
 
-        mkNativeSystem = { hostname, system ? "x86_64-linux" }: nixosSystem {
+        mkNativeSystem = { hostname, system ? "x86_64-linux", overlays ? [ ] }: nixosSystem {
           system = system;
           modules = [
             ./machines/${hostname}.nix

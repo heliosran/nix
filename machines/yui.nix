@@ -49,7 +49,7 @@
         pname = "scd4x";
         version = "5.16-rc6";
 
-        src = ../scd4x;
+        src = ../backports/scd4x;
 
         hardeningDisable = [ "pic" ];
         makeFlags = [
