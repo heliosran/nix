@@ -21,8 +21,6 @@
   users.groups.acme = { };
 
   networking = {
-    hostName = "yui";
-
     wireless = {
       enable = true;
       networks.SERN_5GHz = {

@@ -24,8 +24,6 @@
   ];
 
   networking = {
-    hostName = "konata";
-
     interfaces.enp1s0 = {
       useDHCP = false;
 

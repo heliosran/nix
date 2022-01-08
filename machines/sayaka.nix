@@ -1,13 +1,6 @@
 { pkgs, inputs, ... }:
 let
-  mapNtfs = pkgs.lib.mapAttrs' (
-    name: value: pkgs.lib.nameValuePair "/mnt/${name}" {
-      device = "/dev/disk/by-label/${value}";
-      fsType = "ntfs3";
-      options = [ "nofail" ];
-    }
-  );
-
+  mapNtfs = import ../utils/map-ntfs.nix pkgs;
   nh = inputs.nixos-hardware.nixosModules;
 in
 {
@@ -34,8 +27,6 @@ in
 
     binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
-
-  networking.hostName = "sayaka";
 
   hardware.enableRedistributableFirmware = true;
 

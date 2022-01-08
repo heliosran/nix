@@ -92,30 +92,28 @@
           ] ++ extraModules;
           specialArgs = { inherit inputs; };
         };
-      in
-      {
-        sayaka = nixosSystem {
-          system = "x86_64-linux";
-          modules = [ ./machines/sayaka.nix ];
-          specialArgs = { inherit inputs; };
-        };
 
-        sayaka-wsl = mkWslSystem { hostname = "sayaka"; extraModules = [ ./machines/sayaka_wsl.nix ]; };
-        yuki-wsl = mkWslSystem { hostname = "yuki"; };
-
-        konata = nixosSystem {
-          system = "x86_64-linux";
-          modules = [ ./machines/konata.nix ];
-          specialArgs = { inherit inputs; };
-        };
-
-        yui = nixosSystem {
-          system = "aarch64-linux";
+        mkNativeSystem = { hostname, system ? "x86_64-linux" }: nixosSystem {
+          system = system;
           modules = [
-            ./machines/yui.nix
-            { nixpkgs.overlays = [ (final: prev: { nodejs = prev.nodejs-14_x; }) ]; }
+            ./machines/${hostname}.nix
+            { networking.hostName = hostname; }
           ];
           specialArgs = { inherit inputs; };
+        };
+      in
+      {
+        sayaka = mkNativeSystem { hostname = "sayaka"; };
+        sayaka-wsl = mkWslSystem { hostname = "sayaka"; extraModules = [ ./machines/sayaka_wsl.nix ]; };
+
+        yuki = mkNativeSystem { hostname = "yuki"; };
+        yuki-wsl = mkWslSystem { hostname = "yuki"; };
+
+        konata = mkNativeSystem { hostname = "konata"; };
+
+        yui = mkNativeSystem {
+          hostname = "yui";
+          system = "aarch64-linux";
         };
       };
 
