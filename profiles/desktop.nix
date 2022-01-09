@@ -10,6 +10,11 @@
 
     steam-hardware.enable = true;
     uinput.enable = true;
+
+    sane = {
+      enable = true;
+      extraBackends = [ pkgs.sane-airscan ];
+    };
   };
 
   networking = {
