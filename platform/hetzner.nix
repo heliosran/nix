@@ -5,20 +5,16 @@
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
 
-    loader = {
-      grub = {
-        enable = true;
-        version = 2;
-        device = "/dev/sda";
-      };
+    loader.grub = {
+      enable = true;
+      version = 2;
+      device = "/dev/sda";
     };
   };
 
-  fileSystems = {
-    "/" = {
-      device = "/dev/sda1";
-      fsType = "ext4";
-    };
+  fileSystems."/" = {
+    device = "/dev/sda1";
+    fsType = "ext4";
   };
 
   swapDevices = [{
@@ -38,7 +34,7 @@
       address = "fe80::1";
       interface = "enp1s0";
     };
-  };
 
-  networking.nat.externalInterface = "enp1s0";
+    nat.externalInterface = "enp1s0";
+  };
 }
