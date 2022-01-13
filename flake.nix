@@ -111,6 +111,11 @@
 
         konata = mkNativeSystem { hostname = "konata"; };
 
+        kos-mos = mkNativeSystem {
+          hostname = "kos-mos";
+          system = "aarch64-linux";
+        };
+
         yui = mkNativeSystem {
           hostname = "yui";
           system = "aarch64-linux";
@@ -128,6 +133,12 @@
         hostname = "0upti.me";
         sshUser = "root";
         profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.konata;
+      };
+
+      kos-mos = {
+        hostname = "kos-mos.0upti.me";
+        sshUser = "root";
+        profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.kos-mos;
       };
 
       yui = {
