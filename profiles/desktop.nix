@@ -17,6 +17,11 @@
     };
   };
 
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+  };
+
   networking = {
     networkmanager.enable = true;
     firewall.enable = false;
@@ -49,6 +54,8 @@
       };
 
       libinput.enable = true;
+      wacom.enable = true;
+
       layout = "us,ru";
       xkbOptions = "grp:caps_toggle,grp_led:scroll";
     };
