@@ -144,6 +144,7 @@
       yui = {
         hostname = "yui.home";
         sshUser = "root";
+        magicRollback = false;
         profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
       };
     };
