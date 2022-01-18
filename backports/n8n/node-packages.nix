@@ -418,13 +418,13 @@ let
         sha512 = "2oqXStJYYLDHCciNAClY277Ti3kXT+JLvPD7lLm/490i+B7g0GR6M4qiW+bd2V5vpB+yMKY8IelbsHMAYX1D0A==";
       };
     };
-    "@types/jsonwebtoken-8.5.7" = {
+    "@types/jsonwebtoken-8.5.8" = {
       name = "_at_types_slash_jsonwebtoken";
       packageName = "@types/jsonwebtoken";
-      version = "8.5.7";
+      version = "8.5.8";
       src = fetchurl {
-        url = "https://registry.npmjs.org/@types/jsonwebtoken/-/jsonwebtoken-8.5.7.tgz";
-        sha512 = "CBHN+1unePowgS94ayLE7aVp7AfyhgG/3l2O+AjkhOMY4kAAfVI1OnbbLnOeDMAdTNLP5ZjJ3kdZanRtRQaK3Q==";
+        url = "https://registry.npmjs.org/@types/jsonwebtoken/-/jsonwebtoken-8.5.8.tgz";
+        sha512 = "zm6xBQpFDIDM6o9r6HSgDeIcLy82TKWctCXEPbJJcXb5AKmi5BNNdLXneixK4lplX3PqIVcwLBCGE/kAGnlD4A==";
       };
     };
     "@types/lodash-4.14.178" = {
@@ -454,22 +454,22 @@ let
         sha512 = "YATxVxgRqNH6nHEIsvg6k2Boc1JHI9ZbH5iWFFv/MTkchz3b1ieGDa5T0a9RznNdI0KhVbdbWSN+KWWrQZRxTw==";
       };
     };
-    "@types/node-12.20.41" = {
+    "@types/node-12.20.42" = {
       name = "_at_types_slash_node";
       packageName = "@types/node";
-      version = "12.20.41";
+      version = "12.20.42";
       src = fetchurl {
-        url = "https://registry.npmjs.org/@types/node/-/node-12.20.41.tgz";
-        sha512 = "f6xOqucbDirG7LOzedpvzjP3UTmHttRou3Mosx3vL9wr9AIQGhcPgVnqa8ihpZYnxyM1rxeNCvTyukPKZtq10Q==";
+        url = "https://registry.npmjs.org/@types/node/-/node-12.20.42.tgz";
+        sha512 = "aI3/oo5DzyiI5R/xAhxxRzfZlWlsbbqdgxfTPkqu/Zt+23GXiJvMCyPJT4+xKSXOnLqoL8jJYMLTwvK2M3a5hw==";
       };
     };
-    "@types/node-17.0.8" = {
+    "@types/node-17.0.9" = {
       name = "_at_types_slash_node";
       packageName = "@types/node";
-      version = "17.0.8";
+      version = "17.0.9";
       src = fetchurl {
-        url = "https://registry.npmjs.org/@types/node/-/node-17.0.8.tgz";
-        sha512 = "YofkM6fGv4gDJq78g4j0mMuGMkZVxZDgtU0JRdx6FgiJDG+0fY0GKVolOV8WqVmEhLCXkQRjwDdKyPxJp/uucg==";
+        url = "https://registry.npmjs.org/@types/node/-/node-17.0.9.tgz";
+        sha512 = "5dNBXu/FOER+EXnyah7rn8xlNrfMOQb/qXnw4NQgLkCygKBKhdmF/CA5oXVOKZLBEahw8s2WP9LxIcN/oDDRgQ==";
       };
     };
     "@types/node-fetch-2.5.12" = {
@@ -1426,13 +1426,13 @@ let
         sha512 = "qocaHPv5ypefh6YNxvnbABM07KMxExbtbfuJoIie3iZXX1ERwYmJcIiRrr9H05ucQP1k28dav8rpdDgjQd8drg==";
       };
     };
-    "chokidar-3.5.2" = {
+    "chokidar-3.5.3" = {
       name = "chokidar";
       packageName = "chokidar";
-      version = "3.5.2";
+      version = "3.5.3";
       src = fetchurl {
-        url = "https://registry.npmjs.org/chokidar/-/chokidar-3.5.2.tgz";
-        sha512 = "ekGhOnNVPgT77r4K/U3GDhu+FQ2S8TnK/s2KbIGXi0SZWuwkZ2QNyfWdZW+TVfn84DpEP7rLeCt2UI6bJ8GwbQ==";
+        url = "https://registry.npmjs.org/chokidar/-/chokidar-3.5.3.tgz";
+        sha512 = "Dr3sfKRP6oTcjf2JmUmFJfeVMvXBdegxB0iVQ5eb2V10uFJUCAS8OByZdVAyVb8xXNz3GjjTgj9kLWsZTqE6kw==";
       };
     };
     "chownr-1.1.4" = {
@@ -4495,13 +4495,13 @@ let
         sha512 = "z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==";
       };
     };
-    "n8n-core-0.101.0" = {
+    "n8n-core-0.101.1" = {
       name = "n8n-core";
       packageName = "n8n-core";
-      version = "0.101.0";
+      version = "0.101.1";
       src = fetchurl {
-        url = "https://registry.npmjs.org/n8n-core/-/n8n-core-0.101.0.tgz";
-        sha512 = "JbOKqYRf5W+9EMOzEGn51UlJHoRjs51wl4cNdCMyB7Mg8mbNpah7xJ5UKZmCz2bDWNY4f3RFPTWdcwqzQSAIrg==";
+        url = "https://registry.npmjs.org/n8n-core/-/n8n-core-0.101.1.tgz";
+        sha512 = "dlsQXvnmUBygbAFjkO7eL59gsbQUk/w8hGap3r/XhDaDVll0UKom4C+ItqBjOiakAkrmgR//nxGGbGoAQFJTjg==";
       };
     };
     "n8n-design-system-0.9.0" = {
@@ -7534,10 +7534,10 @@ in
   n8n = nodeEnv.buildNodePackage {
     name = "n8n";
     packageName = "n8n";
-    version = "0.159.0";
+    version = "0.159.1";
     src = fetchurl {
-      url = "https://registry.npmjs.org/n8n/-/n8n-0.159.0.tgz";
-      sha512 = "L9LYwYbScMU3mWwZj3yN494xMZAw5Jh22rgd60TLob5RGtdRJb/KE1r67n/J6zlFngaNpV3H2CTU9n+SGUV/jA==";
+      url = "https://registry.npmjs.org/n8n/-/n8n-0.159.1.tgz";
+      sha512 = "AaihMWllDhJXNpXNlIjlz4QPyWywgOobQnpT4cDnt9Zxzx4WnJYdE3UznXwtE9t3Wzjrso7V0DVsQPDxuW5z3Q==";
     };
     dependencies = [
       (sources."@azure/abort-controller-1.0.5" // {
@@ -7639,11 +7639,11 @@ in
       sources."@types/express-unless-0.5.2"
       sources."@types/ftp-0.3.33"
       sources."@types/json-diff-0.5.2"
-      sources."@types/jsonwebtoken-8.5.7"
+      sources."@types/jsonwebtoken-8.5.8"
       sources."@types/lodash-4.14.178"
       sources."@types/lossless-json-1.0.1"
       sources."@types/mime-1.3.2"
-      sources."@types/node-17.0.8"
+      sources."@types/node-17.0.9"
       (sources."@types/node-fetch-2.5.12" // {
         dependencies = [
           sources."form-data-3.0.1"
@@ -7819,7 +7819,7 @@ in
       sources."charenc-0.0.2"
       sources."cheerio-1.0.0-rc.6"
       sources."cheerio-select-1.5.0"
-      sources."chokidar-3.5.2"
+      sources."chokidar-3.5.3"
       sources."chownr-1.1.4"
       sources."class-validator-0.13.2"
       sources."clean-stack-3.0.1"
@@ -8275,7 +8275,7 @@ in
         ];
       })
       sources."mz-2.7.0"
-      (sources."n8n-core-0.101.0" // {
+      (sources."n8n-core-0.101.1" // {
         dependencies = [
           sources."flatted-3.2.4"
           sources."qs-6.10.3"
@@ -8624,7 +8624,7 @@ in
       sources."tdigest-0.1.1"
       (sources."tedious-6.7.1" // {
         dependencies = [
-          sources."@types/node-12.20.41"
+          sources."@types/node-12.20.42"
           sources."bl-3.0.1"
           sources."depd-2.0.0"
           sources."iconv-lite-0.5.2"
