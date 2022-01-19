@@ -12,6 +12,7 @@
 
   environment = {
     systemPackages = with pkgs; [
+      python39  # 3.10 is broken
       podman
       qemu
       xz
