@@ -33,11 +33,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1642519773,
-        "narHash": "sha256-tikxpYYN1KvAk9XMR5v3D+ICHCPOhuXQ9ajDiA90SvU=",
+        "lastModified": 1642576414,
+        "narHash": "sha256-03AbIkyCNrG7GeISLCmk6q5F9zCsmsCvwEKnmYG/z7o=",
         "ref": "master",
-        "rev": "230a4e587a38d2d0602ee922a1eafa5bf742971d",
-        "revCount": 1494,
+        "rev": "bb1d251927a3638b1efce9b7ebcbe9810f1e99cc",
+        "revCount": 1495,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -270,11 +270,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1642524116,
-        "narHash": "sha256-ULuei56++Wv/wGXExfl+tHcfIu83roy37mBpPpwTHJ8=",
+        "lastModified": 1642575576,
+        "narHash": "sha256-HRRQc2SaVOOQbO3K56o0fSKi8Uz1pvbHILtRWsh04LM=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "1b090f2917f43de81f824b29b0feb276a84d44d0",
+        "rev": "053363b0070356c6c7bede2fd00e8b50468d4fee",
         "type": "github"
       },
       "original": {
