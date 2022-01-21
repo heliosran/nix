@@ -7,6 +7,7 @@ in
   imports = [
     ../profiles/desktop.nix
     ../profiles/dev-box-linux.nix
+    ../mixins/kosmos-builder.nix
     nh.common-pc
     nh.common-cpu-amd
     nh.common-gpu-amd
@@ -53,12 +54,4 @@ in
     "g" = "games1";
     "h" = "games2";
   };
-
-  nix.buildMachines = [{
-    sshUser = "root";
-    hostName = "kos-mos.0upti.me";
-    system = "aarch64-linux";
-    maxJobs = 2;
-    speedFactor = 10000;
-  }];
 }
