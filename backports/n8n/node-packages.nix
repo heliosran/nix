@@ -463,13 +463,13 @@ let
         sha512 = "aI3/oo5DzyiI5R/xAhxxRzfZlWlsbbqdgxfTPkqu/Zt+23GXiJvMCyPJT4+xKSXOnLqoL8jJYMLTwvK2M3a5hw==";
       };
     };
-    "@types/node-17.0.9" = {
+    "@types/node-17.0.10" = {
       name = "_at_types_slash_node";
       packageName = "@types/node";
-      version = "17.0.9";
+      version = "17.0.10";
       src = fetchurl {
-        url = "https://registry.npmjs.org/@types/node/-/node-17.0.9.tgz";
-        sha512 = "5dNBXu/FOER+EXnyah7rn8xlNrfMOQb/qXnw4NQgLkCygKBKhdmF/CA5oXVOKZLBEahw8s2WP9LxIcN/oDDRgQ==";
+        url = "https://registry.npmjs.org/@types/node/-/node-17.0.10.tgz";
+        sha512 = "S/3xB4KzyFxYGCppyDt68yzBU9ysL88lSdIah4D6cptdcltc4NCPCAMc0+PCpg/lLIyC7IPvj2Z52OJWeIUkog==";
       };
     };
     "@types/node-fetch-2.5.12" = {
@@ -940,13 +940,13 @@ let
         sha512 = "uUbetCWczQHbsKyX1C99XpQHBM8SWfovvaZhPIj23/1uV7SQf0WeRZbiLpw0JZm+LHTChfNgrLfDJOVoU2kU+A==";
       };
     };
-    "aws-sdk-2.1058.0" = {
+    "aws-sdk-2.1062.0" = {
       name = "aws-sdk";
       packageName = "aws-sdk";
-      version = "2.1058.0";
+      version = "2.1062.0";
       src = fetchurl {
-        url = "https://registry.npmjs.org/aws-sdk/-/aws-sdk-2.1058.0.tgz";
-        sha512 = "q6bTq1DBBeBaU6GKKoTHmJj16WOQHhOoK7jwV93IT8pO0P1XH99gesFofhew3eT0h8Ev7quVKutk4B1kfnIXPQ==";
+        url = "https://registry.npmjs.org/aws-sdk/-/aws-sdk-2.1062.0.tgz";
+        sha512 = "QIU8jwi7Uqyvw2HjsXXXUZv3V/6TinUzLewrdl2EdvonqZCXhwMgnZx2F9I2x62IKH1RqnINwFWdoK+OTgcAjA==";
       };
     };
     "aws-sign2-0.7.0" = {
@@ -1417,13 +1417,13 @@ let
         sha512 = "qocaHPv5ypefh6YNxvnbABM07KMxExbtbfuJoIie3iZXX1ERwYmJcIiRrr9H05ucQP1k28dav8rpdDgjQd8drg==";
       };
     };
-    "chokidar-3.5.3" = {
+    "chokidar-3.5.2" = {
       name = "chokidar";
       packageName = "chokidar";
-      version = "3.5.3";
+      version = "3.5.2";
       src = fetchurl {
-        url = "https://registry.npmjs.org/chokidar/-/chokidar-3.5.3.tgz";
-        sha512 = "Dr3sfKRP6oTcjf2JmUmFJfeVMvXBdegxB0iVQ5eb2V10uFJUCAS8OByZdVAyVb8xXNz3GjjTgj9kLWsZTqE6kw==";
+        url = "https://registry.npmjs.org/chokidar/-/chokidar-3.5.2.tgz";
+        sha512 = "ekGhOnNVPgT77r4K/U3GDhu+FQ2S8TnK/s2KbIGXi0SZWuwkZ2QNyfWdZW+TVfn84DpEP7rLeCt2UI6bJ8GwbQ==";
       };
     };
     "chownr-1.1.4" = {
@@ -2488,13 +2488,13 @@ let
         sha512 = "MMMQ0ludy/nBs1/o0zVOiKTpG7qMbonKUzjJgQFEuvq6INZ1OraKPRAWkBq5vlKLOUMpmNYG1JoN3oDPUQ9m3Q==";
       };
     };
-    "fflate-0.7.2" = {
+    "fflate-0.7.3" = {
       name = "fflate";
       packageName = "fflate";
-      version = "0.7.2";
+      version = "0.7.3";
       src = fetchurl {
-        url = "https://registry.npmjs.org/fflate/-/fflate-0.7.2.tgz";
-        sha512 = "h/YiXnc37yYaGe61h3A4ZdsBzBqKG5hhrmopFizTru8xrfOiJuYX5oLnatBwNEpf9biOJrZVscuEQsUzIUAhpQ==";
+        url = "https://registry.npmjs.org/fflate/-/fflate-0.7.3.tgz";
+        sha512 = "0Zz1jOzJWERhyhsimS54VTqOteCNwRtIlh8isdL0AXLo0g7xNTfTL7oWrkmCnPhZGocKIkWHBistBrrpoNH3aw==";
       };
     };
     "figlet-1.5.2" = {
@@ -3595,13 +3595,13 @@ let
         sha1 = "e8fbf374dc556ff8947a10dcb0572d633f2cfa10";
       };
     };
-    "iso-639-1-2.1.11" = {
+    "iso-639-1-2.1.12" = {
       name = "iso-639-1";
       packageName = "iso-639-1";
-      version = "2.1.11";
+      version = "2.1.12";
       src = fetchurl {
-        url = "https://registry.npmjs.org/iso-639-1/-/iso-639-1-2.1.11.tgz";
-        sha512 = "WDF2XWfw1GuPvjn3YEn1+gFGF+72ZltVcjNhaWwmgvveN+rTy3XzWYwgIp/Y8CSZYclNvJ4Vqeh5byubiXCzPw==";
+        url = "https://registry.npmjs.org/iso-639-1/-/iso-639-1-2.1.12.tgz";
+        sha512 = "XuThg6XyPBj4RpXtsLbgbJPww6cQeSoiVQWJprM72f1ZTEV/1oeTMzU+dUY+SMPkHfIM5CfaliR4veTVtdXRKg==";
       };
     };
     "isstream-0.1.2" = {
@@ -3613,13 +3613,13 @@ let
         sha1 = "47e63f7af55afa6f92e1500e690eb8b8529c099a";
       };
     };
-    "jmespath-0.15.0" = {
+    "jmespath-0.16.0" = {
       name = "jmespath";
       packageName = "jmespath";
-      version = "0.15.0";
+      version = "0.16.0";
       src = fetchurl {
-        url = "https://registry.npmjs.org/jmespath/-/jmespath-0.15.0.tgz";
-        sha1 = "a3f222a9aae9f966f5d27c796510e28091764217";
+        url = "https://registry.npmjs.org/jmespath/-/jmespath-0.16.0.tgz";
+        sha512 = "9FzQjJ7MATs1tSpnco1K6ayiYE3figslrXA72G2HQ/n76RzvYlofyi5QM+iX4YRs/pu3yzxlVQSST23+dMDknw==";
       };
     };
     "join-component-1.1.0" = {
@@ -4450,13 +4450,13 @@ let
         sha512 = "z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==";
       };
     };
-    "n8n-core-0.101.1" = {
+    "n8n-core-0.102.0" = {
       name = "n8n-core";
       packageName = "n8n-core";
-      version = "0.101.1";
+      version = "0.102.0";
       src = fetchurl {
-        url = "https://registry.npmjs.org/n8n-core/-/n8n-core-0.101.1.tgz";
-        sha512 = "dlsQXvnmUBygbAFjkO7eL59gsbQUk/w8hGap3r/XhDaDVll0UKom4C+ItqBjOiakAkrmgR//nxGGbGoAQFJTjg==";
+        url = "https://registry.npmjs.org/n8n-core/-/n8n-core-0.102.0.tgz";
+        sha512 = "9/suLELO/HBoEZ06bEv3cN7HZoR43qZlubM0BDXDhXJHBasfKcfegXYYacSfBxtTVX71cLffVgshJoJt8OtDcw==";
       };
     };
     "n8n-design-system-0.9.0" = {
@@ -4468,31 +4468,31 @@ let
         sha512 = "E1DoUDIvPTLAQ72mkg+MVS72QxDxa5UPxVqX4QeF/xAhUrXKfTWHveG5OxugW+mrEF5nO8IG08MEDOQCOzJZpQ==";
       };
     };
-    "n8n-editor-ui-0.126.0" = {
+    "n8n-editor-ui-0.127.0" = {
       name = "n8n-editor-ui";
       packageName = "n8n-editor-ui";
-      version = "0.126.0";
+      version = "0.127.0";
       src = fetchurl {
-        url = "https://registry.npmjs.org/n8n-editor-ui/-/n8n-editor-ui-0.126.0.tgz";
-        sha512 = "3E3rF6UoHlM4J61UNaggvc3ZVq+5kRAIGA4DPBMrEQcHo+wW3ZFN4CMIQO9DCxy9UzzeFw86NvqbWfnwe7LEGA==";
+        url = "https://registry.npmjs.org/n8n-editor-ui/-/n8n-editor-ui-0.127.0.tgz";
+        sha512 = "XCiLwXing2nSidUfrEqcYxG7Zc7TBbJDxmUjSwv2fdH4SK4vMPcUINJbEQOHPIhc6GNEjSt1J/tbCEJJC/acbg==";
       };
     };
-    "n8n-nodes-base-0.157.0" = {
+    "n8n-nodes-base-0.158.0" = {
       name = "n8n-nodes-base";
       packageName = "n8n-nodes-base";
-      version = "0.157.0";
+      version = "0.158.0";
       src = fetchurl {
-        url = "https://registry.npmjs.org/n8n-nodes-base/-/n8n-nodes-base-0.157.0.tgz";
-        sha512 = "2sRZwRV7vPh+JDjB6JlN+Lt+TB4uzKZBE9b3FPJYPC7RtqaQiuGwsPGhJuVdT5XLDSiQPK6GOlrARoGE0c5PnA==";
+        url = "https://registry.npmjs.org/n8n-nodes-base/-/n8n-nodes-base-0.158.0.tgz";
+        sha512 = "qs/T0S2BHrovOFh6mnCRpuY9qhKZxub160+qtvXMVsiUWCpKEW1eIA4owYHLH3DLYqW0izQJap0sGlZEzV3xTg==";
       };
     };
-    "n8n-workflow-0.83.0" = {
+    "n8n-workflow-0.84.0" = {
       name = "n8n-workflow";
       packageName = "n8n-workflow";
-      version = "0.83.0";
+      version = "0.84.0";
       src = fetchurl {
-        url = "https://registry.npmjs.org/n8n-workflow/-/n8n-workflow-0.83.0.tgz";
-        sha512 = "pHXrn1tzLOV1fD7tmBDDfDCPayDZ0VXcw49ywad7gaCVhqXUYbhmfhFGj99Q5woEXTyNizuMtQvQSOEocoGAqw==";
+        url = "https://registry.npmjs.org/n8n-workflow/-/n8n-workflow-0.84.0.tgz";
+        sha512 = "ibZ/oCWd81DMhjUQcAMC5GNs2C/dm+4boKTIjRuFHmbGzF2elwpb5s2nlkRn5REj9aZseZ0N9bfJ6slcLbw/Sw==";
       };
     };
     "named-placeholders-1.1.2" = {
@@ -4612,13 +4612,13 @@ let
         sha512 = "TwWAOZb0j7e9eGaf9esRx3ZcLaE5tQ2lvYy1pb5IAaG1a2e2Kv5Lms1Y4hpj+ciXJRofIxxlt5haeQ/2ANeE0Q==";
       };
     };
-    "node-ssh-12.0.2" = {
+    "node-ssh-12.0.3" = {
       name = "node-ssh";
       packageName = "node-ssh";
-      version = "12.0.2";
+      version = "12.0.3";
       src = fetchurl {
-        url = "https://registry.npmjs.org/node-ssh/-/node-ssh-12.0.2.tgz";
-        sha512 = "2x9ztRZYY1QkbgP8dF34ucKLKs36aaDfcBvGOpX2ie+HjBAwlWRT6h7hHIstnPyQOQg9e3ZJ54vSI0MIoOUSoA==";
+        url = "https://registry.npmjs.org/node-ssh/-/node-ssh-12.0.3.tgz";
+        sha512 = "+TrX99Fvu50ZwBu/1Z9oWV1xC+vjADCJACSmvdgYUeUH/PKIX6Y5ltPvrh30WFXcxaP1wHN09BBVdQ3jfZlfoA==";
       };
     };
     "nodeify-1.0.1" = {
@@ -7123,13 +7123,13 @@ let
         sha512 = "KEW0gkeNOLJjtXN4jqJhTazez5jtrwimHkE5Few/VxblH4F9EcvJiEsahrV5kg5uKd5U8du4ORKS6QjGE0piYA==";
       };
     };
-    "vue-i18n-8.26.8" = {
+    "vue-i18n-8.27.0" = {
       name = "vue-i18n";
       packageName = "vue-i18n";
-      version = "8.26.8";
+      version = "8.27.0";
       src = fetchurl {
-        url = "https://registry.npmjs.org/vue-i18n/-/vue-i18n-8.26.8.tgz";
-        sha512 = "BN2OXolO15AKS95yNF8oOtARibaO6RxyKkAYNV4XpOmL7S4eVZYMIDtyvDv+XGZaiUmBJSH9mdNqzexvGMnK2A==";
+        url = "https://registry.npmjs.org/vue-i18n/-/vue-i18n-8.27.0.tgz";
+        sha512 = "SX35iJHL5PJ4Gfh0Mo/q0shyHiI2V6Zkh51c+k8E9O1RKv5BQyYrCxRzpvPrsIOJEnLaeiovet3dsUB0e/kDzw==";
       };
     };
     "webidl-conversions-3.0.1" = {
@@ -7426,10 +7426,10 @@ in
   n8n = nodeEnv.buildNodePackage {
     name = "n8n";
     packageName = "n8n";
-    version = "0.159.1";
+    version = "0.160.0";
     src = fetchurl {
-      url = "https://registry.npmjs.org/n8n/-/n8n-0.159.1.tgz";
-      sha512 = "AaihMWllDhJXNpXNlIjlz4QPyWywgOobQnpT4cDnt9Zxzx4WnJYdE3UznXwtE9t3Wzjrso7V0DVsQPDxuW5z3Q==";
+      url = "https://registry.npmjs.org/n8n/-/n8n-0.160.0.tgz";
+      sha512 = "mdjD4tKohZP8kMbFa+gGWx5rYXLz9HprXr2tPHUpAvZ6x7JGb06uY2ieNifSAH9Ap3CR+qfg6HkPgSKe183CIA==";
     };
     dependencies = [
       (sources."@azure/abort-controller-1.0.5" // {
@@ -7535,7 +7535,7 @@ in
       sources."@types/lodash-4.14.178"
       sources."@types/lossless-json-1.0.1"
       sources."@types/mime-1.3.2"
-      sources."@types/node-17.0.9"
+      sources."@types/node-17.0.10"
       (sources."@types/node-fetch-2.5.12" // {
         dependencies = [
           sources."form-data-3.0.1"
@@ -7602,7 +7602,7 @@ in
         ];
       })
       sources."avsc-5.7.3"
-      (sources."aws-sdk-2.1058.0" // {
+      (sources."aws-sdk-2.1062.0" // {
         dependencies = [
           sources."buffer-4.9.2"
           sources."events-1.1.1"
@@ -7710,7 +7710,7 @@ in
       sources."charenc-0.0.2"
       sources."cheerio-1.0.0-rc.6"
       sources."cheerio-select-1.5.0"
-      sources."chokidar-3.5.3"
+      sources."chokidar-3.5.2"
       sources."chownr-1.1.4"
       sources."class-validator-0.13.2"
       sources."clean-stack-3.0.1"
@@ -7869,7 +7869,7 @@ in
       sources."fast-json-stable-stringify-2.1.0"
       sources."fastq-1.13.0"
       sources."fecha-4.2.1"
-      sources."fflate-0.7.2"
+      sources."fflate-0.7.3"
       sources."figlet-1.5.2"
       (sources."figures-3.2.0" // {
         dependencies = [
@@ -8014,9 +8014,9 @@ in
       sources."isarray-0.0.1"
       sources."isbot-3.4.0"
       sources."isexe-2.0.0"
-      sources."iso-639-1-2.1.11"
+      sources."iso-639-1-2.1.12"
       sources."isstream-0.1.2"
-      sources."jmespath-0.15.0"
+      sources."jmespath-0.16.0"
       sources."join-component-1.1.0"
       sources."js-yaml-3.14.1"
       sources."jsbi-3.2.5"
@@ -8157,20 +8157,20 @@ in
         ];
       })
       sources."mz-2.7.0"
-      (sources."n8n-core-0.101.1" // {
+      (sources."n8n-core-0.102.0" // {
         dependencies = [
           sources."flatted-3.2.4"
           sources."qs-6.10.3"
         ];
       })
       sources."n8n-design-system-0.9.0"
-      sources."n8n-editor-ui-0.126.0"
-      (sources."n8n-nodes-base-0.157.0" // {
+      sources."n8n-editor-ui-0.127.0"
+      (sources."n8n-nodes-base-0.158.0" // {
         dependencies = [
           sources."iconv-lite-0.6.3"
         ];
       })
-      sources."n8n-workflow-0.83.0"
+      sources."n8n-workflow-0.84.0"
       (sources."named-placeholders-1.1.2" // {
         dependencies = [
           sources."lru-cache-4.1.5"
@@ -8207,7 +8207,7 @@ in
           sources."semver-5.7.1"
         ];
       })
-      sources."node-ssh-12.0.2"
+      sources."node-ssh-12.0.3"
       sources."nodeify-1.0.1"
       sources."nodemailer-6.7.2"
       sources."nopt-4.0.3"
@@ -8594,7 +8594,7 @@ in
       sources."verror-1.10.0"
       sources."vm2-3.9.5"
       sources."vue-fragment-1.5.2"
-      sources."vue-i18n-8.26.8"
+      sources."vue-i18n-8.27.0"
       sources."webidl-conversions-3.0.1"
       sources."whatwg-url-5.0.0"
       sources."which-1.3.1"
