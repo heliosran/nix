@@ -1,8 +1,4 @@
 {
-  nixpkgs.overlays = [
-    (final: prev: { n8n = prev.callPackage ../backports/n8n/default.nix { }; })
-  ];
-
   services.n8n = {
     enable = true;
     settings = {
