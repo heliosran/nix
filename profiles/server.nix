@@ -1,7 +1,8 @@
 {
   imports = [
-    ./base/base.nix
-    ./base/linux.nix
+    ./mixins/common-utils.nix
+    ./mixins/nix-config.nix
+    ./os/linux.nix
   ];
 
   time.timeZone = "UTC";

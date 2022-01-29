@@ -1,5 +1,12 @@
 { inputs, pkgs, ... }:
 {
+  imports = [
+    ./mixins/common-utils.nix
+    ./mixins/dev-tools.nix
+    ./mixins/nix-config.nix
+    ./os/linux.nix
+  ];
+
   boot.tmpOnTmpfs = true;
 
   hardware = {
@@ -131,6 +138,8 @@
 
       arc-kde-theme
       papirus-icon-theme
+
+      python310
     ];
 
     etc."gnutls/pkcs11.conf" = {
@@ -143,5 +152,9 @@
     adb.enable = true;
   };
 
+  time.timeZone = "Europe/Moscow";
+
   users.users.k900.extraGroups = [ "adbusers" ];
+
+  documentation.nixos.enable = true;
 }

@@ -1,8 +1,9 @@
 { pkgs, ... }:
 {
   imports = [
-    ./base/base.nix
-    ./base/dev-box.nix
+    ./mixins/common-utils.nix
+    ./mixins/dev-tools.nix
+    ./os/darwin.nix
   ];
 
   fonts = {
@@ -10,9 +11,11 @@
     enableFontDir = true;
   };
 
+  time.timeZone = "Europe/Moscow";
+
   environment = {
     systemPackages = with pkgs; [
-      python39  # 3.10 is broken
+      python39 # FIXME: move this back into mixins/dev-tools.nix when 3.10 builds on Darwin
       podman
       qemu
       xz

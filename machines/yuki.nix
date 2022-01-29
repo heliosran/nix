@@ -6,7 +6,6 @@ in
 {
   imports = [
     ../profiles/desktop.nix
-    ../profiles/dev-box-linux.nix
     nh.common-pc
     nh.lenovo-thinkpad-x1-extreme
   ];

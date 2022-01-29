@@ -15,6 +15,7 @@ in
   imports = [
     "${modulesPath}/profiles/minimal.nix"
     "${inputs.nixos-vscode-server}/modules/vscode-server/default.nix"
+    ./linux.nix
   ];
 
   # WSL is closer to a container than anything else

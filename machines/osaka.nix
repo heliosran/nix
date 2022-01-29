@@ -1,9 +1,6 @@
 { pkgs, ... }:
 {
-  imports = [
-    ../platform/darwin.nix
-    ../profiles/dev-box-darwin.nix
-  ];
+  imports = [ ../profiles/darwin.nix ];
 
   environment.systemPackages = with pkgs; [
     (pinentry.override { enabledFlavors = [ "tty" ]; })

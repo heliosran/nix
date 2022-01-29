@@ -6,8 +6,7 @@ in
 {
   imports = [
     ../profiles/desktop.nix
-    ../profiles/dev-box-linux.nix
-    ../mixins/kosmos-builder.nix
+    ../profiles/mixins/kosmos-builder.nix
     nh.common-pc
     nh.common-cpu-amd
     nh.common-gpu-amd

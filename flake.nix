@@ -86,14 +86,13 @@
         mkWslSystem = { hostname, extraModules ? [ ] }: nixosSystem {
           system = "x86_64-linux";
           modules = [
-            ./platform/wsl.nix
-            ./profiles/dev-box-linux.nix
+            ./profiles/wsl.nix
             { networking.hostName = hostname; }
           ] ++ extraModules;
           specialArgs = { inherit inputs; };
         };
 
-        mkNativeSystem = { hostname, system ? "x86_64-linux", overlays ? [ ] }: nixosSystem {
+        mkNativeSystem = { hostname, system ? "x86_64-linux" }: nixosSystem {
           system = system;
           modules = [
             ./machines/${hostname}.nix

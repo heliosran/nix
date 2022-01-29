@@ -1,0 +1,8 @@
+{
+  imports = [
+    ./mixins/common-utils.nix
+    ./mixins/dev-tools.nix
+    ./mixins/nix-config.nix
+    ./os/wsl.nix
+  ];
+}

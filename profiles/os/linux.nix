@@ -7,7 +7,27 @@ in
   imports = [ inputs.agenix.nixosModules.age ];
 
   i18n.defaultLocale = "en_US.UTF-8";
-  nix.gc.dates = "daily";
+  nix = {
+    # FIXME: merge this back into mixins/nix-config when 2.6 builds on darwin
+    package = pkgs.nix_2_5;
+
+    gc.dates = "daily";
+
+    # FIXME: merge this back into mixins/nix-config when nix-darwin updates
+    settings = {
+      trusted-users = [ "k900" ];
+      show-trace = true;
+
+      experimental-features = [ "nix-command" "flakes" ];
+
+      builders-use-substitutes = true;
+
+      substituters = [ "https://nix-community.cachix.org" ];
+      trusted-public-keys = [
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      ];
+    };
+  };
 
   services.openssh = {
     enable = true;
@@ -34,6 +54,4 @@ in
       };
     };
   };
-
-  documentation.nixos.enable = true;
 }

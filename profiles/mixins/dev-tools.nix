@@ -1,7 +1,5 @@
 { config, pkgs, inputs, ... }:
 {
-  time.timeZone = "Europe/Moscow";
-
   environment = {
     systemPackages = with pkgs; [
       broot
