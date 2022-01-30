@@ -23,6 +23,7 @@
       inputs.deploy-rs.defaultPackage."${config.nixpkgs.system}"
 
       nix-index
+      nix-update
     ];
 
     pathsToLink = [ "/share/nix-direnv" ];
