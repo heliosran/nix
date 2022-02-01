@@ -3,7 +3,7 @@
     sshUser = "root";
     hostName = "kos-mos.0upti.me";
     system = "aarch64-linux";
-    maxJobs = 2;
+    maxJobs = 4;
     speedFactor = 10000;
     supportedFeatures = [ "big-parallel" ];
   }];
