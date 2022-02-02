@@ -95,7 +95,7 @@
         mkNativeSystem = { hostname, system ? "x86_64-linux" }: nixosSystem {
           system = system;
           modules = [
-            ./machines/${hostname}.nix
+            (./machines + "/${hostname}.nix")
             { networking.hostName = hostname; }
           ];
           specialArgs = { inherit inputs; };
