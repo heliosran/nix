@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ config, pkgs, inputs, ... }:
 let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
   nh = inputs.nixos-hardware.nixosModules;
@@ -25,6 +25,14 @@ in
 
     binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
+
+  nixpkgs.overlays = [
+    (self: super: {
+      bumblebee = super.bumblebee.override ({
+        nvidia_x11 = config.boot.kernelPackages.nvidia_x11;
+      });
+    })
+  ];
 
   hardware = {
     enableRedistributableFirmware = true;
