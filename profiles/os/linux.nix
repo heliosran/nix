@@ -8,12 +8,10 @@ in
 
   i18n.defaultLocale = "en_US.UTF-8";
   nix = {
-    # FIXME: merge this back into mixins/nix-config when 2.6 builds on darwin
     package = pkgs.nix_2_6;
 
     gc.dates = "daily";
 
-    # FIXME: merge this back into mixins/nix-config when nix-darwin updates
     settings = {
       trusted-users = [ "k900" ];
       show-trace = true;

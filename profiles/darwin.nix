@@ -15,13 +15,13 @@
 
   environment = {
     systemPackages = with pkgs; [
-      python39 # FIXME: move this back into mixins/dev-tools.nix when 3.10 builds on Darwin
+      python39 # FIXME: python310 is broken on Darwin: https://github.com/NixOS/nixpkgs/pull/157775
       podman
       qemu
       xz
     ];
 
-    # FIXME: upstream this into nix-darwin?
+    # FIXME: podman hack, upstream this into nix-darwin?
     etc."containers/containers.conf.d/99-gvproxy-path.conf".text = ''
       [engine]
       helper_binaries_dir = ["${pkgs.gvproxy}/bin"]

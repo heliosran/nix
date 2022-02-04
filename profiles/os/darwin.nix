@@ -1,9 +1,10 @@
 { pkgs, ... }:
 {
   nix = {
-    # FIXME: move this back to common when 2.6 builds on Darwin
+    # FIXME: 2.6 does not build: https://nixpk.gs/pr-tracker.html?pr=157596
     package = pkgs.nix_2_5;
 
+    # FIXME: remove when nix-darwin switches to new config syntax: https://github.com/LnL7/nix-darwin/issues/433
     binaryCaches = [
       "https://nix-community.cachix.org"
     ];
