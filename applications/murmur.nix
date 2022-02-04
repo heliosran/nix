@@ -22,9 +22,6 @@ in
   # allow Murmur to access our certs
   systemd.services.murmur.serviceConfig.Group = lib.mkForce "acme";
 
-  # FIXME: hack around the thing
-  systemd.services.murmur.after = lib.mkForce [ "network-online.target" ];
-
   networking.firewall = {
     allowedTCPPorts = [ 64738 ];
     allowedUDPPorts = [ 64738 ];

@@ -39,9 +39,6 @@
   # make sure we don't crash because postgres isn't ready
   systemd.services.vaultwarden.after = [ "postgresql.service" ];
 
-  # FIXME: work around broken validation
-  systemd.services.vaultwarden.aliases = lib.mkForce [ ];
-
   services.nginx.virtualHosts."bw.0upti.me" = {
     forceSSL = true;
     useACMEHost = "main";
