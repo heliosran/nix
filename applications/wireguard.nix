@@ -58,11 +58,9 @@ in
     forceSSL = true;
     useACMEHost = "main";
 
-    locations = {
-      "/check" = {
-        return = "200";
-        extraConfig = "add_header Access-Control-Allow-Origin *;";
-      };
+    locations."/check" = {
+      return = "200";
+      extraConfig = "add_header Access-Control-Allow-Origin *;";
     };
   };
 }

@@ -23,9 +23,7 @@
   networking = {
     wireless = {
       enable = true;
-      networks.SERN_5GHz = {
-        psk = "omegagoodjob";
-      };
+      networks.SERN_5GHz.psk = "omegagoodjob";
       extraConfig = "country=RU";
     };
   };
@@ -42,6 +40,7 @@
   };
 
   # sensor fuckery
+  # FIXME: remove at some point maybe?
   boot.extraModulePackages = [
     (
       let kernel = pkgs.linux_rpi4; in

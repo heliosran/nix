@@ -32,10 +32,6 @@ in
     forceSSL = true;
     useACMEHost = "main";
 
-    locations = {
-      "/" = {
-        return = "301 mumble://0upti.me$request_uri";
-      };
-    };
+    locations."/".return = "301 mumble://0upti.me$request_uri";
   };
 }

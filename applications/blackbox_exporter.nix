@@ -28,27 +28,27 @@ in
       port = 9003;
     };
 
-    scrapeConfigs = [
-      (makeJobConfig {
+    scrapeConfigs = map makeJobConfig [
+      {
         name = "blackbox";
         module = "http_2xx";
         targets = [
           "https://google.com/"
           "https://api.telegram.org/"
         ];
-      })
+      }
 
-      (makeJobConfig {
+      {
         name = "ipv4";
         module = "icmp_v4";
         targets = [ "google.com" ];
-      })
+      }
 
-      (makeJobConfig {
+      {
         name = "ipv6";
         module = "icmp_v6";
         targets = [ "google.com" ];
-      })
+      }
     ];
   };
 }

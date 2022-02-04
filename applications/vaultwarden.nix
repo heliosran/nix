@@ -1,4 +1,3 @@
-{ lib, ... }:
 {
   services.vaultwarden = {
     enable = true;
@@ -29,9 +28,7 @@
     ensureUsers = [
       {
         name = "vaultwarden";
-        ensurePermissions = {
-          "DATABASE vaultwarden" = "ALL PRIVILEGES";
-        };
+        ensurePermissions."DATABASE vaultwarden" = "ALL PRIVILEGES";
       }
     ];
   };
@@ -44,18 +41,14 @@
     useACMEHost = "main";
 
     locations = {
-      "/" = {
-        proxyPass = "http://localhost:8881";
-      };
+      "/".proxyPass = "http://localhost:8881";
 
       "/notifications/hub" = {
         proxyPass = "http://localhost:3012";
         proxyWebsockets = true;
       };
 
-      "/notifications/hub/negotiate" = {
-        proxyPass = "http://localhost:8881";
-      };
+      "/notifications/hub/negotiate".proxyPass = "http://localhost:8881";
     };
   };
 }

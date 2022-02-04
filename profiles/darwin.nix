@@ -21,6 +21,7 @@
       xz
     ];
 
+    # FIXME: upstream this into nix-darwin?
     etc."containers/containers.conf.d/99-gvproxy-path.conf".text = ''
       [engine]
       helper_binaries_dir = ["${pkgs.gvproxy}/bin"]

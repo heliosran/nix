@@ -11,10 +11,6 @@
     forceSSL = true;
     useACMEHost = "main";
 
-    locations = {
-      "/" = {
-        proxyPass = "http://localhost:8000";
-      };
-    };
+    locations."/".proxyPass = "http://localhost:8000";
   };
 }

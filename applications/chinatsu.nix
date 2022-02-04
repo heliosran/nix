@@ -17,9 +17,7 @@
     ensureUsers = [
       {
         name = "chinatsu";
-        ensurePermissions = {
-          "DATABASE chinatsu" = "ALL PRIVILEGES";
-        };
+        ensurePermissions."DATABASE chinatsu" = "ALL PRIVILEGES";
       }
     ];
   };

@@ -30,9 +30,4 @@
     wantedBy = [ "getty.target" ];
     serviceConfig.Restart = "always";
   };
-
-  nixpkgs.localSystem = {
-    system = "aarch64-linux";
-    config = "aarch64-unknown-linux-gnu";
-  };
 }

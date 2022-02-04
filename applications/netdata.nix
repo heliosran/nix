@@ -7,15 +7,9 @@
         "memory mode" = "dbengine";
         "dbengine multihost disk space" = "512";
       };
-      web = {
-        "bind to" = "localhost:19999";
-      };
-      statsd = {
-        "update every" = 5;
-      };
-      health = {
-        "silencers file" = "/etc/netdata/silencers.json";
-      };
+      web."bind to" = "localhost:19999";
+      statsd."update every" = 5;
+      health."silencers file" = "/etc/netdata/silencers.json";
       "plugin:cgroups" = {
         "use unified cgroups" = "yes";
         "path to unified cgroups" = "/sys/fs/cgroup";
@@ -104,10 +98,6 @@
 
     basicAuthFile = "/run/agenix/netdata-auth";
 
-    locations = {
-      "/" = {
-        proxyPass = "http://localhost:19999";
-      };
-    };
+    locations."/".proxyPass = "http://localhost:19999";
   };
 }

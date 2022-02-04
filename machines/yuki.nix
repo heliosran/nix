@@ -28,6 +28,7 @@ in
 
   nixpkgs.overlays = [
     (self: super: {
+      # otherwise it pulls in the LTS kernel version
       bumblebee = super.bumblebee.override ({
         nvidia_x11 = config.boot.kernelPackages.nvidia_x11;
       });

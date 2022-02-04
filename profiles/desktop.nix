@@ -128,6 +128,7 @@
       rbw
       pinentry
       (
+        # FIXME: upstream into nixpkgs?
         openconnect.overrideAttrs (old: {
           buildInputs = old.buildInputs ++ [ p11-kit ];
         })
@@ -142,6 +143,7 @@
       python310
     ];
 
+    # FIXME: upstream into nixpkgs?
     etc."gnutls/pkcs11.conf" = {
       text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
     };

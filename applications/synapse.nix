@@ -32,9 +32,7 @@
     ensureUsers = [
       {
         name = "matrix-synapse";
-        ensurePermissions = {
-          "DATABASE \"matrix-synapse\"" = "ALL PRIVILEGES";
-        };
+        ensurePermissions."DATABASE \"matrix-synapse\"" = "ALL PRIVILEGES";
       }
     ];
   };
@@ -57,11 +55,7 @@
       forceSSL = true;
       useACMEHost = "main";
 
-      locations = {
-        "/" = {
-          proxyPass = "http://localhost:8008";
-        };
-      };
+      locations."/".proxyPass = "http://localhost:8008";
     };
   };
 }
