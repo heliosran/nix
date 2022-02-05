@@ -245,7 +245,6 @@
       }
     },
     "nixpkgs-mozilla": {
-      "flake": false,
       "locked": {
         "lastModified": 1643634764,
         "narHash": "sha256-EcFlgzZnZSHwZixELYV1pa267t+u5mCeLhSNBeAA/+c=",
