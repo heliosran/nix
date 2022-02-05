@@ -113,9 +113,7 @@
     '';
   };
 
-  nixpkgs.overlays = [
-    (import "${inputs.nixpkgs-mozilla}/firefox-overlay.nix")
-  ];
+  nixpkgs.overlays = [ inputs.nixpkgs-mozilla.overlays.firefox ];
 
   environment = {
     systemPackages = with pkgs; [
