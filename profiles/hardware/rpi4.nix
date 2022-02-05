@@ -25,6 +25,10 @@
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "g_serial" ];
+    kernelPatches = [{
+      name = "fix-vc4-hdmi";
+      patch = ../../hacks/fix-vc4-hdmi.diff;
+    }];
   };
 
   systemd.services."serial-getty@ttyGS0" = {
