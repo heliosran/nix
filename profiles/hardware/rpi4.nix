@@ -15,13 +15,6 @@
     };
   };
 
-  hardware = {
-    raspberry-pi."4".dwc2.enable = true;
-    wirelessRegulatoryDatabase = true;
-  };
-
-  powerManagement.cpuFreqGovernor = "ondemand";
-
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "g_serial" ];
@@ -35,4 +28,6 @@
     wantedBy = [ "getty.target" ];
     serviceConfig.Restart = "always";
   };
+
+  powerManagement.cpuFreqGovernor = "ondemand";
 }
