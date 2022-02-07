@@ -60,7 +60,14 @@
         };
       };
 
-      libinput.enable = true;
+      libinput = {
+        enable = true;
+        touchpad = {
+          naturalScrolling = true;
+          disableWhileTyping = true;
+        };
+      };
+
       wacom.enable = true;
 
       layout = "us,ru";
