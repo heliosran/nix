@@ -12,6 +12,7 @@
     bat
     fd
     jq
+    starship
 
     # utils
     htop
