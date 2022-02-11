@@ -1,7 +1,16 @@
+{ pkgs, ... }:
 {
   services.matrix-synapse = {
     enable = true;
     server_name = "0upti.me";
+
+    # FIXME: horrifying hack
+    package = pkgs.matrix-synapse.overrideAttrs (old: {
+      preBuild = ''
+        substituteInPlace synapse/python_dependencies.py \
+          --replace "frozendict>=1,<2.1.2" "frozendict"
+      '';
+    });
 
     listeners = [
       {
