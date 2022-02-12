@@ -38,4 +38,26 @@
     packages = [ pkgs.terminus_font ];
     earlySetup = true;
   };
+
+  # sensor fuckery
+  # FIXME: remove at some point maybe?
+  boot.extraModulePackages = [
+    (
+      let kernel = pkgs.linux_rpi4; in
+      pkgs.stdenv.mkDerivation rec {
+        pname = "scd4x";
+        version = "5.16";
+
+        src = ../backports/scd4x;
+
+        hardeningDisable = [ "pic" ];
+        makeFlags = [
+          "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+          "INSTALL_MOD_PATH=$(out)"
+        ];
+
+        nativeBuildInputs = kernel.moduleBuildDependencies;
+      }
+    )
+  ];
 }

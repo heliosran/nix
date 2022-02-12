@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ inputs, ... }:
 {
   imports = [ inputs.nixos-hardware.nixosModules.raspberry-pi-4 ];
 
@@ -15,14 +15,15 @@
     };
   };
 
-  boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
-    kernelModules = [ "g_serial" ];
-    kernelPatches = [{
-      name = "fix-vc4-hdmi";
-      patch = ../../hacks/fix-vc4-hdmi.diff;
-    }];
+  hardware = {
+    raspberry-pi."4" = {
+      fkms-3d.enable = true;
+      dwc2.enable = true;
+    };
+    wirelessRegulatoryDatabase = true;
   };
+
+  boot.kernelModules = [ "g_serial" ];
 
   systemd.services."serial-getty@ttyGS0" = {
     wantedBy = [ "getty.target" ];
