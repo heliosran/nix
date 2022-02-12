@@ -25,6 +25,7 @@
 #include <linux/iio/types.h>
 #include <linux/kernel.h>
 #include <linux/mutex.h>
+#include <linux/regulator/consumer.h>
 #include <linux/string.h>
 #include <linux/sysfs.h>
 #include <linux/types.h>
