@@ -8,8 +8,6 @@ in
 
   i18n.defaultLocale = "en_US.UTF-8";
   nix = {
-    package = pkgs.nix_2_6;
-
     gc.dates = "daily";
 
     settings = {
