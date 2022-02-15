@@ -24,7 +24,7 @@
     wireless = {
       enable = true;
       networks.SERN_5GHz.psk = "omegagoodjob";
-      extraConfig = "country=RU";
+      extraConfig = "country=US";
     };
   };
 
