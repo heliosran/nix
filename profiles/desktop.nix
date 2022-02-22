@@ -126,7 +126,16 @@
 
   environment = {
     systemPackages = with pkgs; [
-      latest.firefox-nightly-bin
+      # FIXME: move desktop file to match window class
+      (
+        latest.firefox-nightly-bin.overrideAttrs (old: {
+          buildCommand = ''
+            ${old.buildCommand}
+            mv $out/share/applications/firefox.desktop $out/share/applications/firefox-nightly.desktop
+          '';
+        })
+      )
+
       vscode
       yakuake
 
