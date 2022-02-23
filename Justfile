@@ -1,4 +1,6 @@
-deploy +TARGETS=".": update
+default: update deploy
+
+deploy +TARGETS=".":
     @deploy {{TARGETS}} --keep-result -- --verbose -j12 --show-trace -L
 
 update:
