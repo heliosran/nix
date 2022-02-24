@@ -5,5 +5,6 @@
     ../profiles/server.nix
 
     ../applications/minecraft.nix
+    ../applications/mtg.nix
   ];
 }
