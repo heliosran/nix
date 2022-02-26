@@ -7,7 +7,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
 
-    nixpkgs-mozilla.url = "github:mozilla/nixpkgs-mozilla";
+    nixpkgs-mozilla.url = "github:K900/nixpkgs-mozilla";
 
     nixos-wsl = {
       # https://github.com/Trundle/NixOS-WSL/pull/41
