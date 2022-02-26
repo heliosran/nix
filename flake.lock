@@ -246,15 +246,15 @@
     },
     "nixpkgs-mozilla": {
       "locked": {
-        "lastModified": 1645464064,
-        "narHash": "sha256-YeN4bpPvHkVOpQzb8APTAfE7/R+MFMwJUMkqmfvytSk=",
-        "owner": "mozilla",
+        "lastModified": 1645898801,
+        "narHash": "sha256-1tnDwjSEQhypG/wEhiMEYwrsV4Ya2ziKPZmlS0c8V2M=",
+        "owner": "K900",
         "repo": "nixpkgs-mozilla",
-        "rev": "15b7a05f20aab51c4ffbefddb1b448e862dccb7d",
+        "rev": "59d69572c7a74f7886f21fd3840c957d0248a8ab",
         "type": "github"
       },
       "original": {
-        "owner": "mozilla",
+        "owner": "K900",
         "repo": "nixpkgs-mozilla",
         "type": "github"
       }
