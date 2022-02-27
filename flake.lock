@@ -108,6 +108,22 @@
         "type": "github"
       }
     },
+    "flake-compat_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1641205782,
+        "narHash": "sha256-4jY7RCWUoZ9cKD8co0/4tFARpWB+57+r1bLLvXNJliY=",
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "rev": "b7547d3eed6f32d06102ead8991ec52ab0a4f1a7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "locked": {
         "lastModified": 1644229661,
@@ -196,18 +212,26 @@
       }
     },
     "nixos-wsl": {
-      "flake": false,
+      "inputs": {
+        "flake-compat": "flake-compat_2",
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1634137719,
-        "narHash": "sha256-KQmPXGy3sHAqEgn/obNmxDCWH7Vg6nBBagBeQKVJyQU=",
-        "owner": "ajgrf",
+        "lastModified": 1644347832,
+        "narHash": "sha256-tH2BJDB1f+o9YgLkZETsJAVGExA18OdtYdgUq9nxulQ=",
+        "owner": "nzbr",
         "repo": "NixOS-WSL",
-        "rev": "7b80b7ee832b5b471ab92a24b9edc30cb5b149f5",
+        "rev": "bea54037949e0557cd4750c24d2be173e0901cee",
         "type": "github"
       },
       "original": {
-        "owner": "ajgrf",
-        "ref": "env-passthru",
+        "owner": "nzbr",
+        "ref": "main",
         "repo": "NixOS-WSL",
         "type": "github"
       }
