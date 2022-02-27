@@ -1,4 +1,4 @@
-{ config, lib, modulesPath, pkgs, inputs, ... }:
+{ config, modulesPath, pkgs, inputs, ... }:
 {
   imports = [
     "${modulesPath}/profiles/minimal.nix"

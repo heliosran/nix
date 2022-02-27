@@ -38,7 +38,7 @@ in
 
     users = {
       root = {
-        shell = lib.mkDefault pkgs.zsh;
+        shell = lib.mkOverride 999 pkgs.zsh;
         openssh.authorizedKeys.keys = [ keys.k900 ];
       };
       k900 = {
