@@ -26,6 +26,7 @@ in
       enable = true;
       configFile = ./blackbox_exporter.yaml;
       port = 9003;
+      extraFlags = [ "--log.level=debug" ];
     };
 
     scrapeConfigs = map makeJobConfig [
