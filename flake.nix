@@ -10,9 +10,11 @@
     nixpkgs-mozilla.url = "github:K900/nixpkgs-mozilla";
 
     nixos-wsl = {
-      # https://github.com/Trundle/NixOS-WSL/pull/41
-      url = "github:ajgrf/NixOS-WSL/env-passthru";
-      flake = false;
+      url = "github:nzbr/NixOS-WSL/main";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
     };
 
     nix-darwin = {

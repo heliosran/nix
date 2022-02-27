@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, ... }:
 
 let
   keys = import ../../keys.nix;
@@ -38,7 +38,7 @@ in
 
     users = {
       root = {
-        shell = pkgs.zsh;
+        shell = lib.mkDefault pkgs.zsh;
         openssh.authorizedKeys.keys = [ keys.k900 ];
       };
       k900 = {
