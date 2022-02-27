@@ -18,6 +18,8 @@
     inputs.winhibit.defaultPackage."${config.nixpkgs.system}"
   ];
 
+  # hacks to make binfmt work
+  # FIXME: upstream into nixos-wsl?
   boot.binfmt = {
     emulatedSystems = [ "aarch64-linux" ];
     registrations.wsl = {
@@ -27,7 +29,6 @@
     };
   };
 
-  # hacks to make binfmt work
   systemd = {
     suppressedSystemUnits = [ "proc-sys-fs-binfmt_misc.automount" "systemd-binfmt.service" ];
 
