@@ -43,8 +43,8 @@ in
   };
 
   networking.firewall.interfaces.wg0 = {
-    allowedTCPPorts = [ 53 ];
-    allowedUDPPorts = [ 53 ];
+    allowedTCPPorts = [ 53 9002 9003 9004 9005 ];
+    allowedUDPPorts = [ 53 9002 9003 9004 9005 ];
   };
 
   services.nginx.virtualHosts."server.vpn.0upti.me" = {

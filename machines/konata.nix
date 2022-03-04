@@ -9,7 +9,9 @@
 
     ../applications/fileserver.nix
     ../applications/murmur.nix
-    ../applications/netdata.nix
+    ../applications/nginx_exporter.nix
+    ../applications/node_exporter.nix
+    ../applications/postgres_exporter.nix
     ../applications/synapse.nix
     ../applications/vaultwarden.nix
     ../applications/wireguard.nix
