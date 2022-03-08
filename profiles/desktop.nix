@@ -142,7 +142,6 @@
         })
       )
 
-      steam
       mpv
 
       arc-kde-theme
@@ -160,6 +159,7 @@
   programs = {
     kdeconnect.enable = true;
     adb.enable = true;
+    steam.enable = true;
   };
 
   time.timeZone = "Europe/Moscow";
