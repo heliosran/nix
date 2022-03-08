@@ -2,28 +2,11 @@
 {
   services.matrix-synapse = {
     enable = true;
-    server_name = "0upti.me";
 
-    listeners = [
-      {
-        port = 8008;
-        bind_address = "::1";
-        type = "http";
-        tls = false;
-        x_forwarded = true;
-        resources = [
-          {
-            names = [ "client" "federation" ];
-            compress = false;
-          }
-        ];
-      }
-    ];
-
-    url_preview_enabled = true;
-
-    enable_metrics = true;
-    verbose = "3";
+    settings = {
+      server_name = "0upti.me";
+      enable_metrics = true;
+    };
   };
 
   services.postgresql = {
