@@ -64,4 +64,6 @@ in
   };
 
   powerManagement.cpuFreqGovernor = "powersave";
+
+  environment.systemPackages = with pkgs; [ skypeforlinux ];
 }
