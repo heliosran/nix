@@ -7,7 +7,7 @@
     declarative = true;
 
     openFirewall = true;
-    package = pkgs.papermc;
+    package = pkgs.callPackage ../hacks/papermc.nix { };
 
     serverProperties = {
       difficulty = "normal";
