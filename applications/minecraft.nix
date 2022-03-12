@@ -15,5 +15,8 @@
     };
   };
 
-  networking.firewall.allowedUDPPorts = [ 19132 ];
+  networking.firewall = {
+    allowedTCPPorts = [ 8123 ];
+    allowedUDPPorts = [ 19132 ];
+  };
 }
