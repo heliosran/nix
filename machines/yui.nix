@@ -13,6 +13,7 @@
     ../applications/blackbox_exporter.nix
 
     ../applications/scrape_konata.nix
+    ../applications/scrape_kosmos.nix
     ../applications/scrape_router.nix
     ../applications/scrape_sayaka.nix
     ../applications/scrape_yui.nix
