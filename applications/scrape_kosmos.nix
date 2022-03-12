@@ -4,8 +4,8 @@
       job_name = "kosmos";
       static_configs = [{
         targets = [
-          "10.10.0.55:9002"
-          "10.10.0.55:9003"
+          "kosmos.vpn.0upti.me:9002"
+          "kosmos.vpn.0upti.me:9003"
         ];
       }];
     }

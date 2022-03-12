@@ -4,10 +4,10 @@
       job_name = "konata";
       static_configs = [{
         targets = [
-          "10.10.0.1:9002"
-          "10.10.0.1:9003"
-          "10.10.0.1:9004"
-          "10.10.0.1:9005"
+          "server.vpn.0upti.me:9002"
+          "server.vpn.0upti.me:9003"
+          "server.vpn.0upti.me:9004"
+          "server.vpn.0upti.me:9005"
         ];
       }];
     }
