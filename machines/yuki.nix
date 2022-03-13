@@ -1,9 +1,12 @@
-{ config, pkgs, inputs, ... }:
-let
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}: let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
   nh = inputs.nixos-hardware.nixosModules;
-in
-{
+in {
   imports = [
     ../profiles/desktop.nix
     nh.common-pc
@@ -12,8 +15,8 @@ in
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
-    initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
-    kernelModules = [ "kvm-intel" ];
+    initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
+    kernelModules = ["kvm-intel"];
 
     loader = {
       systemd-boot = {
@@ -23,15 +26,15 @@ in
       efi.canTouchEfiVariables = false;
     };
 
-    binfmt.emulatedSystems = [ "aarch64-linux" ];
+    binfmt.emulatedSystems = ["aarch64-linux"];
   };
 
   nixpkgs.overlays = [
     (self: super: {
       # otherwise it pulls in the LTS kernel version
-      bumblebee = super.bumblebee.override ({
+      bumblebee = super.bumblebee.override {
         nvidia_x11 = config.boot.kernelPackages.nvidia_x11;
-      });
+      };
     })
   ];
 
@@ -42,28 +45,28 @@ in
 
   services.xserver = {
     dpi = 120;
-    videoDrivers = [ "intel" ];
+    videoDrivers = ["intel"];
   };
 
-  fileSystems = {
-    "/" =
-      {
+  fileSystems =
+    {
+      "/" = {
         device = "/dev/nvme0n1p6";
         fsType = "btrfs";
       };
 
-    "/boot" =
-      {
+      "/boot" = {
         device = "/dev/disk/by-uuid/16E0-72EF";
         fsType = "vfat";
       };
-  } // mapNtfs {
-    "c" = "windows_root";
-    "d" = "data1";
-    "e" = "data2";
-  };
+    }
+    // mapNtfs {
+      "c" = "windows_root";
+      "d" = "data1";
+      "e" = "data2";
+    };
 
   powerManagement.cpuFreqGovernor = "powersave";
 
-  environment.systemPackages = with pkgs; [ skypeforlinux ];
+  environment.systemPackages = with pkgs; [skypeforlinux];
 }

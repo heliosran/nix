@@ -9,7 +9,7 @@
 
   # save some space on servers
   boot.enableContainers = false;
-  environment.defaultPackages = [ ];
+  environment.defaultPackages = [];
   system.disableInstallerTools = true;
   documentation.enable = false;
 

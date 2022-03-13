@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   imports = [
     ../profiles/hardware/rpi4.nix
     ../profiles/server.nix
@@ -22,7 +21,7 @@
     ../applications/redis.nix
   ];
 
-  users.groups.acme = { };
+  users.groups.acme = {};
 
   networking = {
     wireless = {
@@ -34,12 +33,12 @@
 
   networking.resolvconf.enable = true;
 
-  environment.systemPackages = with pkgs; [ iw iotop ];
+  environment.systemPackages = with pkgs; [iw iotop];
 
   # make console font readable on 27" 1440p
   console = {
     font = "ter-i32b";
-    packages = [ pkgs.terminus_font ];
+    packages = [pkgs.terminus_font];
     earlySetup = true;
   };
 
@@ -47,21 +46,23 @@
   # FIXME: remove at some point maybe?
   boot.extraModulePackages = [
     (
-      let kernel = pkgs.linux_rpi4; in
-      pkgs.stdenv.mkDerivation rec {
-        pname = "scd4x";
-        version = "5.16";
+      let
+        kernel = pkgs.linux_rpi4;
+      in
+        pkgs.stdenv.mkDerivation rec {
+          pname = "scd4x";
+          version = "5.16";
 
-        src = ../backports/scd4x;
+          src = ../backports/scd4x;
 
-        hardeningDisable = [ "pic" ];
-        makeFlags = [
-          "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-          "INSTALL_MOD_PATH=$(out)"
-        ];
+          hardeningDisable = ["pic"];
+          makeFlags = [
+            "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+            "INSTALL_MOD_PATH=$(out)"
+          ];
 
-        nativeBuildInputs = kernel.moduleBuildDependencies;
-      }
+          nativeBuildInputs = kernel.moduleBuildDependencies;
+        }
     )
   ];
 }

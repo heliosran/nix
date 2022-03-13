@@ -24,7 +24,7 @@
   age.secrets.vaultwarden.file = ../secrets/vaultwarden.age;
 
   services.postgresql = {
-    ensureDatabases = [ "vaultwarden" ];
+    ensureDatabases = ["vaultwarden"];
     ensureUsers = [
       {
         name = "vaultwarden";
@@ -34,7 +34,7 @@
   };
 
   # make sure we don't crash because postgres isn't ready
-  systemd.services.vaultwarden.after = [ "postgresql.service" ];
+  systemd.services.vaultwarden.after = ["postgresql.service"];
 
   services.nginx.virtualHosts."bw.0upti.me" = {
     forceSSL = true;

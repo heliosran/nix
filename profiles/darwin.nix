@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   imports = [
     ./mixins/common-utils.nix
     ./mixins/dev-tools.nix
@@ -7,7 +6,7 @@
   ];
 
   fonts = {
-    fonts = [ pkgs.fira-code ];
+    fonts = [pkgs.fira-code];
     enableFontDir = true;
   };
 

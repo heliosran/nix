@@ -29,15 +29,19 @@
     interfaces.enp1s0 = {
       useDHCP = false;
 
-      ipv4.addresses = [{
-        address = "95.216.204.176";
-        prefixLength = 32;
-      }];
+      ipv4.addresses = [
+        {
+          address = "95.216.204.176";
+          prefixLength = 32;
+        }
+      ];
 
-      ipv6.addresses = [{
-        address = "2a01:4f9:c010:45c2::";
-        prefixLength = 64;
-      }];
+      ipv6.addresses = [
+        {
+          address = "2a01:4f9:c010:45c2::";
+          prefixLength = 64;
+        }
+      ];
     };
   };
 }

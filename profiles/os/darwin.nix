@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   nix = {
     # FIXME: remove when nix-darwin switches to new config syntax: https://github.com/LnL7/nix-darwin/issues/433
     binaryCaches = [
@@ -15,7 +14,7 @@
       builders-use-substitutes = true
     '';
 
-    trustedUsers = [ "k900" ];
+    trustedUsers = ["k900"];
   };
 
   services.nix-daemon.enable = true;

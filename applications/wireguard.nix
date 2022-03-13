@@ -1,19 +1,18 @@
 let
   ipv4 = "10.10.0.1";
   ipv6 = "fdb0:6e09:474b::1";
-in
-{
+in {
   networking = {
     nat = {
       enable = true;
       enableIPv6 = true;
-      internalInterfaces = [ "wg0" ];
+      internalInterfaces = ["wg0"];
     };
 
-    firewall.allowedUDPPorts = [ 51820 ];
+    firewall.allowedUDPPorts = [51820];
 
     wireguard.interfaces.wg0 = {
-      ips = [ "${ipv4}/16" "${ipv6}/48" ];
+      ips = ["${ipv4}/16" "${ipv6}/48"];
       listenPort = 51820;
       privateKeyFile = "/run/agenix/wireguard";
     };
@@ -43,16 +42,30 @@ in
   };
 
   networking.firewall.interfaces.wg0 = {
-    allowedTCPPorts = [ 53 9002 9003 9004 9005 ];
-    allowedUDPPorts = [ 53 ];
+    allowedTCPPorts = [53 9002 9003 9004 9005];
+    allowedUDPPorts = [53];
   };
 
   services.nginx.virtualHosts."server.vpn.0upti.me" = {
     listen = [
-      { addr = "${ipv4}"; port = 80; }
-      { addr = "[${ipv6}]"; port = 80; }
-      { addr = "${ipv4}"; port = 443; ssl = true; }
-      { addr = "[${ipv6}]"; port = 443; ssl = true; }
+      {
+        addr = "${ipv4}";
+        port = 80;
+      }
+      {
+        addr = "[${ipv6}]";
+        port = 80;
+      }
+      {
+        addr = "${ipv4}";
+        port = 443;
+        ssl = true;
+      }
+      {
+        addr = "[${ipv6}]";
+        port = 443;
+        ssl = true;
+      }
     ];
 
     forceSSL = true;

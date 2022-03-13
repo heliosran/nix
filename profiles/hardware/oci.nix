@@ -1,6 +1,9 @@
-{ pkgs, modulesPath, ... }:
 {
-  imports = [ "${modulesPath}/profiles/qemu-guest.nix" ];
+  pkgs,
+  modulesPath,
+  ...
+}: {
+  imports = ["${modulesPath}/profiles/qemu-guest.nix"];
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
@@ -53,5 +56,5 @@
   };
 
   # https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/configuringntpservice.htm#Configuring_the_Oracle_Cloud_Infrastructure_NTP_Service_for_an_Instance
-  networking.timeServers = [ "169.254.169.254" ];
+  networking.timeServers = ["169.254.169.254"];
 }

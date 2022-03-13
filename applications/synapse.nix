@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   services.matrix-synapse = {
     enable = true;
 
@@ -12,7 +11,7 @@
   services.postgresql = {
     # this actually needs to be created manually with the right collation settings...
     # CREATE DATABASE "matrix-synapse" TEMPLATE=template0 LC_COLLATE="C" LC_CTYPE="C";
-    ensureDatabases = [ "matrix-synapse" ];
+    ensureDatabases = ["matrix-synapse"];
     ensureUsers = [
       {
         name = "matrix-synapse";

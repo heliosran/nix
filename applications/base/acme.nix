@@ -1,6 +1,6 @@
 {
   # group that will own the certificates
-  users.groups.acme = { };
+  users.groups.acme = {};
 
   age.secrets.dns.file = ../../secrets/dns.age;
 
@@ -12,7 +12,7 @@
     certs = {
       main = {
         domain = "0upti.me";
-        extraDomainNames = [ "*.0upti.me" "server.vpn.0upti.me" ];
+        extraDomainNames = ["*.0upti.me" "server.vpn.0upti.me"];
         dnsProvider = "cloudflare";
         credentialsFile = "/run/agenix/dns";
       };

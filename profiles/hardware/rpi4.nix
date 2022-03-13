@@ -1,12 +1,11 @@
-{ inputs, ... }:
-{
-  imports = [ inputs.nixos-hardware.nixosModules.raspberry-pi-4 ];
+{inputs, ...}: {
+  imports = [inputs.nixos-hardware.nixosModules.raspberry-pi-4];
 
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/NIXOS_SD";
       fsType = "ext4";
-      options = [ "noatime" ];
+      options = ["noatime"];
     };
 
     "/mnt/firmware" = {
@@ -23,10 +22,10 @@
     wirelessRegulatoryDatabase = true;
   };
 
-  boot.kernelModules = [ "g_serial" ];
+  boot.kernelModules = ["g_serial"];
 
   systemd.services."serial-getty@ttyGS0" = {
-    wantedBy = [ "getty.target" ];
+    wantedBy = ["getty.target"];
     serviceConfig.Restart = "always";
   };
 

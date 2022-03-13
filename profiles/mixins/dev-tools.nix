@@ -1,5 +1,9 @@
-{ config, pkgs, inputs, ... }:
 {
+  config,
+  pkgs,
+  inputs,
+  ...
+}: {
   environment = {
     systemPackages = with pkgs; [
       broot
@@ -22,12 +26,13 @@
 
       inputs.agenix.defaultPackage."${config.nixpkgs.system}"
       inputs.deploy-rs.defaultPackage."${config.nixpkgs.system}"
+      inputs.alejandra.defaultPackage."${config.nixpkgs.system}"
 
       nix-index
       nix-update
     ];
 
-    pathsToLink = [ "/share/nix-direnv" ];
+    pathsToLink = ["/share/nix-direnv"];
   };
 
   documentation.enable = true;

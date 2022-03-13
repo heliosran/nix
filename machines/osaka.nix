@@ -1,6 +1,5 @@
-{ pkgs, ... }:
-{
-  imports = [ ../profiles/darwin.nix ];
+{pkgs, ...}: {
+  imports = [../profiles/darwin.nix];
 
   environment.systemPackages = with pkgs; [
     rbw

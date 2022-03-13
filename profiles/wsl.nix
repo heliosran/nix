@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   imports = [
     ./mixins/common-utils.nix
     ./mixins/dev-tools.nix

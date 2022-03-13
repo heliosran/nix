@@ -1,5 +1,10 @@
-{ config, modulesPath, pkgs, inputs, ... }:
 {
+  config,
+  modulesPath,
+  pkgs,
+  inputs,
+  ...
+}: {
   imports = [
     "${modulesPath}/profiles/minimal.nix"
     "${inputs.nixos-vscode-server}/modules/vscode-server/default.nix"
@@ -21,7 +26,7 @@
   # hacks to make binfmt work
   # FIXME: upstream into nixos-wsl?
   boot.binfmt = {
-    emulatedSystems = [ "aarch64-linux" ];
+    emulatedSystems = ["aarch64-linux"];
     registrations.wsl = {
       magicOrExtension = "MZ";
       interpreter = "/init";
@@ -30,11 +35,11 @@
   };
 
   systemd = {
-    suppressedSystemUnits = [ "proc-sys-fs-binfmt_misc.automount" "systemd-binfmt.service" ];
+    suppressedSystemUnits = ["proc-sys-fs-binfmt_misc.automount" "systemd-binfmt.service"];
 
     services.wsl-binfmt-hack = {
       description = "WSL binfmt_misc hack";
-      wantedBy = [ "sysinit.target" ];
+      wantedBy = ["sysinit.target"];
       serviceConfig.RemainAfterExit = true;
       script = ''
         if [ ! -f /proc/sys/fs/binfmt_misc/register ]; then

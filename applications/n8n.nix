@@ -24,9 +24,11 @@
   services.prometheus.scrapeConfigs = [
     {
       job_name = "n8n";
-      static_configs = [{
-        targets = [ "localhost:5678" ];
-      }];
+      static_configs = [
+        {
+          targets = ["localhost:5678"];
+        }
+      ];
     }
   ];
 }

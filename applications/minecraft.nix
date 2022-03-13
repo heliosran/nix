@@ -1,8 +1,10 @@
-{ config, inputs, ... }:
-let
-  servers = inputs.minecraft-servers.packages.${config.nixpkgs.system};
-in
 {
+  config,
+  inputs,
+  ...
+}: let
+  servers = inputs.minecraft-servers.packages.${config.nixpkgs.system};
+in {
   services.minecraft-server = {
     enable = true;
 
@@ -19,7 +21,7 @@ in
   };
 
   networking.firewall = {
-    allowedTCPPorts = [ 8123 ];
-    allowedUDPPorts = [ 19132 ];
+    allowedTCPPorts = [8123];
+    allowedUDPPorts = [19132];
   };
 }

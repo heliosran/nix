@@ -1,3 +1,3 @@
 {
-  imports = [ ../profiles/mixins/kosmos-builder.nix ];
+  imports = [../profiles/mixins/kosmos-builder.nix];
 }

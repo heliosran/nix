@@ -1,24 +1,26 @@
-{ pkgs, inputs, lib, ... }:
-
-let
-  keys = import ../../keys.nix;
-in
 {
-  imports = [ inputs.agenix.nixosModules.age ];
+  pkgs,
+  inputs,
+  lib,
+  ...
+}: let
+  keys = import ../../keys.nix;
+in {
+  imports = [inputs.agenix.nixosModules.age];
 
   i18n.defaultLocale = "en_US.UTF-8";
   nix = {
     gc.dates = "daily";
 
     settings = {
-      trusted-users = [ "k900" ];
+      trusted-users = ["k900"];
       show-trace = true;
 
-      experimental-features = [ "nix-command" "flakes" ];
+      experimental-features = ["nix-command" "flakes"];
 
       builders-use-substitutes = true;
 
-      substituters = [ "https://nix-community.cachix.org" ];
+      substituters = ["https://nix-community.cachix.org"];
       trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
@@ -39,14 +41,14 @@ in
     users = {
       root = {
         shell = lib.mkOverride 999 pkgs.zsh;
-        openssh.authorizedKeys.keys = [ keys.k900 ];
+        openssh.authorizedKeys.keys = [keys.k900];
       };
       k900 = {
         isNormalUser = true;
         passwordFile = "/run/agenix/password";
-        extraGroups = [ "wheel" ];
+        extraGroups = ["wheel"];
         shell = pkgs.zsh;
-        openssh.authorizedKeys.keys = [ keys.k900 ];
+        openssh.authorizedKeys.keys = [keys.k900];
       };
     };
   };

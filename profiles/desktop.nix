@@ -1,5 +1,8 @@
-{ inputs, pkgs, ... }:
 {
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     ./mixins/common-utils.nix
     ./mixins/dev-tools.nix
@@ -20,7 +23,7 @@
 
     sane = {
       enable = true;
-      extraBackends = [ pkgs.sane-airscan ];
+      extraBackends = [pkgs.sane-airscan];
     };
   };
 
@@ -122,7 +125,7 @@
     '';
   };
 
-  nixpkgs.overlays = [ inputs.nixpkgs-mozilla.overlays.firefox ];
+  nixpkgs.overlays = [inputs.nixpkgs-mozilla.overlays.firefox];
 
   environment = {
     systemPackages = with pkgs; [
@@ -138,7 +141,7 @@
       (
         # FIXME: upstream into nixpkgs?
         openconnect.overrideAttrs (old: {
-          buildInputs = old.buildInputs ++ [ p11-kit ];
+          buildInputs = old.buildInputs ++ [p11-kit];
         })
       )
 
@@ -164,7 +167,7 @@
 
   time.timeZone = "Europe/Moscow";
 
-  users.users.k900.extraGroups = [ "adbusers" ];
+  users.users.k900.extraGroups = ["adbusers"];
 
   documentation.nixos.enable = true;
 }

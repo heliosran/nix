@@ -1,9 +1,11 @@
-{ config, pkgs, lib, ... }:
-
-let
-  certsDirectory = config.security.acme.certs.main.directory;
-in
 {
+  config,
+  pkgs,
+  lib,
+  ...
+}: let
+  certsDirectory = config.security.acme.certs.main.directory;
+in {
   services.murmur = {
     enable = true;
 
@@ -23,8 +25,8 @@ in
   systemd.services.murmur.serviceConfig.Group = lib.mkForce "acme";
 
   networking.firewall = {
-    allowedTCPPorts = [ 64738 ];
-    allowedUDPPorts = [ 64738 ];
+    allowedTCPPorts = [64738];
+    allowedUDPPorts = [64738];
   };
 
   # add redirect page to Nginx

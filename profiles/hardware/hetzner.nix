@@ -1,6 +1,9 @@
-{ pkgs, modulesPath, ... }:
 {
-  imports = [ "${modulesPath}/profiles/qemu-guest.nix" ];
+  pkgs,
+  modulesPath,
+  ...
+}: {
+  imports = ["${modulesPath}/profiles/qemu-guest.nix"];
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
@@ -17,10 +20,12 @@
     fsType = "ext4";
   };
 
-  swapDevices = [{
-    device = "/swap";
-    size = 8192;
-  }];
+  swapDevices = [
+    {
+      device = "/swap";
+      size = 8192;
+    }
+  ];
 
   networking = {
     useDHCP = false;

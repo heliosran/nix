@@ -1,6 +1,8 @@
-{ lib, pkgs, ... }:
-
-let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   pkg = pkgs.buildGoModule rec {
     pname = "mtg";
     version = "2.1.4";
@@ -17,16 +19,15 @@ let
     # tests access the network
     doCheck = false;
   };
-in
-{
+in {
   age.secrets.mtg.file = ../secrets/mtg.age;
 
   systemd = {
     services = {
       mtg = {
         description = "MTG Telegram proxy";
-        wantedBy = [ "multi-user.target" ];
-        after = [ "network-online.target" ];
+        wantedBy = ["multi-user.target"];
+        after = ["network-online.target"];
         serviceConfig = {
           Restart = "always";
           ExecStart = "${pkg}/bin/mtg run /run/agenix/mtg";
@@ -35,5 +36,5 @@ in
     };
   };
 
-  networking.firewall.allowedTCPPorts = [ 443 ];
+  networking.firewall.allowedTCPPorts = [443];
 }

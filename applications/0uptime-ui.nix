@@ -1,6 +1,8 @@
-{ config, inputs, ... }:
-
 {
+  config,
+  inputs,
+  ...
+}: {
   services.nginx.virtualHosts."0upti.me" = {
     forceSSL = true;
     useACMEHost = "main";

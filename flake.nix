@@ -40,6 +40,11 @@
       };
     };
 
+    alejandra = {
+      url = "github:kamadorueda/alejandra";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     winhibit = {
       url = "gitlab:K900/winhibit";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -88,50 +93,68 @@
   };
 
   outputs = inputs: {
-    nixosConfigurations = with inputs.nixpkgs.lib;
-      let
-        mkWslSystem = { hostname, extraModules ? [ ] }: nixosSystem {
+    nixosConfigurations = with inputs.nixpkgs.lib; let
+      mkWslSystem = {
+        hostname,
+        extraModules ? [],
+      }:
+        nixosSystem {
           system = "x86_64-linux";
-          modules = [
-            ./profiles/wsl.nix
-            { networking.hostName = hostname; }
-          ] ++ extraModules;
-          specialArgs = { inherit inputs; };
+          modules =
+            [
+              ./profiles/wsl.nix
+              {networking.hostName = hostname;}
+            ]
+            ++ extraModules;
+          specialArgs = {inherit inputs;};
         };
 
-        mkNativeSystem = { hostname, system ? "x86_64-linux" }: nixosSystem {
+      mkNativeSystem = {
+        hostname,
+        system ? "x86_64-linux",
+      }:
+        nixosSystem {
           system = system;
           modules = [
             (./machines + "/${hostname}.nix")
-            { networking.hostName = hostname; }
+            {networking.hostName = hostname;}
           ];
-          specialArgs = { inherit inputs; };
+          specialArgs = {inherit inputs;};
         };
-      in
-      {
-        sayaka = mkNativeSystem { hostname = "sayaka"; };
-        sayaka-wsl = mkWslSystem { hostname = "sayaka"; extraModules = [ ./machines/sayaka_wsl.nix ]; };
-
-        yuki = mkNativeSystem { hostname = "yuki"; };
-        yuki-wsl = mkWslSystem { hostname = "yuki"; };
-
-        konata = mkNativeSystem { hostname = "konata"; };
-
-        kos-mos = mkNativeSystem {
-          hostname = "kos-mos";
-          system = "aarch64-linux";
-        };
-
-        yui = mkNativeSystem {
-          hostname = "yui";
-          system = "aarch64-linux";
-        };
+    in {
+      sayaka = mkNativeSystem {hostname = "sayaka";};
+      sayaka-wsl = mkWslSystem {
+        hostname = "sayaka";
+        extraModules = [./machines/sayaka_wsl.nix];
       };
+
+      yuki = mkNativeSystem {hostname = "yuki";};
+      yuki-wsl = mkWslSystem {hostname = "yuki";};
+
+      konata = mkNativeSystem {hostname = "konata";};
+
+      kos-mos = mkNativeSystem {
+        hostname = "kos-mos";
+        system = "aarch64-linux";
+      };
+
+      yui = mkNativeSystem {
+        hostname = "yui";
+        system = "aarch64-linux";
+      };
+    };
 
     darwinConfigurations.osaka = inputs.nix-darwin.lib.darwinSystem {
       system = "x86_64-darwin";
-      modules = [ ./machines/osaka.nix ];
-      specialArgs = { inputs = inputs // { nixpkgs = inputs.nixpkgs-darwin; darwin = inputs.nix-darwin; }; };
+      modules = [./machines/osaka.nix];
+      specialArgs = {
+        inputs =
+          inputs
+          // {
+            nixpkgs = inputs.nixpkgs-darwin;
+            darwin = inputs.nix-darwin;
+          };
+      };
     };
 
     deploy.nodes = with inputs.deploy-rs.lib; {

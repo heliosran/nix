@@ -1,6 +1,5 @@
-{ inputs, ... }:
-{
-  imports = [ inputs.chinatsu.nixosModule ];
+{inputs, ...}: {
+  imports = [inputs.chinatsu.nixosModule];
 
   age.secrets.chinatsu.file = ../secrets/chinatsu.age;
 
@@ -13,7 +12,7 @@
     authentication = "local chinatsu chinatsu peer map=allow-root-chinatsu";
     identMap = "allow-root-chinatsu root chinatsu";
 
-    ensureDatabases = [ "chinatsu" ];
+    ensureDatabases = ["chinatsu"];
     ensureUsers = [
       {
         name = "chinatsu";
