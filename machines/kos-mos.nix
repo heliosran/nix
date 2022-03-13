@@ -19,6 +19,7 @@
           endpoint = "0upti.me:51820";
           allowedIPs = [ "10.10.0.0/16" "fdb0:6e09:474b::/48" ];
           publicKey = "4qLu8VJ2Lq/4mTSx9zY8IQwAs02dTvAB0zdySf2mimo=";
+          persistentKeepalive = 30;
         }
       ];
     };
