@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{ config, inputs, ... }:
+let
+  servers = inputs.minecraft-servers.packages.${config.nixpkgs.system};
+in
 {
   services.minecraft-server = {
     enable = true;
@@ -7,7 +10,7 @@
     declarative = true;
 
     openFirewall = true;
-    package = pkgs.callPackage ../hacks/papermc.nix { };
+    package = servers.paper_1_18_2;
 
     serverProperties = {
       difficulty = "normal";

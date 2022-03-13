@@ -77,6 +77,14 @@
         flake-utils.follows = "flake-utils";
       };
     };
+
+    minecraft-servers = {
+      url = "github:jyooru/nix-minecraft-servers";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
+    };
   };
 
   outputs = inputs: {

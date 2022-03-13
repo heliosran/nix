@@ -139,6 +139,29 @@
         "type": "github"
       }
     },
+    "minecraft-servers": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1647133139,
+        "narHash": "sha256-BNC+WSDDtVKfc9YqGIV5x9z6mU1KXluPYpRAFLdKe3g=",
+        "owner": "jyooru",
+        "repo": "nix-minecraft-servers",
+        "rev": "34ec12a48cd02816aa042f3fe1f9a5fcf2d4af7b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jyooru",
+        "repo": "nix-minecraft-servers",
+        "type": "github"
+      }
+    },
     "naersk": {
       "inputs": {
         "nixpkgs": [
@@ -312,6 +335,7 @@
         "chinatsu": "chinatsu",
         "deploy-rs": "deploy-rs",
         "flake-utils": "flake-utils",
+        "minecraft-servers": "minecraft-servers",
         "nix-darwin": "nix-darwin",
         "nixos-hardware": "nixos-hardware",
         "nixos-vscode-server": "nixos-vscode-server",
