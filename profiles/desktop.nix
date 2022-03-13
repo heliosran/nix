@@ -151,6 +151,8 @@
       papirus-icon-theme
 
       python310
+
+      polymc
     ];
 
     # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
