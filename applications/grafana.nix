@@ -4,6 +4,7 @@
     domain = "yui.home";
     port = 2342;
     addr = "127.0.0.1";
+    rootUrl = "http://yui.home/";
 
     auth = {
       anonymous = {
