@@ -150,8 +150,6 @@
       arc-kde-theme
       papirus-icon-theme
 
-      python310
-
       polymc
     ];
 

@@ -14,7 +14,6 @@
 
   environment = {
     systemPackages = with pkgs; [
-      python39 # FIXME: python310 is broken on Darwin: https://github.com/NixOS/nixpkgs/pull/157775
       podman
       qemu
       xz
