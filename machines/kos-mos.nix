@@ -7,8 +7,11 @@
     ../profiles/hardware/oci.nix
     ../profiles/server.nix
 
+    ../applications/base/acme.nix
+    ../applications/base/nginx.nix
+
     ../applications/minecraft.nix
-    ../applications/mtg.nix
+    ../applications/nginx_exporter.nix
     ../applications/node_exporter.nix
   ];
 
@@ -27,7 +30,7 @@
       ];
     };
 
-    firewall.interfaces.wg0.allowedTCPPorts = [9002 9003];
+    firewall.interfaces.wg0.allowedTCPPorts = [9002 9003 9004];
   };
 
   age.secrets.wireguard-kosmos.file = ../secrets/wireguard-kosmos.age;

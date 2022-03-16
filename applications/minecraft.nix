@@ -20,8 +20,13 @@ in {
     };
   };
 
-  networking.firewall = {
-    allowedTCPPorts = [8123];
-    allowedUDPPorts = [19132];
+  networking.firewall.allowedUDPPorts = [19132];
+
+  # live map
+  services.nginx.virtualHosts."kos-mos.0upti.me" = {
+    forceSSL = true;
+    useACMEHost = "main";
+
+    locations."/".proxyPass = "http://localhost:8123";
   };
 }

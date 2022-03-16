@@ -1,7 +1,7 @@
 default: update deploy
 
 deploy +TARGETS=".":
-    @deploy {{TARGETS}} --keep-result -- --verbose -j12 --show-trace -L
+    @deploy {{TARGETS}} --keep-result -- --verbose -j12 --show-trace -L --impure
 
 update:
     @nix flake update
