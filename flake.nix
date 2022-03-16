@@ -111,14 +111,14 @@
               ./profiles/wsl.nix
               {
                 networking.hostName = hostname;
-                nixpkgs.pkgs = patchedNixpkgs {
+                nixpkgs.pkgs = import patchedNixpkgs {
                   inherit system;
                   config.allowUnfree = true;
                 };
               }
             ]
             ++ extraModules;
-          specialArgs = {inherit inputs;};
+          specialArgs = {inherit inputs patchedNixpkgs;};
         };
 
       mkNativeSystem = {
@@ -131,13 +131,13 @@
             (./machines + "/${hostname}.nix")
             {
               networking.hostName = hostname;
-              nixpkgs.pkgs = patchedNixpkgs {
+              nixpkgs.pkgs = import patchedNixpkgs {
                 inherit system;
                 config.allowUnfree = true;
               };
             }
           ];
-          specialArgs = {inherit inputs;};
+          specialArgs = {inherit inputs patchedNixpkgs;};
         };
     in {
       sayaka = mkNativeSystem {hostname = "sayaka";};

@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  patchedNixpkgs,
   ...
 }: {
   nix = {
@@ -12,7 +13,7 @@
     };
 
     # pin all the nixpkgs to the version in the flake
-    registry.nixpkgs.flake = inputs.nixpkgs;
-    nixPath = ["nixpkgs=${inputs.nixpkgs}"];
+    registry.nixpkgs.flake = patchedNixpkgs;
+    nixPath = ["nixpkgs=${patchedNixpkgs}"];
   };
 }

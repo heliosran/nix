@@ -11,4 +11,4 @@
     patches = map fetchPrPatch prs;
   };
 in
-  import patchedPkgs
+  patchedPkgs
