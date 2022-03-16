@@ -92,7 +92,13 @@
     };
   };
 
-  outputs = inputs: {
+  outputs = inputs: let
+    patchNixpkgs = import ./utils/patch-nixpkgs.nix;
+    patchedNixpkgs = patchNixpkgs {
+      nixpkgs = inputs.nixpkgs;
+      prs = ["164384"];
+    };
+  in {
     nixosConfigurations = with inputs.nixpkgs.lib; let
       mkWslSystem = {
         hostname,
@@ -103,7 +109,13 @@
           modules =
             [
               ./profiles/wsl.nix
-              {networking.hostName = hostname;}
+              {
+                networking.hostName = hostname;
+                nixpkgs.pkgs = patchedNixpkgs {
+                  inherit system;
+                  config.allowUnfree = true;
+                };
+              }
             ]
             ++ extraModules;
           specialArgs = {inherit inputs;};
@@ -117,7 +129,13 @@
           system = system;
           modules = [
             (./machines + "/${hostname}.nix")
-            {networking.hostName = hostname;}
+            {
+              networking.hostName = hostname;
+              nixpkgs.pkgs = patchedNixpkgs {
+                inherit system;
+                config.allowUnfree = true;
+              };
+            }
           ];
           specialArgs = {inherit inputs;};
         };

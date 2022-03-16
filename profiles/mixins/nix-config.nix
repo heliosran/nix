@@ -3,8 +3,6 @@
   inputs,
   ...
 }: {
-  nixpkgs.config.allowUnfree = true;
-
   nix = {
     distributedBuilds = true;
 
