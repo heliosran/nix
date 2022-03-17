@@ -54,11 +54,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1647425304,
-        "narHash": "sha256-PhYzhNsrk+RJPD4c+/SKyTu6fY6/56LAdokmwohC1mw=",
+        "lastModified": 1647501460,
+        "narHash": "sha256-mYvS0vLPARL/RoSHjb18woqZzZd1fOY65QRk9D/+U4Y=",
         "ref": "master",
-        "rev": "5e19d46c178543182e351b36d15c486440cba42d",
-        "revCount": 1512,
+        "rev": "c5055ab2c373ee8bc663e43006a3384d6a2ce226",
+        "revCount": 1513,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -186,11 +186,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1647392706,
-        "narHash": "sha256-hbOEtZprrixNvJ321FTEj6OvPd6m7SNp5+39qtczV9Q=",
+        "lastModified": 1647478949,
+        "narHash": "sha256-dK3aQ93V65j6/p5nZpIi9KL+i/v/0Dro2uK/Xmtl3cQ=",
         "owner": "jyooru",
         "repo": "nix-minecraft-servers",
-        "rev": "3969813f5a3e1a5a55b02c3e15c8238f73e75a99",
+        "rev": "620fb4dac83de744531fb85f104181166ac8683e",
         "type": "github"
       },
       "original": {
