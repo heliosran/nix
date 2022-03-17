@@ -53,7 +53,7 @@
     mkSystem {
       inherit hostname;
       machineConfigName = "${hostname}_wsl";
-      extraModules = [./profiles/wsl.nix];
+      extraModules = [../profiles/wsl.nix];
     };
 in {
   inherit mkSystem mkWslSystem;
