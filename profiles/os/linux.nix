@@ -49,6 +49,7 @@ in {
         extraGroups = ["wheel"];
         shell = pkgs.zsh;
         openssh.authorizedKeys.keys = [keys.k900];
+        description = "Ilya K";
       };
     };
   };
