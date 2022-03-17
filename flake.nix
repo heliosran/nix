@@ -92,110 +92,65 @@
     };
   };
 
-  outputs = inputs: let
-    patchNixpkgs = import ./utils/patch-nixpkgs.nix;
-    patchedNixpkgs = patchNixpkgs {
-      nixpkgs = inputs.nixpkgs;
-      prs = ["164384"];
-    };
-  in {
-    nixosConfigurations = with inputs.nixpkgs.lib; let
-      mkWslSystem = {
-        hostname,
-        extraModules ? [],
-      }:
-        nixosSystem {
-          system = "x86_64-linux";
-          modules =
-            [
-              ./profiles/wsl.nix
-              {
-                networking.hostName = hostname;
-                nixpkgs.pkgs = import patchedNixpkgs {
-                  system = "x86_64-linux";
-                  config.allowUnfree = true;
-                };
-              }
-            ]
-            ++ extraModules;
-          specialArgs = {inherit inputs patchedNixpkgs;};
+  outputs = inputs:
+    with import ./utils/mk-config.nix {
+      inherit inputs;
+      patches = f: with f; [(pr "164384")];
+    }; {
+      nixosConfigurations = {
+        sayaka = mkSystem {hostname = "sayaka";};
+        sayaka-wsl = mkWslSystem {hostname = "sayaka";};
+
+        yuki = mkSystem {hostname = "yuki";};
+        yuki-wsl = mkWslSystem {hostname = "yuki";};
+
+        konata = mkSystem {hostname = "konata";};
+
+        kos-mos = mkSystem {
+          hostname = "kos-mos";
+          system = "aarch64-linux";
         };
 
-      mkNativeSystem = {
-        hostname,
-        system ? "x86_64-linux",
-      }:
-        nixosSystem {
-          system = system;
-          modules = [
-            (./machines + "/${hostname}.nix")
-            {
-              networking.hostName = hostname;
-              nixpkgs.pkgs = import patchedNixpkgs {
-                inherit system;
-                config.allowUnfree = true;
-              };
-            }
-          ];
-          specialArgs = {inherit inputs patchedNixpkgs;};
+        yui = mkSystem {
+          hostname = "yui";
+          system = "aarch64-linux";
         };
-    in {
-      sayaka = mkNativeSystem {hostname = "sayaka";};
-      sayaka-wsl = mkWslSystem {
-        hostname = "sayaka";
-        extraModules = [./machines/sayaka_wsl.nix];
       };
 
-      yuki = mkNativeSystem {hostname = "yuki";};
-      yuki-wsl = mkWslSystem {hostname = "yuki";};
-
-      konata = mkNativeSystem {hostname = "konata";};
-
-      kos-mos = mkNativeSystem {
-        hostname = "kos-mos";
-        system = "aarch64-linux";
+      darwinConfigurations.osaka = inputs.nix-darwin.lib.darwinSystem {
+        system = "x86_64-darwin";
+        modules = [./machines/osaka.nix];
+        specialArgs = {
+          inputs =
+            inputs
+            // {
+              nixpkgs = inputs.nixpkgs-darwin;
+              darwin = inputs.nix-darwin;
+            };
+        };
       };
 
-      yui = mkNativeSystem {
-        hostname = "yui";
-        system = "aarch64-linux";
+      deploy.nodes = with inputs.deploy-rs.lib; {
+        konata = {
+          hostname = "0upti.me";
+          sshUser = "root";
+          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.konata;
+        };
+
+        kos-mos = {
+          hostname = "kos-mos.0upti.me";
+          sshUser = "root";
+          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.kos-mos;
+        };
+
+        yui = {
+          hostname = "yui.home";
+          sshUser = "root";
+          magicRollback = false;
+          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
+        };
       };
+
+      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks inputs.self.deploy) inputs.deploy-rs.lib;
     };
-
-    darwinConfigurations.osaka = inputs.nix-darwin.lib.darwinSystem {
-      system = "x86_64-darwin";
-      modules = [./machines/osaka.nix];
-      specialArgs = {
-        inputs =
-          inputs
-          // {
-            nixpkgs = inputs.nixpkgs-darwin;
-            darwin = inputs.nix-darwin;
-          };
-      };
-    };
-
-    deploy.nodes = with inputs.deploy-rs.lib; {
-      konata = {
-        hostname = "0upti.me";
-        sshUser = "root";
-        profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.konata;
-      };
-
-      kos-mos = {
-        hostname = "kos-mos.0upti.me";
-        sshUser = "root";
-        profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.kos-mos;
-      };
-
-      yui = {
-        hostname = "yui.home";
-        sshUser = "root";
-        magicRollback = false;
-        profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
-      };
-    };
-
-    checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks inputs.self.deploy) inputs.deploy-rs.lib;
-  };
 }
