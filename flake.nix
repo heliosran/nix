@@ -95,7 +95,17 @@
   outputs = inputs:
     with import ./utils/mk-config.nix {
       inherit inputs;
-      patches = f: with f; [(pr "164384")];
+      patches = f:
+        with f; [
+          # plasma 5.24.3
+          (pr "164384")
+
+          # n8n 0.169.0
+          (pr "165066")
+
+          # openconnect p11kit
+          (pr "161995")
+        ];
     }; {
       nixosConfigurations = {
         sayaka = mkSystem {hostname = "sayaka";};
