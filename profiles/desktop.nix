@@ -131,6 +131,7 @@
     systemPackages = with pkgs; [
       latest.firefox-nightly-bin
 
+      ark
       vscode
       yakuake
 
