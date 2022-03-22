@@ -9,7 +9,6 @@
     "${modulesPath}/profiles/minimal.nix"
     "${inputs.nixos-vscode-server}/modules/vscode-server/default.nix"
     inputs.nixos-wsl.nixosModules.wsl
-    ./linux.nix
   ];
 
   wsl = {

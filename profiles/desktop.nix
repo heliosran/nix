@@ -4,10 +4,8 @@
   ...
 }: {
   imports = [
-    ./mixins/common-utils.nix
+    ./mixins/common-config.nix
     ./mixins/dev-tools.nix
-    ./mixins/nix-config.nix
-    ./os/linux.nix
   ];
 
   boot.tmpOnTmpfs = true;

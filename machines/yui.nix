@@ -1,6 +1,6 @@
 {pkgs, ...}: {
   imports = [
-    ../profiles/hardware/rpi4.nix
+    ../profiles/platform/rpi4.nix
     ../profiles/server.nix
 
     ../applications/base/nginx.nix

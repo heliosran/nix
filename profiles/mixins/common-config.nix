@@ -1,6 +1,6 @@
 {
-  pkgs,
   inputs,
+  pkgs,
   lib,
   ...
 }: let
@@ -9,8 +9,21 @@ in {
   imports = [inputs.agenix.nixosModules.age];
 
   i18n.defaultLocale = "en_US.UTF-8";
+
+  services.openssh = {
+    enable = true;
+    passwordAuthentication = false;
+    extraConfig = "AllowAgentForwarding yes";
+  };
+
   nix = {
-    gc.dates = "daily";
+    distributedBuilds = true;
+
+    gc = {
+      automatic = true;
+      options = "--delete-older-than 1d";
+      dates = "daily";
+    };
 
     settings = {
       trusted-users = ["k900"];
@@ -29,12 +42,6 @@ in {
         "nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs="
       ];
     };
-  };
-
-  services.openssh = {
-    enable = true;
-    passwordAuthentication = false;
-    extraConfig = "AllowAgentForwarding yes";
   };
 
   age.secrets.password.file = ../../secrets/password.age;
@@ -57,4 +64,27 @@ in {
       };
     };
   };
+
+  environment.systemPackages = with pkgs; [
+    git
+    gitAndTools.delta
+    micro
+
+    # dotfiles
+    chezmoi
+    ripgrep
+    exa
+    bat
+    fd
+    jq
+    starship
+
+    # utils
+    htop
+    ldns # drill
+    tmux
+    nix-tree
+  ];
+
+  programs.zsh.enable = true;
 }

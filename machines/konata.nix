@@ -1,6 +1,6 @@
 {
   imports = [
-    ../profiles/hardware/hetzner.nix
+    ../profiles/platform/hetzner.nix
     ../profiles/server.nix
 
     ../applications/base/acme.nix

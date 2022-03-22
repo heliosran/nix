@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
-    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
 
@@ -15,11 +14,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
       };
-    };
-
-    nix-darwin = {
-      url = "github:lnl7/nix-darwin";
-      inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
     nixos-vscode-server = {
@@ -127,19 +121,6 @@
         yui = mkSystem {
           hostname = "yui";
           system = "aarch64-linux";
-        };
-      };
-
-      darwinConfigurations.osaka = inputs.nix-darwin.lib.darwinSystem {
-        system = "x86_64-darwin";
-        modules = [./machines/osaka.nix];
-        specialArgs = {
-          inputs =
-            inputs
-            // {
-              nixpkgs = inputs.nixpkgs-darwin;
-              darwin = inputs.nix-darwin;
-            };
         };
       };
 
