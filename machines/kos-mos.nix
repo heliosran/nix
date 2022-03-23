@@ -4,7 +4,7 @@
   ...
 }: {
   imports = [
-    ../profiles/hardware/oci.nix
+    ../profiles/platform/oci.nix
     ../profiles/server.nix
 
     ../applications/base/acme.nix
