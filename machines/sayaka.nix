@@ -40,12 +40,12 @@ in {
   fileSystems =
     {
       "/" = {
-        device = "/dev/disk/by-uuid/1dd2f375-4366-485b-a94b-fb3a265e15d0";
+        device = "/dev/disk/by-label/nixos_root";
         fsType = "btrfs";
       };
 
       "/boot" = {
-        device = "/dev/disk/by-uuid/33B1-6C1D";
+        device = "/dev/disk/by-label/boot";
         fsType = "vfat";
       };
     }
