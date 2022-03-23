@@ -113,6 +113,8 @@
 
         konata = mkSystem {hostname = "konata";};
 
+        misaka = mkSystem {hostname = "misaka";};
+
         kos-mos = mkSystem {
           hostname = "kos-mos";
           system = "aarch64-linux";
