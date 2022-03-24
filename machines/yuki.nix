@@ -51,12 +51,12 @@ in {
   fileSystems =
     {
       "/" = {
-        device = "/dev/nvme0n1p6";
+        device = "/dev/disk/by-label/nixos_root";
         fsType = "btrfs";
       };
 
       "/boot" = {
-        device = "/dev/disk/by-uuid/16E0-72EF";
+        device = "/dev/disk/by-label/boot";
         fsType = "vfat";
       };
     }
