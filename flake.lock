@@ -264,14 +264,13 @@
       "locked": {
         "lastModified": 1648092838,
         "narHash": "sha256-7rjkNcP/g7ss033MIUyTgOHJCmu0jkutPbfP4QCgx7g=",
-        "owner": "nzbr",
+        "owner": "nix-community",
         "repo": "NixOS-WSL",
         "rev": "50d142943d56a962fd88139be31bbf2cec5fe907",
         "type": "github"
       },
       "original": {
-        "owner": "nzbr",
-        "ref": "main",
+        "owner": "nix-community",
         "repo": "NixOS-WSL",
         "type": "github"
       }
