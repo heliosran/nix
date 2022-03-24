@@ -8,6 +8,7 @@ in {
   imports = [
     ../profiles/desktop.nix
     nh.common-pc
+    nh.common-cpu-intel
   ];
 
   boot = {
