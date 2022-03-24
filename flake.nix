@@ -9,7 +9,7 @@
     nixpkgs-mozilla.url = "github:K900/nixpkgs-mozilla";
 
     nixos-wsl = {
-      url = "github:nzbr/NixOS-WSL/main";
+      url = "github:nix-community/NixOS-WSL";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
@@ -91,12 +91,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          # plasma 5.24.3
-          (pr "164384")
-
-          # n8n 0.169.0
-          (pr "165066")
-
           # openconnect p11kit
           (pr "161995")
 
