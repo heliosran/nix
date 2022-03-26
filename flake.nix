@@ -9,7 +9,8 @@
     nixpkgs-mozilla.url = "github:K900/nixpkgs-mozilla";
 
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL";
+      # FIXME: switch back to upstream
+      url = "github:K900/NixOS-WSL";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
