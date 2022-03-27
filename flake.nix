@@ -94,9 +94,6 @@
         with f; [
           # openconnect p11kit
           (pr "161995")
-
-          # pipewire fixes
-          (pr "165231")
         ];
     }; {
       nixosConfigurations = {
