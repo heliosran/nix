@@ -8,7 +8,11 @@
     ./mixins/dev-tools.nix
   ];
 
-  boot.tmpOnTmpfs = true;
+  boot = {
+    tmpOnTmpfs = true;
+    # make sure we can fit builds
+    tmpOnTmpfsSize = "80%";
+  };
 
   hardware = {
     bluetooth = {
