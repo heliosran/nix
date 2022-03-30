@@ -132,11 +132,11 @@
     "flake-compat_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1641205782,
-        "narHash": "sha256-4jY7RCWUoZ9cKD8co0/4tFARpWB+57+r1bLLvXNJliY=",
+        "lastModified": 1648199409,
+        "narHash": "sha256-JwPKdC2PoVBkG6E+eWw3j6BMR6sL3COpYWfif7RVb8Y=",
         "owner": "edolstra",
         "repo": "flake-compat",
-        "rev": "b7547d3eed6f32d06102ead8991ec52ab0a4f1a7",
+        "rev": "64a525ee38886ab9028e6f61790de0832aa3ef03",
         "type": "github"
       },
       "original": {
@@ -262,15 +262,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1648657196,
-        "narHash": "sha256-ADa5Q8SrpcMXDWKDEw+oA3SJXNVi7FKBou6Ia/Mblzg=",
-        "owner": "K900",
+        "lastModified": 1648676628,
+        "narHash": "sha256-AtqgR91eyB7fA3GiGqO9j5POYB9SQmnQUbPvGERsUGs=",
+        "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "d7cf4b345ac23661669d25e79fb117149f7c5b5a",
+        "rev": "02346d795c5a713d3056593cdb9e5fb3b9944d14",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
+        "owner": "nix-community",
         "repo": "NixOS-WSL",
         "type": "github"
       }
