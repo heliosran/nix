@@ -6,11 +6,11 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
 
+    # FIXME: switch to upstream
     nixpkgs-mozilla.url = "github:K900/nixpkgs-mozilla";
 
     nixos-wsl = {
-      # FIXME: switch back to upstream
-      url = "github:K900/NixOS-WSL";
+      url = "github:nix-community/NixOS-WSL";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
