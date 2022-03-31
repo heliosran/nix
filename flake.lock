@@ -238,11 +238,11 @@
     "nixos-vscode-server": {
       "flake": false,
       "locked": {
-        "lastModified": 1635606323,
-        "narHash": "sha256-t782ucKRoatIQn8BJtJZVcmu+KFq21hX+nO/ZXLmWAE=",
+        "lastModified": 1648748175,
+        "narHash": "sha256-GwM0hsicBWXsJ1T2WNGTBkD/Vw8JyfyeCpAC5Vlxdl8=",
         "owner": "msteen",
         "repo": "nixos-vscode-server",
-        "rev": "bc28cc2a7d866b32a8358c6ad61bea68a618a3f5",
+        "rev": "6cf1bd2651158af3178ed0573fa6f16ffae4b129",
         "type": "github"
       },
       "original": {
@@ -316,11 +316,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1648706360,
-        "narHash": "sha256-BL7lfd4g41ZF2qalI5tOgGqXMaDV10orjWAQIQMZmUk=",
+        "lastModified": 1648737046,
+        "narHash": "sha256-h2yXUTsna8cK3XyITZYhkcAn9tSDYwJXF8+b4EOf1F0=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "d60de8ff3a2379f2f37c2efd9ba90dbf18f876ec",
+        "rev": "2ef1c4d8c0d8bf4a8401d0abceee97cfe0761c3d",
         "type": "github"
       },
       "original": {
