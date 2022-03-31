@@ -238,15 +238,16 @@
     "nixos-vscode-server": {
       "flake": false,
       "locked": {
-        "lastModified": 1635606323,
-        "narHash": "sha256-t782ucKRoatIQn8BJtJZVcmu+KFq21hX+nO/ZXLmWAE=",
-        "owner": "msteen",
+        "lastModified": 1648672473,
+        "narHash": "sha256-GwM0hsicBWXsJ1T2WNGTBkD/Vw8JyfyeCpAC5Vlxdl8=",
+        "owner": "austinbutler",
         "repo": "nixos-vscode-server",
-        "rev": "bc28cc2a7d866b32a8358c6ad61bea68a618a3f5",
+        "rev": "30e00200402fdb8edc0bacce5979da37c660b1ad",
         "type": "github"
       },
       "original": {
-        "owner": "msteen",
+        "owner": "austinbutler",
+        "ref": "vscode-166",
         "repo": "nixos-vscode-server",
         "type": "github"
       }
