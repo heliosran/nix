@@ -1,16 +1,21 @@
 {
   inputs,
-  patches,
+  patches ? f: [],
 }: let
   patchFetchers = {
     pr = id: builtins.fetchurl "https://github.com/NixOS/nixpkgs/pull/${builtins.toString id}.patch";
   };
   pkgsForPatching = import inputs.nixpkgs {system = builtins.currentSystem;};
-  patchedNixpkgsDrv = pkgsForPatching.applyPatches {
-    name = "nixpkgs-patched";
-    src = inputs.nixpkgs;
-    patches = patches patchFetchers;
-  };
+  patchesToApply = patches patchFetchers;
+  patchedNixpkgsDrv =
+    if patchesToApply != []
+    then
+      pkgsForPatching.applyPatches {
+        name = "nixpkgs-patched";
+        src = inputs.nixpkgs;
+        patches = patchesToApply;
+      }
+    else inputs.nixpkgs;
   patchedNixpkgs = import patchedNixpkgsDrv;
   patchedNixpkgsFor = system:
     patchedNixpkgs {
