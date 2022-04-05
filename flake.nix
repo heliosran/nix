@@ -90,7 +90,7 @@
   outputs = inputs:
     with import ./utils/mk-config.nix {
       inherit inputs;
-      # patches = f: [];
+      patches = f: with f; [(pr "166335")];
     }; {
       nixosConfigurations = {
         sayaka = mkSystem {hostname = "sayaka";};
