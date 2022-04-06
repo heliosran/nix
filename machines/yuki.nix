@@ -16,7 +16,9 @@ in {
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     extraModulePackages = [pkgs.linuxPackages_latest.bbswitch];
+
     kernelModules = ["kvm-intel" "bbswitch"];
+    blacklistedKernelModules = ["nouveau"];
 
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
 
@@ -30,6 +32,8 @@ in {
 
     binfmt.emulatedSystems = ["aarch64-linux"];
   };
+
+  systemd.tmpfiles.rules = ["w /proc/acpi/bbswitch - - - - OFF"];
 
   hardware.enableRedistributableFirmware = true;
 
