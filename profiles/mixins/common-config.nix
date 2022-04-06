@@ -69,6 +69,7 @@ in {
     git
     gitAndTools.delta
     micro
+    editorconfig-core-c
 
     # dotfiles
     chezmoi
