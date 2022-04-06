@@ -15,8 +15,10 @@ in {
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
+    extraModulePackages = [pkgs.linuxPackages_latest.bbswitch];
+    kernelModules = ["kvm-intel" "bbswitch"];
+
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
-    kernelModules = ["kvm-intel"];
 
     loader = {
       systemd-boot = {
@@ -29,19 +31,7 @@ in {
     binfmt.emulatedSystems = ["aarch64-linux"];
   };
 
-  nixpkgs.overlays = [
-    (self: super: {
-      # otherwise it pulls in the LTS kernel version
-      bumblebee = super.bumblebee.override {
-        nvidia_x11 = config.boot.kernelPackages.nvidia_x11;
-      };
-    })
-  ];
-
-  hardware = {
-    enableRedistributableFirmware = true;
-    bumblebee.enable = true;
-  };
+  hardware.enableRedistributableFirmware = true;
 
   services.xserver = {
     dpi = 120;
