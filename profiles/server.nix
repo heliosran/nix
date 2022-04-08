@@ -1,6 +1,7 @@
-{
+{inputs, ...}: {
   imports = [
     ./mixins/common-config.nix
+    "${inputs.nixos-vscode-server}/modules/vscode-server/default.nix"
   ];
 
   time.timeZone = "UTC";
