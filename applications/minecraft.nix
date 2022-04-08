@@ -17,6 +17,9 @@ in {
     serverProperties = {
       difficulty = "normal";
       motd = "Beep boop.";
+      enable-rcon = true;
+      "rcon.password" = "blorp";
+      "rcon.port" = 25575;
     };
   };
 

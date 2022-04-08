@@ -11,6 +11,8 @@
     ../applications/base/nginx.nix
 
     ../applications/minecraft.nix
+
+    ../applications/minecraft_exporter.nix
     ../applications/nginx_exporter.nix
     ../applications/node_exporter.nix
   ];
