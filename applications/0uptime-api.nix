@@ -1,15 +1,17 @@
 {inputs, ...}: {
   imports = [inputs.zero-uptime-api.nixosModule];
 
-  services.zero-uptime-api = {
-    enable = true;
-    listenAddress = "0.0.0.0:8000";
-  };
+  services = {
+    zero-uptime-api = {
+      enable = true;
+      listenAddress = "0.0.0.0:8000";
+    };
 
-  services.nginx.virtualHosts."api.0upti.me" = {
-    forceSSL = true;
-    useACMEHost = "main";
+    nginx.virtualHosts."api.0upti.me" = {
+      forceSSL = true;
+      useACMEHost = "main";
 
-    locations."/".proxyPass = "http://localhost:8000";
+      locations."/".proxyPass = "http://localhost:8000";
+    };
   };
 }
