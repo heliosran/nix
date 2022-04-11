@@ -43,4 +43,6 @@
       };
     };
   };
+
+  environment.systemPackages = [pkgs.matrix-synapse-tools.synadm];
 }
