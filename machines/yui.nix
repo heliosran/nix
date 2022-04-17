@@ -24,14 +24,9 @@
   users.groups.acme = {};
 
   networking = {
-    wireless = {
-      enable = true;
-      networks.SERN_5GHz.psk = "omegagoodjob";
-      extraConfig = "country=US";
-    };
+    interfaces.eth0.useDHCP = true;
+    wireless.iwd.enable = true;
   };
-
-  networking.resolvconf.enable = true;
 
   environment.systemPackages = with pkgs; [iw iotop];
 
