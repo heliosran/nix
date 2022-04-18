@@ -90,7 +90,10 @@
   outputs = inputs:
     with import ./utils/mk-config.nix {
       inherit inputs;
-      # patches = f: with f; [];
+      patches = f:
+        with f; [
+          (pr "169085") # tpm2-abrmd fix
+        ];
     }; {
       nixosConfigurations = {
         sayaka = mkSystem {hostname = "sayaka";};
