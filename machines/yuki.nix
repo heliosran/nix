@@ -39,7 +39,7 @@ in {
 
   services.xserver = {
     dpi = 120;
-    videoDrivers = ["intel"];
+    videoDrivers = ["modesetting"];
   };
 
   fileSystems =
