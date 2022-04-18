@@ -20,13 +20,6 @@
     fsType = "ext4";
   };
 
-  swapDevices = [
-    {
-      device = "/swap";
-      size = 8192;
-    }
-  ];
-
   networking = {
     useDHCP = false;
 
