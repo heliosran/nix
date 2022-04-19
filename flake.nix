@@ -92,8 +92,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr "169085") # tpm2-abrmd fix
-          (pr "169180") # tdesktop fix
         ];
     }; {
       nixosConfigurations = {
