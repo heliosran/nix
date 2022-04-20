@@ -21,6 +21,8 @@ in {
         enable-rcon = true;
         "rcon.password" = "blorp";
         "rcon.port" = 25575;
+        view-distance = 24;
+        simulation-distance = 24;
       };
     };
 
