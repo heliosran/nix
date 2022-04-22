@@ -199,11 +199,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1650504041,
-        "narHash": "sha256-7PZ22uK9Ptwq97LLGWvXezknHLqntFt8XcY2tFw9GXI=",
+        "lastModified": 1650590560,
+        "narHash": "sha256-kDlpVDkvYEoteB1WTRVVDKu2Vsnan5ZH4Pqj66JkMQY=",
         "owner": "jyooru",
         "repo": "nix-minecraft-servers",
-        "rev": "2e7cce6fcc23fc4945eb26f7d94dd5f3a88ca042",
+        "rev": "319bb07312d81b689283822a8dad1ae0ecd6a6fb",
         "type": "github"
       },
       "original": {
