@@ -21,6 +21,9 @@
     interop.includePath = false;
   };
 
+  # FIXME: remove when https://github.com/nix-community/NixOS-WSL/pull/84 is merged
+  boot.binfmt.registrations.WSLInterop.preserveArgvZero = true;
+
   environment.systemPackages = [
     inputs.winhibit.defaultPackage."${config.nixpkgs.system}"
   ];
