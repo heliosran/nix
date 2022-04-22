@@ -91,6 +91,7 @@
       inherit inputs;
       patches = f:
         with f; [
+          (pr "168706") # Prometheus 2.35
         ];
     }; {
       nixosConfigurations = {
