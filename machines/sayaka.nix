@@ -36,9 +36,14 @@ in {
 
   hardware.enableRedistributableFirmware = true;
 
-  services.xserver = {
-    dpi = 120;
-    videoDrivers = ["amdgpu"];
+  services = {
+    xserver = {
+      dpi = 120;
+      videoDrivers = ["amdgpu"];
+    };
+
+    # for udev rules
+    udev.packages = [pkgs.vial];
   };
 
   fileSystems =
@@ -61,4 +66,6 @@ in {
       "g" = "games1";
       "h" = "games2";
     };
+
+  environment.systemPackages = [pkgs.vial];
 }
