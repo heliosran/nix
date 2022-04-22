@@ -15,7 +15,6 @@
     enable = true;
     defaultUser = "k900";
     startMenuLaunchers = false;
-    automountOptions = "metadata,uid=1001,gid=1000";
 
     # slows down completion way too much
     interop.includePath = false;
