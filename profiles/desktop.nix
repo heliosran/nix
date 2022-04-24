@@ -147,12 +147,7 @@
 
       rbw
       pinentry
-      (
-        # FIXME: upstream into nixpkgs?
-        openconnect.overrideAttrs (old: {
-          buildInputs = old.buildInputs ++ [p11-kit];
-        })
-      )
+      openconnect
 
       mpv
 
