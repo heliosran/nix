@@ -94,7 +94,6 @@
         with f; [
           (pr "168706") # Prometheus 2.35
           (pr "169600") # KDE Gear 22.04
-          (pr "170201") # Nginx fix
         ];
     }; {
       nixosConfigurations = {
