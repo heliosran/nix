@@ -9,8 +9,7 @@
     nixpkgs-mozilla.url = "github:mozilla/nixpkgs-mozilla";
 
     nixos-wsl = {
-      # FIXME: remove after we figure out interop
-      url = "github:K900/NixOS-WSL";
+      url = "github:nix-community/NixOS-WSL";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
