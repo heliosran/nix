@@ -275,15 +275,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1651082923,
-        "narHash": "sha256-cnRQVqQfu/cvM/TD3PT2j/lI0L0LJFRr6OSQ7ZqUlmU=",
-        "owner": "K900",
+        "lastModified": 1651096409,
+        "narHash": "sha256-KUpb6NNvv65SCQ1Zqm9hFxXVjtF8T7VltZwlb79ngqg=",
+        "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "28185e373de03bcc0ef5bf2479cb2868fa88e6bb",
+        "rev": "506d46f8b7509080388ab5d3c6daca5a1097f649",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
+        "owner": "nix-community",
         "repo": "NixOS-WSL",
         "type": "github"
       }
