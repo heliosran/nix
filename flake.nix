@@ -92,6 +92,7 @@
       inherit inputs;
       patches = f:
         with f; [
+          ./firmware.diff
         ];
     }; {
       nixosConfigurations = {
