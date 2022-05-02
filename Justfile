@@ -7,4 +7,4 @@ update:
     @nix flake update --commit-lock-file
 
 wat OPTION HOST="$(hostname)":
-    @nix eval ".#nixosConfigurations.{{HOST}}.config.{{OPTION}}"
+    @nix eval ".#nixosConfigurations.{{HOST}}.config.{{OPTION}}" --impure
