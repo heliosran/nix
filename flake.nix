@@ -2,7 +2,8 @@
   description = "Flook?";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    # FIXME: unpin when the channel updates
+    nixpkgs.url = "github:NixOS/nixpkgs?rev=df4411302893a37e8e23504fcfa8d237827af1c7";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
 
@@ -91,7 +92,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr "168706") # Prometheus 2.35
         ];
     }; {
       nixosConfigurations = {
