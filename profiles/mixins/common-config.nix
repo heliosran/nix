@@ -8,6 +8,7 @@
 in {
   imports = [inputs.agenix.nixosModules.age];
 
+  boot.initrd.systemd.enable = true;
   i18n.defaultLocale = "en_US.UTF-8";
 
   services.openssh = {
