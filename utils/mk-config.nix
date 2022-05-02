@@ -35,7 +35,7 @@
       else [];
     pkgs = patchedNixpkgsFor system;
   in
-    inputs.nixpkgs.lib.nixosSystem {
+    import "${patchedNixpkgsDrv}/nixos/lib/eval-config.nix" {
       inherit system;
       modules =
         [
