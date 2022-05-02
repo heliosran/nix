@@ -84,7 +84,7 @@ in {
     # utils
     htop
     ldns # drill
-    tmux
+    zellij
     nix-tree
   ];
 
