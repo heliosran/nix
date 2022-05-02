@@ -92,7 +92,8 @@
       inherit inputs;
       patches = f:
         with f; [
-          ./firmware.diff
+          (pr "171246") # systemd in initrd fix
+          (pr "171247") # systemd-boot mktemp fix
         ];
     }; {
       nixosConfigurations = {
