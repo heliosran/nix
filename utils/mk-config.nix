@@ -24,11 +24,10 @@
     };
   mkSystem = {
     hostname,
-    machineConfigName ? hostname,
     extraModules ? [],
     system ? "x86_64-linux",
   }: let
-    machineSpecificConfig = ../machines + "/${machineConfigName}.nix";
+    machineSpecificConfig = ../machines + "/${hostname}.nix";
     machineSpecificModules =
       if builtins.pathExists machineSpecificConfig
       then [machineSpecificConfig]
@@ -56,8 +55,7 @@
     };
   mkWslSystem = {hostname}:
     mkSystem {
-      inherit hostname;
-      machineConfigName = "${hostname}_wsl";
+      hostname = "${hostname}-wsl";
       extraModules = [../profiles/wsl.nix];
     };
 in {
