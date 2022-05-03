@@ -16,9 +16,9 @@
     defaultUser = "k900";
     startMenuLaunchers = false;
 
-    # slows down completion way too much
     interop.includePath = false;
 
+    # slows down completion way too much
     compatibility.interopPreserveArgvZero = true;
   };
 
