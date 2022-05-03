@@ -2,8 +2,7 @@
   description = "Flook?";
 
   inputs = {
-    # FIXME: unpin when the channel updates
-    nixpkgs.url = "github:NixOS/nixpkgs?rev=aae4fc3e877a1eeb253cae1ff619cde20103a62d";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
 
