@@ -3,7 +3,7 @@
 
   inputs = {
     # FIXME: unpin when the channel updates
-    nixpkgs.url = "github:NixOS/nixpkgs?rev=df4411302893a37e8e23504fcfa8d237827af1c7";
+    nixpkgs.url = "github:NixOS/nixpkgs?rev=aae4fc3e877a1eeb253cae1ff619cde20103a62d";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
 
@@ -92,8 +92,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr "171246") # systemd in initrd fix
-          (pr "171247") # systemd-boot mktemp fix
         ];
     }; {
       nixosConfigurations = {
