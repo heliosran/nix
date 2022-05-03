@@ -24,11 +24,6 @@
     wslConf.network.hostname = config.networking.hostName;
   };
 
-  networking = {
-    dhcpcd.enable = pkgs.lib.mkForce true;
-    interfaces.eth0.useDHCP = true;
-  };
-
   environment.systemPackages = [
     inputs.winhibit.defaultPackage."${config.nixpkgs.system}"
   ];
