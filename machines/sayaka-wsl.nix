@@ -5,5 +5,11 @@
   networking = {
     dhcpcd.enable = pkgs.lib.mkForce true;
     interfaces.eth0.useDHCP = true;
+    useHostResolvConf = false;
+  };
+
+  wsl.wslConf.network = {
+    generateHosts = false;
+    generateResolvConf = false;
   };
 }
