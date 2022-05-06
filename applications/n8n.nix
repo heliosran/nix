@@ -31,6 +31,4 @@
       }
     ];
   };
-
-  systemd.services.n8n.environment.HOME = "/var/lib/n8n";
 }
