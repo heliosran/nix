@@ -7,6 +7,8 @@
         server_name = "0upti.me";
         enable_metrics = true;
       };
+
+      withJemalloc = true;
     };
 
     postgresql = {
