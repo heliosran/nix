@@ -91,6 +91,7 @@
       inherit inputs;
       patches = f:
         with f; [
+          (pr "172294") # zeroc-ice update/fix
         ];
     }; {
       nixosConfigurations = {
