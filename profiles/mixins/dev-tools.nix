@@ -30,7 +30,10 @@
       inputs.alejandra.defaultPackage."${config.nixpkgs.system}"
 
       nix-index
+      nixpkgs-review
       nix-update
+
+      tealdeer
     ];
 
     pathsToLink = ["/share/nix-direnv"];
