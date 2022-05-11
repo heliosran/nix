@@ -91,7 +91,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr "172294") # zeroc-ice update/fix
           (pr "172371") # linux-firmware update
         ];
     }; {
