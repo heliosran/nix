@@ -119,6 +119,8 @@
       noto-fonts-cjk-serif
       noto-fonts-emoji-blob-bin
     ];
+    enableDefaultFonts = false;
+
     fontconfig.localConf = ''
       <?xml version="1.0" encoding="UTF-8"?>
       <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
