@@ -9,9 +9,7 @@
 
     ../applications/fileserver.nix
     ../applications/murmur.nix
-    ../applications/nginx_exporter.nix
-    ../applications/node_exporter.nix
-    ../applications/postgres_exporter.nix
+
     ../applications/synapse.nix
     ../applications/vaultwarden.nix
     ../applications/wireguard.nix
@@ -22,6 +20,10 @@
 
     ../applications/factorio.nix
 
+    ../applications/nginx_exporter.nix
+    ../applications/node_exporter.nix
+    ../applications/postgres_exporter.nix
+    ../applications/promtail.nix
     # ../utils/upgrade-postgres.nix
   ];
 

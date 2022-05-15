@@ -28,9 +28,23 @@
   networking = {
     interfaces.eth0.useDHCP = true;
     wireless.iwd.enable = true;
-    # FIXME hack
-    extraHosts = "127.0.0.1 yui.vpn.0upti.me";
+
+    wireguard.interfaces.wg0 = {
+      ips = ["10.10.0.58/16" "fdb0:6e09:474b::3a/48"];
+      privateKeyFile = "/run/agenix/wireguard-yui";
+
+      peers = [
+        {
+          endpoint = "0upti.me:51820";
+          allowedIPs = ["10.10.0.0/16" "fdb0:6e09:474b::/48"];
+          publicKey = "4qLu8VJ2Lq/4mTSx9zY8IQwAs02dTvAB0zdySf2mimo=";
+          persistentKeepalive = 30;
+        }
+      ];
+    };
   };
+
+  age.secrets.wireguard-yui.file = ../secrets/wireguard-yui.age;
 
   environment.systemPackages = with pkgs; [iw iotop];
 

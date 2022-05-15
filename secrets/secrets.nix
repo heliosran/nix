@@ -10,4 +10,5 @@ in
     "vaultwarden.age".publicKeys = [k900 konata];
     "wireguard.age".publicKeys = [k900 konata];
     "wireguard-kosmos.age".publicKeys = [k900 kos-mos];
+    "wireguard-yui.age".publicKeys = [k900 yui];
   }

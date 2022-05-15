@@ -41,4 +41,6 @@
       ruler.alertmanager_url = "http://localhost:9001";
     };
   };
+
+  networking.firewall.interfaces.wg0.allowedTCPPorts = [9090 9095];
 }
