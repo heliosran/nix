@@ -12,7 +12,7 @@ in {
     firewall = {
       allowedUDPPorts = [51820];
       interfaces.wg0 = {
-        allowedTCPPorts = [53 9002 9003 9004 9005];
+        allowedTCPPorts = [53];
         allowedUDPPorts = [53];
       };
     };

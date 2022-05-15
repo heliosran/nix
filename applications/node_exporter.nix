@@ -4,4 +4,6 @@
     enabledCollectors = ["processes" "systemd" "wifi"];
     port = 9002;
   };
+
+  networking.firewall.interfaces.wg0.allowedTCPPorts = [9002];
 }

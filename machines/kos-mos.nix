@@ -31,8 +31,6 @@
         }
       ];
     };
-
-    firewall.interfaces.wg0.allowedTCPPorts = [9002 9003 9004];
   };
 
   age.secrets.wireguard-kosmos.file = ../secrets/wireguard-kosmos.age;
