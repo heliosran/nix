@@ -7,9 +7,11 @@
 
     ../applications/grafana.nix
     ../applications/prometheus.nix
+    ../applications/loki.nix
 
     ../applications/node_exporter.nix
     ../applications/blackbox_exporter.nix
+    ../applications/promtail.nix
 
     ../applications/scrape_konata.nix
     ../applications/scrape_kosmos.nix
@@ -26,6 +28,8 @@
   networking = {
     interfaces.eth0.useDHCP = true;
     wireless.iwd.enable = true;
+    # FIXME hack
+    extraHosts = "127.0.0.1 yui.vpn.0upti.me";
   };
 
   environment.systemPackages = with pkgs; [iw iotop];
