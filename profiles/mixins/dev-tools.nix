@@ -40,4 +40,6 @@
   };
 
   documentation.enable = true;
+
+  virtualisation.podman.enable = true;
 }
