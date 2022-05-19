@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1652967584,
-        "narHash": "sha256-fpVBKqOvpTa+1mzhrkzoPKGPvgT0AHwB+Gja183stI0=",
+        "lastModified": 1652974241,
+        "narHash": "sha256-0AolxQtKj3Oek0WSbODDpPVO5Ih8PXHOA3qXEKPB4dQ=",
         "owner": "kamadorueda",
         "repo": "alejandra",
-        "rev": "9c679956c883d2026f3a86fe8b9869bd86b9e0d4",
+        "rev": "0be1462419fc73270a5dc0f84f8092603890b029",
         "type": "github"
       },
       "original": {
@@ -54,11 +54,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1652798771,
+        "lastModified": 1652981420,
         "narHash": "sha256-dc1EY06wTZGrnf7TIJzOYkx3+13lItejvHOK/f6qMo0=",
         "ref": "master",
-        "rev": "a121153fcd3f62ff6159f3390dcf3683b84a59e1",
-        "revCount": 1525,
+        "rev": "4399e1a857133272d9a9e6498669af74a42e41d2",
+        "revCount": 1527,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
