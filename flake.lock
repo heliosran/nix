@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1652471974,
-        "narHash": "sha256-lc6RGXy1+kouTrLJa62Z4l9KmysBZMezqOH+dFGq0GE=",
+        "lastModified": 1652967584,
+        "narHash": "sha256-fpVBKqOvpTa+1mzhrkzoPKGPvgT0AHwB+Gja183stI0=",
         "owner": "kamadorueda",
         "repo": "alejandra",
-        "rev": "7acde21fc5fdc653a5b5eef373badc7828316d4f",
+        "rev": "9c679956c883d2026f3a86fe8b9869bd86b9e0d4",
         "type": "github"
       },
       "original": {
