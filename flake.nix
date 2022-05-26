@@ -91,7 +91,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr "169296")
         ];
     }; {
       nixosConfigurations = {
