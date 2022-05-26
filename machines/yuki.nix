@@ -15,7 +15,6 @@ in {
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
-    extraModulePackages = [pkgs.linuxPackages_latest.bbswitch];
 
     kernelModules = ["kvm-intel"];
 
@@ -32,10 +31,7 @@ in {
     binfmt.emulatedSystems = ["aarch64-linux"];
   };
 
-  hardware = {
-    enableRedistributableFirmware = true;
-    nvidiaOptimus.disable = true;
-  };
+  hardware.enableRedistributableFirmware = true;
 
   services.xserver = {
     dpi = 120;
