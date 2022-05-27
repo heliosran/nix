@@ -34,6 +34,9 @@
       nix-update
 
       tealdeer
+
+      gh
+      glab
     ];
 
     pathsToLink = ["/share/nix-direnv"];
