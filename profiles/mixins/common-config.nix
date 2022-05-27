@@ -102,4 +102,10 @@ in {
   ];
 
   programs.zsh.enable = true;
+
+  system.activationScripts.diff.text = ''
+    echo -e "\e[1mChanges:\e[0m"
+    ${pkgs.nix}/bin/nix --experimental-features nix-command store diff-closures /run/current-system $systemConfig || echo "Error: $?"
+    echo
+  '';
 }
