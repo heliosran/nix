@@ -6,5 +6,8 @@ deploy +TARGETS=".":
 update:
     @nix flake update --commit-lock-file
 
+diff TARGET:
+    @ssh {{TARGET}} nix profile diff-closures --profile /nix/var/nix/profiles/system
+
 wat OPTION HOST="$(hostname)":
     @nix eval ".#nixosConfigurations.{{HOST}}.config.{{OPTION}}" --impure
