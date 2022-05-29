@@ -18,11 +18,9 @@ in {
 
     extraModprobeConfig = "options iwlwifi disable_11ax=Y";
 
-    loader = {
-      systemd-boot = {
-        enable = true;
-        consoleMode = "auto";
-      };
+    loader.systemd-boot = {
+      enable = true;
+      consoleMode = "auto";
     };
   };
 
