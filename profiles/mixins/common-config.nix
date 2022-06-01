@@ -46,6 +46,7 @@ in {
       experimental-features = ["nix-command" "flakes"];
 
       builders-use-substitutes = true;
+      log-lines = 9999;
 
       substituters = [
         "https://nix-community.cachix.org"
