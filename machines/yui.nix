@@ -9,8 +9,10 @@
     ../applications/prometheus.nix
     ../applications/loki.nix
 
-    ../applications/node_exporter.nix
     ../applications/blackbox_exporter.nix
+
+    ../applications/node_exporter.nix
+    ../applications/cadvisor.nix
     ../applications/promtail.nix
 
     ../applications/scrape_konata.nix

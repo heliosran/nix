@@ -21,8 +21,10 @@
     ../applications/factorio.nix
 
     ../applications/nginx_exporter.nix
-    ../applications/node_exporter.nix
     ../applications/postgres_exporter.nix
+
+    ../applications/node_exporter.nix
+    ../applications/cadvisor.nix
     ../applications/promtail.nix
     # ../utils/upgrade-postgres.nix
   ];
