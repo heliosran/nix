@@ -37,6 +37,7 @@
 
       gh
       glab
+      git-revise
     ];
 
     pathsToLink = ["/share/nix-direnv"];
