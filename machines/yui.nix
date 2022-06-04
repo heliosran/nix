@@ -29,7 +29,10 @@
 
   networking = {
     interfaces.eth0.useDHCP = true;
-    wireless.iwd.enable = true;
+    wireless.iwd = {
+      enable = true;
+      settings.General.EnableNetworkConfiguration = true;
+    };
 
     wireguard.interfaces.wg0 = {
       ips = ["10.10.0.58/16" "fdb0:6e09:474b::3a/48"];
