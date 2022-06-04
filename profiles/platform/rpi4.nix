@@ -7,13 +7,13 @@
 
   fileSystems = {
     "/" = {
-      device = "/dev/disk/by-label/NIXOS_SD";
-      fsType = "ext4";
+      device = "/dev/disk/by-label/root";
+      fsType = "f2fs";
       options = ["noatime"];
     };
 
-    "/mnt/firmware" = {
-      device = "/dev/disk/by-label/FIRMWARE";
+    "/boot" = {
+      device = "/dev/disk/by-label/boot";
       fsType = "vfat";
     };
   };
