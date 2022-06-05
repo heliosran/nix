@@ -29,9 +29,10 @@
 
   networking = {
     interfaces.eth0.useDHCP = true;
-    wireless.iwd = {
+
+    wireless = {
       enable = true;
-      settings.General.EnableNetworkConfiguration = true;
+      networks.SERN_5GHz.psk = "omegagoodjob";
     };
 
     wireguard.interfaces.wg0 = {
