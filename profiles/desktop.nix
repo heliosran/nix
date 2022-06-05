@@ -147,6 +147,8 @@
 
       tdesktop
 
+      libreoffice-qt
+
       rbw
       pinentry
       openconnect
