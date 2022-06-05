@@ -15,6 +15,7 @@
     "/boot" = {
       device = "/dev/disk/by-label/boot";
       fsType = "vfat";
+      neededForBoot = true;
     };
   };
 
