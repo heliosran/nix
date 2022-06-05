@@ -43,7 +43,7 @@ in {
     };
 
     # for udev rules
-    udev.packages = [pkgs.vial];
+    udev.packages = [pkgs.via];
   };
 
   fileSystems =
@@ -67,5 +67,5 @@ in {
       "h" = "games2";
     };
 
-  environment.systemPackages = [pkgs.vial];
+  environment.systemPackages = [pkgs.via];
 }
