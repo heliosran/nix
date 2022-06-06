@@ -16,6 +16,13 @@
         sha256 = "sha256-+ohSoSvdTEqVCgWDIYy3Mq8aulDNYtnHaQ1K85y3e4k=";
       };
     }
+    {
+      name = "vc4-enable-cec";
+      patch = null;
+      extraConfig = ''
+        DRM_VC4_HDMI_CEC y
+      '';
+    }
   ];
 
   hardware.deviceTree = {
