@@ -38,6 +38,8 @@
       gh
       glab
       git-revise
+
+      kubectl
     ];
 
     pathsToLink = ["/share/nix-direnv"];
