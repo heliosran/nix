@@ -40,7 +40,7 @@
       git-revise
 
       kubectl
-      helm
+      kubernetes-helm
       minikube
     ];
 
