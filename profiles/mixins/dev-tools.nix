@@ -40,6 +40,8 @@
       git-revise
 
       kubectl
+      helm
+      minikube
     ];
 
     pathsToLink = ["/share/nix-direnv"];
