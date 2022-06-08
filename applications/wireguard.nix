@@ -15,6 +15,7 @@ in {
         allowedTCPPorts = [53];
         allowedUDPPorts = [53];
       };
+      extraCommands = "ip46tables -t nat -A PREROUTING -p udp --dport 51821 -j REDIRECT --to-port 51820";
     };
 
     wireguard.interfaces.wg0 = {
