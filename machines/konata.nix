@@ -42,7 +42,7 @@
 
       ipv6.addresses = [
         {
-          address = "2a01:4f9:c010:45c2::";
+          address = "2a01:4f9:c010:45c2::1";
           prefixLength = 64;
         }
       ];
