@@ -80,27 +80,30 @@ in {
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    git
-    gitAndTools.delta
-    micro
-    editorconfig-core-c
+  environment = {
+    variables.NIXPKGS_ALLOW_UNFREE = "1";
+    systemPackages = with pkgs; [
+      git
+      gitAndTools.delta
+      micro
+      editorconfig-core-c
 
-    # dotfiles
-    chezmoi
-    ripgrep
-    exa
-    bat
-    fd
-    jq
-    starship
+      # dotfiles
+      chezmoi
+      ripgrep
+      exa
+      bat
+      fd
+      jq
+      starship
 
-    # utils
-    htop
-    ldns # drill
-    zellij
-    nix-tree
-  ];
+      # utils
+      htop
+      ldns # drill
+      zellij
+      nix-tree
+    ];
+  };
 
   programs.zsh.enable = true;
 
