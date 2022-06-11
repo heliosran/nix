@@ -16,8 +16,6 @@ in {
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
     kernelModules = ["kvm-intel"];
 
-    extraModprobeConfig = "options iwlwifi disable_11ax=Y";
-
     loader.systemd-boot = {
       enable = true;
       consoleMode = "auto";
