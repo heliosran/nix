@@ -92,6 +92,7 @@
       patches = f:
         with f; [
           (pr "176899") # Prometheus 2.36
+          (pr "177288") # linux-firmware
         ];
     }; {
       nixosConfigurations = {
