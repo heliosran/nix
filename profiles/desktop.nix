@@ -58,7 +58,15 @@
     xserver = {
       enable = true;
 
-      desktopManager.plasma5.enable = true;
+      desktopManager.plasma5 = {
+        enable = true;
+        excludePackages = with pkgs.plasma5Packages; [
+          oxygen
+          plasma-browser-integration
+          elisa
+          khelpcenter
+        ];
+      };
 
       displayManager = {
         sddm.enable = true;
