@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   imports = [
     ../profiles/platform/rpi4.nix
-    ../hacks/pi-gpu.nix
+    # ../hacks/pi-gpu.nix
     ../profiles/server.nix
 
     ../applications/base/nginx.nix
