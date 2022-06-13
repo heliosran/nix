@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   inputs,
   ...
 }: let
@@ -22,20 +21,6 @@ in {
     loader.systemd-boot = {
       enable = true;
       consoleMode = "auto";
-    };
-
-    binfmt = {
-      emulatedSystems = ["aarch64-linux"];
-      registrations.aarch64-linux = {
-        interpreter = let
-          getEmulator = system: (lib.systems.elaborate {inherit system;}).emulator pkgs;
-        in
-          lib.mkForce (getEmulator "aarch64-linux");
-        preserveArgvZero = true;
-        wrapInterpreterInShell = false;
-        fixBinary = true;
-        matchCredentials = true;
-      };
     };
   };
 
