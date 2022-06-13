@@ -13,7 +13,7 @@ in {
       declarative = true;
 
       openFirewall = true;
-      package = servers.paper_1_18_2;
+      package = servers.paper_1_19;
 
       jvmOpts =
         "-Xms16G -Xmx16G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 "
