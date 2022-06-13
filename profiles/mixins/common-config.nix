@@ -102,6 +102,7 @@ in {
       ldns # drill
       zellij
       nix-tree
+      rsync
     ];
   };
 
