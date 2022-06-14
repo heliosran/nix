@@ -44,5 +44,8 @@ in {
     };
   };
 
-  networking.firewall.allowedUDPPorts = [19132];
+  networking.firewall = {
+    allowedUDPPorts = [19132];
+    interfaces.wg0.allowedTCPPorts = [9003]; # exporter
+  };
 }
