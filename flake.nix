@@ -93,7 +93,6 @@
         with f; [
           (pr "176899") # Prometheus 2.36
           (pr "177389") # plasma excludePackages
-          (pr "177852") # powerdevil fix
         ];
     }; {
       nixosConfigurations = {
