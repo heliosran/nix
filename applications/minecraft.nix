@@ -44,6 +44,8 @@ in {
     };
   };
 
+  systemd.services.minecraft-server.serviceConfig.Restart = "always";
+
   networking.firewall = {
     allowedUDPPorts = [19132];
     interfaces.wg0.allowedTCPPorts = [9003]; # exporter
