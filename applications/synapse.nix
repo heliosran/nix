@@ -6,6 +6,8 @@
       settings = {
         server_name = "0upti.me";
         enable_metrics = true;
+
+        media_retention.remote_media_lifetime = "3d";
       };
 
       withJemalloc = true;
