@@ -68,4 +68,11 @@ in {
     };
 
   environment.systemPackages = [pkgs.via];
+  programs.corectrl = {
+    enable = true;
+    gpuOverclock = {
+      ppfeaturemask = "0xffffffff";
+      enable = true;
+    };
+  };
 }
