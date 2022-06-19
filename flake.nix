@@ -93,7 +93,7 @@
         with f; [
           (pr "176899") # Prometheus 2.36
           (pr "177389") # plasma excludePackages
-          (pr "178249") # Tempo
+          (pr "178254") # Tempo
         ];
     }; {
       nixosConfigurations = {
