@@ -20,6 +20,7 @@
         };
         local.path = "/var/lib/tempo/blocks";
       };
+      search_enabled = true;
     };
   };
 
