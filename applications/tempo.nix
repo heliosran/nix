@@ -9,10 +9,7 @@
         grpc_listen_port = 9195;
       };
       distributor = {
-        receivers.otlp.protocols = {
-          grpc = {};
-          http = {};
-        };
+        receivers.otlp.protocols.http.endpoint = "0.0.0.0:4318";
       };
       storage.trace = {
         backend = "local";
@@ -26,5 +23,5 @@
     };
   };
 
-  networking.firewall.interfaces.wg0.allowedTCPPorts = [9190 9195];
+  networking.firewall.interfaces.wg0.allowedTCPPorts = [4318];
 }
