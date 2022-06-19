@@ -9,6 +9,7 @@
     ../applications/grafana.nix
     ../applications/prometheus.nix
     ../applications/loki.nix
+    ../applications/tempo.nix
 
     ../applications/blackbox_exporter.nix
 
