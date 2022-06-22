@@ -93,7 +93,6 @@
         with f; [
           (pr "177389") # plasma excludePackages
           (pr "178254") # Tempo
-          (pr "178421") # tdesktop 4.0
         ];
     }; {
       nixosConfigurations = {
