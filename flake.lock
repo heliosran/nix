@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1655936650,
-        "narHash": "sha256-A0ruEdPeKIzGYxyXNACnzaKtQUVc30s2ExTUzdFTcWM=",
+        "lastModified": 1656015493,
+        "narHash": "sha256-l51zp5Mp3BDJ82SajFR7s6Z3kj1QUD3Kzv6t6WFxMKc=",
         "owner": "kamadorueda",
         "repo": "alejandra",
-        "rev": "18fe24f335f4b841b7f6354e7a86eae0103943af",
+        "rev": "712ab6a383c1a92b76bf851991d347bb1d202a8f",
         "type": "github"
       },
       "original": {
@@ -54,11 +54,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1655654486,
-        "narHash": "sha256-yE+A2+8O+AVHnji82AA6dqD1bRORWtN1q2ABAeDPfPc=",
+        "lastModified": 1656062331,
+        "narHash": "sha256-rz+ImDq9Koi1YMHmzoleh9z+eOecyWYAETzdUAJdxpM=",
         "ref": "refs/heads/master",
-        "rev": "ffa04a3542a0e540a344aba9c5b88471f63fde62",
-        "revCount": 1537,
+        "rev": "8b6bc121e28b556a76788f7d70bf69e1f5e5f274",
+        "revCount": 1539,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -223,11 +223,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1655947100,
-        "narHash": "sha256-jdA/oAcCyNuL7Ril+puyxC0CAcdHwJCjy1dO+6DqLco=",
+        "lastModified": 1656033900,
+        "narHash": "sha256-Q6snA5ONTj5hlw0/bjRj4RoLi3lC84ZVxA6QKdyTKA0=",
         "owner": "jyooru",
         "repo": "nix-minecraft-servers",
-        "rev": "96de5ddd38301c5b6680e8abbf30b6251f436984",
+        "rev": "7fc1ba059ac63d9f642f682a16c09db50630ba72",
         "type": "github"
       },
       "original": {
