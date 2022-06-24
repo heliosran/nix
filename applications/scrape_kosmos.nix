@@ -1,7 +1,7 @@
 {
   services.prometheus.scrapeConfigs = [
     {
-      job_name = "kosmos";
+      job_name = "kos-mos";
       static_configs = [
         {
           targets = [
