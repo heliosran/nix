@@ -44,9 +44,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # FIXME: https://github.com/nix-community/poetry2nix/pull/673
     poetry2nix = {
-      url = "github:K900/poetry2nix/fix-infinite-recursion";
+      url = "github:nix-community/poetry2nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";

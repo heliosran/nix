@@ -54,11 +54,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1656402702,
-        "narHash": "sha256-+w5rywHc1u4fjFBI+kPOzLLGfpr7L9ywdQWPB3xlGQg=",
+        "lastModified": 1656405236,
+        "narHash": "sha256-IFGg6QMW8VTTzfz5GWKI/WmnHbcdC0FNAvM9Cm+XiB0=",
         "ref": "refs/heads/master",
-        "rev": "c26856d55a36e30bbba4ebeedfb2fd5259c7d3c4",
-        "revCount": 1540,
+        "rev": "e68c6d5ec5e5a028a8b90762af3ac43bf276658b",
+        "revCount": 1541,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -354,16 +354,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1656398415,
+        "lastModified": 1656405165,
         "narHash": "sha256-p2c9QAnKsiUu0a3iHAkpHkO9jAkMWCbG1HCU7/TrYc0=",
-        "owner": "K900",
+        "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "a6480f2ce6d776b27d3be4d98b663e13af5017ca",
+        "rev": "abc47c71a4920e654e7b2e4261e3e6399bbe2be6",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
-        "ref": "fix-infinite-recursion",
+        "owner": "nix-community",
         "repo": "poetry2nix",
         "type": "github"
       }
