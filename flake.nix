@@ -93,6 +93,7 @@
         with f; [
           (pr "177389") # plasma excludePackages
           (pr "178254") # Tempo
+          (pr "179702") # kernels
         ];
     }; {
       nixosConfigurations = {
