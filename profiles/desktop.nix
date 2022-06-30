@@ -114,11 +114,6 @@
 
   console.useXkbConfig = true;
 
-  xdg.portal = {
-    enable = true;
-    gtkUsePortal = true;
-  };
-
   fonts = {
     fonts = with pkgs; [
       fira-code
