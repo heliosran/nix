@@ -29,6 +29,13 @@
     # ../utils/upgrade-postgres.nix
   ];
 
+  boot.kernelPatches = [
+    {
+      name = "bpf?";
+      patch = ../unbpf-all.diff;
+    }
+  ];
+
   networking = {
     interfaces.enp1s0 = {
       useDHCP = false;

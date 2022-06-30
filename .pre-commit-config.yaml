@@ -6,7 +6,7 @@ repos:
   - id: end-of-file-fixer
     exclude: '.*\.age$'
   - id: trailing-whitespace
-    exclude: '.*\.age$'
+    exclude: '.*\.(age|diff)$'
 - repo: local
   hooks:
   - id: alejandra
