@@ -58,4 +58,6 @@
     environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
     serviceConfig.ExecStart="${pkgs.openssh}/bin/ssh-agent -D -a $SSH_AUTH_SOCK";
   };
+
+  systemd.services.nix-daemon.environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
 }
