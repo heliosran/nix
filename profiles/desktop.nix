@@ -176,12 +176,12 @@
 
   home-manager.users.k900 = {
     programs.mpv = {
-        enable = true;
-        config = {
-          hwdec = "auto";
-          ytdl-format = "bestvideo+bestaudio";
-        };
+      enable = true;
+      config = {
+        hwdec = "auto";
+        ytdl-format = "bestvideo+bestaudio";
       };
+    };
 
     home.packages = [
       (pkgs.writeShellScriptBin "ipt-vpn" ''
