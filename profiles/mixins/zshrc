@@ -87,11 +87,6 @@ for keymap in "emacs" "viins"; do
     bindkey -M "$keymap" "$key_info[Up]" fzf-history-widget
 done
 
-if cmd_exists keychain; then
-    ssh_keys=$(cd ~/.ssh; \ls -1 | grep '^id_' | grep -v '[.]pub$')
-    eval $(keychain --eval --quiet --agents ssh $ssh_keys)
-fi
-
 if cmd_exists rbw; then
     rbw unlock
     if ! ssh-add -l | grep -q stdin; then
