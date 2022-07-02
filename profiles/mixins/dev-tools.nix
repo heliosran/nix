@@ -37,7 +37,7 @@
       minikube
     ];
 
-    variables.SSH_AUTH_SOCK = "/run/ssh-agent.socket";
+    variables.SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
   };
 
   documentation.enable = true;
@@ -47,7 +47,10 @@
   systemd.services.ssh-agent = {
     wantedBy = ["multi-user.target"];
     environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
-    serviceConfig.ExecStart = "${pkgs.openssh}/bin/ssh-agent -D -a $SSH_AUTH_SOCK";
+    serviceConfig = {
+      ExecStart = "${pkgs.openssh}/bin/ssh-agent -D -a $SSH_AUTH_SOCK";
+      User = "k900";
+    };
   };
 
   systemd.services.nix-daemon.environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
@@ -156,7 +159,6 @@
       };
     };
 
-    keychain.enable = true;
     broot.enable = true;
     man.enable = true;
     nix-index.enable = true;
