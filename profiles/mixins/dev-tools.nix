@@ -6,8 +6,6 @@
 }: {
   environment = {
     systemPackages = with pkgs; [
-      broot
-      fzf
       diskonaut
       keychain
 
@@ -18,9 +16,6 @@
       pre-commit
 
       rnix-lsp
-
-      direnv
-      nix-direnv
 
       gnumake
       just
@@ -43,8 +38,6 @@
       kubernetes-helm
       minikube
     ];
-
-    pathsToLink = ["/share/nix-direnv"];
 
     variables.SSH_AUTH_SOCK = "/run/ssh-agent.socket";
   };

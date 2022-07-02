@@ -6,7 +6,10 @@
 }: let
   keys = import ../../keys.nix;
 in {
-  imports = [inputs.agenix.nixosModules.age];
+  imports = [
+    inputs.agenix.nixosModules.age
+    inputs.home-manager.nixosModules.home-manager
+  ];
 
   boot.initrd.systemd = {
     enable = true;
@@ -81,7 +84,18 @@ in {
   };
 
   environment = {
-    variables.NIXPKGS_ALLOW_UNFREE = "1";
+    variables = {
+      NIXPKGS_ALLOW_UNFREE = "1";
+      RIPGREP_CONFIG_PATH = let
+        ripgreprc = pkgs.writeTextFile {
+        name = "ripgreprc";
+        text = ''
+          --smart-case
+          --pretty
+        '';
+      };
+      in "${ripgreprc}";
+    };
     systemPackages = with pkgs; [
       git
       gitAndTools.delta
@@ -106,8 +120,6 @@ in {
     ];
   };
 
-  programs.zsh.enable = true;
-
   system.activationScripts.diff.text = ''
     if [ -d "/run/current-system" ]; then
       echo -e "\e[1mChanges:\e[0m"
@@ -115,4 +127,15 @@ in {
       echo
     fi
   '';
+
+  home-manager = {
+    useGlobalPkgs = true;
+    users = let
+      common = import ./common-home.nix;
+    in {
+      k900 = common;
+      root = common;
+    };
+    extraSpecialArgs = {inherit inputs;};
+  };
 }

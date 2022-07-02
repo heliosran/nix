@@ -156,8 +156,6 @@
       pinentry
       openconnect
 
-      mpv
-
       arc-kde-theme
       papirus-icon-theme
 
@@ -175,6 +173,8 @@
     adb.enable = true;
     steam.enable = true;
   };
+
+  home-manager.users.k900.programs.mpv.enable = true;
 
   time.timeZone = "Europe/Moscow";
 

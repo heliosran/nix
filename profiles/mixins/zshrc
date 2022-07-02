@@ -1,0 +1,105 @@
+if [ ! -d ~/.znap/znap ]; then
+    mkdir -p ~/.znap
+    git clone https://github.com/marlonrichert/zsh-snap ~/.znap/znap
+fi
+
+# not all systems support this :(
+zstyle ':znap:*' git-maintenance off
+
+source ~/.znap/znap/znap.zsh
+
+# sane key bindings
+zstyle ":prezto:module:editor" key-bindings emacs
+zstyle ":prezto:module:editor" dot-expansion yes
+export WORDCHARS='*?_-[]~&;!#$%^(){}<>'
+
+# pretty colors
+zstyle ":prezto:*:*" color yes
+zstyle ":prezto:module:completion" color yes
+
+# disable confirmation on rm and friends
+zstyle ":prezto:module:utility" safe-ops no
+
+zstyle ':completion:*' list-dirs-first true
+
+zstyle ':prezto:module:terminal' auto-title 'always'
+
+export PATH=~/.local/bin:~/.cargo/bin:~/.yarn/bin:~/.poetry/bin:$PATH
+
+function pmodload() {}
+
+# helper always goes first, completion always goes last
+znap source sorin-ionescu/prezto modules/{helper,environment,terminal,editor,history,directory,spectrum,utility,completion}
+znap source reegnz/jq-zsh-plugin
+znap source chisui/zsh-nix-shell
+znap source https://gitlab.com/K900/poetry-zsh-plugin.git
+znap source zsh-users/zsh-syntax-highlighting
+
+function up() {
+    function _resolve_flake() {
+        local flake_nix="$1/flake.nix"
+        echo "${flake_nix:A:h}"
+    }
+
+    function _update_flake() {
+        git -C "$1" pull origin master --rebase || return 1
+
+        nix flake update "$1" --commit-lock-file
+        git -C "$1" push
+    }
+
+    local flake=$(_resolve_flake /etc/nixos)
+    _update_flake "$flake"
+
+    nixos-rebuild switch \
+        --flake "$flake" \
+        --impure \
+        --use-remote-sudo \
+        $@
+
+    znap pull
+}
+
+function bump() {
+    [ -f flake.lock ] && nix flake update && direnv reload
+    [ -f Cargo.lock ] && cargo update
+    [ -f pyproject.toml ] && poetry update --lock
+    [ -f yarn.lock ] && yarn upgrade
+    [ -f .pre-commit-config.yaml ] && pre-commit autoupdate
+    [ -d .git ] && git ci -m "chore: bump"
+}
+
+alias ip='ip --color=auto'
+
+alias ls='exa --group-directories-first --classify --git --color-scale'
+alias l='exa -la --group-directories-first --classify --git --color-scale'
+
+export BAT_THEME=base16
+alias ccat='bat'
+
+export EDITOR=micro
+
+for keymap in "emacs" "viins"; do
+    bindkey -M "$keymap" "$key_info[Up]" fzf-history-widget
+done
+
+ssh_keys=$(cd ~/.ssh; \ls -1 | grep '^id_' | grep -v '[.]pub$')
+eval $(keychain --eval --quiet --agents ssh $ssh_keys)
+
+rbw unlock
+if ! ssh-add -l | grep -q stdin; then
+    rbw get 'SSH key' | ssh-add -
+fi
+
+if [ ! -z "${WSLPATH}" ]; then
+    function win() {
+        (
+            export PATH="$PATH:$WSLPATH"
+            exec $@
+        )
+    }
+
+    alias code="win code"
+fi
+
+[ -f ~/.zshrc.site ] && source ~/.zshrc.site || true
