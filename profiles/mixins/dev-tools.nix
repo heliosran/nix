@@ -159,5 +159,6 @@
     };
 
     broot.enable = true;
+    man.enable = true;
   };
 }
