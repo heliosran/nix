@@ -1,5 +1,9 @@
-{ lib, config, pkgs, ... }:
 {
+  lib,
+  config,
+  pkgs,
+  ...
+}: {
   home.stateVersion = "22.11";
 
   programs = {
@@ -16,24 +20,29 @@
 
     htop = {
       enable = true;
-      settings = {
-        tree_view = 1;
-        hide_kernel_threads = 1;
-        hide_userland_threads = 1;
-        shadow_other_users = 1;
-        show_thread_names = 1;
-        header_layout = "two_67_33";
-      } // (with config.lib.htop; leftMeters [
-        (bar "AllCPUs4")
-      ]) // (with config.lib.htop; rightMeters [
-        (bar "Memory")
-        (bar "Swap")
-        (bar "DiskIO")
-        (bar "NetworkIO")
-        (text "Systemd")
-        (text "Tasks")
-        (text "LoadAverage")
-      ]);
+      settings =
+        {
+          tree_view = 1;
+          hide_kernel_threads = 1;
+          hide_userland_threads = 1;
+          shadow_other_users = 1;
+          show_thread_names = 1;
+          header_layout = "two_67_33";
+        }
+        // (with config.lib.htop;
+          leftMeters [
+            (bar "AllCPUs4")
+          ])
+        // (with config.lib.htop;
+          rightMeters [
+            (bar "Memory")
+            (bar "Swap")
+            (bar "DiskIO")
+            (bar "NetworkIO")
+            (text "Systemd")
+            (text "Tasks")
+            (text "LoadAverage")
+          ]);
     };
 
     zellij = {
@@ -41,110 +50,111 @@
       settings = {
         theme = "one-half-dark";
         themes.one-half-dark = {
-          bg = [ 40 44 52 ];
-          gray = [ 40 44 52 ];
-          red = [ 227 63 76 ];
-          green = [ 152 195 121 ];
-          yellow = [ 229 192 123 ];
-          blue = [ 97 175 239 ];
-          magenta = [ 198 120 221 ];
-          orange = [ 216 133 76 ];
-          fg = [ 220 223 228 ];
-          cyan = [ 86 182 194 ];
-          black = [ 27 29 35 ];
-          white = [ 233 225 254 ];
+          bg = [40 44 52];
+          gray = [40 44 52];
+          red = [227 63 76];
+          green = [152 195 121];
+          yellow = [229 192 123];
+          blue = [97 175 239];
+          magenta = [198 120 221];
+          orange = [216 133 76];
+          fg = [220 223 228];
+          cyan = [86 182 194];
+          black = [27 29 35];
+          white = [233 225 254];
         };
       };
     };
 
     starship = {
       enable = true;
-      settings = let darkgray = "242"; in
-        {
-          format = lib.concatStrings [
-            "$username"
-            "$hostname"
-            "$directory"
-            "$git_branch"
-            "$git_state"
-            "$git_status"
-            "$git_metrics"
-            "$cmd_duration"
-            "$line_break"
-            "$python"
-            "$nix_shell"
-            "$container"
-            "$character"
-          ];
+      settings = let
+        darkgray = "242";
+      in {
+        format = lib.concatStrings [
+          "$username"
+          "$hostname"
+          "$directory"
+          "$git_branch"
+          "$git_state"
+          "$git_status"
+          "$git_metrics"
+          "$cmd_duration"
+          "$line_break"
+          "$python"
+          "$nix_shell"
+          "$container"
+          "$character"
+        ];
 
-          directory = {
-            style = "blue";
-            read_only = " !";
-          };
-
-          character = {
-            success_symbol = "[❯](purple)";
-            error_symbol = "[❯](red)";
-            vicmd_symbol = "[❮](green)";
-          };
-
-          git_branch = {
-            format = "[$branch]($style)";
-            style = darkgray;
-          };
-
-          git_status = {
-            format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style) ";
-            style = "cyan";
-            conflicted = "​";
-            untracked = "​";
-            modified = "​";
-            staged = "​";
-            renamed = "​";
-            deleted = "​";
-            stashed = "≡";
-          };
-
-          git_state = {
-            format = " \([$state( $progress_current/$progress_total)]($style)\) ";
-            style = "dimmed";
-            rebase = "rebase";
-            merge = "merge";
-            revert = "revert";
-            cherry_pick = "pick";
-            bisect = "bisect";
-            am = "am";
-            am_or_rebase = "am/rebase";
-          };
-
-          git_metrics.disabled = false;
-
-          cmd_duration = {
-            format = "[$duration]($style)";
-            style = "yellow";
-          };
-
-          python = {
-            format = "[$virtualenv]($style)";
-            style = darkgray;
-          };
-
-          nix_shell = {
-            format = "❄️ ";
-            style = darkgray;
-          };
-
-          username = {
-            format = "[$user]($style)";
-            style_root = "yellow italic";
-            style_user = darkgray;
-          };
-
-          hostname = {
-            format = "@[$hostname]($style) ";
-            style = darkgray;
-          };
+        directory = {
+          style = "blue";
+          read_only = " !";
         };
+
+        character = {
+          success_symbol = "[❯](purple)";
+          error_symbol = "[❯](red)";
+          vicmd_symbol = "[❮](green)";
+        };
+
+        git_branch = {
+          format = "[$branch]($style)";
+          style = darkgray;
+        };
+
+        git_status = {
+          format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style) ";
+          style = "cyan";
+          conflicted = "​";
+          untracked = "​";
+          modified = "​";
+          staged = "​";
+          renamed = "​";
+          deleted = "​";
+          stashed = "≡";
+        };
+
+        git_state = {
+          format = " \([$state( $progress_current/$progress_total)]($style)\) ";
+          style = "dimmed";
+          rebase = "rebase";
+          merge = "merge";
+          revert = "revert";
+          cherry_pick = "pick";
+          bisect = "bisect";
+          am = "am";
+          am_or_rebase = "am/rebase";
+        };
+
+        git_metrics.disabled = false;
+
+        cmd_duration = {
+          format = "[$duration]($style)";
+          style = "yellow";
+        };
+
+        python = {
+          format = "[$virtualenv]($style)";
+          style = darkgray;
+        };
+
+        nix_shell = {
+          format = "❄️ ";
+          style = darkgray;
+        };
+
+        username = {
+          format = "[$user]($style)";
+          style_root = "yellow italic";
+          style_user = darkgray;
+        };
+
+        hostname = {
+          format = "@[$hostname]($style) ";
+          style = darkgray;
+        };
+      };
     };
 
     zsh = {
@@ -162,5 +172,7 @@
     };
 
     man.enable = lib.mkDefault false;
+
+    git.enable = true;
   };
 }

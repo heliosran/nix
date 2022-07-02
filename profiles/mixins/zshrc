@@ -87,7 +87,7 @@ for keymap in "emacs" "viins"; do
     bindkey -M "$keymap" "$key_info[Up]" fzf-history-widget
 done
 
-if cmd_exists rbw; then
+if [ -f ~/.config/rbw/config.json ]; then
     rbw unlock
     if ! ssh-add -l | grep -q stdin; then
         rbw get 'SSH key' | ssh-add -

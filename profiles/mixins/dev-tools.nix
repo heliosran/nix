@@ -95,7 +95,6 @@
     };
 
     git = {
-      enable = true;
       delta.enable = true;
       lfs.enable = true;
 
