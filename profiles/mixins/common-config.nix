@@ -88,33 +88,26 @@ in {
       NIXPKGS_ALLOW_UNFREE = "1";
       RIPGREP_CONFIG_PATH = let
         ripgreprc = pkgs.writeTextFile {
-        name = "ripgreprc";
-        text = ''
-          --smart-case
-          --pretty
-        '';
-      };
+          name = "ripgreprc";
+          text = ''
+            --smart-case
+            --pretty
+          '';
+        };
       in "${ripgreprc}";
     };
     systemPackages = with pkgs; [
-      git
-      gitAndTools.delta
-      micro
       editorconfig-core-c
 
       # dotfiles
-      chezmoi
       ripgrep
       exa
       bat
       fd
       jq
-      starship
 
       # utils
-      htop
       ldns # drill
-      zellij
       nix-tree
       rsync
     ];
