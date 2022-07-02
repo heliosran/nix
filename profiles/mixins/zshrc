@@ -1,3 +1,7 @@
+function cmd_exists() {
+    which $1 > /dev/null
+}
+
 if [ ! -d ~/.znap/znap ]; then
     mkdir -p ~/.znap
     git clone https://github.com/marlonrichert/zsh-snap ~/.znap/znap
@@ -83,12 +87,16 @@ for keymap in "emacs" "viins"; do
     bindkey -M "$keymap" "$key_info[Up]" fzf-history-widget
 done
 
-ssh_keys=$(cd ~/.ssh; \ls -1 | grep '^id_' | grep -v '[.]pub$')
-eval $(keychain --eval --quiet --agents ssh $ssh_keys)
+if cmd_exists keychain; then
+    ssh_keys=$(cd ~/.ssh; \ls -1 | grep '^id_' | grep -v '[.]pub$')
+    eval $(keychain --eval --quiet --agents ssh $ssh_keys)
+fi
 
-rbw unlock
-if ! ssh-add -l | grep -q stdin; then
-    rbw get 'SSH key' | ssh-add -
+if cmd_exists rbw; then
+    rbw unlock
+    if ! ssh-add -l | grep -q stdin; then
+        rbw get 'SSH key' | ssh-add -
+    fi
 fi
 
 if [ ! -z "${WSLPATH}" ]; then

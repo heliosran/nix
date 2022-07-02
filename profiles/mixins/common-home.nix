@@ -1,30 +1,6 @@
 { lib, config, pkgs, ... }:
 {
-  home = {
-    packages = [
-      (pkgs.writeShellScriptBin "ipt-vpn" ''
-        pin=$(rbw get 'Yubikey PIN')
-        sudo openconnect \
-          --certificate="pkcs11:id=%01;pin-value=$pin" \
-          --authgroup=Dev_"''${1:-test}" \
-          --servercert=pin-sha256:88fmkeVtZklRxmd4WxSFxNy0c5n31M1YBG1U4h9Z3Gk= \
-          vpn.inplatlabs.ru
-      '')
-    ];
-    stateVersion = "22.11";
-  };
-
-  xdg.userDirs = {
-    enable = true;
-    desktop = "$HOME";
-    documents = "$HOME";
-    download = "$HOME/downloads";
-    music = "$HOME";
-    pictures = "$HOME";
-    publicShare = "$HOME";
-    templates = "$HOME";
-    videos = "$HOME";
-  };
+  home.stateVersion = "22.11";
 
   programs = {
     micro = {
@@ -56,23 +32,6 @@
         (text "Tasks")
         (text "LoadAverage")
       ]);
-    };
-
-    mpv = {
-      config = {
-        hwdec = "auto";
-        ytdl-format = "bestvideo+bestaudio";
-      };
-    };
-
-    rbw = {
-      enable = true;
-      settings = {
-        email = "me@0upti.me";
-        base_url = "https://bw.0upti.me/";
-        lock_timeout = 60 * 60 * 24;
-        pinentry = "tty";
-      };
     };
 
     zellij = {
@@ -186,105 +145,10 @@
         };
     };
 
-    ssh = {
-      enable = true;
-      matchBlocks = {
-        "r0" = {
-          hostname = "0upti.me";
-          user = "root";
-          forwardAgent = true;
-        };
-
-        "kosmos" = {
-          hostname = "kos-mos.0upti.me";
-          user = "root";
-          forwardAgent = true;
-        };
-
-        "yui" = {
-          hostname = "yui.home";
-          user = "root";
-          forwardAgent = true;
-        };
-      };
-    };
-
-    direnv = {
-      enable = true;
-      nix-direnv.enable = true;
-    };
-
     zsh = {
       enable = true;
       initExtra = builtins.readFile ./zshrc;
     };
-
-    git = {
-      enable = true;
-      delta.enable = true;
-      lfs.enable = true;
-
-      userName = "K900";
-      userEmail = "me@0upti.me";
-
-      aliases = {
-        a = "add";
-        br = "branch";
-        cc = "commit -v";
-        ci = "commit -a -v";
-        co = "checkout";
-        d = "diff";
-        st = "status -s";
-
-        ls = ''log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate'';
-        ll = ''log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --numstat'';
-
-        filelog = "log -u";
-        fl = "log -u";
-
-        dl = "!git ll -1";
-
-        dr = ''!f() { git diff "$1"^.."$1"; }; f'';
-
-        fixup = "commit --fixup HEAD";
-        fix = "rebase -i --autosquash";
-
-        rhh = "reset --hard HEAD";
-        alias = "config --get-regexp ^alias\\.";
-      };
-
-      extraConfig = {
-        color.ui = "auto";
-        diff.algorithm = "histogram";
-        credential.helper = "store";
-        init.defaultBranch = "main";
-
-        branch.autosetuprebase = "always";
-        pull.rebase = "merges";
-        rebase.autostash = true;
-
-        push.default = "current";
-
-        submodule.recurse = true;
-        fetch.recurseSubmodules = true;
-
-        url = {
-          "ssh://aur@aur.archlinux.org/".insteadOf = "aur:";
-          "ssh://git@gitlab.vkpay.ru/".insteadOf = "ipt:";
-          "ssh://git@gitlab.com/".insteadOf = "gl:";
-          "ssh://git@github.com/".insteadOf = "gh:";
-        };
-
-        sendemail = {
-          smtpuser = "me@0upti.me";
-          smtpserver = "smtp.yandex.ru";
-          smtpencryption = "tls";
-          smtpserverport = 587;
-        };
-      };
-    };
-
-    broot.enable = true;
 
     fzf = {
       enable = true;

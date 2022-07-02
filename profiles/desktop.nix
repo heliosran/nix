@@ -174,7 +174,38 @@
     steam.enable = true;
   };
 
-  home-manager.users.k900.programs.mpv.enable = true;
+  home-manager.users.k900 = {
+    programs.mpv = {
+        enable = true;
+        config = {
+          hwdec = "auto";
+          ytdl-format = "bestvideo+bestaudio";
+        };
+      };
+
+    home.packages = [
+      (pkgs.writeShellScriptBin "ipt-vpn" ''
+        pin=$(rbw get 'Yubikey PIN')
+        sudo openconnect \
+          --certificate="pkcs11:id=%01;pin-value=$pin" \
+          --authgroup=Dev_"''${1:-test}" \
+          --servercert=pin-sha256:88fmkeVtZklRxmd4WxSFxNy0c5n31M1YBG1U4h9Z3Gk= \
+          vpn.inplatlabs.ru
+      '')
+    ];
+
+    xdg.userDirs = {
+      enable = true;
+      desktop = "$HOME";
+      documents = "$HOME";
+      download = "$HOME/downloads";
+      music = "$HOME";
+      pictures = "$HOME";
+      publicShare = "$HOME";
+      templates = "$HOME";
+      videos = "$HOME";
+    };
+  };
 
   time.timeZone = "Europe/Moscow";
 
