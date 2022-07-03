@@ -30,16 +30,16 @@ function bump() {
     [ -d .git ] && git ci -m "chore: bump"
 }
 
+# hack: work around fzf bugginess
+# see https://github.com/Aloxaf/fzf-tab/issues/280
+LS_COLORS=$(echo $LS_COLORS | sed 's/#/\\#/g')
+
 zstyle ':completion:*' list-dirs-first true
 zstyle ':completion:*:git-checkout:*' sort false
 zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
 zstyle ':fzf-tab:*' switch-group ',' '.'
-
-# hack: work around fzf bugginess
-# see https://github.com/Aloxaf/fzf-tab/issues/280
-LS_COLORS=$(echo $LS_COLORS | sed 's/#/\\#/g')
 
 for keymap in "emacs" "viins"; do
     bindkey -M "$keymap" "$key_info[Up]" fzf-history-widget
