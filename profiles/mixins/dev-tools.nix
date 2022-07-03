@@ -95,7 +95,10 @@
     };
 
     git = {
-      delta.enable = true;
+      delta = {
+        enable = true;
+        options.syntax-theme = "OneHalfDark";
+      };
       lfs.enable = true;
 
       userName = "K900";
