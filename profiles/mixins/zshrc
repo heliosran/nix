@@ -36,6 +36,7 @@ LS_COLORS=$(echo $LS_COLORS | sed 's/#/\\#/g')
 
 zstyle ':completion:*' list-dirs-first true
 zstyle ':completion:*:git-checkout:*' sort false
+zstyle -d ':completion:*' format
 zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'exa -1 --color=always $realpath'
