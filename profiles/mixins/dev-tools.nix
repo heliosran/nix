@@ -48,6 +48,7 @@
     wantedBy = ["multi-user.target"];
     environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
     serviceConfig = {
+      ExecStartPre = "${pkgs.coreutils}/bin/rm -f $SSH_AUTH_SOCK";
       ExecStart = "${pkgs.openssh}/bin/ssh-agent -D -a $SSH_AUTH_SOCK";
       User = "k900";
     };
