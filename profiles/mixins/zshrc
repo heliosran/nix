@@ -82,6 +82,7 @@ export BAT_THEME=base16
 alias ccat='bat'
 
 export EDITOR=micro
+export DIRENV_LOG_FORMAT=""
 
 for keymap in "emacs" "viins"; do
     bindkey -M "$keymap" "$key_info[Up]" fzf-history-widget
