@@ -111,6 +111,8 @@ in {
       nix-tree
       rsync
     ];
+
+    pathsToLink = ["/share/zsh"];
   };
 
   system.activationScripts.diff.text = ''
