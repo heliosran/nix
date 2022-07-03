@@ -12,6 +12,9 @@
       "$HOME/.cargo/bin"
       "$HOME/.yarn/bin"
     ];
+
+    # shut up prezto
+    file.".zlogout".text = lib.mkForce "";
   };
 
   programs = {
