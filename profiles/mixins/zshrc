@@ -30,6 +30,8 @@ function bump() {
     [ -d .git ] && git ci -m "chore: bump"
 }
 
+export DIRENV_LOG_FORMAT=""
+
 # hack: work around fzf bugginess
 # see https://github.com/Aloxaf/fzf-tab/issues/280
 LS_COLORS=$(echo $LS_COLORS | sed 's/#/\\#/g')

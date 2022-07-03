@@ -225,7 +225,6 @@
         EDITOR = "micro";
         VISUAL = "micro";
         WORDCHARS = "*?_-[]~&;!#$%^(){}<>";
-        DIRENV_LOG_FORMAT = "";
       };
 
       initExtra = builtins.readFile ./zshrc;
