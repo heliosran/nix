@@ -88,6 +88,3 @@ if [ ! -z "${WSLPATH}" ]; then
 
     alias code="win code"
 fi
-
-# hack: what
-compinit
