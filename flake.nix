@@ -107,6 +107,16 @@
         utils.follows = "flake-utils-plus";
       };
     };
+
+    jq-zsh-plugin = {
+      url = "github:reegnz/jq-zsh-plugin";
+      flake = false;
+    };
+
+    poetry-zsh-plugin = {
+      url = "gitlab:K900/poetry-zsh-plugin";
+      flake = false;
+    };
   };
 
   outputs = inputs:

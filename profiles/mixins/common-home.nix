@@ -2,9 +2,17 @@
   lib,
   config,
   pkgs,
+  inputs,
   ...
 }: {
-  home.stateVersion = "22.11";
+  home = {
+    stateVersion = "22.11";
+    sessionPath = [
+      "$HOME/.local/bin"
+      "$HOME/.cargo/bin"
+      "$HOME/.yarn/bin"
+    ];
+  };
 
   programs = {
     micro = {
@@ -16,6 +24,11 @@
         indentchar = "space";
         scrollbar = true;
       };
+    };
+
+    bat = {
+      enable = true;
+      config.theme = "base16";
     };
 
     htop = {
@@ -161,6 +174,56 @@
 
     zsh = {
       enable = true;
+
+      prezto = {
+        enable = true;
+
+        editor = {
+          keymap = "emacs";
+          dotExpansion = true;
+        };
+
+        terminal.autoTitle = true;
+        utility.safeOps = false;
+      };
+
+      enableCompletion = true;
+      enableSyntaxHighlighting = true;
+
+      plugins = [
+        {
+          name = "nix-shell";
+          file = "share/zsh-nix-shell/nix-shell.plugin.zsh";
+          src = pkgs.zsh-nix-shell;
+        }
+        {
+          name = "poetry";
+          src = inputs.poetry-zsh-plugin;
+        }
+        {
+          name = "jq";
+          src = inputs.jq-zsh-plugin;
+        }
+        {
+          name = "fzf-tab";
+          file = "share/fzf-tab/fzf-tab.plugin.zsh";
+          src = pkgs.zsh-fzf-tab;
+        }
+      ];
+
+      shellAliases = {
+        ls = "exa --group-directories-first --classify --git --color-scale";
+        l = "exa -la --group-directories-first --classify --git --color-scale";
+        ip = "ip --color=auto";
+        ccat = "bat";
+      };
+
+      localVariables = {
+        EDITOR = "micro";
+        WORDCHARS = "*?_-[]~&;!#$%^(){}<>";
+        DIRENV_LOG_FORMAT = "";
+      };
+
       initExtra = builtins.readFile ./zshrc;
     };
 

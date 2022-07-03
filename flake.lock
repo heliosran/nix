@@ -215,6 +215,22 @@
         "type": "github"
       }
     },
+    "jq-zsh-plugin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1652204636,
+        "narHash": "sha256-64wNanp2HGbhUvaM2eFicvCU66vI/vWhtD9fc5ktrUg=",
+        "owner": "reegnz",
+        "repo": "jq-zsh-plugin",
+        "rev": "890345e7a25a1be4c87fc736e1daafcbff0498ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "reegnz",
+        "repo": "jq-zsh-plugin",
+        "type": "github"
+      }
+    },
     "minecraft-servers": {
       "inputs": {
         "nixpkgs": [
@@ -348,6 +364,22 @@
         "type": "github"
       }
     },
+    "poetry-zsh-plugin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1594728246,
+        "narHash": "sha256-syXRdwipq3HzRZg+Z291M1qCbYpspZ11Ivvofg9omvY=",
+        "owner": "K900",
+        "repo": "poetry-zsh-plugin",
+        "rev": "f73a41c5d7801cfa9e6ab6402f15fed23ad7abe6",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "K900",
+        "repo": "poetry-zsh-plugin",
+        "type": "gitlab"
+      }
+    },
     "poetry2nix": {
       "inputs": {
         "flake-utils": [
@@ -381,12 +413,14 @@
         "flake-utils": "flake-utils",
         "flake-utils-plus": "flake-utils-plus",
         "home-manager": "home-manager",
+        "jq-zsh-plugin": "jq-zsh-plugin",
         "minecraft-servers": "minecraft-servers",
         "nixos-hardware": "nixos-hardware",
         "nixos-vscode-server": "nixos-vscode-server",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "nixpkgs-mozilla": "nixpkgs-mozilla",
+        "poetry-zsh-plugin": "poetry-zsh-plugin",
         "poetry2nix": "poetry2nix",
         "winhibit": "winhibit",
         "zero-uptime-api": "zero-uptime-api",
