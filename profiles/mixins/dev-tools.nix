@@ -32,6 +32,7 @@
       glab
       git-revise
 
+      docker-compose
       kubectl
       kubernetes-helm
       minikube
@@ -42,7 +43,7 @@
 
   documentation.enable = true;
 
-  virtualisation.podman.enable = true;
+  virtualisation.docker.enable = true;
 
   systemd.services.ssh-agent = {
     wantedBy = ["multi-user.target"];
@@ -166,4 +167,6 @@
     man.enable = true;
     nix-index.enable = true;
   };
+
+  users.users.k900.extraGroups = ["docker"];
 }
