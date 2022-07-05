@@ -181,6 +181,17 @@
       prezto = {
         enable = true;
 
+        pmodules = [
+          "environment"
+          "terminal"
+          "editor"
+          "history"
+          "directory"
+          "spectrum"
+          "utility"
+          "completion"
+        ];
+
         editor = {
           keymap = "emacs";
           dotExpansion = true;
