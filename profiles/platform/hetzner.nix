@@ -6,7 +6,7 @@
   imports = ["${modulesPath}/profiles/qemu-guest.nix"];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackages;
 
     loader.grub = {
       enable = true;
