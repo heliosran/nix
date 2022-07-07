@@ -30,8 +30,6 @@ in {
       };
       efi.canTouchEfiVariables = false;
     };
-
-    binfmt.emulatedSystems = ["aarch64-linux"];
   };
 
   hardware.enableRedistributableFirmware = true;

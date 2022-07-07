@@ -27,6 +27,4 @@
   environment.systemPackages = [
     inputs.winhibit.defaultPackage."${config.nixpkgs.system}"
   ];
-
-  boot.binfmt.emulatedSystems = ["aarch64-linux"];
 }
