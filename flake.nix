@@ -126,7 +126,6 @@
         with f; [
           (pr "177389") # plasma excludePackages
           (pr "178254") # Tempo
-          (pr "179736") # pipewire 0.3.54
         ];
     }; {
       nixosConfigurations = {
