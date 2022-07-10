@@ -124,9 +124,7 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr "177389") # plasma excludePackages
           (pr "178254") # Tempo
-          (pr "180843") # poetry2nix update
         ];
     }; {
       nixosConfigurations = {
