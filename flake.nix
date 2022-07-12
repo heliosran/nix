@@ -2,7 +2,7 @@
   description = "Flook?";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/600e0cd3fee7c2807bcc74148413e5e210791cdd";
+    nixpkgs.url = "github:NixOS/nixpkgs/bf57026e6af9cdc83b206716a27ddf37e8855a19";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
     flake-compat = {
