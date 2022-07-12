@@ -157,6 +157,7 @@
 
       arc-kde-theme
       papirus-icon-theme
+      libsForQt5.qtstyleplugin-kvantum
 
       polymc
     ];
