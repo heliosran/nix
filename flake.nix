@@ -1,8 +1,8 @@
 {
-  description = "Flook?";
+  description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/bf57026e6af9cdc83b206716a27ddf37e8855a19";
+    nixpkgs.url = "github:NixOS/nixpkgs/08dfccb40198ebdfd0b4d99a95b5e03f66553a8e";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
     flake-compat = {
