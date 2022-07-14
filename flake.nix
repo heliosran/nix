@@ -54,14 +54,6 @@
       };
     };
 
-    alejandra = {
-      url = "github:kamadorueda/alejandra";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flakeCompat.follows = "flake-compat";
-      };
-    };
-
     winhibit = {
       url = "gitlab:K900/winhibit";
       inputs.nixpkgs.follows = "nixpkgs";

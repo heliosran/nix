@@ -21,10 +21,10 @@
 
       inputs.agenix.defaultPackage."${config.nixpkgs.system}"
       inputs.deploy-rs.defaultPackage."${config.nixpkgs.system}"
-      inputs.alejandra.defaultPackage."${config.nixpkgs.system}"
 
       nixpkgs-review
       nix-update
+      alejandra
 
       tealdeer
 
