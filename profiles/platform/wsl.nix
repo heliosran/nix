@@ -20,9 +20,8 @@
       register = true;
       # slows down completion way too much
       includePath = false;
+      preserveArgvZero = true;
     };
-
-    compatibility.interopPreserveArgvZero = true;
 
     wslConf.network.hostname = config.networking.hostName;
   };
