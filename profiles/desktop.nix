@@ -160,6 +160,8 @@
       papirus-icon-theme
       libsForQt5.qtstyleplugin-kvantum
 
+      virt-manager
+
       polymc
     ];
 
