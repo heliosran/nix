@@ -37,7 +37,7 @@
 
     nixos-vscode-server = {
       url = "github:msteen/nixos-vscode-server";
-      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     agenix = {
