@@ -22,6 +22,7 @@ function up() {
 }
 
 function bump() {
+    pre-commit install
     [ -f flake.lock ] && nix flake update && direnv reload
     [ -f Cargo.lock ] && cargo update
     [ -f pyproject.toml ] && poetry update --lock
