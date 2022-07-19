@@ -111,6 +111,9 @@
     fwupd.enable = true;
   };
 
+  virtualisation.libvirtd.enable = true;
+  security.polkit.enable = true;
+
   console.useXkbConfig = true;
 
   fonts = {
@@ -212,7 +215,7 @@
 
   time.timeZone = "Europe/Moscow";
 
-  users.users.k900.extraGroups = ["adbusers"];
+  users.users.k900.extraGroups = ["adbusers" "libvirtd"];
 
   documentation.nixos.enable = true;
 }

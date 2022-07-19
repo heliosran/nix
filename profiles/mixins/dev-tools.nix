@@ -43,10 +43,7 @@
 
   documentation.enable = true;
 
-  virtualisation = {
-    docker.enable = true;
-    libvirtd.enable = true;
-  };
+  virtualisation.docker.enable = true;
 
   systemd.services.ssh-agent = {
     wantedBy = ["multi-user.target"];
@@ -171,5 +168,5 @@
     nix-index.enable = true;
   };
 
-  users.users.k900.extraGroups = ["docker" "libvirtd"];
+  users.users.k900.extraGroups = ["docker"];
 }
