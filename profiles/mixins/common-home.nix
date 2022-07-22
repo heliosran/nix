@@ -220,9 +220,9 @@
           src = inputs.jq-zsh-plugin;
         }
         {
-          name = "fzf-tab";
-          file = "share/fzf-tab/fzf-tab.plugin.zsh";
-          src = pkgs.zsh-fzf-tab;
+          name = "fzf-tab-completion";
+          file = "zsh/fzf-zsh-completion.sh";
+          src = inputs.fzf-tab-completion;
         }
       ];
 
