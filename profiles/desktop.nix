@@ -199,11 +199,21 @@
 
     home.packages = [
       (pkgs.writeShellScriptBin "ipt-vpn" ''
+        get_uuid() {
+          lsblk -o mountpoint,uuid --json |
+          jq -r '.blockdevices[] | select(.mountpoint == "/") | .uuid' |
+          tr -d '\n' |
+          sha256sum |
+          cut -d ' ' -f 1 |
+          tr '[:lower:]' '[:upper:]'
+        }
+
         pin=$(rbw get 'Yubikey PIN')
         sudo openconnect \
           --certificate="pkcs11:id=%01;pin-value=$pin" \
           --authgroup=Dev_"''${1:-test}" \
           --servercert=pin-sha256:88fmkeVtZklRxmd4WxSFxNy0c5n31M1YBG1U4h9Z3Gk= \
+          --local-id=device-uniqueid=$(get_uuid) \
           vpn.inplatlabs.ru
       '')
     ];
