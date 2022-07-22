@@ -156,7 +156,15 @@
 
       rbw
       pinentry
-      openconnect
+      (openconnect.overrideAttrs (old: {
+        # use a branch with --local-id option
+        src = pkgs.fetchFromGitLab {
+          owner = "openconnect";
+          repo = "openconnect";
+          rev = "5de221ff6cfecbf33dca725e84ff803fd2f6f36f";
+          sha256 = "sha256-C7oPen7wfyLKGFdTCKAaFwWlfIKhY3Ok50d2MlseYYo=";
+        };
+      }))
 
       arc-kde-theme
       arc-theme
