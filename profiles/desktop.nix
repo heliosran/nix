@@ -213,7 +213,7 @@
           --certificate="pkcs11:id=%01;pin-value=$pin" \
           --authgroup=Dev_"''${1:-test}" \
           --servercert=pin-sha256:88fmkeVtZklRxmd4WxSFxNy0c5n31M1YBG1U4h9Z3Gk= \
-          --local-id=device-uniqueid=$(get_uuid) \
+          --local-id=device_uniqueid=$(get_uuid) \
           vpn.inplatlabs.ru
       '')
     ];
