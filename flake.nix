@@ -114,6 +114,10 @@
       url = "github:lincheney/fzf-tab-completion";
       flake = false;
     };
+
+    nix-index-database = {
+      url = "github:Mic92/nix-index-database";
+    };
   };
 
   outputs = inputs:

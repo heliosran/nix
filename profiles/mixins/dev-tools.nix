@@ -57,115 +57,119 @@
 
   systemd.services.nix-daemon.environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
 
-  home-manager.users.k900.programs = {
-    rbw = {
-      enable = true;
-      settings = {
-        email = "me@0upti.me";
-        base_url = "https://bw.0upti.me/";
-        lock_timeout = 60 * 60 * 24;
-        pinentry = "tty";
-      };
-    };
-
-    ssh = {
-      enable = true;
-      matchBlocks = {
-        "r0" = {
-          hostname = "0upti.me";
-          user = "root";
-          forwardAgent = true;
-        };
-
-        "kosmos" = {
-          hostname = "kos-mos.0upti.me";
-          user = "root";
-          forwardAgent = true;
-        };
-
-        "yui" = {
-          hostname = "yui.home";
-          user = "root";
-          forwardAgent = true;
-        };
-      };
-    };
-
-    direnv = {
-      enable = true;
-      nix-direnv.enable = true;
-    };
-
-    git = {
-      delta = {
+  home-manager.users.k900 = {
+    programs = {
+      rbw = {
         enable = true;
-        options.syntax-theme = "OneHalfDark";
-      };
-      lfs.enable = true;
-
-      userName = "K900";
-      userEmail = "me@0upti.me";
-
-      aliases = {
-        a = "add";
-        br = "branch";
-        cc = "commit -v";
-        ci = "commit -a -v";
-        co = "checkout";
-        d = "diff";
-        st = "status -s";
-
-        ls = ''log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate'';
-        ll = ''log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --numstat'';
-
-        filelog = "log -u";
-        fl = "log -u";
-
-        dl = "!git ll -1";
-
-        dr = ''!f() { git diff "$1"^.."$1"; }; f'';
-
-        fixup = "commit --fixup HEAD";
-        fix = "rebase -i --autosquash";
-
-        rhh = "reset --hard HEAD";
-        alias = "config --get-regexp ^alias\\.";
-      };
-
-      extraConfig = {
-        color.ui = "auto";
-        diff.algorithm = "histogram";
-        credential.helper = "store";
-        init.defaultBranch = "main";
-
-        branch.autosetuprebase = "always";
-        pull.rebase = "merges";
-        rebase.autostash = true;
-
-        push.default = "current";
-
-        submodule.recurse = true;
-        fetch.recurseSubmodules = true;
-
-        url = {
-          "ssh://aur@aur.archlinux.org/".insteadOf = "aur:";
-          "ssh://git@gitlab.vkpay.ru/".insteadOf = "ipt:";
-          "ssh://git@gitlab.com/".insteadOf = "gl:";
-          "ssh://git@github.com/".insteadOf = "gh:";
-        };
-
-        sendemail = {
-          smtpuser = "me@0upti.me";
-          smtpserver = "smtp.yandex.ru";
-          smtpencryption = "tls";
-          smtpserverport = 587;
+        settings = {
+          email = "me@0upti.me";
+          base_url = "https://bw.0upti.me/";
+          lock_timeout = 60 * 60 * 24;
+          pinentry = "tty";
         };
       };
+
+      ssh = {
+        enable = true;
+        matchBlocks = {
+          "r0" = {
+            hostname = "0upti.me";
+            user = "root";
+            forwardAgent = true;
+          };
+
+          "kosmos" = {
+            hostname = "kos-mos.0upti.me";
+            user = "root";
+            forwardAgent = true;
+          };
+
+          "yui" = {
+            hostname = "yui.home";
+            user = "root";
+            forwardAgent = true;
+          };
+        };
+      };
+
+      direnv = {
+        enable = true;
+        nix-direnv.enable = true;
+      };
+
+      git = {
+        delta = {
+          enable = true;
+          options.syntax-theme = "OneHalfDark";
+        };
+        lfs.enable = true;
+
+        userName = "K900";
+        userEmail = "me@0upti.me";
+
+        aliases = {
+          a = "add";
+          br = "branch";
+          cc = "commit -v";
+          ci = "commit -a -v";
+          co = "checkout";
+          d = "diff";
+          st = "status -s";
+
+          ls = ''log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate'';
+          ll = ''log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --numstat'';
+
+          filelog = "log -u";
+          fl = "log -u";
+
+          dl = "!git ll -1";
+
+          dr = ''!f() { git diff "$1"^.."$1"; }; f'';
+
+          fixup = "commit --fixup HEAD";
+          fix = "rebase -i --autosquash";
+
+          rhh = "reset --hard HEAD";
+          alias = "config --get-regexp ^alias\\.";
+        };
+
+        extraConfig = {
+          color.ui = "auto";
+          diff.algorithm = "histogram";
+          credential.helper = "store";
+          init.defaultBranch = "main";
+
+          branch.autosetuprebase = "always";
+          pull.rebase = "merges";
+          rebase.autostash = true;
+
+          push.default = "current";
+
+          submodule.recurse = true;
+          fetch.recurseSubmodules = true;
+
+          url = {
+            "ssh://aur@aur.archlinux.org/".insteadOf = "aur:";
+            "ssh://git@gitlab.vkpay.ru/".insteadOf = "ipt:";
+            "ssh://git@gitlab.com/".insteadOf = "gl:";
+            "ssh://git@github.com/".insteadOf = "gh:";
+          };
+
+          sendemail = {
+            smtpuser = "me@0upti.me";
+            smtpserver = "smtp.yandex.ru";
+            smtpencryption = "tls";
+            smtpserverport = 587;
+          };
+        };
+      };
+
+      broot.enable = true;
+      man.enable = true;
+      nix-index.enable = true;
     };
 
-    broot.enable = true;
-    man.enable = true;
-    nix-index.enable = true;
+    home.file.".cache/nix-index/files".source = inputs.nix-index-database.legacyPackages.${config.nixpkgs.system}.database;
   };
 
   users.users.k900.extraGroups = ["docker"];
