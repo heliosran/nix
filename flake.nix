@@ -126,6 +126,7 @@
       patches = f:
         with f; [
           (pr "182667")
+          (pr "172237")
         ];
     }; {
       nixosConfigurations = {
