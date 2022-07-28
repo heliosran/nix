@@ -20,6 +20,29 @@
         "type": "github"
       }
     },
+    "bootis": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1659018622,
+        "narHash": "sha256-WA0BeJJ32kh+Z8KwLcccuKjGBY/prIuTKa1krgRg/BY=",
+        "owner": "K900",
+        "repo": "bootis",
+        "rev": "aea355d800914d9d3d405b6fc3555a68cb4c0b8b",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "K900",
+        "repo": "bootis",
+        "type": "gitlab"
+      }
+    },
     "chinatsu": {
       "inputs": {
         "flake-utils": [
@@ -418,6 +441,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "bootis": "bootis",
         "chinatsu": "chinatsu",
         "deploy-rs": "deploy-rs",
         "flake-compat": "flake-compat",
