@@ -12,6 +12,7 @@ in {
     nh.common-pc
     nh.common-cpu-amd
     nh.common-gpu-amd
+    inputs.bootis.nixosModules.default
   ];
 
   boot = {
@@ -24,9 +25,23 @@ in {
     '';
 
     loader = {
-      systemd-boot = {
+      bootis = {
         enable = true;
-        consoleMode = "auto";
+        extraConfig = ''
+          use_nvram false
+
+          resolution max
+          use_graphics_for linux,windows
+
+          showtools memtest,firmware
+          scanfor manual,external
+
+          include refind-theme-regular/theme.conf
+
+          menuentry "Windows 11" {
+            loader /EFI/Microsoft/Boot/bootmgfw.efi
+          }
+        '';
       };
       efi.canTouchEfiVariables = false;
     };

@@ -118,6 +118,14 @@
     nix-index-database = {
       url = "github:Mic92/nix-index-database";
     };
+
+    bootis = {
+      url = "gitlab:K900/bootis";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
+    };
   };
 
   outputs = inputs:
