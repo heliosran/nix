@@ -27,21 +27,22 @@ in {
     loader = {
       bootis = {
         enable = true;
-        extraConfig = ''
-          use_nvram false
 
-          resolution max
-          use_graphics_for linux,windows
+        extraConfig = {
+          use_nvram = "false";
 
-          showtools memtest,firmware
-          scanfor manual,external
+          resolution = "max";
+          use_graphics_for = ["linux" "windows"];
 
-          include refind-theme-regular/theme.conf
+          showtools = ["memtest" "firmware"];
+          scanfor = ["manual" "external"];
 
-          menuentry "Windows 11" {
-            loader /EFI/Microsoft/Boot/bootmgfw.efi
-          }
-        '';
+          include = "refind-theme-regular/theme.conf";
+        };
+
+        extraEntries."Windows 11" = {
+          loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
+        };
       };
       efi.canTouchEfiVariables = false;
     };
