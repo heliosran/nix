@@ -29,4 +29,10 @@
   environment.systemPackages = [
     inputs.winhibit.defaultPackage."${config.nixpkgs.system}"
   ];
+
+  # FIXME: workaround for bootspec
+  system.build = {
+    initialRamdisk = "null";
+    initialRamdiskSecretAppender = "null";
+  };
 }
