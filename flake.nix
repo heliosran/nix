@@ -133,8 +133,8 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr "182667")
-          (pr "172237")
+          (pr "183941") # goblinize
+          (pr "172237") # bootspec
         ];
     }; {
       nixosConfigurations = {
