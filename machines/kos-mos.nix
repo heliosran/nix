@@ -4,19 +4,18 @@
   ...
 }: {
   imports = [
-    ../profiles/platform/oci.nix
-    ../profiles/server.nix
+    ../shared/platform/oci.nix
+    ../shared/server.nix
 
-    ../applications/base/acme.nix
-    ../applications/base/nginx.nix
+    ../shared/server/acme.nix
+    ../shared/server/nginx.nix
 
-    ../applications/minecraft.nix
+    ../shared/server/node_exporter.nix
+    ../shared/server/nginx_exporter.nix
+    ../shared/server/cadvisor.nix
+    ../shared/server/promtail.nix
 
-    ../applications/nginx_exporter.nix
-
-    ../applications/node_exporter.nix
-    ../applications/cadvisor.nix
-    ../applications/promtail.nix
+    ./kos-mos/minecraft.nix
   ];
 
   networking = {

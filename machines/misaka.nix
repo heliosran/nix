@@ -6,7 +6,7 @@
   nh = inputs.nixos-hardware.nixosModules;
 in {
   imports = [
-    ../profiles/desktop.nix
+    ../shared/desktop.nix
     nh.common-pc
     nh.common-cpu-intel
   ];

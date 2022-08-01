@@ -1,6 +1,6 @@
 {inputs, ...}: {
   imports = [
-    ./mixins/common-config.nix
+    ./base/common-config.nix
     inputs.nixos-vscode-server.nixosModule
   ];
 

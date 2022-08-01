@@ -1,31 +1,31 @@
 {
   imports = [
-    ../profiles/platform/hetzner.nix
-    ../profiles/server.nix
+    ../shared/platform/hetzner.nix
+    ../shared/server.nix
 
-    ../applications/base/acme.nix
-    ../applications/base/nginx.nix
-    ../applications/base/postgres.nix
+    ../shared/server/acme.nix
+    ../shared/server/nginx.nix
+    ../shared/server/postgres.nix
 
-    ../applications/fileserver.nix
-    ../applications/murmur.nix
+    ../shared/server/node_exporter.nix
+    ../shared/server/nginx_exporter.nix
+    ../shared/server/postgres_exporter.nix
+    ../shared/server/cadvisor.nix
+    ../shared/server/promtail.nix
 
-    ../applications/synapse.nix
-    ../applications/vaultwarden.nix
-    ../applications/wireguard.nix
+    ./konata/fileserver.nix
+    ./konata/murmur.nix
 
-    ../applications/0uptime-api.nix
-    ../applications/0uptime-ui.nix
-    ../applications/chinatsu.nix
+    ./konata/synapse.nix
+    ./konata/vaultwarden.nix
+    ./konata/wireguard.nix
 
-    ../applications/factorio.nix
+    ./konata/0uptime-api.nix
+    ./konata/0uptime-ui.nix
+    ./konata/chinatsu.nix
 
-    ../applications/nginx_exporter.nix
-    ../applications/postgres_exporter.nix
+    ./konata/factorio.nix
 
-    ../applications/node_exporter.nix
-    ../applications/cadvisor.nix
-    ../applications/promtail.nix
     # ../utils/upgrade-postgres.nix
   ];
 

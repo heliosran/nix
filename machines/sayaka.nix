@@ -7,8 +7,8 @@
   nh = inputs.nixos-hardware.nixosModules;
 in {
   imports = [
-    ../profiles/desktop.nix
-    ../profiles/mixins/kosmos-builder.nix
+    ../shared/desktop.nix
+    ../shared/base/kosmos-builder.nix
     nh.common-pc
     nh.common-cpu-amd
     nh.common-gpu-amd

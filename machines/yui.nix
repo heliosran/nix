@@ -1,30 +1,30 @@
 {pkgs, ...}: {
   imports = [
-    ../profiles/platform/rpi4.nix
+    ../shared/platform/rpi4.nix
     # ../hacks/pi-gpu.nix
-    ../profiles/server.nix
+    ../shared/server.nix
 
-    ../applications/base/nginx.nix
+    ../shared/server/nginx.nix
 
-    ../applications/grafana.nix
-    ../applications/prometheus.nix
-    ../applications/loki.nix
-    ../applications/tempo.nix
+    ./yui/grafana/grafana.nix
+    ./yui/grafana/prometheus.nix
+    ./yui/grafana/loki.nix
+    ./yui/grafana/tempo.nix
 
-    ../applications/blackbox_exporter.nix
+    ./yui/grafana/blackbox_exporter.nix
+    ../shared/server/node_exporter.nix
+    ../shared/server/nginx_exporter.nix
+    ../shared/server/cadvisor.nix
+    ../shared/server/promtail.nix
 
-    ../applications/node_exporter.nix
-    ../applications/cadvisor.nix
-    ../applications/promtail.nix
+    ./yui/grafana/scrape_konata.nix
+    ./yui/grafana/scrape_kosmos.nix
+    ./yui/grafana/scrape_router.nix
+    ./yui/grafana/scrape_sayaka.nix
+    ./yui/grafana/scrape_yui.nix
 
-    ../applications/scrape_konata.nix
-    ../applications/scrape_kosmos.nix
-    ../applications/scrape_router.nix
-    ../applications/scrape_sayaka.nix
-    ../applications/scrape_yui.nix
-
-    ../applications/n8n.nix
-    ../applications/redis.nix
+    ./yui/n8n/n8n.nix
+    ./yui/n8n/redis.nix
   ];
 
   users.groups.acme = {};

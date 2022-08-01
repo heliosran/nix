@@ -8,7 +8,7 @@
   nh = inputs.nixos-hardware.nixosModules;
 in {
   imports = [
-    ../profiles/desktop.nix
+    ../shared/desktop.nix
     nh.common-pc
     nh.lenovo-thinkpad-x1-extreme
   ];

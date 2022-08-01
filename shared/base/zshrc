@@ -75,4 +75,5 @@ if [ ! -z "${WSLPATH}" ]; then
     }
 
     alias code="win code"
+    alias winget="win winget"
 fi

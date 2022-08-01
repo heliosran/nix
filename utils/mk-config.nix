@@ -56,7 +56,7 @@
   mkWslSystem = {hostname}:
     mkSystem {
       hostname = "${hostname}-wsl";
-      extraModules = [../profiles/wsl.nix];
+      extraModules = [../shared/wsl.nix];
     };
 in {
   inherit mkSystem mkWslSystem;

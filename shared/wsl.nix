@@ -1,7 +1,7 @@
 {
   imports = [
-    ./mixins/common-config.nix
-    ./mixins/dev-tools.nix
+    ./base/common-config.nix
+    ./base/dev-tools.nix
     ./platform/wsl.nix
   ];
 
