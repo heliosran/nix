@@ -1,5 +1,5 @@
 {
-  age.secrets.vaultwarden.file = ../secrets/vaultwarden.age;
+  age.secrets.vaultwarden.file = ../../secrets/vaultwarden.age;
 
   services = {
     vaultwarden = {

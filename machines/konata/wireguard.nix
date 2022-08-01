@@ -25,7 +25,7 @@ in {
     };
   };
 
-  age.secrets.wireguard.file = ../secrets/wireguard.age;
+  age.secrets.wireguard.file = ../../secrets/wireguard.age;
 
   services = {
     dnsmasq = {
