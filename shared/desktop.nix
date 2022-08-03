@@ -179,9 +179,7 @@
     ];
 
     # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
-    etc."gnutls/pkcs11.conf" = {
-      text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
-    };
+    etc."p11-kit/modules/opensc.module".text = "module: ${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
   };
 
   programs = {
