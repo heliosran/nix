@@ -11,3 +11,6 @@ diff TARGET:
 
 wat OPTION HOST="$(hostname)":
     @nix eval ".#nixosConfigurations.{{HOST}}.config.{{OPTION}}" --impure
+
+push:
+    @nix build ".#allMachines" --verbose -j12 --show-trace -L --impure --print-out-paths --no-link | cachix push 0uptime

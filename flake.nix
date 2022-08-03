@@ -136,7 +136,7 @@
           (pr "183941") # goblinize
           (pr "172237") # bootspec
         ];
-    }; {
+    }; rec {
       nixosConfigurations = {
         sayaka = mkSystem {hostname = "sayaka";};
         sayaka-wsl = mkWslSystem {hostname = "sayaka";};
@@ -158,6 +158,16 @@
           system = "aarch64-linux";
         };
       };
+
+      allMachines = let
+        toToplevel = config: config.config.system.build.toplevel;
+        allToplevels = map toToplevel (builtins.attrValues nixosConfigurations);
+        contents = builtins.concatStringsSep "\n" allToplevels;
+      in
+        pkgs.writeTextFile {
+          name = "all-machines";
+          text = contents;
+        };
 
       deploy.nodes = with inputs.deploy-rs.lib; {
         konata = {

@@ -60,4 +60,5 @@
     };
 in {
   inherit mkSystem mkWslSystem;
+  pkgs = patchedNixpkgsFor builtins.currentSystem;
 }
