@@ -14,15 +14,6 @@ in {
   boot.initrd.systemd = {
     enable = true;
     emergencyAccess = true;
-
-    # FIXME: HACKS!
-    services = {
-      kmod-static-nodes.unitConfig.ConditionFileNotEmpty = [
-        ""
-        "/lib/modules/%v/modules.devname"
-      ];
-      systemd-tmpfiles-setup-dev.wantedBy = ["sysinit.target"];
-    };
   };
 
   i18n.defaultLocale = "en_US.UTF-8";
