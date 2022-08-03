@@ -218,11 +218,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1659398318,
-        "narHash": "sha256-5wovS14I/DNXwfiMP402Ut2kxI58CO1wD943fboWMDw=",
+        "lastModified": 1659484873,
+        "narHash": "sha256-6VoPiGyDdjBHOJ3IpS24lY1lrDiOHeuEefOFI0qz3WE=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "77648a07e459adff69b2c4033a77b2cababb5843",
+        "rev": "d8d9ff0b2df77defa10375c6665b51f0251c34d6",
         "type": "github"
       },
       "original": {
@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1659405367,
-        "narHash": "sha256-Wu7dgGBYDKykv3vGQQY7EUYUU2OVzunchWHKP/k4xPw=",
+        "lastModified": 1659491058,
+        "narHash": "sha256-3dvFmtroJArz5Sb7Mb19Gx6gQ9QZXznQdEanTVHypsA=",
         "owner": "jyooru",
         "repo": "nix-minecraft-servers",
-        "rev": "162f9f3ce9237e46c2547d91f1b48bcffe4fe11b",
+        "rev": "fabc74a18b5273c9b005877210cac2f193a680d1",
         "type": "github"
       },
       "original": {
@@ -370,11 +370,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1659458200,
-        "narHash": "sha256-q9VmB/SnGf4puOh35wmD/NOh85Stm99kc4crOCVMVQM=",
+        "lastModified": 1659510256,
+        "narHash": "sha256-Rxrb3X+TdSdo80la05pceao/Tku/U0I1jbLkX6s24TU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1d86e567527d433ef8b9e4829d61d3a0fcb19ec7",
+        "rev": "a0ebaa74318ec9a9e3cdb561c1b4ecce79e0054c",
         "type": "github"
       },
       "original": {
@@ -512,11 +512,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1658987784,
-        "narHash": "sha256-axQiwCy8iPtgfJ0FcTCXYrVAnLxr6San/RN73yIoU7I=",
+        "lastModified": 1659517969,
+        "narHash": "sha256-Vm3xX3OjRCPBP14WfCoImtmawEINGgAZEsHlgXjSj4E=",
         "ref": "refs/heads/master",
-        "rev": "aa88a00c533e0f9029486a1614172f622347b5a2",
-        "revCount": 149,
+        "rev": "b29f668dd1afa954b69cfcd8a4b1d568c6d2cb1d",
+        "revCount": 150,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
@@ -535,11 +535,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1658987789,
-        "narHash": "sha256-g0yJtoVLuUpzc5fNmqRj58/Jkl4LWqWDvXcaRguV6ZE=",
+        "lastModified": 1659517982,
+        "narHash": "sha256-MgfTYa0Rb/DJ4X2+++SsXpKMmJAAZKB8lER8UtJnA+0=",
         "ref": "refs/heads/master",
-        "rev": "7953fa7ed15365a9c0eae48e37aaab961e83d8e8",
-        "revCount": 349,
+        "rev": "9b918ffea2d8fb8460fbdc9fdae00622ce262bc3",
+        "revCount": 350,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },
