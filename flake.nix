@@ -133,7 +133,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr "183941") # goblinize
           (pr "172237") # bootspec
         ];
     }; rec {
