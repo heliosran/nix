@@ -25,6 +25,7 @@
       nixpkgs-review
       nix-update
       alejandra
+      cachix
 
       tealdeer
 
