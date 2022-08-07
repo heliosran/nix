@@ -11,6 +11,7 @@ in {
     ../shared/desktop.nix
     nh.common-pc
     nh.lenovo-thinkpad-x1-extreme
+    inputs.bootis.nixosModules.default
   ];
 
   boot = {
@@ -21,9 +22,24 @@ in {
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
 
     loader = {
-      systemd-boot = {
+      bootis = {
         enable = true;
-        consoleMode = "auto";
+
+        extraConfig = {
+          use_nvram = "false";
+
+          resolution = "max";
+          use_graphics_for = ["linux" "windows"];
+
+          showtools = ["memtest" "firmware"];
+          scanfor = ["manual" "external"];
+
+          include = "refind-theme-regular/theme.conf";
+        };
+
+        extraEntries."Windows 11" = {
+          loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
+        };
       };
       efi.canTouchEfiVariables = false;
     };
