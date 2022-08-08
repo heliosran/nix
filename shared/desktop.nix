@@ -210,7 +210,11 @@
           tr '[:lower:]' '[:upper:]'
         }
 
-        pin=$(rbw get 'Yubikey PIN')
+        get_ybk_serial() {
+          ${pkgs.gnutls}/bin/p11tool --list-token-urls | grep -v p11-kit-trust | grep -Eo "serial=([0-9a-f]+)" | cut "-d=" -f2 | tr -d '\n'
+        }
+
+        pin=$(rbw get "Yubikey $(get_ybk_serial)")
         sudo openconnect \
           --certificate="pkcs11:id=%01;pin-value=$pin" \
           --authgroup=Dev_"''${1:-test}" \
