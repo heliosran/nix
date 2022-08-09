@@ -218,11 +218,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1659975201,
-        "narHash": "sha256-yHOOMq/G8jTj3QI8RhzqD9yuNqwThiZMjx6R5klZI08=",
+        "lastModified": 1659978484,
+        "narHash": "sha256-VkErPc8pXcuFQG7jkkaUOEMORe81oweRNlAYZJ2+aRI=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "389f2b20371b7c0c7e52ceb817d7c8bbc63435a4",
+        "rev": "c1addfdad3825f75a66f8d73ec7d2f68c78ba6f8",
         "type": "github"
       },
       "original": {
@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1659922181,
-        "narHash": "sha256-2blmSzbMhiw9sN9t4i11LTTayitwFHQ6p3QvkhlXCoM=",
+        "lastModified": 1660009627,
+        "narHash": "sha256-oJegXkTLPzUHZ/WtSrl8C4gcm8KYNsewMmsCDfSPfGA=",
         "owner": "jyooru",
         "repo": "nix-minecraft-servers",
-        "rev": "fc192d4bd991aae51a4456bfde512b441a2c55a5",
+        "rev": "15c0dca81678955f2e72375bfd08e8923c488f13",
         "type": "github"
       },
       "original": {
@@ -370,11 +370,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1659939733,
-        "narHash": "sha256-LbKD02YBRahq17sb4wqE7rqvZz8E0iayj7MU9hyfVQc=",
+        "lastModified": 1659988782,
+        "narHash": "sha256-mi7DRvQZdbCFqMLAmptYcNqNrTnTtuY6DYjhC11Jw44=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0e27b0d8c3e0e5046b87369c18246ab1132a3568",
+        "rev": "fb520531bbed31c8f4adbc9aa87a786eec2f51f7",
         "type": "github"
       },
       "original": {
