@@ -65,8 +65,6 @@
           elisa
           khelpcenter
         ];
-        # FIXME: remove once https://github.com/NixOS/nixpkgs/pull/184163 lands
-        runUsingSystemd = true;
       };
 
       displayManager = {
