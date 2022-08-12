@@ -30,10 +30,4 @@
     inputs.winhibit.defaultPackage."${config.nixpkgs.system}"
     pkgs.wslu
   ];
-
-  # FIXME: workaround for bootspec
-  system.build = {
-    initialRamdisk = "null";
-    initialRamdiskSecretAppender = "null";
-  };
 }
