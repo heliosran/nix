@@ -189,7 +189,7 @@
         };
       };
 
-      # FIXME
+      # FIXME: evaluates everything on current arch even if aarch64-only
       # checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks inputs.self.deploy) inputs.deploy-rs.lib;
     };
 }
