@@ -140,6 +140,8 @@
     '';
   };
 
+  xdg.portal.gtkUsePortal = true;
+
   nixpkgs.overlays = [inputs.nixpkgs-mozilla.overlays.firefox];
 
   environment = {
