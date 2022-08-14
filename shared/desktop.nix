@@ -111,7 +111,11 @@
     fwupd.enable = true;
   };
 
-  virtualisation.libvirtd.enable = true;
+  virtualisation.libvirtd = {
+    enable = true;
+    qemu.ovmf.packages = [pkgs.OVMFFull.fd];
+  };
+
   security.polkit.enable = true;
 
   console.useXkbConfig = true;
