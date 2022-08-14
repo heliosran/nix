@@ -134,6 +134,7 @@
       patches = f:
         with f; [
           (pr "172237") # bootspec
+          (pr "186605") # kde framework bump
         ];
     }; rec {
       nixosConfigurations = {

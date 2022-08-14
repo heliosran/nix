@@ -106,8 +106,6 @@
 
     resolved.enable = true;
 
-    gnome.gnome-keyring.enable = true;
-
     fwupd.enable = true;
   };
 
