@@ -191,6 +191,8 @@
   };
 
   home-manager.users.k900 = {
+    imports = [../hacks/kconfig.nix];
+
     programs.mpv = {
       enable = true;
       config = {
@@ -234,6 +236,28 @@
       publicShare = "$HOME";
       templates = "$HOME";
       videos = "$HOME";
+    };
+
+    kconfig = {
+      kdeglobals = {
+        General.ColorScheme = "ArcDark";
+        Icons.Theme = "Papyrus-Dark";
+        KDE.WidgetStyle = "Breeze";
+      };
+      plasmarc.Theme.name = "Arc-Dark";
+      "plasma-org.kde.plasma.desktop-appletsrc".Containments."1".Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
+      kscreenlockerrc.Greeter = {
+        Theme = "com.github.varlesh.arc-dark";
+        Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
+      };
+      ksplashrc.KSplash = {
+        Engine = "KSplashQML";
+        Theme = "com.github.varlesh.arc-dark";
+      };
+      kwinrc."org.kde.kdecoration2" = {
+        library = "org.kde.kwin.aurorae";
+        theme = "__aurorae__svg__Arc-Dark";
+      };
     };
   };
 
