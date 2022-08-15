@@ -242,8 +242,9 @@
       kdeglobals = {
         General.ColorScheme = "ArcDark";
         Icons.Theme = "Papyrus-Dark";
-        KDE.WidgetStyle = "Breeze";
+        KDE.widgetStyle = "kvantum";
       };
+      "Kvantum/kvantum.kvconfig".General.theme = "KvArcDark";
       plasmarc.Theme.name = "Arc-Dark";
       "plasma-org.kde.plasma.desktop-appletsrc".Containments."1".Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
       kscreenlockerrc.Greeter = {
