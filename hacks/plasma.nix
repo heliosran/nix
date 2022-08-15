@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: let
-  cfg = config.kconfig;
+  cfg = config.plasma;
 
   setValue = v: let
     setValueArgs = ty: vs: "--type ${ty} ${lib.escapeShellArg vs}";
