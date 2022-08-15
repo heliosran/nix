@@ -78,7 +78,7 @@ in {
 
   config = lib.mkMerge [
     (lib.mkIf (cfg.kconfig != {}) {
-      home.activation.kconfig-setup = "$DRY_RUN_CMD ${writeConfig cfg}";
+      home.activation.kconfig-setup = "$DRY_RUN_CMD ${writeConfig cfg.kconfig}";
     })
     (lib.mkIf (cfg.wallpaper != null) {
       home.activation.plasma-wallpaper-setup = "$DRY_RUN_CMD plasma-apply-wallpaperimage ${lib.escapeShellArg cfg.wallpaper}";
