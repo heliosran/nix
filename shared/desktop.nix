@@ -246,7 +246,11 @@
       };
       "Kvantum/kvantum.kvconfig".General.theme = "KvArcDark";
       plasmarc.Theme.name = "Arc-Dark";
-      "plasma-org.kde.plasma.desktop-appletsrc".Containments."1".Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
+      "plasma-org.kde.plasma.desktop-appletsrc".Containments = {
+        "1".Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
+        "2".Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
+        "3".Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Dark";
+      };
       kscreenlockerrc.Greeter = {
         Theme = "com.github.varlesh.arc-dark";
         Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
