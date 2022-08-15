@@ -260,8 +260,8 @@
           theme = "__aurorae__svg__Arc-Dark";
         };
       };
+      wallpaper = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
     };
-    wallpaper = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
   };
 
   time.timeZone = "Europe/Moscow";
