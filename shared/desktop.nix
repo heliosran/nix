@@ -191,7 +191,7 @@
   };
 
   home-manager.users.k900 = {
-    imports = [../hacks/kconfig.nix];
+    imports = [../hacks/plasma.nix];
 
     programs.mpv = {
       enable = true;
@@ -238,32 +238,30 @@
       videos = "$HOME";
     };
 
-    kconfig = {
-      kdeglobals = {
-        General.ColorScheme = "ArcDark";
-        Icons.Theme = "Papyrus-Dark";
-        KDE.widgetStyle = "kvantum";
-      };
-      "Kvantum/kvantum.kvconfig".General.theme = "KvArcDark";
-      plasmarc.Theme.name = "Arc-Dark";
-      "plasma-org.kde.plasma.desktop-appletsrc".Containments = {
-        "1".Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
-        "2".Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
-        "3".Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Dark";
-      };
-      kscreenlockerrc.Greeter = {
-        Theme = "com.github.varlesh.arc-dark";
-        Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
-      };
-      ksplashrc.KSplash = {
-        Engine = "KSplashQML";
-        Theme = "com.github.varlesh.arc-dark";
-      };
-      kwinrc."org.kde.kdecoration2" = {
-        library = "org.kde.kwin.aurorae";
-        theme = "__aurorae__svg__Arc-Dark";
+    plasma = {
+      kconfig = {
+        kdeglobals = {
+          General.ColorScheme = "ArcDark";
+          Icons.Theme = "Papyrus-Dark";
+          KDE.widgetStyle = "kvantum";
+        };
+        "Kvantum/kvantum.kvconfig".General.theme = "KvArcDark";
+        plasmarc.Theme.name = "Arc-Dark";
+        kscreenlockerrc.Greeter = {
+          Theme = "com.github.varlesh.arc-dark";
+          Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
+        };
+        ksplashrc.KSplash = {
+          Engine = "KSplashQML";
+          Theme = "com.github.varlesh.arc-dark";
+        };
+        kwinrc."org.kde.kdecoration2" = {
+          library = "org.kde.kwin.aurorae";
+          theme = "__aurorae__svg__Arc-Dark";
+        };
       };
     };
+    wallpaper = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
   };
 
   time.timeZone = "Europe/Moscow";

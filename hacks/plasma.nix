@@ -64,12 +64,24 @@
 
   writeConfig = attrs: pkgs.writeScript "kconfig-setup" (configToScript attrs);
 in {
-  options.kconfig = lib.mkOption {
-    type = lib.types.attrs;
-    default = {};
+  options.plasma = {
+    kconfig = lib.mkOption {
+      type = lib.types.attrs;
+      default = {};
+    };
+
+    wallpaper = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+    };
   };
 
-  config = lib.mkIf (cfg != {}) {
-    home.activation.kconfig-setup = "$DRY_RUN_CMD ${writeConfig cfg}";
-  };
+  config = lib.mkMerge [
+    (lib.mkIf (cfg.kconfig != {}) {
+      home.activation.kconfig-setup = "$DRY_RUN_CMD ${writeConfig cfg}";
+    })
+    (lib.mkIf (cfg.wallpaper != null) {
+      home.activation.plasma-wallpaper-setup = "$DRY_RUN_CMD plasma-apply-wallpaperimage ${lib.escapeShellArg cfg.wallpaper}";
+    })
+  ];
 }
