@@ -6,6 +6,7 @@
         host = "n8n.yui.home";
         port = "5678";
         generic.timezone = "Europe/Moscow";
+        endpoints.metrics.enable = true;
       };
     };
 
