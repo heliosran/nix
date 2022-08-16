@@ -81,7 +81,20 @@ in {
       home.activation.kconfig-setup = "$DRY_RUN_CMD ${writeConfig cfg.kconfig}";
     })
     (lib.mkIf (cfg.wallpaper != null) {
-      home.activation.plasma-wallpaper-setup = "$DRY_RUN_CMD plasma-apply-wallpaperimage ${lib.escapeShellArg cfg.wallpaper}";
+      systemd.user.services.hm-setup-plasma-wallpaper = {
+        Unit = {
+          Description = "Set up Plasma wallpaper from home-manager config";
+          After = ["plasma-plasmashell.service"];
+          Requires = ["plasma-plasmashell.service"];
+        };
+
+        Service = {
+          Type = "oneshot";
+          ExecStart = "${pkgs.plasma5Packages.plasma-workspace}/bin/plasma-apply-wallpaperimage ${lib.escapeShellArg cfg.wallpaper}";
+        };
+
+        Install.WantedBy = ["plasma-workspace.target"];
+      };
     })
   ];
 }
