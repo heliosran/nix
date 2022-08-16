@@ -242,10 +242,8 @@
       kconfig = {
         kdeglobals = {
           General.ColorScheme = "ArcDark";
-          KDE = {
-            widgetStyle = "kvantum";
-            Icons = "Papyrus-Dark";
-          };
+          Icons.Theme = "Papirus-Dark";
+          KDE.widgetStyle = "kvantum";
         };
         "Kvantum/kvantum.kvconfig".General.theme = "KvArcDark";
         plasmarc.Theme.name = "Arc-Dark";
