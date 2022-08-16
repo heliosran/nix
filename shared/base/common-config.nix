@@ -26,6 +26,7 @@ in {
 
   nix = {
     distributedBuilds = true;
+    daemonCPUSchedPolicy = "batch";
 
     gc = {
       automatic = true;
