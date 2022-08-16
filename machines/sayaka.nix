@@ -29,7 +29,7 @@ in {
         enable = true;
 
         extraConfig = {
-          use_nvram = "false";
+          use_nvram = "true";
 
           resolution = "max";
           use_graphics_for = ["linux" "windows"];
