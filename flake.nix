@@ -134,6 +134,7 @@
       patches = f:
         with f; [
           (pr "172237") # bootspec
+          (pr "187283") # via update
         ];
     }; rec {
       nixosConfigurations = {
