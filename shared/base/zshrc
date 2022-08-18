@@ -5,14 +5,16 @@ function up() {
     }
 
     function _update_flake() {
-        git -C "$1" pull origin master --rebase || return 1
+        git pull origin master --rebase || return 1
 
-        nix flake update "$1" --commit-lock-file
-        git -C "$1" push
+        [ -f ".git/hooks/pre-commit" ] && pre-commit install
+
+        nix flake update --commit-lock-file
+        git push
     }
 
     local flake=$(_resolve_flake /etc/nixos)
-    _update_flake "$flake"
+    (cd "$flake"; _update_flake)
 
     nixos-rebuild switch \
         --flake "$flake" \
@@ -32,10 +34,6 @@ function bump() {
 }
 
 export DIRENV_LOG_FORMAT=""
-
-# hack: work around fzf bugginess
-# see https://github.com/Aloxaf/fzf-tab/issues/280
-LS_COLORS=$(echo $LS_COLORS | sed 's/#/\\#/g')
 
 zstyle ':completion:*' list-dirs-first true
 zstyle ':completion:*:git-checkout:*' sort false
