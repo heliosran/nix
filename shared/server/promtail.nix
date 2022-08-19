@@ -2,7 +2,7 @@
   services.promtail = {
     enable = true;
     configuration = {
-      server.disable = true;
+      server.http_listen_port = 9091;
       clients = [
         {
           url = "http://10.10.0.58:9090/api/prom/push"; # yui
@@ -28,4 +28,6 @@
       ];
     };
   };
+
+  networking.firewall.interfaces.wg0.allowedTCPPorts = [9091];
 }
