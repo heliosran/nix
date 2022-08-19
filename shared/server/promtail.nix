@@ -2,7 +2,10 @@
   services.promtail = {
     enable = true;
     configuration = {
-      server.http_listen_port = 9091;
+      server = {
+        http_listen_port = 9091;
+        grpc_listen_port = 9096;
+      };
       clients = [
         {
           url = "http://10.10.0.58:9090/api/prom/push"; # yui
