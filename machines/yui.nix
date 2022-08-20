@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     ../shared/platform/rpi4.nix
     # ../hacks/pi-gpu.nix
@@ -25,6 +29,8 @@
 
     ./yui/n8n/n8n.nix
     ./yui/n8n/redis.nix
+
+    inputs.scd4x-exporter.nixosModules.default
   ];
 
   users.groups.acme = {};
@@ -64,5 +70,11 @@
     font = "ter-i32b";
     packages = [pkgs.terminus_font];
     earlySetup = true;
+  };
+
+  services.scd4x-exporter = {
+    enable = true;
+    i2cDevice = "/dev/i2c-3";
+    listenAddress = "127.0.0.1:9099";
   };
 }

@@ -126,6 +126,14 @@
         flake-utils.follows = "flake-utils";
       };
     };
+
+    scd4x-exporter = {
+      url = "gitlab:K900/scd4x-exporter";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
+    };
   };
 
   outputs = inputs:
