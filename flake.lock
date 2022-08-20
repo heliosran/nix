@@ -492,11 +492,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1661003777,
-        "narHash": "sha256-yoMzaip+1SZDs7wDSlj3IF9StBQUX4RmSsZjBr7cc8E=",
+        "lastModified": 1661003932,
+        "narHash": "sha256-SaG+1kKC/Sc3GQ0HcKCyo2jPzkS2mMixFKdRk0V8ztE=",
         "owner": "K900",
         "repo": "scd4x-exporter",
-        "rev": "96863ded7bead00ebc7c6d0cf2091c4c7aa2f588",
+        "rev": "1500bb8e33f3ab39c9939b77df14f273d7d9060b",
         "type": "gitlab"
       },
       "original": {
