@@ -459,6 +459,7 @@
         "nixpkgs-mozilla": "nixpkgs-mozilla",
         "poetry-zsh-plugin": "poetry-zsh-plugin",
         "poetry2nix": "poetry2nix",
+        "scd4x-exporter": "scd4x-exporter",
         "winhibit": "winhibit",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
@@ -479,6 +480,29 @@
         "ref": "nightly",
         "repo": "rust-analyzer",
         "type": "github"
+      }
+    },
+    "scd4x-exporter": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1661003537,
+        "narHash": "sha256-2SzDdwsfWfWIoYonrhmW7B6msninfAE210A3mPaYTEQ=",
+        "owner": "K900",
+        "repo": "scd4x-exporter",
+        "rev": "f8d77385612ce75094de70b6923970121efef2ba",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "K900",
+        "repo": "scd4x-exporter",
+        "type": "gitlab"
       }
     },
     "winhibit": {
