@@ -16,12 +16,8 @@
     defaultUser = "k900";
     startMenuLaunchers = false;
 
-    interop = {
-      register = true;
-      # slows down completion way too much
-      includePath = false;
-      preserveArgvZero = true;
-    };
+    # slows down completion way too much
+    interop.includePath = false;
 
     wslConf.network.hostname = config.networking.hostName;
   };
