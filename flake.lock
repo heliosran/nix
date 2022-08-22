@@ -355,11 +355,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1661116286,
-        "narHash": "sha256-0xJGCBOzqgNu9RVj2GlnM/rAU4+stOOrpOgea1ChV2o=",
+        "lastModified": 1661153604,
+        "narHash": "sha256-Ds6unytRFUavx25TU+0KyNzKwOUpzssf7hg1EgLghig=",
         "owner": "K900",
         "repo": "NixOS-WSL",
-        "rev": "47cbebbd52fde0443b088a0a8c042c7e7b1c8fb8",
+        "rev": "598f19d0e59e0f9fc2a77b2693697ae806d477ae",
         "type": "github"
       },
       "original": {
