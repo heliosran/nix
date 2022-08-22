@@ -355,16 +355,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1661154816,
+        "lastModified": 1661154952,
         "narHash": "sha256-TwwG775hP8Qg8eDag3o6ZcCLx1jOBhR/+ip8hHbuk70=",
         "owner": "K900",
         "repo": "NixOS-WSL",
-        "rev": "b45d9fdb061663c496cb2aa3d7e271e57b3fee69",
+        "rev": "d42c973eda7d37f094d16c2562c8d11653fe1676",
         "type": "github"
       },
       "original": {
         "owner": "K900",
-        "ref": "disable-autovt",
+        "ref": "refactor",
         "repo": "NixOS-WSL",
         "type": "github"
       }
