@@ -27,7 +27,7 @@
     };
 
     nixos-wsl = {
-      url = "github:K900/NixOS-WSL/disable-autovt";
+      url = "github:K900/NixOS-WSL/refactor";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
