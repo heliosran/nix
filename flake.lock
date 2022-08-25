@@ -56,11 +56,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1660667461,
-        "narHash": "sha256-5p6E4oMnZMInA745lBKvtFZVrQ/apKcJLrkISFCBxg8=",
+        "lastModified": 1661412649,
+        "narHash": "sha256-3CafBbtBDMNYvaCkMwyDfwf0ygfSSuC9x5kYAhDAxOg=",
         "ref": "refs/heads/master",
-        "rev": "49470644912016c0c7a126e28154463dce10d10f",
-        "revCount": 1558,
+        "rev": "d92743b3ab981ea60443b28eb05f4780b7c54968",
+        "revCount": 1559,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -218,11 +218,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1661323822,
-        "narHash": "sha256-1UGGcQ00uSo5cPTwL7C3S1zkcScbpF0WzspvnceWkbQ=",
+        "lastModified": 1661371005,
+        "narHash": "sha256-PfWRIyJQhBtVhENqmVcI+C9kisctmzos+nrH+feGX3U=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "1d81e6295ca530603478114f4977402d51299ad8",
+        "rev": "b382b59faf717c5b36f4cd8e1c5d96cdabd382c9",
         "type": "github"
       },
       "original": {
@@ -371,11 +371,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1661325430,
-        "narHash": "sha256-rmTA9QXt/gyashxXbCvXVFgrkdztxVPP05u/JsroShc=",
+        "lastModified": 1661361016,
+        "narHash": "sha256-Bjf6ZDnDc6glTwIIItvwfcaeJ5zWFM6GYfPajSArdUY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9b860df00fd9ae3cab2b3817e116bf59ff89dfe5",
+        "rev": "b784c5ae63dd288375af1b4d37b8a27dd8061887",
         "type": "github"
       },
       "original": {
@@ -493,11 +493,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1661003996,
-        "narHash": "sha256-flBKathHdhchqrq5WPviixCukaPawAvgZmuRM+hGGRU=",
+        "lastModified": 1661412592,
+        "narHash": "sha256-K0SiHJqAearNfl5Pn8xzsF1fUz+yeteAO2Vo/ngZfRk=",
         "owner": "K900",
         "repo": "scd4x-exporter",
-        "rev": "49da1ddd5bd9afed71bd1addd17327f7e186d574",
+        "rev": "062382808c79a4ab9582cb3b5c7dd2ef3b8eeb5a",
         "type": "gitlab"
       },
       "original": {
@@ -537,11 +537,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1660644152,
-        "narHash": "sha256-m29EGJwvIOgLq/CfMTBkQxvMidclIhKaBeAIAC7maGo=",
+        "lastModified": 1661412588,
+        "narHash": "sha256-0HR8XHhA1xKPa7yOQzAyec/38Sq72dLV7EirJTYgDqc=",
         "ref": "refs/heads/master",
-        "rev": "5521c38bba4c81327085506b297270ad3da9949a",
-        "revCount": 151,
+        "rev": "98e5a5d061d9192c2ff3da7cb68d3875f79735a2",
+        "revCount": 152,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
@@ -560,11 +560,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1660644159,
-        "narHash": "sha256-CmUtf3v7oxnscnJoJr/ZDsLMjXt/WKPqF9JjSpAzrNg=",
+        "lastModified": 1661412598,
+        "narHash": "sha256-AJdDT+0gnGNuRkLZSgrBgJ2OWaajR3mtW1iGpONQ7hM=",
         "ref": "refs/heads/master",
-        "rev": "464e8cb2214584d563e5908f3f0a651cc13fbc3b",
-        "revCount": 351,
+        "rev": "99b99b27db2bd82fbb98aff8073fffff5b5a7940",
+        "revCount": 352,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },
