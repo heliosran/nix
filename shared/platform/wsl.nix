@@ -22,6 +22,8 @@
     wslConf.network.hostname = config.networking.hostName;
   };
 
+  services.vscode-server.enable = true;
+
   environment.systemPackages = [
     inputs.winhibit.defaultPackage."${config.nixpkgs.system}"
     pkgs.wslu
