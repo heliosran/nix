@@ -15,12 +15,6 @@
       };
     };
 
-    grafana-image-renderer = {
-      enable = true;
-      provisionGrafana = true;
-      settings.rendering.mode = "reusable";
-    };
-
     nginx.virtualHosts."yui.home" = {
       addSSL = true;
       sslCertificate = "/etc/nginx/ssl.cer";
