@@ -151,17 +151,18 @@
         yuki = mkSystem {hostname = "yuki";};
         yuki-wsl = mkWslSystem {hostname = "yuki";};
 
-        konata = mkSystem {hostname = "konata";};
-
-        misaka = mkSystem {hostname = "misaka";};
-
-        kos-mos = mkSystem {
-          hostname = "kos-mos";
+        yui = mkSystem {
+          hostname = "yui";
           system = "aarch64-linux";
         };
 
-        yui = mkSystem {
-          hostname = "yui";
+        misaka = mkSystem {hostname = "misaka";};
+
+        konata = mkSystem {hostname = "konata";};
+        umaru = mkSystem {hostname = "umaru";};
+
+        kos-mos = mkSystem {
+          hostname = "kos-mos";
           system = "aarch64-linux";
         };
       };
@@ -178,7 +179,7 @@
 
       deploy.nodes = with inputs.deploy-rs.lib; {
         konata = {
-          hostname = "0upti.me";
+          hostname = "konata.0upti.me";
           sshUser = "root";
           profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.konata;
         };
@@ -187,6 +188,12 @@
           hostname = "kos-mos.0upti.me";
           sshUser = "root";
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.kos-mos;
+        };
+
+        umaru = {
+          hostname = "umaru.0upti.me";
+          sshUser = "root";
+          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.umaru;
         };
 
         yui = {
