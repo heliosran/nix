@@ -13,18 +13,18 @@
     ../shared/server/cadvisor.nix
     ../shared/server/promtail.nix
 
-    ./konata/fileserver.nix
-    ./konata/murmur.nix
+    ./umaru/fileserver.nix
+    ./umaru/murmur.nix
 
-    ./konata/synapse.nix
-    ./konata/vaultwarden.nix
-    ./konata/wireguard.nix
+    ./umaru/synapse.nix
+    ./umaru/vaultwarden.nix
+    ./umaru/wireguard.nix
 
-    ./konata/0uptime-api.nix
-    ./konata/0uptime-ui.nix
-    ./konata/chinatsu.nix
+    ./umaru/0uptime-api.nix
+    ./umaru/0uptime-ui.nix
+    ./umaru/chinatsu.nix
 
-    # ./konata/factorio.nix
+    # ./umaru/factorio.nix
 
     # ../utils/upgrade-postgres.nix
   ];
