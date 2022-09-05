@@ -7,11 +7,11 @@
     ../shared/server/nginx.nix
     ../shared/server/postgres.nix
 
-    ../shared/server/node_exporter.nix
-    ../shared/server/nginx_exporter.nix
-    ../shared/server/postgres_exporter.nix
-    ../shared/server/cadvisor.nix
-    ../shared/server/promtail.nix
+    # ../shared/server/node_exporter.nix
+    # ../shared/server/nginx_exporter.nix
+    # ../shared/server/postgres_exporter.nix
+    # ../shared/server/cadvisor.nix
+    # ../shared/server/promtail.nix
 
     # ./konata/fileserver.nix
     # ./konata/murmur.nix
