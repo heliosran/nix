@@ -39,16 +39,17 @@
           prefixLength = 32;
         }
       ];
-      ipv6.addresses = [
-        {
-          address = "2a0e:d602:1:1e2::2";
-          prefixLength = 64;
-        }
-        {
-          address = "fe80::5054:ff:fe17:3712";
-          prefixLength = 64;
-        }
-      ];
+      # FIXME: borked
+      # ipv6.addresses = [
+      #   {
+      #     address = "2a0e:d602:1:1e2::2";
+      #     prefixLength = 64;
+      #   }
+      #   {
+      #     address = "fe80::5054:ff:fe17:3712";
+      #     prefixLength = 64;
+      #   }
+      # ];
     };
   };
 }
