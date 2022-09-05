@@ -28,11 +28,13 @@
       interface = "ens3";
     };
 
-    defaultGateway6 = {
-      address = "2a0e:d602:1:1e2::1";
-      interface = "ens3";
-    };
+    # defaultGateway6 = {
+    #   address = "2a0e:d602:1:1e2::1";
+    #   interface = "ens3";
+    # };
 
     nat.externalInterface = "ens3";
   };
+
+  services.qemuGuest.enable = true;
 }
