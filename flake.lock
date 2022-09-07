@@ -56,11 +56,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1661934550,
-        "narHash": "sha256-aPuZXnCy6w1DUd0HruFOIPfesPUPV/XT7ivg64ZJ4YE=",
+        "lastModified": 1662543655,
+        "narHash": "sha256-0vItUN53uZE0WMOy1UcbTUGbeE5XfBzlzWGNZ5gQVs0=",
         "ref": "refs/heads/master",
-        "rev": "5459619ad0ed9c896fc7dc02fb0b852e7be2073e",
-        "revCount": 1563,
+        "rev": "8177f06bde8d9b0bea072569cc73f2c102245d24",
+        "revCount": 1565,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
