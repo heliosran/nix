@@ -48,7 +48,8 @@ in {
 
         refind.theme.regular = {
           enable = true;
-          size = "m";
+          color = "dark";
+          size = "l";
           font.size = 28;
         };
       };
