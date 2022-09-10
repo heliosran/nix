@@ -31,6 +31,7 @@ in {
         drivers = [];
 
         extraConfig = {
+          use_nvram = "false";
           resolution = "max";
           use_graphics_for = ["linux" "windows"];
 
