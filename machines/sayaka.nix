@@ -31,8 +31,6 @@ in {
         drivers = [];
 
         extraConfig = {
-          use_nvram = "true";
-
           resolution = "max";
           use_graphics_for = ["linux" "windows"];
 
@@ -49,8 +47,8 @@ in {
         refind.theme.regular = {
           enable = true;
           color = "dark";
-          size = "l";
-          font.size = 28;
+          size = "m";
+          font.size = 32;
         };
       };
       efi.canTouchEfiVariables = false;
