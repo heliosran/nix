@@ -13,6 +13,7 @@ in {
     nh.common-cpu-amd
     nh.common-gpu-amd
     inputs.bootis.nixosModules.default
+    inputs.bootis.nixosModules.theme-regular
   ];
 
   boot = {
@@ -27,6 +28,7 @@ in {
     loader = {
       bootis = {
         enable = true;
+        drivers = [];
 
         extraConfig = {
           use_nvram = "true";
@@ -36,12 +38,18 @@ in {
 
           showtools = ["memtest" "firmware"];
           scanfor = ["manual" "external"];
-
-          include = "refind-theme-regular/theme.conf";
         };
 
         extraEntries."Windows 11" = {
           loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
+        };
+
+        logLevel = "debug";
+
+        refind.theme.regular = {
+          enable = true;
+          size = "m";
+          font.size = 28;
         };
       };
       efi.canTouchEfiVariables = false;

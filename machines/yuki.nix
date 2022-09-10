@@ -12,6 +12,7 @@ in {
     nh.common-pc
     nh.lenovo-thinkpad-x1-extreme
     inputs.bootis.nixosModules.default
+    inputs.bootis.nixosModules.theme-regular
   ];
 
   boot = {
@@ -33,12 +34,16 @@ in {
 
           showtools = ["memtest" "firmware"];
           scanfor = ["manual" "external"];
-
-          include = "refind-theme-regular/theme.conf";
         };
 
         extraEntries."Windows 11" = {
           loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
+        };
+
+        refind.theme.regular = {
+          enable = true;
+          size = "m";
+          font.size = 28;
         };
       };
       efi.canTouchEfiVariables = false;
