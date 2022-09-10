@@ -28,7 +28,9 @@ in {
     loader = {
       bootis = {
         enable = true;
-        drivers = [];
+
+        # FIXME: WHY IS IT DOING THIS FFS
+        drivers = ["hfs"];
 
         extraConfig = {
           use_nvram = "false";
