@@ -31,6 +31,7 @@ in {
         drivers = [];
 
         extraConfig = {
+          mouse = "on";
           resolution = "max";
           use_graphics_for = ["linux" "windows"];
 
