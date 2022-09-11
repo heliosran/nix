@@ -142,6 +142,7 @@
       patches = f:
         with f; [
           (pr "172237") # bootspec
+          (pr "190748") # virt-manager
         ];
     }; rec {
       nixosConfigurations = {
