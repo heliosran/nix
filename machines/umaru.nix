@@ -7,22 +7,22 @@
     ../shared/server/nginx.nix
     ../shared/server/postgres.nix
 
-    ../shared/server/node_exporter.nix
-    ../shared/server/nginx_exporter.nix
-    ../shared/server/postgres_exporter.nix
-    ../shared/server/cadvisor.nix
-    ../shared/server/promtail.nix
+    # ../shared/server/node_exporter.nix
+    # ../shared/server/nginx_exporter.nix
+    # ../shared/server/postgres_exporter.nix
+    # ../shared/server/cadvisor.nix
+    # ../shared/server/promtail.nix
 
-    ./umaru/fileserver.nix
-    ./umaru/murmur.nix
+    # ./umaru/fileserver.nix
+    # ./umaru/murmur.nix
 
-    ./umaru/synapse.nix
-    ./umaru/vaultwarden.nix
-    ./umaru/wireguard.nix
+    # ./umaru/synapse.nix
+    # ./umaru/vaultwarden.nix
+    # ./umaru/wireguard.nix
 
-    ./umaru/0uptime-api.nix
-    ./umaru/0uptime-ui.nix
-    ./umaru/chinatsu.nix
+    # ./umaru/0uptime-api.nix
+    # ./umaru/0uptime-ui.nix
+    # ./umaru/chinatsu.nix
 
     # ./umaru/factorio.nix
 
