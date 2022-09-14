@@ -25,7 +25,7 @@
     ./yui/grafana/scrape_kosmos.nix
     ./yui/grafana/scrape_router.nix
     ./yui/grafana/scrape_sayaka.nix
-    ./yui/grafana/scrape_umaru.nix
+    # ./yui/grafana/scrape_umaru.nix
     ./yui/grafana/scrape_yui.nix
 
     ./yui/n8n/n8n.nix
