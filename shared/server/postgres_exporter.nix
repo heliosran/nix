@@ -10,5 +10,5 @@
     postgresql.ensureUsers = [{name = "postgres-exporter";}];
   };
 
-  networking.firewall.interfaces.wg0.allowedTCPPorts = [9003];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9003];
 }

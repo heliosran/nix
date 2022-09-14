@@ -5,5 +5,5 @@
     listenAddress = "0.0.0.0";
   };
 
-  networking.firewall.interfaces.wg0.allowedTCPPorts = [9010];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9010];
 }

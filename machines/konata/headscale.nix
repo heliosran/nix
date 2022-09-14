@@ -14,8 +14,13 @@
 
       dns.baseDomain = "ts.0upti.me";
 
-      settings.metrics_listen_addr = "0.0.0.0:9092";
+      settings = {
+        ip_prefixes = ["100.64.0.0/10"];
+        metrics_listen_addr = "0.0.0.0:9092";
+      };
     };
+
+    tailscale.enable = true;
 
     postgresql = {
       ensureDatabases = ["headscale"];

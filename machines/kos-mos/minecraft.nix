@@ -48,6 +48,6 @@ in {
 
   networking.firewall = {
     allowedUDPPorts = [19132];
-    interfaces.wg0.allowedTCPPorts = [9003]; # exporter
+    interfaces.tailscale0.allowedTCPPorts = [9003]; # exporter
   };
 }

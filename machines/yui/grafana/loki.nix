@@ -42,5 +42,5 @@
     };
   };
 
-  networking.firewall.interfaces.wg0.allowedTCPPorts = [9090 9095];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9090 9095];
 }

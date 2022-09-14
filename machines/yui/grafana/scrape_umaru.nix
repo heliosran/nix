@@ -5,12 +5,12 @@
       static_configs = [
         {
           targets = [
-            "server.vpn.0upti.me:9002" # node_exporter
-            "server.vpn.0upti.me:9003" # postgres
-            "server.vpn.0upti.me:9004" # nginx
-            "server.vpn.0upti.me:9005" # chinatsu
-            "server.vpn.0upti.me:9010" # cadvisor
-            "server.vpn.0upti.me:9091" # promtail
+            "umaru:9002" # node_exporter
+            "umaru:9003" # postgres
+            "umaru:9004" # nginx
+            "umaru:9005" # chinatsu
+            "umaru:9010" # cadvisor
+            "umaru:9091" # promtail
           ];
         }
       ];

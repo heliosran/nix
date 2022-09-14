@@ -21,7 +21,7 @@
     ../shared/server/cadvisor.nix
     ../shared/server/promtail.nix
 
-    # ./yui/grafana/scrape_konata.nix
+    ./yui/grafana/scrape_konata.nix
     ./yui/grafana/scrape_kosmos.nix
     ./yui/grafana/scrape_router.nix
     ./yui/grafana/scrape_sayaka.nix
@@ -55,37 +55,10 @@
         name = "wlan0";
         DHCP = "yes";
       };
-
-      wg = {
-        name = "wg0";
-        address = ["10.10.0.58/16" "fdb0:6e09:474b::3a/48"];
-      };
-    };
-
-    netdevs.wg0 = {
-      netdevConfig = {
-        Name = "wg0";
-        Kind = "wireguard";
-      };
-
-      wireguardConfig.PrivateKeyFile = "/run/agenix/wireguard-yui";
-      wireguardPeers = [
-        {
-          wireguardPeerConfig = {
-            Endpoint = "0upti.me:51821";
-            AllowedIPs = ["10.10.0.0/16" "fdb0:6e09:474b::/48"];
-            PublicKey = "4qLu8VJ2Lq/4mTSx9zY8IQwAs02dTvAB0zdySf2mimo=";
-            PersistentKeepalive = 30;
-          };
-        }
-      ];
     };
   };
 
-  age.secrets.wireguard-yui = {
-    file = ../secrets/wireguard-yui.age;
-    owner = "systemd-network";
-  };
+  services.tailscale.enable = true;
 
   environment.systemPackages = with pkgs; [iw iotop];
 
