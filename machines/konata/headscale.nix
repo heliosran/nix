@@ -1,4 +1,4 @@
-{
+{pkgs, ...}: {
   services = {
     headscale = {
       enable = true;
@@ -36,4 +36,6 @@
       };
     };
   };
+
+  environment.systemPackages = [pkgs.headscale];
 }
