@@ -1,5 +1,5 @@
 {pkgs, ...}: {
-  imports = [../shared/base/kosmos-builder.nix];
+  imports = [../shared/base/kos-mos-builder.nix];
 
   # set up for bridged networking
   # networking = {

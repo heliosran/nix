@@ -91,7 +91,7 @@
             forwardAgent = true;
           };
 
-          "kosmos" = {
+          "kos-mos" = {
             hostname = "kos-mos.0upti.me";
             user = "root";
             forwardAgent = true;
