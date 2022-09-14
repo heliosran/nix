@@ -18,6 +18,8 @@
 
     ./konata/synapse.nix
     ./konata/vaultwarden.nix
+
+    ./konata/headscale.nix
     ./konata/wireguard.nix
 
     ./konata/0uptime-api.nix
