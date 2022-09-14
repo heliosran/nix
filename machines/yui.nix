@@ -49,11 +49,13 @@
       wired = {
         name = "eth0";
         DHCP = "yes";
+        domains = ["home"];
       };
 
       wireless = {
         name = "wlan0";
         DHCP = "yes";
+        domains = ["home"];
       };
     };
   };
