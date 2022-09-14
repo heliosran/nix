@@ -37,32 +37,55 @@
   users.groups.acme = {};
 
   networking = {
-    interfaces.eth0.useDHCP = true;
+    useDHCP = false;
+    wireless.iwd.enable = true;
+  };
 
-    wireless.iwd = {
-      enable = true;
-      settings = {
-        General.EnableNetworkConfiguration = true;
-        Network.EnableIPv6 = true;
+  systemd.network = {
+    enable = true;
+    wait-online.anyInterface = true;
+
+    networks = {
+      wired = {
+        name = "eth0";
+        DHCP = "yes";
+      };
+
+      wireless = {
+        name = "wlan0";
+        DHCP = "yes";
+      };
+
+      wg = {
+        name = "wg0";
+        address = ["10.10.0.58/16" "fdb0:6e09:474b::3a/48"];
       };
     };
 
-    wireguard.interfaces.wg0 = {
-      ips = ["10.10.0.58/16" "fdb0:6e09:474b::3a/48"];
-      privateKeyFile = "/run/agenix/wireguard-yui";
+    netdevs.wg0 = {
+      netdevConfig = {
+        Name = "wg0";
+        Kind = "wireguard";
+      };
 
-      peers = [
+      wireguardConfig.PrivateKeyFile = "/run/agenix/wireguard-yui";
+      wireguardPeers = [
         {
-          endpoint = "0upti.me:51821";
-          allowedIPs = ["10.10.0.0/16" "fdb0:6e09:474b::/48"];
-          publicKey = "4qLu8VJ2Lq/4mTSx9zY8IQwAs02dTvAB0zdySf2mimo=";
-          persistentKeepalive = 30;
+          wireguardPeerConfig = {
+            Endpoint = "0upti.me:51821";
+            AllowedIPs = ["10.10.0.0/16" "fdb0:6e09:474b::/48"];
+            PublicKey = "4qLu8VJ2Lq/4mTSx9zY8IQwAs02dTvAB0zdySf2mimo=";
+            PersistentKeepalive = 30;
+          };
         }
       ];
     };
   };
 
-  age.secrets.wireguard-yui.file = ../secrets/wireguard-yui.age;
+  age.secrets.wireguard-yui = {
+    file = ../secrets/wireguard-yui.age;
+    owner = "systemd-network";
+  };
 
   environment.systemPackages = with pkgs; [iw iotop];
 
