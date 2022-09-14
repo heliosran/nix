@@ -8,7 +8,7 @@
       };
       clients = [
         {
-          url = "http://10.10.0.58:9090/api/prom/push"; # yui
+          url = "http://yui:9090/api/prom/push"; # yui
         }
       ];
       scrape_configs = [
