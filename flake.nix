@@ -142,6 +142,9 @@
       patches = f:
         with f; [
           (pr "172237") # bootspec
+
+          (pr "191187") # kf5.98
+          ./hacks/plasma-beta.diff
         ];
     }; rec {
       nixosConfigurations = {
