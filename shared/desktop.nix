@@ -96,8 +96,6 @@
         enable = true;
         support32Bit = true;
       };
-      media-session.enable = false;
-      wireplumber.enable = true;
     };
 
     printing.enable = true;
