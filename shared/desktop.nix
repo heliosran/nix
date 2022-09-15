@@ -174,6 +174,8 @@
       virt-manager
 
       polymc
+
+      docker-credential-helpers
     ];
 
     # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
