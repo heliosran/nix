@@ -143,8 +143,7 @@
         with f; [
           (pr "172237") # bootspec
 
-          (pr "191187") # kf5.98
-          ./hacks/plasma-beta.diff
+          (pr "191357") # plasma 5.25.90
         ];
     }; rec {
       nixosConfigurations = {
