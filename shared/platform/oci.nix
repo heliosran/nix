@@ -55,6 +55,19 @@
     };
   };
 
-  # https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/configuringntpservice.htm#Configuring_the_Oracle_Cloud_Infrastructure_NTP_Service_for_an_Instance
-  networking.timeServers = ["169.254.169.254"];
+  networking = {
+    useDHCP = false;
+
+    # https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/configuringntpservice.htm#Configuring_the_Oracle_Cloud_Infrastructure_NTP_Service_for_an_Instance
+    timeServers = ["169.254.169.254"];
+  };
+
+  systemd.network = {
+    enable = true;
+
+    networks.oci = {
+      name = "enp0s3";
+      DHCP = "yes";
+    };
+  };
 }
