@@ -17,32 +17,40 @@ in {
       };
       extraCommands = "ip46tables -t nat -A PREROUTING -p udp --dport 51821 -j REDIRECT --to-port 51820";
     };
+  };
 
-    wireguard.interfaces.wg0 = {
-      ips = ["${ipv4}/16" "${ipv6}/48"];
-      listenPort = 51820;
-      privateKeyFile = "/run/agenix/wireguard";
+  systemd.network = {
+    netdevs.wg0 = {
+      netdevConfig = {
+        Name = "wg0";
+        Kind = "wireguard";
+      };
+      wireguardConfig = {
+        ListenPort = 51820;
+        PrivateKeyFile = "/run/agenix/wireguard";
+      };
+    };
+    networks.wg0 = {
+      name = "wg0";
+      address = ["${ipv4}/16" "${ipv6}/48"];
     };
   };
 
-  age.secrets.wireguard.file = ../../secrets/wireguard.age;
+  age.secrets.wireguard = {
+    file = ../../secrets/wireguard.age;
+    owner = "systemd-network";
+  };
 
   services = {
     dnsmasq = {
       enable = true;
 
-      servers = [
-        # Cloudflare DNS
-        "1.1.1.1"
-        "1.0.0.1"
-        "2606:4700:4700::1111"
-        "2606:4700:4700::1001"
-
-        # Google as fallback
-        "8.8.8.8"
-      ];
+      # proxy to local networkd
+      servers = ["127.0.0.53"];
 
       extraConfig = ''
+        interface=wg0
+        bind-interfaces
         cache-size=5000
         hostsdir=/run/chinatsu/hosts
         host-record=server.vpn.0upti.me,${ipv4},${ipv6}
