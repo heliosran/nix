@@ -143,7 +143,6 @@
         with f; [
           (pr "172237") # bootspec
 
-          (pr "191187") # frameworks 5.98
           (pr "191357") # plasma 5.25.90
         ];
     }; rec {
