@@ -52,6 +52,8 @@ for arg in "$@"; do
 done'
 
 FZF_COMPLETION_OPTS=""
+FZF_COMPLETION_AUTO_COMMON_PREFIX=true
+FZF_COMPLETION_AUTO_COMMON_PREFIX_PART=true
 
 for keymap in "emacs" "viins"; do
     bindkey -M "$keymap" "$key_info[Up]" fzf-history-widget
