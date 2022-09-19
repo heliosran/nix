@@ -37,6 +37,7 @@ in {
     settings = {
       trusted-users = ["k900"];
       show-trace = true;
+      keep-going = true;
 
       experimental-features = ["nix-command" "flakes"];
 
