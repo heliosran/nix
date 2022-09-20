@@ -188,6 +188,11 @@
     kdeconnect.enable = true;
     adb.enable = true;
     steam.enable = true;
+
+    wireshark = {
+      enable = true;
+      package = pkgs.wireshark-qt;
+    };
   };
 
   home-manager.users.k900 = {
@@ -266,7 +271,7 @@
 
   time.timeZone = "Europe/Moscow";
 
-  users.users.k900.extraGroups = ["adbusers" "libvirtd"];
+  users.users.k900.extraGroups = ["adbusers" "libvirtd" "wireshark"];
 
   documentation.nixos.enable = true;
 }
