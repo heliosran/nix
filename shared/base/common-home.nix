@@ -102,7 +102,6 @@
           "$line_break"
           "$python"
           "$nix_shell"
-          "$container"
           "$character"
         ];
 
