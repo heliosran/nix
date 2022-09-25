@@ -15,10 +15,7 @@
   };
 
   hardware = {
-    bluetooth = {
-      enable = true;
-      package = pkgs.bluezFull;
-    };
+    bluetooth.enable = true;
 
     steam-hardware.enable = true;
     uinput.enable = true;
