@@ -11,6 +11,11 @@ in {
     inputs.home-manager.nixosModules.home-manager
   ];
 
+  nixpkgs.overlays = [
+    # FIXME!!!
+    (_: __: {utillinux = pkgs.util-linux;})
+  ];
+
   boot.initrd.systemd = {
     enable = true;
     emergencyAccess = true;
