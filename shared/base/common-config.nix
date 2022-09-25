@@ -128,4 +128,7 @@ in {
     };
     extraSpecialArgs = {inherit inputs;};
   };
+
+  # build takes forever
+  documentation.nixos.enable = false;
 }

@@ -272,6 +272,4 @@
   time.timeZone = "Europe/Moscow";
 
   users.users.k900.extraGroups = ["adbusers" "libvirtd" "wireshark"];
-
-  documentation.nixos.enable = true;
 }
