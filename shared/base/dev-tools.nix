@@ -177,7 +177,6 @@
         };
       };
 
-      broot.enable = true;
       man.enable = true;
       nix-index.enable = true;
     };
