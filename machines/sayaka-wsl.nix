@@ -12,6 +12,4 @@
   #  generateHosts = false;
   #  generateResolvConf = false;
   #};
-
-  wsl.nativeSystemd = true;
 }
