@@ -48,9 +48,7 @@
         "flake-utils": [
           "flake-utils"
         ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
+        "nixpkgs": "nixpkgs",
         "poetry2nix": [
           "poetry2nix"
         ]
@@ -218,11 +216,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664286632,
-        "narHash": "sha256-fKENvLanhmBENlIbmDAVB8SKSbwdLLBYKu6B7oJ0rLc=",
+        "lastModified": 1664449551,
+        "narHash": "sha256-iTStJtZB1+MppkT+95Ckqy2NDaISb+QcUkOAa0DS0io=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "6dc8a43f397c92afbc3f771385ac803d96d5eeb5",
+        "rev": "864ff685fe6443101a0a8f3950d21bcb4330e56a",
         "type": "github"
       },
       "original": {
@@ -309,11 +307,11 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1664387039,
-        "narHash": "sha256-RlSksOo/OUwBXus7qnS84mzjNwO3cRgHbdF0KzATPlw=",
+        "lastModified": 1664452918,
+        "narHash": "sha256-SfnQ2t5b9RTSIqO3PQBDlwrWn4l3t0F65sZtCKTl8eA=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "203dd7d7b9361c92579f086581f278f2707bcd76",
+        "rev": "12f905b731494bc59010f05a7467df8abdcf8d63",
         "type": "github"
       },
       "original": {
@@ -371,11 +369,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1664368096,
-        "narHash": "sha256-oUaX3geCYZFYO+4Ktf6D8WDNtYZNTQllqM5h045/KTQ=",
+        "lastModified": 1664281702,
+        "narHash": "sha256-haixZ4TJLu1Dciow54wrHrHvlGDVr5sW6MTeAV/ZLuI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f56d319e680852bea73504b3e001eefb1e837c50",
+        "rev": "7e52b35fe98481a279d89f9c145f8076d049d2b9",
         "type": "github"
       },
       "original": {
@@ -397,6 +395,22 @@
       "original": {
         "owner": "mozilla",
         "repo": "nixpkgs-mozilla",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1664448938,
+        "narHash": "sha256-PTQ3zQODfAHFDBM637xk9qwBYDfnWlgJxdLuYf5m47U=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "bd9f4f3ae0332c546d6aa979cd832786f1b2f170",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable-small",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -456,7 +470,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-vscode-server": "nixos-vscode-server",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "nixpkgs-mozilla": "nixpkgs-mozilla",
         "poetry-zsh-plugin": "poetry-zsh-plugin",
         "poetry2nix": "poetry2nix",
@@ -493,11 +507,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1663053547,
-        "narHash": "sha256-ZG///uwlWjutm8wQoeYoEyroHbE/0RlXDAijcaHSz60=",
+        "lastModified": 1664463146,
+        "narHash": "sha256-xs03fy1CEXaom5F2IH/ZZ/WNtjedYYH1u3zB4MRJtjw=",
         "owner": "K900",
         "repo": "scd4x-exporter",
-        "rev": "6aef69920c9fd7288cdddcfade302c09fc9941cd",
+        "rev": "c321faa0b4a47b3756e342e9650bfa015d7b1d39",
         "type": "gitlab"
       },
       "original": {
@@ -537,11 +551,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1663676013,
-        "narHash": "sha256-1hhqzTu1Ke6/5j6oYLWmbKHkWHNRCXq7hNT3iF53tI0=",
+        "lastModified": 1664463129,
+        "narHash": "sha256-enZSgunzMeRQSnCeZYAQv960EjCe6occ20yqiLnLfaE=",
         "ref": "refs/heads/master",
-        "rev": "6e433c06c90334bef0e4e00bf2d12b48d8c5f7db",
-        "revCount": 156,
+        "rev": "9d048079a5dfc778687bc80c1dadc2d81e714486",
+        "revCount": 157,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
@@ -560,11 +574,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1663676044,
-        "narHash": "sha256-cyXVpxCjpnMXGCr82wKha1xPX3Ox7jpc0vYjnp5UKKc=",
+        "lastModified": 1664463144,
+        "narHash": "sha256-fsFdC9B53uJlOFRkt5XBXcywJhy6oAx6dPQ6AHdllQA=",
         "ref": "refs/heads/master",
-        "rev": "8cb25c50e7d9327bbc9a7c61e6a1f3555fa19454",
-        "revCount": 356,
+        "rev": "8a0a950f0b0af5abdb1073db13a84b65b5040fa1",
+        "revCount": 357,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },
