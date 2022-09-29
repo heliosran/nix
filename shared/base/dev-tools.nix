@@ -15,6 +15,7 @@
       pre-commit
 
       rnix-lsp
+      nil
 
       gnumake
       just
