@@ -426,16 +426,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1664470957,
-        "narHash": "sha256-dUyb4GQwqZWPTx/v3V9bW+qB4l5Q/B/vPRdh169SSBc=",
-        "owner": "K900",
+        "lastModified": 1664465208,
+        "narHash": "sha256-dcUeQJjTivbmFyXa2P1nkVw0DMm+h/JVTo2J5WlW3V0=",
+        "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "6deec299312e5cea522a3697a9159db894c47f4e",
+        "rev": "420107e7e7cc744b7410b00ad2681fb5610547e1",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
-        "ref": "hack",
+        "owner": "nix-community",
         "repo": "poetry2nix",
         "type": "github"
       }
