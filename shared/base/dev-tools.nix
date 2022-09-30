@@ -4,6 +4,8 @@
   inputs,
   ...
 }: {
+  nixpkgs.overlays = [inputs.poetry2nix.overlay];
+
   environment = {
     systemPackages = with pkgs; [
       diskonaut
