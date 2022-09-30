@@ -56,11 +56,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664285305,
-        "narHash": "sha256-3LMQ8B79zvpIOfhEYihtB3xluIsQcGIuyWSeSPmLWp4=",
+        "lastModified": 1664524764,
+        "narHash": "sha256-UCbFaMIWN67Mel5cb30+T8gjlKWv4MT/8cGe1sQKMVc=",
         "ref": "refs/heads/master",
-        "rev": "de2e2793b6ceea9d67d741d2ddcc2c6826c015a7",
-        "revCount": 1573,
+        "rev": "7071ec5bac3b5b86e8a3c7956d67ba4f22efef39",
+        "revCount": 1574,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664416713,
-        "narHash": "sha256-EBlFsuwJKak5l9UpSXKgTiUL30kjuKeWMNsJZOGbhA8=",
+        "lastModified": 1664504390,
+        "narHash": "sha256-H7p9P2oxLiPYCYpbFFkECJ95+dwR0g83rYJJhYIbo/E=",
         "owner": "jyooru",
         "repo": "nix-minecraft-servers",
-        "rev": "520d55ed44be7806138216e9ebe84bfcf641e999",
+        "rev": "d3eed15d776fe50786913047f0764efd917ea351",
         "type": "github"
       },
       "original": {
@@ -426,11 +426,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664473474,
-        "narHash": "sha256-nXrDKb4q27TIs+G2mpX6yZuzqFYLsA1/YTM+sZey/uY=",
+        "lastModified": 1664524703,
+        "narHash": "sha256-qIJ7DvTz+G/u55fUAVUti83dDsmtBELcF6Sv/tsChpE=",
         "owner": "K900",
         "repo": "poetry2nix",
-        "rev": "09a0ea47d1881e8aecf5aaa291052508b785eaf4",
+        "rev": "0025d34cbf61e4e4a17f3cf3956658e517d1de92",
         "type": "github"
       },
       "original": {
