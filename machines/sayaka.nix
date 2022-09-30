@@ -67,7 +67,7 @@ in {
     };
 
     # for udev rules
-    udev.packages = [pkgs.via];
+    udev.packages = [pkgs.via pkgs.qmk-udev-rules];
   };
 
   fileSystems =
