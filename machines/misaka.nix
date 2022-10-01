@@ -18,6 +18,7 @@ in {
 
     # FIXME: remove when fixed upstream
     blacklistedKernelModules = ["iwlmei"];
+    extraModprobeConfig = "options iwlwifi disable_11ax=Y";
 
     loader.systemd-boot = {
       enable = true;
