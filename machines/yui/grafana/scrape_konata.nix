@@ -1,7 +1,6 @@
 {
   services.prometheus.scrapeConfigs = [
     {
-      # FIXME: figure this out somehow
       job_name = "konata";
       static_configs = [
         {
