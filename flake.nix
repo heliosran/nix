@@ -143,8 +143,6 @@
         with f; [
           (pr "172237") # bootspec
           (pr "191357") # plasma 5.25.90
-
-          (pr "193662") # FIXME: synapse build fix
         ];
     }; rec {
       nixosConfigurations = {
