@@ -10,7 +10,9 @@ in {
   imports = [
     ../shared/desktop.nix
     nh.common-pc
-    nh.lenovo-thinkpad-x1-extreme
+    # FIXME: https://github.com/NixOS/nixos-hardware/pull/475
+    nh.common-cpu-intel
+    nh.common-pc-laptop-ssd
     inputs.bootis.nixosModules.default
     inputs.bootis.nixosModules.theme-regular
   ];
