@@ -16,8 +16,7 @@ in {
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
     kernelModules = ["kvm-intel"];
 
-    # FIXME: remove when fixed upstream
-    blacklistedKernelModules = ["iwlmei"];
+    # FIXME: work around weird firmware hangs
     extraModprobeConfig = "options iwlwifi disable_11ax=Y";
 
     loader.systemd-boot = {
