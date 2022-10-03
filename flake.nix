@@ -143,6 +143,8 @@
         with f; [
           (pr "172237") # bootspec
           (pr "191357") # plasma 5.25.90
+
+          (pr "194192") # kernel 6.0
         ];
     }; rec {
       nixosConfigurations = {
