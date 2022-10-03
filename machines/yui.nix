@@ -5,7 +5,6 @@
 }: {
   imports = [
     ../shared/platform/rpi4.nix
-    # ../hacks/pi-gpu.nix
     ../shared/server.nix
 
     ../shared/server/nginx.nix
