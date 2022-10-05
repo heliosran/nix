@@ -309,11 +309,11 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1664628729,
-        "narHash": "sha256-A1J0ZPhBfZZiWI6ipjKJ8+RpMllzOMu/An/8Tk3t4oo=",
+        "lastModified": 1664985547,
+        "narHash": "sha256-g2l+QSqN3YI23+wDlcpdVY622i+d5IUf+9yQ3+lNcZI=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "3024c67a2e9a35450558426c42e7419ab37efd95",
+        "rev": "baa69ed32c77aa1cdff40d22b1577cb0fc0a797c",
         "type": "github"
       },
       "original": {
@@ -355,11 +355,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664985200,
-        "narHash": "sha256-2/3s+T4vqkPi/HdfCKiSm6dmbXebhLBxxUjTl3A+VDo=",
+        "lastModified": 1664985614,
+        "narHash": "sha256-pypVuZLNlqyChsTAbAI/WdxMY62ziPH7s9ELomnju18=",
         "owner": "K900",
         "repo": "NixOS-WSL",
-        "rev": "9098ceb6af57f5acefb4ac9f15d0c7b2dcef9d11",
+        "rev": "60e8c1b4ed013248f2a0a49d189e14c65b64acac",
         "type": "github"
       },
       "original": {
