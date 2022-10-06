@@ -195,11 +195,11 @@
     "fzf-tab-completion": {
       "flake": false,
       "locked": {
-        "lastModified": 1664821807,
-        "narHash": "sha256-jQgVb24Fy9XPT6QSKuLeWUk5VxFBHvsnV+V3PeJCld0=",
+        "lastModified": 1665023686,
+        "narHash": "sha256-otjQQ81ZMoRnHMRfAFY6lJ2/LXKarpuDT2AMLlU4ec4=",
         "owner": "lincheney",
         "repo": "fzf-tab-completion",
-        "rev": "c44a44536f84aa4b9fafcdb411727be71f57d77a",
+        "rev": "b915ffb3ecc64841eef108cdcf3a31359cdc4c8f",
         "type": "github"
       },
       "original": {
@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664848276,
-        "narHash": "sha256-sS3CiLiBM9XUy+QuW54XqjhvNroEwLnFGaEwDVYd9HE=",
+        "lastModified": 1665020519,
+        "narHash": "sha256-1DdFTskxpBw/McAuNNvUkWpNtSN1tUywpsBjNfsSBLY=",
         "owner": "jyooru",
         "repo": "nix-minecraft-servers",
-        "rev": "7717252ee5246ad22cfc24891a67377561af54ac",
+        "rev": "d34bbd2bbb2afb2f43365238c218f97365686742",
         "type": "github"
       },
       "original": {
