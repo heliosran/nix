@@ -426,11 +426,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1665135325,
-        "narHash": "sha256-judE2J05ENd15+d7TAnNeLOPD6bO+vghYwPC2ciuDSg=",
+        "lastModified": 1665138886,
+        "narHash": "sha256-Py8A6Nn6yK++rpRjhIBZ0rpnbWM4JwWN1Yn8BFth7u0=",
         "owner": "K900",
         "repo": "poetry2nix",
-        "rev": "4ee5b91032b2bfab133c52e76e797f6ba2948488",
+        "rev": "3df0a94282bd8aeb0769b9c0861b1f2642abac3b",
         "type": "github"
       },
       "original": {
