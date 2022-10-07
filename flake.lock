@@ -56,11 +56,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664524764,
-        "narHash": "sha256-UCbFaMIWN67Mel5cb30+T8gjlKWv4MT/8cGe1sQKMVc=",
+        "lastModified": 1665124802,
+        "narHash": "sha256-DgE+a45QD4FGlR8K0CjZbJb9pqwsyRJZG8XOmzbMBJs=",
         "ref": "refs/heads/master",
-        "rev": "7071ec5bac3b5b86e8a3c7956d67ba4f22efef39",
-        "revCount": 1574,
+        "rev": "a782656660e70e2b4cf5d28a06b91750a593791f",
+        "revCount": 1576,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -195,11 +195,11 @@
     "fzf-tab-completion": {
       "flake": false,
       "locked": {
-        "lastModified": 1665065528,
-        "narHash": "sha256-re0GIaD3zY8O+8LoJZNREPbAkjyapzYV00LOGyLHJMI=",
+        "lastModified": 1665124434,
+        "narHash": "sha256-uKovqsYoFy4Ub7MumvPf9OTJAkSz/+6Kh6lFHeA+NOo=",
         "owner": "lincheney",
         "repo": "fzf-tab-completion",
-        "rev": "cfa37b29d86c033619409d2291b846783439f0c3",
+        "rev": "48fb0b6537ab71a2e8e1230b501de113757a3dd3",
         "type": "github"
       },
       "original": {
@@ -371,11 +371,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1665033240,
-        "narHash": "sha256-4RVvZGPvlJCWZxBST9KjeW7UwNTpEvWlaNLnHEFBcy4=",
+        "lastModified": 1665074458,
+        "narHash": "sha256-u9TrxTN3C3AQiB1m7FTGGyTvVh1mY7YWkM7LzU6JsFk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5f223154a64b7a29d0094d7d6ecb5ce624c3527e",
+        "rev": "38eb5ec7ba32815d206f4fedca661e3d50aacf98",
         "type": "github"
       },
       "original": {
@@ -426,16 +426,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1665075248,
-        "narHash": "sha256-uIBqB2+8kuACPYJYSn9QBtFgtqBWvqhVG7vLTBjh94A=",
+        "lastModified": 1665124675,
+        "narHash": "sha256-zlbzLWl12+8vyZNYYGouJvWzZ9U5ERDkpUJuj/IVTao=",
         "owner": "K900",
         "repo": "poetry2nix",
-        "rev": "33db1f30d0a4bffdba969f731dc71e67e69038b4",
+        "rev": "a589ea1ba8e8a8b4478511e357c69fb343bde34a",
         "type": "github"
       },
       "original": {
         "owner": "K900",
-        "ref": "hack",
+        "ref": "science",
         "repo": "poetry2nix",
         "type": "github"
       }
@@ -494,11 +494,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664463146,
-        "narHash": "sha256-xs03fy1CEXaom5F2IH/ZZ/WNtjedYYH1u3zB4MRJtjw=",
+        "lastModified": 1665120869,
+        "narHash": "sha256-Hvi+rxaLejMGdxFdZqxISkiPIR2g8ALV0LUCNrUtKOI=",
         "owner": "K900",
         "repo": "scd4x-exporter",
-        "rev": "c321faa0b4a47b3756e342e9650bfa015d7b1d39",
+        "rev": "553524e239471b9c29c87b81b804a50700df8422",
         "type": "gitlab"
       },
       "original": {
@@ -538,11 +538,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664463129,
-        "narHash": "sha256-enZSgunzMeRQSnCeZYAQv960EjCe6occ20yqiLnLfaE=",
+        "lastModified": 1665120803,
+        "narHash": "sha256-3/7Tr5GWjXa5n67TaIeUggBrtzFNAcCGSo8DB+2r5Es=",
         "ref": "refs/heads/master",
-        "rev": "9d048079a5dfc778687bc80c1dadc2d81e714486",
-        "revCount": 157,
+        "rev": "4a282da80e796c33e770561051aef429b4cc91ef",
+        "revCount": 159,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
@@ -561,11 +561,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1664463144,
-        "narHash": "sha256-fsFdC9B53uJlOFRkt5XBXcywJhy6oAx6dPQ6AHdllQA=",
+        "lastModified": 1665120798,
+        "narHash": "sha256-3MQ0SDMh62+t64Hjbgg1nwwQLSEaMGIL4zfD3HL13oo=",
         "ref": "refs/heads/master",
-        "rev": "8a0a950f0b0af5abdb1073db13a84b65b5040fa1",
-        "revCount": 357,
+        "rev": "ac76903e38c0e9361828580cc1f5db05fb9c3ffd",
+        "revCount": 358,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },
