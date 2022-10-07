@@ -241,6 +241,12 @@
       initExtra = builtins.readFile ./zshrc;
     };
 
+    nushell = {
+      enable = true;
+      configFile.source = ./config.nu;
+      envFile.text = "";
+    };
+
     fzf = {
       enable = true;
       defaultOptions = [
