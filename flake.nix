@@ -60,7 +60,7 @@
     };
 
     poetry2nix = {
-      url = "github:K900/poetry2nix/hack";
+      url = "github:K900/poetry2nix/science";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
