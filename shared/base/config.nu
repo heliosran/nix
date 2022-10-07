@@ -461,7 +461,7 @@ def win [...cmd] {
     }
 }
 
-def bump {
+def bump [] {
     pre-commit install
     if ("flake.lock" | path exists) { nix flake update }
     if ("Cargo.lock" | path exists) { cargo update }
@@ -474,3 +474,5 @@ def bump {
 
 alias code = win code
 alias winget = win winget.exe
+
+let-env EDITOR = 'micro'

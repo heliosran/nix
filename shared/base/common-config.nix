@@ -71,7 +71,7 @@ in {
         isNormalUser = true;
         passwordFile = "/run/agenix/password";
         extraGroups = ["wheel"];
-        shell = pkgs.nushell;
+        shell = pkgs.zsh;
         openssh.authorizedKeys.keys = [keys.k900];
         description = "Ilya K";
       };
