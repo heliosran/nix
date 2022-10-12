@@ -170,14 +170,13 @@
       };
 
       allMachines = let
-        toToplevel = config: config.config.system.build.toplevel;
-        allToplevels = map toToplevel (builtins.attrValues nixosConfigurations);
-        contents = builtins.concatStringsSep "\n" allToplevels;
-      in
-        pkgs.writeTextFile {
-          name = "all-machines";
-          text = contents;
+        toLink = name: value: {
+          inherit name;
+          path = value.config.system.build.toplevel;
         };
+        links = pkgs.lib.mapAttrsToList toLink nixosConfigurations;
+      in
+        pkgs.linkFarm "all-machines" links;
 
       deploy.nodes = with inputs.deploy-rs.lib; {
         konata = {
