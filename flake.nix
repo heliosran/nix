@@ -160,7 +160,6 @@
         misaka = mkSystem {hostname = "misaka";};
 
         konata = mkSystem {hostname = "konata";};
-        umaru = mkSystem {hostname = "umaru";};
 
         kos-mos = mkSystem {
           hostname = "kos-mos";
@@ -190,12 +189,6 @@
           sshUser = "root";
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.kos-mos;
         };
-
-        # umaru = {
-        #   hostname = "umaru.0upti.me";
-        #   sshUser = "root";
-        #   profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.umaru;
-        # };
 
         yui = {
           hostname = "yui.home";
