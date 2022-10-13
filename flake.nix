@@ -143,8 +143,6 @@
         with f; [
           ./hacks/bootspec.diff
           (pr "191357") # plasma 5.25.90
-
-          (pr "195678") # n8n fix
         ];
     }; rec {
       nixosConfigurations = {
