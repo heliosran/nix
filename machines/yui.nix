@@ -55,6 +55,11 @@
         DHCP = "yes";
         domains = ["home"];
       };
+
+      tailscale = {
+        name = "tailscale0";
+        linkConfig.Unmanaged = true;
+      };
     };
   };
 

@@ -19,6 +19,4 @@
 
     ./kos-mos/minecraft.nix
   ];
-
-  services.tailscale.enable = true;
 }
