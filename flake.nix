@@ -142,7 +142,6 @@
       patches = f:
         with f; [
           ./hacks/bootspec.diff
-          (pr "191357") # plasma 5.25.90
         ];
     }; rec {
       nixosConfigurations = {
