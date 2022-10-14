@@ -47,7 +47,10 @@
 
   documentation.enable = true;
 
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    storageDriver = "overlay2";
+  };
 
   systemd.services.ssh-agent = {
     wantedBy = ["multi-user.target"];
