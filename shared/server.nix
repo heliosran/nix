@@ -12,8 +12,6 @@
   # reduce logspam
   networking.firewall.logRefusedConnections = false;
 
-  services.journald.extraConfig = "SystemMaxUse=100M";
-
   # optimized network settings
   boot.kernel.sysctl = {
     # buffer limits: 32M max, 16M default

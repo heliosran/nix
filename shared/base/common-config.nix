@@ -11,17 +11,27 @@ in {
     inputs.home-manager.nixosModules.home-manager
   ];
 
-  boot.initrd.systemd = {
-    enable = true;
-    emergencyAccess = true;
+  boot = {
+    tmpOnTmpfs = true;
+    # make sure we can fit builds
+    tmpOnTmpfsSize = "80%";
+
+    initrd.systemd = {
+      enable = true;
+      emergencyAccess = true;
+    };
   };
 
   i18n.defaultLocale = "en_US.UTF-8";
 
-  services.openssh = {
-    enable = true;
-    passwordAuthentication = false;
-    extraConfig = "AllowAgentForwarding yes";
+  services = {
+    openssh = {
+      enable = true;
+      passwordAuthentication = false;
+      extraConfig = "AllowAgentForwarding yes";
+    };
+
+    journald.extraConfig = "SystemMaxUse=100M";
   };
 
   nix = {

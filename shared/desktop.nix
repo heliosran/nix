@@ -8,12 +8,6 @@
     ./base/dev-tools.nix
   ];
 
-  boot = {
-    tmpOnTmpfs = true;
-    # make sure we can fit builds
-    tmpOnTmpfsSize = "80%";
-  };
-
   hardware = {
     bluetooth.enable = true;
 
