@@ -164,8 +164,6 @@
 
       virt-manager
 
-      polymc
-
       docker-credential-helpers
     ];
 
