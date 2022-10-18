@@ -142,6 +142,8 @@
       patches = f:
         with f; [
           ./hacks/bootspec.diff
+
+          (pr 196602) # Plasma 5.26.1
         ];
     }; rec {
       nixosConfigurations = {
