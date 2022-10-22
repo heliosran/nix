@@ -145,6 +145,7 @@
 
           (pr 197234) # corectrl update + fix
           (pr 196146) # android-tools fix
+          (pr 197267) # promtail fix
         ];
     }; rec {
       nixosConfigurations = {
