@@ -17,6 +17,6 @@
 
     ../shared/server/tailscale-exit-node.nix
 
-    ./kos-mos/minecraft.nix
+    # ./kos-mos/minecraft.nix
   ];
 }
