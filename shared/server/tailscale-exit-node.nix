@@ -11,8 +11,11 @@
 
   services.tailscale.enable = true;
 
-  systemd.network.networks.tailscale = {
-    name = "tailscale0";
-    linkConfig.Unmanaged = true;
+  systemd.network = {
+    networks.tailscale = {
+      name = "tailscale0";
+      linkConfig.Unmanaged = true;
+    };
+    wait-online.anyInterface = true;
   };
 }
