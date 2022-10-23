@@ -2,13 +2,16 @@
   services = {
     grafana = {
       enable = true;
-      domain = "yui.home";
-      port = 2342;
-      addr = "127.0.0.1";
-      rootUrl = "http://yui.home/";
 
-      auth = {
-        anonymous = {
+      settings = {
+        server = {
+          domain = "yui.home";
+          http_port = 2342;
+          http_addr = "127.0.0.1";
+          root_url = "http://yui.home/";
+        };
+
+        "auth.anonymous" = {
           enable = true;
           org_role = "Admin";
         };
