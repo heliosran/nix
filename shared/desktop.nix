@@ -164,7 +164,7 @@
 
       virt-manager
 
-      docker-credential-helpers
+      rustdesk
     ];
 
     # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
