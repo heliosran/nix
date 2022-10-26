@@ -142,8 +142,6 @@
       patches = f:
         with f; [
           ./hacks/bootspec.diff
-
-          (pr 196146) # android-tools fix
         ];
     }; rec {
       nixosConfigurations = {
