@@ -26,6 +26,7 @@
       };
     };
 
+    # FIXME: merge this
     nixos-wsl = {
       url = "github:K900/NixOS-WSL/native-systemd";
       inputs = {
@@ -59,8 +60,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # FIXME: merge this
     poetry2nix = {
-      url = "github:nix-community/poetry2nix";
+      url = "github:K900/poetry2nix/unhook";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
