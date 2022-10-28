@@ -143,6 +143,8 @@
       patches = f:
         with f; [
           ./hacks/bootspec.diff
+
+          (pr 198287) # kpackage hack
         ];
     }; rec {
       nixosConfigurations = {
