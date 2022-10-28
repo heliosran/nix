@@ -60,9 +60,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # FIXME: merge this
     poetry2nix = {
-      url = "github:K900/poetry2nix/unhook";
+      url = "github:nix-community/poetry2nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
