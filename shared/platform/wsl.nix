@@ -6,7 +6,6 @@
   ...
 }: {
   imports = [
-    "${modulesPath}/profiles/minimal.nix"
     inputs.nixos-vscode-server.nixosModule
     inputs.nixos-wsl.nixosModules.wsl
   ];
