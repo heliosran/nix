@@ -17,7 +17,7 @@ in {
     kernelModules = ["kvm-intel"];
 
     # FIXME: work around weird firmware hangs
-    extraModprobeConfig = "options iwlwifi disable_11ax=Y";
+    # extraModprobeConfig = "options iwlwifi disable_11ax=Y";
 
     loader.systemd-boot = {
       enable = true;

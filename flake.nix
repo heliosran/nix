@@ -143,6 +143,7 @@
       patches = f:
         with f; [
           ./hacks/bootspec.diff
+          ./hacks/linux-firmware.diff
 
           (pr 198287) # kpackage hack
         ];
