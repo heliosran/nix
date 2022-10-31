@@ -26,9 +26,8 @@
       };
     };
 
-    # FIXME: merge this
     nixos-wsl = {
-      url = "github:K900/NixOS-WSL/native-systemd";
+      url = "github:nix-community/NixOS-WSL";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
@@ -200,7 +199,6 @@
         };
       };
 
-      # FIXME: evaluates everything on current arch even if aarch64-only
-      # checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks inputs.self.deploy) inputs.deploy-rs.lib;
+      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks inputs.self.deploy) inputs.deploy-rs.lib;
     };
 }
