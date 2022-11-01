@@ -19,6 +19,7 @@
     ./konata/murmur.nix
 
     ./konata/synapse.nix
+    ./konata/pleroma.nix
     ./konata/vaultwarden.nix
 
     ./konata/headscale.nix
