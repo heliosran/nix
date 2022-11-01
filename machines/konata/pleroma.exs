@@ -44,3 +44,6 @@ config :pleroma, :restrict_unauthenticated,
   timelines:  %{local: false, federated: true},
   profiles:   %{local: false, remote: false},
   activities: %{local: false, remote: false}
+
+config :pleroma, :frontend_configurations,
+  pleroma_fe: %{redirectRootNoLogin: "/main/public"}
