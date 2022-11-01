@@ -39,3 +39,8 @@ config :web_push_encryption, :vapid_details,
 
 config :pleroma, :shout,
   enabled: false
+
+config :pleroma, :restrict_unauthenticated,
+  timelines:  %{local: false, federated: true},
+  profiles:   %{local: false, remote: false},
+  activities: %{local: false, remote: false}
