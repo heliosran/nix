@@ -13,7 +13,8 @@ config :pleroma, :instance,
   email: "me@0upti.me",
   notify_email: "noreply@0upti.me",
   limit: 5000,
-  registrations_open: false
+  registrations_open: false,
+  public: false
 
 config :pleroma, :media_proxy,
   enabled: false
@@ -35,3 +36,6 @@ config :pleroma, configurable_from_database: false
 
 config :web_push_encryption, :vapid_details,
   subject: "mailto:me@0upti.me"
+
+config :pleroma, :shout,
+  enabled: false
