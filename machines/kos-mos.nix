@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   modulePath,
   ...
 }: {
@@ -19,4 +20,6 @@
 
     # ./kos-mos/minecraft.nix
   ];
+
+  boot.tmpOnTmpfs = lib.mkForce false;
 }
