@@ -145,6 +145,7 @@
           ./hacks/linux-firmware.diff
 
           (pr 198287) # kpackage hack
+          (pr 199215) # pre-commit fix
         ];
     }; rec {
       nixosConfigurations = {
