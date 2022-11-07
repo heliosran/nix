@@ -42,6 +42,23 @@
           };
         '';
       }
+      {
+        name = "rpi4-uart4-overlay";
+        dtsText = ''
+          // SPDX-License-Identifier: GPL-2.0
+          /dts-v1/;
+          /plugin/;
+          / {
+            compatible = "brcm,bcm2711";
+            fragment@0 {
+              target = <&uart4>;
+              __overlay__ {
+                status = "okay";
+              };
+            };
+          };
+        '';
+      }
     ];
   };
 
