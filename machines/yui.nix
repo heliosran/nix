@@ -30,6 +30,8 @@
     ./yui/n8n/redis.nix
 
     inputs.scd4x-exporter.nixosModules.default
+
+    ./yui/3dp.nix
   ];
 
   users.groups.acme = {};

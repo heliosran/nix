@@ -53,8 +53,22 @@
             fragment@0 {
               target = <&uart4>;
               __overlay__ {
+                pinctrl-names = "default";
+                pinctrl-0 = <&uart4_gpio8>;
                 status = "okay";
               };
+            };
+
+            fragment@1 {
+              target = <&uart4_gpio8>;
+              __dormant__ {
+                brcm,pins = <8 9 10 11>;
+                brcm,pull = <0 2 2 0>;
+              };
+            };
+
+            __overrides__ {
+              ctsrts = <0>,"=1";
             };
           };
         '';
