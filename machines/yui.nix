@@ -31,7 +31,7 @@
 
     inputs.scd4x-exporter.nixosModules.default
 
-    ./yui/3dp.nix
+    ./yui/3dp
   ];
 
   users.groups.acme = {};

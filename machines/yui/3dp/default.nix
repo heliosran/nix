@@ -2,10 +2,7 @@
   services = {
     klipper = {
       enable = true;
-      configFile = pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/Klipper3d/klipper/11dd273b34e78b82ec16d22495aa107233ac6779/config/printer-anycubic-vyper-2021.cfg";
-        hash = "sha256-z7nZnQepOvagrNjFYTw+eNvDrdUmFxm94KIiE5X8N7o=";
-      };
+      configFile = ./printer.cfg;
       user = "moonraker";
       group = "moonraker";
     };
@@ -13,6 +10,7 @@
     moonraker = {
       enable = true;
       settings = {
+        octoprint_compat = {};
         authorization = {
           force_logins = true;
           cors_domains = [
