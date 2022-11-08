@@ -145,6 +145,8 @@
           ./hacks/linux-firmware.diff
 
           (pr 198287) # kpackage hack
+          (pr 200064) # Gear 22.08.3
+          (pr 200249) # Plasma 5.26.3
         ];
     }; rec {
       nixosConfigurations = {
