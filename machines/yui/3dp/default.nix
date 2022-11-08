@@ -3,6 +3,10 @@
     klipper = {
       enable = true;
       configFile = ./printer.cfg;
+
+      mutableConfig = true;
+      mutableConfigFolder = "/var/lib/moonraker/config";
+
       user = "moonraker";
       group = "moonraker";
     };
