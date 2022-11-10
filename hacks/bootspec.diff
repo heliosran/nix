@@ -1,5 +1,5 @@
 diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index b687c1572d6..b6488adc853 100644
+index b2584681b84..473fb64c05a 100644
 --- a/.github/CODEOWNERS
 +++ b/.github/CODEOWNERS
 @@ -73,6 +73,7 @@
@@ -58,10 +58,10 @@ index 00000000000..9b7ed6ccdac
 +  </section>
 +</section>
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index db07d6312c4..1e6e80e70e6 100644
+index 53439accd65..224ac9ae6b7 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -1220,6 +1220,7 @@
+@@ -1239,6 +1239,7 @@
    ./system/boot/loader/grub/grub.nix
    ./system/boot/loader/grub/ipxe.nix
    ./system/boot/loader/grub/memtest.nix
@@ -71,7 +71,7 @@ index db07d6312c4..1e6e80e70e6 100644
    ./system/boot/loader/raspberrypi/raspberrypi.nix
 diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
 new file mode 100644
-index 00000000000..b11dc37521c
+index 00000000000..6f070b65fa3
 --- /dev/null
 +++ b/nixos/modules/system/activation/bootspec.nix
 @@ -0,0 +1,56 @@
@@ -80,7 +80,7 @@ index 00000000000..b11dc37521c
 +# Changes to the structure of the document, or the semantics of the values should go through an RFC.
 +#
 +# See: https://github.com/NixOS/rfcs/pull/125
-+{ config, pkgs, lib, children }:
++{ config, pkgs, lib }:
 +let
 +  schemas = {
 +    v1 = rec {
@@ -101,8 +101,8 @@ index 00000000000..b11dc37521c
 +      generator =
 +        let
 +          specialisationLoader = (lib.mapAttrsToList
-+            (childName: childToplevel: lib.escapeShellArgs [ "--slurpfile" childName "${childToplevel}/${filename}" ])
-+            children);
++            (name: specConfig: lib.escapeShellArgs [ "--slurpfile" name "${specConfig.configuration.system.build.toplevel}/${filename}" ])
++            config.specialisation);
 +        in
 +        ''
 +          mkdir -p $out/bootspec
@@ -132,10 +132,10 @@ index 00000000000..b11dc37521c
 +  writer = schemas.v1.generator;
 +}
 diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index b71ddf95dc5..3b7af784c49 100644
+index 2ff9acd3e2d..55557a7d4e2 100644
 --- a/nixos/modules/system/activation/top-level.nix
 +++ b/nixos/modules/system/activation/top-level.nix
-@@ -22,6 +22,14 @@ let
+@@ -9,6 +9,13 @@ let
          "${config.system.boot.loader.kernelFile}";
        initrdPath = "${config.system.build.initialRamdisk}/" +
          "${config.system.boot.loader.initrdFile}";
@@ -144,13 +144,12 @@ index b71ddf95dc5..3b7af784c49 100644
 +        inherit
 +          config
 +          pkgs
-+          lib
-+          children;
++          lib;
 +      };
      in ''
        mkdir $out
  
-@@ -95,6 +103,10 @@ let
+@@ -79,6 +86,10 @@ let
  
        echo -n "${toString config.system.extraDependencies}" > $out/extra-dependencies
  
