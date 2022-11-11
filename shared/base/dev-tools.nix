@@ -9,6 +9,7 @@
   environment = {
     systemPackages = with pkgs; [
       diskonaut
+      lls
 
       wget # vscode server
 
