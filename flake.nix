@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/d1fc8fa8b4dd3ae7c48c5f783a5e5bf6d44d88ca";
+    nixpkgs.url = "github:NixOS/nixpkgs/dd4767bf613bf9553eee6ff37c0996b9c876e7d8";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
     flake-compat = {
