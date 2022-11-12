@@ -33,6 +33,11 @@
     fluidd = {
       enable = true;
       hostName = "fluidd.yui.home";
+      nginx = {
+        addSSL = true;
+        sslCertificate = "/etc/nginx/ssl.cer";
+        sslCertificateKey = "/etc/nginx/ssl.key";
+      };
     };
   };
 }
