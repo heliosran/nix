@@ -39,5 +39,7 @@
         sslCertificateKey = "/etc/nginx/ssl.key";
       };
     };
+
+    nginx.clientMaxBodySize = "500M";
   };
 }
