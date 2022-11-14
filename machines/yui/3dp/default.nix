@@ -54,8 +54,10 @@
 
     moonraker = {
       enable = true;
+      allowSystemControl = true;
       settings = {
         octoprint_compat = {};
+        history = {};
         authorization = {
           force_logins = true;
           cors_domains = [
@@ -83,4 +85,7 @@
 
     nginx.clientMaxBodySize = "500M";
   };
+
+  # mostly unnecessary but sure
+  security.polkit.enable = true;
 }

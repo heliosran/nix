@@ -1,4 +1,8 @@
-{
+{lib, ...}:
+# helper hack to not write long macros as a list-of-strings
+let
+  macro = lib.strings.splitString "\n";
+in {
   # Generic settings for Anycubic Vyper on RPi, mostly lifted from
   # - https://github.com/cryd-s/Vyper_extended/blob/main/printer.cfg
   # - https://github.com/Klipper3d/klipper/blob/master/config/printer-anycubic-vyper-2021.cfg
@@ -108,7 +112,7 @@
 
     probe = {
       pin = "!PB12";
-      activate_gcode = ["PROBE_RESET"];
+      activate_gcode = ["_PROBE_RESET"];
     };
 
     "output_pin LED".pin = "PA13";
@@ -156,55 +160,133 @@
 
     # Some macros. G-Code reference: https://www.klipper3d.org/G-Codes.html
     # helper macro to reset the probe pin
-    "gcode_macro PROBE_RESET".gcode = [
-      "SET_PIN PIN=probe_reset_pin VALUE=0"
-      "G4 P300" # sleep 300ms
-      "SET_PIN PIN=probe_reset_pin VALUE=1"
-      "G4 P100" # sleep 100ms
-    ];
+    "gcode_macro _PROBE_RESET" = {
+      description = "(internal) Reset bed probe";
+      gcode = macro ''
+        SET_PIN PIN=probe_reset_pin VALUE=0
+        G4 P300 # sleep 300ms
+        SET_PIN PIN=probe_reset_pin VALUE=1
+        G4 P100 # sleep 100ms
+      '';
+    };
+
+    # helper macros to prepare/end prints, set these up in your slicer
+    "gcode_macro _START_PRINT" = {
+      description = "(internal) Start a new print";
+      gcode = macro ''
+        {% set BED_TEMP = params.T_BED|default(60)|float %}
+        {% set EXTRUDER_TEMP = params.T_EXTRUDER|default(200)|float %}
+
+        # start heating bed + nozzle
+        M140 S{BED_TEMP}
+        M104 S{EXTRUDER_TEMP}
+
+        G90 # switch to absolute coordinates
+        G28 # go to origin
+
+        # wait for heating to be done
+        M190 S{BED_TEMP}
+        M109 S{EXTRUDER_TEMP}
+
+        G1 X10 Y5 Z0.2 F1500 # move to starting prime location
+        G92 E0 # reset extruder
+        G1 X80 E10 F600 # move to end prime location while extruding
+        G1 X10 F5000 # do a quick wipe
+      '';
+    };
+
+    "gcode_macro _END_PRINT" = {
+      description = "(internal) End the current print";
+      gcode = macro ''
+        M140 S0 # disable bed heater
+        M104 S0 # disable nozzle heater
+        M106 S0 # disable fan
+
+        G91 # switch to relative coordinates
+        G1 X-2 Y-2 E-3 F300 # move away a bit and retract
+        G1 Z10 F3000 # move up
+
+        G90 # switch to absolute coordinates
+        G1 X0 Y200 F2200 # move the bed to the front
+        M18 # turn motors off
+      '';
+    };
 
     # beep. boop.
-    "gcode_macro M300".gcode = [
-      "{% set S = params.S|default(1000)|int %}" # frequency, Hz
-      "{% set P = params.P|default(100)|int %}" # duration, ms
-      "SET_PIN PIN=beeper_pin VALUE=0.85 CYCLE_TIME={ 1.0/S if S > 0 else 1 }" # beep
-      "G4 P{P}" # sleep for duration
-      "SET_PIN PIN=beeper_pin VALUE=0"
-    ];
+    "gcode_macro M300" = {
+      description = "Beep.";
+      gcode = macro ''
+        {% set S = params.S|default(1000)|int %} # frequency, Hz
+        {% set P = params.P|default(100)|int %} # duration, ms
+        SET_PIN PIN=beeper_pin VALUE=0.85 CYCLE_TIME={ 1.0/S if S > 0 else 1 } # beep
+        G4 P{P} # sleep for duration
+        SET_PIN PIN=beeper_pin VALUE=0
+      '';
+    };
 
-    "gcode_macro START_PRINT".gcode = [
-      "{% set BED_TEMP = params.T_BED|default(60)|float %}"
-      "{% set EXTRUDER_TEMP = params.T_EXTRUDER|default(200)|float %}"
+    # Helper macros for fluidd.
+    # copied from https://docs.fluidd.xyz/configuration/initial_setup
+    "gcode_macro PAUSE" = {
+      description = "Pause the actual running print";
+      rename_existing = "PAUSE_BASE";
+      variable_extrude = 5;
+      gcode = macro ''
+        {% set E = printer['gcode_macro PAUSE'].extrude|float %}
+        {% set x_park = printer.toolhead.axis_maximum.x|float - 5.0 %}
+        {% set y_park = printer.toolhead.axis_maximum.y|float - 5.0 %}
 
-      # start heating bed + nozzle
-      "M140 S{BED_TEMP}"
-      "M104 S{EXTRUDER_TEMP}"
+        {% set max_z = printer.toolhead.axis_maximum.z|float %}
+        {% set act_z = printer.toolhead.position.z|float %}
+        {% set lift_z = z|abs %}
+        {% if act_z < (max_z - 2.0) %}
+            {% set z_safe = 2.0 %}
+        {% else %}
+            {% set z_safe = max_z - act_z %}
+        {% endif %}
+        PAUSE_BASE
+        G91  # switch to relative coordinates
+        {% if printer.extruder.can_extrude|lower == 'true' %}
+          G1 E-{e} F2100  # retract a bit
+        {% else %}
+          {action_respond_info('Extruder not hot enough')}
+        {% endif %}
+        {% if 'xyz' in printer.toolhead.homed_axes %}
+          G1 Z{z_safe}  # move up to safer position
+          G90  # switch to absolute coordinates
+          G1 X{x_park} Y{y_park} F6000  # go home
+        {% else %}
+          {action_respond_info('Printer not homed')}
+        {% endif %}
+      '';
+    };
 
-      "G90" # switch to absolute coordinates
-      "G28" # go to origin
+    "gcode_macro RESUME" = {
+      description = "Resume the actual running print";
+      rename_existing = "RESUME_BASE";
+      gcode = macro ''
+        {% set E = printer['gcode_macro PAUSE'].extrude|float %}
+        {% if 'VELOCITY' in params|upper %}
+          {% set get_params = ('VELOCITY=' + params.VELOCITY)  %}
+        {% else %}
+          {% set get_params = "" %}
+        {% endif %}
+        {% if printer.extruder.can_extrude|lower == 'true' %}
+          G91  # switch to relative coordinates
+          G1 E{E} F2100  # extrude a bit
+        {% else %}
+          {action_respond_info('Extruder not hot enough')}
+        {% endif %}
+        RESUME_BASE {get_params}
+      '';
+    };
 
-      # wait for heating to be done
-      "M190 S{BED_TEMP}"
-      "M109 S{EXTRUDER_TEMP}"
-
-      "G1 X10 Y5 Z0.2 F1500" # move to starting prime location
-      "G92 E0" # reset extruder
-      "G1 X80 E10 F600" # move to end prime location while extruding
-      "G1 X10 F5000" # do a quick wipe
-    ];
-
-    "gcode_macro END_PRINT".gcode = [
-      "M140 S0" # disable bed heater
-      "M104 S0" # disable nozzle heater
-      "M106 S0" # disable fan
-
-      "G91" # switch to relative coordinates
-      "G1 X-2 Y-2 E-3 F300" # move away a bit and retract
-      "G1 Z10 F3000" # move up
-
-      "G90" # switch to absolute coordinates
-      "G1 X0 Y200 F2200" # move the bed to the front
-      "M18" # turn motors off
-    ];
+    "gcode_macro CANCEL_PRINT" = {
+      description = "Cancel the actual running print";
+      rename_existing = "CANCEL_PRINT_BASE";
+      gcode = macro ''
+        TURN_OFF_HEATERS
+        CANCEL_PRINT_BASE
+      '';
+    };
   };
 }
