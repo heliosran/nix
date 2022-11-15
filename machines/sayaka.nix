@@ -89,6 +89,7 @@ in {
       "f" = "media";
       "g" = "games1";
       "h" = "games2";
+      "i" = "games3";
     };
 
   environment.systemPackages = [pkgs.via];
