@@ -144,6 +144,7 @@
           ./hacks/bootspec.diff
 
           (pr 198287) # kpackage hack
+          (pr 201206) # KF5 update
         ];
     }; rec {
       nixosConfigurations = {
