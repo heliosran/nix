@@ -19,6 +19,8 @@ in {
     initrd.systemd = {
       enable = true;
       emergencyAccess = true;
+      # FIXME: hack
+      extraBin = lib.mkForce {};
     };
   };
 
