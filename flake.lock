@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1667467369,
-        "narHash": "sha256-XIiVnu/tkHiVebwTTboq033oTUZnh1tuaf/vE56YFck=",
+        "lastModified": 1668596614,
+        "narHash": "sha256-1qAy4Z04n2r2MMcudJpd0o1ev6hzycPToaQ/hxgEvjg=",
         "owner": "jyooru",
         "repo": "nix-minecraft-servers",
-        "rev": "66b523b571ced590d33cac81af2731db1ab114c7",
+        "rev": "0361ed70b7e94a694687e065e8b404d95117dd8a",
         "type": "github"
       },
       "original": {
@@ -559,11 +559,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1668095286,
-        "narHash": "sha256-9i4qtXQLwWu1wQ/04vyuzSpxorZVAlbhbENg3NGCocI=",
+        "lastModified": 1668604914,
+        "narHash": "sha256-T76aEYSsh+ZEKxKqRmQfF4KlmwCf1B4X5GCX2cC3kWw=",
         "ref": "refs/heads/master",
-        "rev": "a7accd8ab46c8db11f665e1926a6478a33710c5b",
-        "revCount": 363,
+        "rev": "f2aeacf25fd1b2cb1ed7cb288b0f91f71b917113",
+        "revCount": 364,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },
