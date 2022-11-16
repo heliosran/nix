@@ -32,6 +32,7 @@
     inputs.scd4x-exporter.nixosModules.default
 
     ./yui/3dp
+    ./yui/succ-proxy.nix
   ];
 
   users.groups.acme = {};
