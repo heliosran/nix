@@ -144,11 +144,11 @@
     "flake-compat": {
       "flake": false,
       "locked": {
-        "lastModified": 1650374568,
-        "narHash": "sha256-Z+s0J8/r907g149rllvwhb4pKi8Wam5ij0st8PwAh+E=",
+        "lastModified": 1668681692,
+        "narHash": "sha256-Ht91NGdewz8IQLtWZ9LCeNXMSXHUss+9COoqu6JLmXU=",
         "owner": "edolstra",
         "repo": "flake-compat",
-        "rev": "b4a34015c698c7793d592d66adbab377907a2be8",
+        "rev": "009399224d5e398d03b22badca40a37ac85412a1",
         "type": "github"
       },
       "original": {
@@ -195,11 +195,11 @@
     "fzf-tab-completion": {
       "flake": false,
       "locked": {
-        "lastModified": 1667178132,
-        "narHash": "sha256-eLAQntfVXxdf0RwBwKgiIVgxojoylUfUXWy5UfQMuGE=",
+        "lastModified": 1668666569,
+        "narHash": "sha256-eSFdZadKdcQzEe5m2ApL/g3mtRTALX5oFTRgPGU8WeE=",
         "owner": "lincheney",
         "repo": "fzf-tab-completion",
-        "rev": "e154b06ace5f85aa03a2e09d01a5089462927c89",
+        "rev": "5419766b9042f5cc1b7bfa657f55d294be0e9e3d",
         "type": "github"
       },
       "original": {
