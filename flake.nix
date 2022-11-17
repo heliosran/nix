@@ -144,8 +144,6 @@
           ./hacks/bootspec.diff
 
           (pr 198287) # kpackage hack
-          (pr 201206) # KF5 update
-          (pr 201396) # systemd stage 1 fix
         ];
     }; rec {
       nixosConfigurations = {
