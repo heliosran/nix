@@ -56,11 +56,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1668095287,
-        "narHash": "sha256-oBlG37tgtSxY75HtFAs2efpTZ0NmZDS9wl4KK8tTc3g=",
+        "lastModified": 1669048706,
+        "narHash": "sha256-MyhWR63zgznJGToVXvBYa35uCe7hn+t3z7O503D5FxA=",
         "ref": "refs/heads/master",
-        "rev": "fc1e5f0dc034b5441979d36d3ad010900b049a12",
-        "revCount": 1582,
+        "rev": "4f24bba797d1fa4f564cefdbc4da8add61acc831",
+        "revCount": 1584,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -492,11 +492,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1668095308,
-        "narHash": "sha256-2UOfUNdlXCph6L7+WfuDyopMSv1fIgBpuWj8peLppkI=",
+        "lastModified": 1669048235,
+        "narHash": "sha256-ffQRoMa/57+WNuIwXdJj9p13MDKOoSkxFNVtMgE7o2s=",
         "owner": "K900",
         "repo": "scd4x-exporter",
-        "rev": "de29a07648a5962ae31f576798cac320500b957a",
+        "rev": "b90c4d90ea6b88544b39c7beef540defca1c595e",
         "type": "gitlab"
       },
       "original": {
@@ -536,11 +536,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1668095309,
-        "narHash": "sha256-OT2I3V7FHN8TKFqoTxcLE1hBkgP1mD0WHSxY+XPhS7k=",
+        "lastModified": 1669048208,
+        "narHash": "sha256-41wEyYzeGejY8gZrNHiZC4L6mHrpixm27h5xHeCM9w4=",
         "ref": "refs/heads/master",
-        "rev": "a50a6ff43148761ee89ccf36f1a450ef87ad9099",
-        "revCount": 164,
+        "rev": "f8fd81076e48653db0c0bf7d01be855406e8e4ce",
+        "revCount": 165,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
@@ -559,11 +559,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1668604914,
-        "narHash": "sha256-T76aEYSsh+ZEKxKqRmQfF4KlmwCf1B4X5GCX2cC3kWw=",
+        "lastModified": 1669048205,
+        "narHash": "sha256-j6Xm8x/TtsyBTTf8XT4GJvJqBlRIy3GntWrFhURT30s=",
         "ref": "refs/heads/master",
-        "rev": "f2aeacf25fd1b2cb1ed7cb288b0f91f71b917113",
-        "revCount": 364,
+        "rev": "88b022ccc344774f14942b7cfe8e7f4727070a0c",
+        "revCount": 365,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/ui"
       },
