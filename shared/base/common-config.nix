@@ -141,4 +141,7 @@ in {
 
   # build takes forever
   documentation.nixos.enable = false;
+
+  # dbus-broker
+  services.dbus.implementation = "broker";
 }
