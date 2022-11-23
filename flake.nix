@@ -144,7 +144,6 @@
           ./hacks/bootspec.diff
 
           (pr 198287) # kpackage hack
-          (pr 122547) # dbus-broker
         ];
     }; rec {
       nixosConfigurations = {
