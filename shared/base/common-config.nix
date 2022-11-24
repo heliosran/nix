@@ -67,8 +67,6 @@ in {
     };
   };
 
-  age.secrets.password.file = ../../secrets/password.age;
-
   users = {
     mutableUsers = false;
 
@@ -79,7 +77,7 @@ in {
       };
       k900 = {
         isNormalUser = true;
-        passwordFile = "/run/agenix/password";
+        hashedPassword = "$y$j9T$vLsh8tc6J1/NNTt8qKE2N/$1CVRI/qDhSNXeAz.tUO/W0UF4jmgmS5V81ZDhgw/Xo4";
         extraGroups = ["wheel"];
         shell = pkgs.zsh;
         openssh.authorizedKeys.keys = [keys.k900];
