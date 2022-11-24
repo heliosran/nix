@@ -150,6 +150,9 @@
         sayaka = mkSystem {hostname = "sayaka";};
         sayaka-wsl = mkWslSystem {hostname = "sayaka";};
 
+        akane = mkSystem {hostname="akane";};
+        akane-wsl = mkWslSystem {hostname="akane";};
+
         yuki = mkSystem {hostname = "yuki";};
         yuki-wsl = mkWslSystem {hostname = "yuki";};
 
