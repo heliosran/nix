@@ -79,5 +79,5 @@ in {
       "d" = "data";
     };
 
-  powerManagement.cpuFreqGovernor = "powersave";
+  powerManagement.cpuFreqGovernor = "schedutil";
 }
