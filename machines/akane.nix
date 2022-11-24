@@ -60,6 +60,8 @@ in {
       dpi = 120;
       videoDrivers = ["modesetting"];
     };
+
+    asusctl.enable = true;
   };
 
   fileSystems =
