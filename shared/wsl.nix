@@ -17,11 +17,14 @@
   time.timeZone = "Europe/Moscow";
 
   # HACK for native systemd environment stuff
-  users.users.k900.shell = let
+  users.users = let
     wrapper = pkgs.writeShellScriptBin "shell-wrapper" ''
       . /etc/set-environment
       exec ${pkgs.zsh}/bin/zsh "$@"
     '';
-  in
-    lib.mkForce "${wrapper}/bin/shell-wrapper";
+    forceWrapper = lib.mkForce "${wrapper}/bin/shell-wrapper";
+  in {
+    k900.shell = forceWrapper;
+    root.shell = forceWrapper;
+  };
 }
