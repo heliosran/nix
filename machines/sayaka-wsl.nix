@@ -16,9 +16,4 @@
   #  generateHosts = false;
   #  generateResolvConf = false;
   #};
-
-  wsl.nativeSystemd = true;
-
-  # FIXME: what is going on here
-  i18n.defaultLocale = lib.mkForce "C.UTF-8";
 }
