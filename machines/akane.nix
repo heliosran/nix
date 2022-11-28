@@ -61,10 +61,7 @@ in {
       videoDrivers = ["modesetting"];
     };
 
-    asusctl = {
-      enable = true;
-      autoStartRogControlCenter = true;
-    };
+    asusctl.enable = true;
   };
 
   fileSystems =
