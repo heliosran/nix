@@ -36,6 +36,7 @@
       gh
       glab
       git-revise
+      git-absorb
 
       docker-compose
       kubectl
