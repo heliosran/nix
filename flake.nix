@@ -145,6 +145,8 @@
 
           (pr 198287) # kpackage hack
           (pr 201081) # asusctl
+          (pr 204125) # mesa
+          (pr 204081) # pipewire
         ];
     }; rec {
       nixosConfigurations = {
