@@ -143,7 +143,6 @@
         with f; [
           (pr 172237) # bootspec
           (pr 198287) # kpackage hack
-          (pr 201081) # asusctl
           (pr 204125) # mesa
           (pr 204081) # pipewire
         ];
