@@ -61,7 +61,7 @@ in {
       videoDrivers = ["modesetting"];
     };
 
-    asusctl.enable = true;
+    asusd.enable = true;
   };
 
   fileSystems =
