@@ -163,8 +163,6 @@
       libsForQt5.qtstyleplugin-kvantum
 
       virt-manager
-
-      rustdesk
     ];
 
     # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
