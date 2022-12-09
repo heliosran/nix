@@ -145,6 +145,8 @@
           (pr 198287) # kpackage hack
           # (pr 204125) # mesa
           # (pr 204081) # pipewire
+          (pr 205257) # asusctl update
+          (pr 205278) # supergfxd fix
         ];
     }; rec {
       nixosConfigurations = {
