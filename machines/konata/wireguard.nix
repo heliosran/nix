@@ -45,16 +45,15 @@ in {
     dnsmasq = {
       enable = true;
 
-      # proxy to local networkd
-      servers = ["127.0.0.53"];
-
-      extraConfig = ''
-        interface=wg0
-        bind-interfaces
-        cache-size=5000
-        hostsdir=/run/chinatsu/hosts
-        host-record=server.vpn.0upti.me,${ipv4},${ipv6}
-      '';
+      settings = {
+        # proxy to local resolved
+        server = ["127.0.0.53"];
+        interface = "wg0";
+        bind-interfaces = true;
+        cache-size = 5000;
+        hostsdir = "/run/chinatsu/hosts";
+        host-record = "server.vpn.0upti.me,${ipv4},${ipv6}";
+      };
     };
 
     nginx.virtualHosts."server.vpn.0upti.me" = {
