@@ -26,8 +26,9 @@
       };
     };
 
+    # FIXME: fjork
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL";
+      url = "github:K900/NixOS-WSL/mountage";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
