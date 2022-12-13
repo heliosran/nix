@@ -426,11 +426,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1670851076,
-        "narHash": "sha256-WBej3iRutHvXKdVgeun4px1w1+kYrBQtKwTs7XKUJ00=",
+        "lastModified": 1670938139,
+        "narHash": "sha256-bU7sE46Hjs7yC4RBprsYv+4Z3SRrSrmXQoj07I8Qpqs=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "20999380a3a2371bf35c37d7cb5ac35c941075aa",
+        "rev": "0731462e24e2b2960da906bb48cb6daedbea4fe5",
         "type": "github"
       },
       "original": {
