@@ -196,7 +196,7 @@
         };
 
         yui = {
-          hostname = "yui.0uptime.ts.0upti.me";
+          hostname = "yui.home";
           sshUser = "root";
           magicRollback = false;
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
