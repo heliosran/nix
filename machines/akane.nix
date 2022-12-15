@@ -9,11 +9,7 @@
 in {
   imports = [
     ../shared/desktop.nix
-    nh.common-pc
-    nh.common-cpu-amd
-    nh.common-cpu-amd-pstate
-    nh.common-gpu-amd
-    nh.common-pc-ssd
+    nh.asus-zephyrus-ga402
     inputs.bootis.nixosModules.default
     inputs.bootis.nixosModules.theme-regular
   ];
