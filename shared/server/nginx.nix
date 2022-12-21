@@ -12,6 +12,9 @@
 
     # give Nginx access to our certs
     group = "acme";
+
+    # FIXME: broken?
+    validateConfig = false;
   };
 
   networking.firewall.allowedTCPPorts = [80 443];
