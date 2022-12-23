@@ -2,19 +2,18 @@
   services = {
     headscale = {
       enable = true;
-      serverUrl = "https://ts.0upti.me/";
-      port = 8085;
-
-      database = {
-        type = "postgres";
-        host = "/run/postgresql";
-        name = "headscale";
-        user = "headscale";
-      };
-
-      dns.baseDomain = "ts.0upti.me";
 
       settings = {
+        listen_addr = "0.0.0.0:8085";
+        server_url = "https://ts.0upti.me/";
+
+        db_type = "postgres";
+        db_host = "/run/postgresql";
+        db_name = "headscale";
+        db_user = "headscale";
+
+        dns_config.base_domain = "ts.0upti.me";
+
         ip_prefixes = ["100.64.0.0/10" "fd7a:115c:a1e0::/48"];
         metrics_listen_addr = "0.0.0.0:9092";
       };
