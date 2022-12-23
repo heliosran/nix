@@ -36,7 +36,10 @@
         forceSSL = true;
         useACMEHost = "main";
 
-        locations."/".proxyPass = "http://localhost:8085";
+        locations."/" = {
+          proxyPass = "http://localhost:8085";
+          proxyWebsockets = true;
+        };
       };
     };
   };
