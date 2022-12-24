@@ -18,8 +18,8 @@
     ./konata/fileserver.nix
     ./konata/murmur.nix
 
+    ./konata/akkoma.nix
     ./konata/synapse.nix
-    ./konata/pleroma.nix
     ./konata/vaultwarden.nix
 
     ./konata/headscale.nix

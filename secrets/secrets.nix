@@ -4,7 +4,13 @@ in
   with keys; {
     "chinatsu.age".publicKeys = [k900 konata];
     "dns.age".publicKeys = [k900 konata kos-mos];
-    "pleroma.age".publicKeys = [k900 konata];
     "vaultwarden.age".publicKeys = [k900 konata];
     "wireguard.age".publicKeys = [k900 konata];
+
+    "akkoma/secret_key_base.age".publicKeys = [k900 konata];
+    "akkoma/signing_salt.age".publicKeys = [k900 konata];
+    "akkoma/live_view_signing_salt.age".publicKeys = [k900 konata];
+    "akkoma/vapid_private_key.age".publicKeys = [k900 konata];
+    "akkoma/vapid_public_key.age".publicKeys = [k900 konata];
+    "akkoma/default_signer.age".publicKeys = [k900 konata];
   }
