@@ -112,6 +112,7 @@ in {
       # utils
       ldns # drill
       nix-tree
+      nix-output-monitor
       rsync
     ];
 
