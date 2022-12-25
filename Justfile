@@ -13,5 +13,5 @@ wat OPTION HOST="$(hostname)":
     @nix eval ".#nixosConfigurations.{{HOST}}.config.{{OPTION}}" --impure
 
 push:
-    @nix build ".#allMachines" --verbose -j12 --show-trace -L --impure --out-link .deploy-gc/all-machines --keep-going
+    @nom build ".#allMachines" --verbose -j12 --show-trace -L --impure --out-link .deploy-gc/all-machines --keep-going
     @cachix push 0uptime .deploy-gc/all-machines
