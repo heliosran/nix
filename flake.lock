@@ -294,11 +294,11 @@
     },
     "nix-index-database": {
       "locked": {
-        "lastModified": 1671334453,
-        "narHash": "sha256-3dSt0yH6TxTJ96G5y7YXSoZ2kMlhP99x0BnfX+1G2JA=",
+        "lastModified": 1671939063,
+        "narHash": "sha256-PRganQTu+yLuVhuX7WidWol2WoCYqI1uU1/hLoXWslQ=",
         "owner": "Mic92",
         "repo": "nix-index-database",
-        "rev": "ce6215b60223f465c1d694547f880566868a2107",
+        "rev": "d4b3c5e73a19732ca005ded0c4a835d085afe382",
         "type": "github"
       },
       "original": {
@@ -370,11 +370,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1671849135,
-        "narHash": "sha256-OwNl0h+JXNozNCqPAUDvHK94JGn0ZrKhmux1exBDFig=",
+        "lastModified": 1671878718,
+        "narHash": "sha256-K2RGssYePTReJx9DZN+y8KsogXNyicv5GMfhfCRQcxI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "37decd120e40ed1f5ef9095e7b3c51cf621d8f80",
+        "rev": "b139bf1c47c6660cd0f5e2d3448e05e82da2ea6b",
         "type": "github"
       },
       "original": {
