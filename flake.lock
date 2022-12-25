@@ -294,16 +294,15 @@
     },
     "nix-index-database": {
       "locked": {
-        "lastModified": 1670730290,
-        "narHash": "sha256-wNeXBgQM82YPQCE4AoLV/5K0TeeViy6w1U4R4V0azek=",
+        "lastModified": 1671956115,
+        "narHash": "sha256-AlIsz1aWDR68RpbGJfEyTpshNNBpHTy5LffmZrrtH+Q=",
         "owner": "Mic92",
         "repo": "nix-index-database",
-        "rev": "b23c44355693a56665d704650cae08612a8c88ce",
+        "rev": "d9fff9ea8cd0d384bfe9c679c8f7fe1444f2c6e2",
         "type": "github"
       },
       "original": {
         "owner": "Mic92",
-        "ref": "2022-12-18",
         "repo": "nix-index-database",
         "type": "github"
       }
