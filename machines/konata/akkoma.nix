@@ -100,6 +100,7 @@
 
       locations."/" = {
         proxyPass = "http://127.0.0.1:4000";
+        proxyWebsockets = true;
         recommendedProxySettings = true;
 
         extraConfig = ''
