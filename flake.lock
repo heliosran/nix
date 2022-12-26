@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1671843840,
-        "narHash": "sha256-oYVOnPL+rpnDFKiNeEtSDiH1H2sMqpoJmCmtfcs8lT4=",
+        "lastModified": 1672017029,
+        "narHash": "sha256-VGztJsDy094qcoaP5gxY0kqpcKGa7olw5v5W1yWqHoc=",
         "owner": "jyooru",
         "repo": "nix-minecraft-servers",
-        "rev": "5a5f7a399e40c0e258aa0fd00529613b5ae2b7e7",
+        "rev": "8ded123b238808a95e8f3e8588d1dcfb96bdfa65",
         "type": "github"
       },
       "original": {
@@ -293,12 +293,15 @@
       }
     },
     "nix-index-database": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
       "locked": {
-        "lastModified": 1671969675,
-        "narHash": "sha256-qQ0aBkd8/EbbPKffQTJCXQOGYb8AY0RYxbUCiKH8ld4=",
+        "lastModified": 1672006596,
+        "narHash": "sha256-oUhiMxsNsvNVsiKA4zopJ96SL0/x8LYunJyAzWQYhDg=",
         "owner": "Mic92",
         "repo": "nix-index-database",
-        "rev": "25e60fb2d2b203fa93322f18594dfe55a673a8ab",
+        "rev": "c264a13af5e5c1d9b246fd86ccd7642924adf42c",
         "type": "github"
       },
       "original": {
@@ -370,16 +373,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1671936867,
-        "narHash": "sha256-tOok3/MJWoRUEoPU5Ma/cTCeuw8ACx3Ozu1MlFcdvc8=",
-        "owner": "NixOS",
+        "lastModified": 1671722432,
+        "narHash": "sha256-ojcZUekIQeOZkHHzR81st7qxX99dB1Eaaq6PU5MNeKc=",
+        "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "18ee49839ea8817218c3bfe3a62e06f47a10fdd5",
+        "rev": "652e92b8064949a11bc193b90b74cb727f2a1405",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable-small",
+        "owner": "nixos",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -396,6 +399,22 @@
       "original": {
         "owner": "mozilla",
         "repo": "nixpkgs-mozilla",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1671997655,
+        "narHash": "sha256-8zUwvnJrBwiFIdw9VgARj1PIQsto5Spn9J5v34b0O7A=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "aac1f0b25e6b04afad8e05dec5828f5c02398bd1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable-small",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -455,7 +474,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-vscode-server": "nixos-vscode-server",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "nixpkgs-mozilla": "nixpkgs-mozilla",
         "poetry-zsh-plugin": "poetry-zsh-plugin",
         "poetry2nix": "poetry2nix",
