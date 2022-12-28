@@ -36,14 +36,17 @@
       enable = true;
       initSecrets = false;
 
-      termsOfService = pkgs.writeTextFile {
-        name = "tos.html";
-        text = ''
-          <p>The first rule of Fight Club is: you do not talk about Fight Club.</p>
-          <p>The second rule of Fight Club is: you <strong>do not</strong> talk about Fight Club!</p>
+      extraStatic = {
+        "emoji/blobs.gg" = pkgs.akkoma-emoji.blobs_gg;
+        "static/terms-of-service.html" = pkgs.writeTextFile {
+          name = "tos.html";
+          text = ''
+            <p>The first rule of Fight Club is: you do not talk about Fight Club.</p>
+            <p>The second rule of Fight Club is: you <strong>do not</strong> talk about Fight Club!</p>
 
-          <p>Jokes aside, this is a personal instance, there are no rules, this message is just here to replace the default placeholder.</p>
-        '';
+            <p>Jokes aside, this is a personal instance, there are no rules, this message is just here to replace the default placeholder.</p>
+          '';
+        };
       };
 
       config = {
