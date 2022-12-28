@@ -141,7 +141,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr 192285) # akkoma
           (pr 198287) # kpackage hack
         ];
     }; rec {
