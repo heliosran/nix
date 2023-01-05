@@ -142,7 +142,6 @@
       patches = f:
         with f; [
           (pr 198287) # kpackage hack
-          (pr 208147) # n8n
         ];
     }; rec {
       nixosConfigurations = {
