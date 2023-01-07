@@ -185,11 +185,11 @@
           profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.konata;
         };
 
-        kos-mos = {
-          hostname = "kos-mos.0upti.me";
-          sshUser = "root";
-          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.kos-mos;
-        };
+        # kos-mos = {
+        #  hostname = "kos-mos.0upti.me";
+        #  sshUser = "root";
+        #  profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.kos-mos;
+        # };
 
         yui = {
           hostname = "yui.home";
