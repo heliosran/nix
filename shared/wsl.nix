@@ -6,7 +6,7 @@
   imports = [
     ./base/common-config.nix
     ./base/dev-tools.nix
-    ./base/kos-mos-builder.nix
+    # ./base/kos-mos-builder.nix
     ./platform/wsl.nix
   ];
 
