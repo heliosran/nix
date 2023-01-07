@@ -142,6 +142,8 @@
       patches = f:
         with f; [
           (pr 198287) # kpackage hack
+          (pr 209439) # kde gear
+          (pr 209433) # plasma
         ];
     }; rec {
       nixosConfigurations = {
