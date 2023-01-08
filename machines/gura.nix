@@ -13,12 +13,7 @@
     devices.steamdeck.enable = true;
   };
 
-  boot = {
-    # FIXME: wtf?
-    initrd.systemd.enable = lib.mkForce false;
-    loader.systemd-boot.enable = true;
-  };
-
+  boot.loader.systemd-boot.enable = true;
   hardware.enableRedistributableFirmware = true;
 
   fileSystems = {
