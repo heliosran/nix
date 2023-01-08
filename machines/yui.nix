@@ -7,6 +7,7 @@
     ../shared/platform/rpi4.nix
     ../shared/server.nix
 
+    ../shared/server/tailscale.nix
     ../shared/server/nginx.nix
 
     ./yui/grafana/grafana.nix
@@ -43,7 +44,6 @@
   };
 
   systemd.network = {
-    enable = true;
     wait-online.anyInterface = true;
 
     networks = {
@@ -58,15 +58,8 @@
         DHCP = "yes";
         domains = ["home"];
       };
-
-      tailscale = {
-        name = "tailscale0";
-        linkConfig.Unmanaged = true;
-      };
     };
   };
-
-  services.tailscale.enable = true;
 
   environment.systemPackages = with pkgs; [iw iotop];
 

@@ -16,7 +16,7 @@
     ../shared/server/cadvisor.nix
     ../shared/server/promtail.nix
 
-    ../shared/server/tailscale-exit-node.nix
+    ../shared/server/tailscale.nix
 
     # ./kos-mos/minecraft.nix
   ];
