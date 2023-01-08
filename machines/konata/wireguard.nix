@@ -1,4 +1,4 @@
-{pkgs, ...}: let
+let
   ipv4 = "10.10.0.1";
   ipv6 = "fdb0:6e09:474b::1";
 in {
@@ -46,22 +46,15 @@ in {
       enable = true;
 
       settings = {
-        server = ["1.1.1.1" "1.0.0.1" "8.8.8.8" "8.8.4.4"];
+        # proxy to local resolved
+        server = ["127.0.0.53"];
+        interface = "wg0";
+        bind-interfaces = true;
         cache-size = 5000;
         hostsdir = "/run/chinatsu/hosts";
         host-record = "server.vpn.0upti.me,${ipv4},${ipv6}";
-
-        dnssec = true;
-        conf-file = [
-          # add dnssec trust anchors
-          "${pkgs.dnsmasq}/share/dnsmasq/trust-anchors.conf"
-          # add back the default config path used by tailscale
-          "/etc/dnsmasq-conf.conf"
-        ];
       };
     };
-
-    resolved.enable = false;
 
     nginx.virtualHosts."server.vpn.0upti.me" = {
       listen = [
