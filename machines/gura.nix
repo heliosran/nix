@@ -31,6 +31,8 @@
     };
   };
 
+  environment.systemPackages = [pkgs.steamdeck-firmware];
+
   powerManagement.cpuFreqGovernor = "ondemand";
 
   services.xserver.displayManager = {
