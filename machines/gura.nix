@@ -20,6 +20,7 @@
       systemd-boot.enable = true;
     };
     plymouth.enable = true;
+    kernelParams = ["quiet"];
   };
 
   hardware.enableRedistributableFirmware = true;
