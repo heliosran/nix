@@ -12,9 +12,10 @@
         };
 
         "auth.anonymous" = {
-          enable = true;
+          enabled = true;
           org_role = "Admin";
         };
+        auth.disable_login_form = true;
       };
     };
 
