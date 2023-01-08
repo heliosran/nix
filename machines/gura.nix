@@ -1,6 +1,7 @@
 {
   inputs,
   lib,
+  pkgs,
   ...
 }: {
   imports = [
@@ -32,5 +33,58 @@
 
   powerManagement.cpuFreqGovernor = "ondemand";
 
-  # services.xserver.displayManager.defaultSession = "steam-wayland";
+  services.xserver.displayManager = {
+    sddm.enable = lib.mkForce false;
+    lightdm.enable = lib.mkForce false;
+    startx.enable = true;
+  };
+
+  systemd.services.gamescope-switcher = {
+    wantedBy = ["graphical.target"];
+    serviceConfig = {
+      User = 1000;
+      PAMName = "login";
+      WorkingDirectory = "~";
+
+      TTYPath = "/dev/tty7";
+      TTYReset = "yes";
+      TTYVHangup = "yes";
+      TTYVTDisallocate = "yes";
+
+      StandardInput = "tty-fail";
+      StandardOutput = "journal";
+      StandardError = "journal";
+
+      UtmpIdentifier = "tty7";
+      UtmpMode = "user";
+
+      Restart = "always";
+    };
+
+    script = ''
+      set-session () {
+        mkdir -p ~/.local/state
+        >~/.local/state/steamos-session-select echo "$1"
+      }
+      consume-session () {
+        if [[ -e ~/.local/state/steamos-session-select ]]; then
+          cat ~/.local/state/steamos-session-select
+          rm ~/.local/state/steamos-session-select
+        else
+          echo "gamescope"
+        fi
+      }
+      while :; do
+        session=$(consume-session)
+        case "$session" in
+          plasma)
+            ${pkgs.xorg.xinit}/bin/startx ${pkgs.plasma5Packages.plasma-workspace}/bin/startplasma-x11
+            ;;
+          gamescope)
+            steam-session
+            ;;
+        esac
+      done
+    '';
+  };
 }
