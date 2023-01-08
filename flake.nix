@@ -35,6 +35,11 @@
       };
     };
 
+    jovian = {
+      url = "github:Jovian-Experiments/Jovian-NixOS";
+      flake = false;
+    };
+
     nixos-vscode-server = {
       url = "github:msteen/nixos-vscode-server";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -154,6 +159,8 @@
         yuki = mkSystem {hostname = "yuki";};
         yuki-wsl = mkWslSystem {hostname = "yuki";};
 
+        gura = mkSystem {hostname = "gura";};
+
         yui = mkSystem {
           hostname = "yui";
           system = "aarch64-linux";
@@ -179,6 +186,12 @@
         pkgs.linkFarm "all-machines" links;
 
       deploy.nodes = with inputs.deploy-rs.lib; {
+        gura = {
+          hostname = "gura.home";
+          sshUser = "root";
+          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.gura;
+        };
+
         konata = {
           hostname = "konata.0upti.me";
           sshUser = "root";

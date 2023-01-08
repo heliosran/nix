@@ -231,6 +231,22 @@
         "type": "github"
       }
     },
+    "jovian": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1672009633,
+        "narHash": "sha256-zAb8Uz4Qi+scNkOEzetTFYGUCs/C59Jl7uW7zCDWKCQ=",
+        "owner": "Jovian-Experiments",
+        "repo": "Jovian-NixOS",
+        "rev": "96d36c357c537976afc27a554044fcbd45c3a38a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Jovian-Experiments",
+        "repo": "Jovian-NixOS",
+        "type": "github"
+      }
+    },
     "jq-zsh-plugin": {
       "flake": false,
       "locked": {
@@ -404,11 +420,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1673133830,
-        "narHash": "sha256-wqyFbhw/8RyFZciHb3yly8pvANTHDNs2nTj2OFegAhk=",
+        "lastModified": 1673179929,
+        "narHash": "sha256-mkDqQat24NMqf4z5rK6M4Y+68qVauCSDYouqD3hl66c=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "354568dc0d6000ac850e40120b0f0062ef328009",
+        "rev": "c109fe7e80390ebe9b55913646ecb6f621c1ddd2",
         "type": "github"
       },
       "original": {
@@ -468,6 +484,7 @@
         "flake-utils-plus": "flake-utils-plus",
         "fzf-tab-completion": "fzf-tab-completion",
         "home-manager": "home-manager",
+        "jovian": "jovian",
         "jq-zsh-plugin": "jq-zsh-plugin",
         "minecraft-servers": "minecraft-servers",
         "nix-index-database": "nix-index-database",
