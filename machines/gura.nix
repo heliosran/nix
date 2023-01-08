@@ -14,7 +14,14 @@
     devices.steamdeck.enable = true;
   };
 
-  boot.loader.systemd-boot.enable = true;
+  boot = {
+    loader = {
+      timeout = 0;
+      systemd-boot.enable = true;
+    };
+    plymouth.enable = true;
+  };
+
   hardware.enableRedistributableFirmware = true;
 
   fileSystems = {
