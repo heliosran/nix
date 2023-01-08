@@ -44,6 +44,7 @@ in {
   services = {
     dnsmasq = {
       enable = true;
+      resolveLocalQueries = false;
 
       settings = {
         # proxy to local resolved
