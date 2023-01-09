@@ -26,9 +26,6 @@
     ./yui/grafana/scrape_sayaka.nix
     ./yui/grafana/scrape_yui.nix
 
-    ./yui/n8n/n8n.nix
-    ./yui/n8n/redis.nix
-
     inputs.scd4x-exporter.nixosModules.default
 
     ./yui/3dp
