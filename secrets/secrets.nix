@@ -3,7 +3,7 @@ let
 in
   with keys; {
     "chinatsu.age".publicKeys = [k900 konata];
-    "dns.age".publicKeys = [k900 konata kos-mos];
+    "dns.age".publicKeys = [k900 konata];
     "vaultwarden.age".publicKeys = [k900 konata];
     "wireguard.age".publicKeys = [k900 konata];
 

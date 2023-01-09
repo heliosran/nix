@@ -8,7 +8,6 @@
 in {
   imports = [
     ../shared/desktop.nix
-    # ../shared/base/kos-mos-builder.nix
     nh.common-pc
     nh.common-cpu-amd
     nh.common-gpu-amd

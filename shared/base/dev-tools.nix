@@ -93,12 +93,6 @@
             forwardAgent = true;
           };
 
-          "kos-mos" = {
-            hostname = "kos-mos.0upti.me";
-            user = "root";
-            forwardAgent = true;
-          };
-
           "yui" = {
             hostname = "yui.home";
             user = "root";
