@@ -1,12 +1,4 @@
 {
-  networking = {
-    nat = {
-      enable = true;
-      enableIPv6 = true;
-      internalInterfaces = ["tailscale0"];
-    };
-  };
-
   services.tailscale = {
     enable = true;
     useRoutingFeatures = "both";
