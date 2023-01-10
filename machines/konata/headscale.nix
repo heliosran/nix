@@ -12,7 +12,10 @@
         db_name = "headscale";
         db_user = "headscale";
 
-        dns_config.base_domain = "ts.0upti.me";
+        dns_config = {
+          base_domain = "ts.0upti.me";
+          override_local_dns = true;
+        };
 
         ip_prefixes = ["100.64.0.0/10" "fd7a:115c:a1e0::/48"];
         metrics_listen_addr = "0.0.0.0:9092";
