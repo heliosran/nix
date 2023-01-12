@@ -52,7 +52,10 @@
   virtualisation.docker = {
     enable = true;
     storageDriver = "overlay2";
+    daemon.settings.dns = ["172.17.0.1"];
   };
+
+  services.resolved.extraConfig = ''DNSStubListenerExtra=172.17.0.1'';
 
   systemd.services.ssh-agent = {
     wantedBy = ["multi-user.target"];
