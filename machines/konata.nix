@@ -13,7 +13,7 @@
     ../shared/server/cadvisor.nix
     ../shared/server/promtail.nix
 
-    ../shared/tailscale.nix
+    ../shared/server/tailscale.nix
 
     ./konata/fileserver.nix
     ./konata/murmur.nix

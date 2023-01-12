@@ -6,7 +6,6 @@
   imports = [
     ./base/common-config.nix
     ./base/dev-tools.nix
-    ./tailscale.nix
   ];
 
   hardware = {
