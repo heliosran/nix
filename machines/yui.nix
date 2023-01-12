@@ -7,7 +7,7 @@
     ../shared/platform/rpi4.nix
     ../shared/server.nix
 
-    ../shared/server/tailscale.nix
+    ../shared/tailscale.nix
     ../shared/server/nginx.nix
 
     ./yui/grafana/grafana.nix
