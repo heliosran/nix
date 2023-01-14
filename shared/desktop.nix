@@ -1,6 +1,7 @@
 {
   inputs,
   pkgs,
+  lib,
   ...
 }: {
   imports = [
@@ -28,6 +29,7 @@
   networking = {
     networkmanager = {
       enable = true;
+      plugins = lib.mkForce [];
       wifi.backend = "iwd";
     };
     firewall.enable = false;
