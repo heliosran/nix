@@ -160,7 +160,7 @@
         yuki = mkSystem {hostname = "yuki";};
         yuki-wsl = mkWslSystem {hostname = "yuki";};
 
-        # gura = mkSystem {hostname = "gura";};
+        gura = mkSystem {hostname = "gura";};
 
         yui = mkSystem {
           hostname = "yui";
