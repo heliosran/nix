@@ -21,7 +21,7 @@
     nginx = {
       upstreams.grafana = {
         servers."localhost:2342" = {};
-        extraConfig = "keepalive 4";
+        extraConfig = "keepalive 4;";
       };
 
       virtualHosts."yui.home" = {

@@ -44,7 +44,7 @@
     nginx = {
       upstreams.synapse = {
         servers."localhost:8008" = {};
-        extraConfig = "keepalive 16";
+        extraConfig = "keepalive 16;";
       };
 
       virtualHosts = {

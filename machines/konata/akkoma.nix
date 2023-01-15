@@ -110,7 +110,7 @@
     nginx = {
       upstreams.akkoma = {
         servers."localhost:4000" = {};
-        extraConfig = "keepalive 16";
+        extraConfig = "keepalive 16;";
       };
 
       virtualHosts."toot.0upti.me" = {

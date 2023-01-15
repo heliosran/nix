@@ -9,7 +9,7 @@
     nginx = {
       upstreams.prometheus = {
         servers."localhost:9001" = {};
-        extraConfig = "keepalive 4";
+        extraConfig = "keepalive 4;";
       };
       virtualHosts."prometheus.yui.home" = {
         addSSL = true;

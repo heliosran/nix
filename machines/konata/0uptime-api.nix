@@ -10,7 +10,7 @@
     nginx = {
       upstreams.api = {
         servers."localhost:8000" = {};
-        extraConfig = "keepalive 16";
+        extraConfig = "keepalive 16;";
       };
 
       virtualHosts."api.0upti.me" = {

@@ -37,7 +37,7 @@
     nginx = {
       upstreams.headscale = {
         servers."localhost:8085" = {};
-        extraConfig = "keepalive 16";
+        extraConfig = "keepalive 16;";
       };
 
       virtualHosts."ts.0upti.me" = {
