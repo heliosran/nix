@@ -33,19 +33,47 @@
         }
       ];
     };
-    nginx.virtualHosts."bw.0upti.me" = {
-      forceSSL = true;
-      useACMEHost = "main";
-
-      locations = {
-        "/".proxyPass = "http://localhost:8881";
-
-        "/notifications/hub" = {
-          proxyPass = "http://localhost:3012";
-          proxyWebsockets = true;
+    nginx = {
+      upstreams = {
+        vaultwarden = {
+          servers."http://localhost:8881" = {};
+          extraConfig = "keepalive 16";
         };
+        vaultwarden-ws = {
+          servers."http://localhost:3012" = {};
+          extraConfig = "keepalive 16";
+        };
+      };
+      virtualHosts."bw.0upti.me" = {
+        forceSSL = true;
+        useACMEHost = "main";
 
-        "/notifications/hub/negotiate".proxyPass = "http://localhost:8881";
+        locations = {
+          "/" = {
+            proxyPass = "http://vaultwarden";
+            extraConfig = ''
+              proxy_http_version 1.1;
+              proxy_set_header Connection "";
+            '';
+          };
+
+          "/notifications/hub" = {
+            proxyPass = "http://vaultwarden-ws";
+            proxyWebsockets = true;
+            extraConfig = ''
+              proxy_http_version 1.1;
+              proxy_set_header Connection "";
+            '';
+          };
+
+          "/notifications/hub/negotiate" = {
+            proxyPass = "http://vaultwarden";
+            extraConfig = ''
+              proxy_http_version 1.1;
+              proxy_set_header Connection "";
+            '';
+          };
+        };
       };
     };
   };

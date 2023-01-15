@@ -34,14 +34,23 @@
       ];
     };
 
-    nginx.virtualHosts = {
-      "ts.0upti.me" = {
+    nginx = {
+      upstreams.headscale = {
+        servers."http://localhost:8085" = {};
+        extraConfig = "keepalive 16";
+      };
+
+      virtualHosts."ts.0upti.me" = {
         forceSSL = true;
         useACMEHost = "main";
 
         locations."/" = {
-          proxyPass = "http://localhost:8085";
+          proxyPass = "http://headscale";
           proxyWebsockets = true;
+          extraConfig = ''
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+          '';
         };
       };
     };

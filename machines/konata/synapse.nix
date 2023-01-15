@@ -7,6 +7,22 @@
         server_name = "0upti.me";
         enable_metrics = true;
 
+        listeners = [
+          {
+            port = 8008;
+            bind_addresses = ["127.0.0.1" "::1"];
+            type = "http";
+            tls = false;
+            x_forwarded = true;
+            resources = [
+              {
+                names = ["client" "federation"];
+                compress = false;
+              }
+            ];
+          }
+        ];
+
         media_retention.remote_media_lifetime = "3d";
       };
 
@@ -25,25 +41,38 @@
       ];
     };
 
-    nginx.virtualHosts = {
-      "0upti.me" = {
-        locations."= /.well-known/matrix/server".extraConfig = ''
-          add_header Content-Type application/json;
-          add_header Access-Control-Allow-Origin *;
-          return 200 '{"m.server": "matrix.0upti.me:443"}';
-        '';
-        locations."= /.well-known/matrix/client".extraConfig = ''
-          add_header Content-Type application/json;
-          add_header Access-Control-Allow-Origin *;
-          return 200 '{"m.homeserver": {"base_url": "https://matrix.0upti.me/"}, "m.identity_server": {"base_url": "https://matrix.org/"}}';
-        '';
+    nginx = {
+      upstreams.synapse = {
+        servers."http://localhost:8008" = {};
+        extraConfig = "keepalive 16";
       };
 
-      "matrix.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
+      virtualHosts = {
+        "0upti.me" = {
+          locations."= /.well-known/matrix/server".extraConfig = ''
+            add_header Content-Type application/json;
+            add_header Access-Control-Allow-Origin *;
+            return 200 '{"m.server": "matrix.0upti.me:443"}';
+          '';
+          locations."= /.well-known/matrix/client".extraConfig = ''
+            add_header Content-Type application/json;
+            add_header Access-Control-Allow-Origin *;
+            return 200 '{"m.homeserver": {"base_url": "https://matrix.0upti.me/"}, "m.identity_server": {"base_url": "https://matrix.org/"}}';
+          '';
+        };
 
-        locations."/".proxyPass = "http://localhost:8008";
+        "matrix.0upti.me" = {
+          forceSSL = true;
+          useACMEHost = "main";
+
+          locations."/" = {
+            proxyPass = "http://synapse";
+            extraConfig = ''
+              proxy_http_version 1.1;
+              proxy_set_header Connection "";
+            '';
+          };
+        };
       };
     };
   };

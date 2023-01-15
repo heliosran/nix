@@ -107,18 +107,26 @@
       };
     };
 
-    nginx.virtualHosts."toot.0upti.me" = {
-      forceSSL = true;
-      useACMEHost = "main";
+    nginx = {
+      upstreams.akkoma = {
+        servers."http://localhost:4000" = {};
+        extraConfig = "keepalive 16";
+      };
 
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:4000";
-        proxyWebsockets = true;
-        recommendedProxySettings = true;
+      virtualHosts."toot.0upti.me" = {
+        forceSSL = true;
+        useACMEHost = "main";
 
-        extraConfig = ''
-          client_max_body_size 16m;
-        '';
+        locations."/" = {
+          proxyPass = "http://akkoma";
+          proxyWebsockets = true;
+
+          extraConfig = ''
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            client_max_body_size 16m;
+          '';
+        };
       };
     };
   };

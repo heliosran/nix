@@ -19,14 +19,25 @@
       };
     };
 
-    nginx.virtualHosts."yui.home" = {
-      addSSL = true;
-      sslCertificate = "/etc/nginx/ssl.cer";
-      sslCertificateKey = "/etc/nginx/ssl.key";
+    nginx = {
+      upstreams.grafana = {
+        servers."http://127.0.0.1:2342" = {};
+        extraConfig = "keepalive 4";
+      };
 
-      locations."/" = {
-        proxyPass = "http://localhost:2342";
-        proxyWebsockets = true;
+      virtualHosts."yui.home" = {
+        addSSL = true;
+        sslCertificate = "/etc/nginx/ssl.cer";
+        sslCertificateKey = "/etc/nginx/ssl.key";
+
+        locations."/" = {
+          proxyPass = "http://grafana";
+          proxyWebsockets = true;
+          extraConfig = ''
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+          '';
+        };
       };
     };
   };
