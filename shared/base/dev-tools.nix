@@ -28,6 +28,7 @@
 
       nixpkgs-review
       nix-update
+      nix-top
       alejandra
       cachix
 
