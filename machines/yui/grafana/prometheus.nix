@@ -8,7 +8,7 @@
 
     nginx = {
       upstreams.prometheus = {
-        servers."http://localhost:9001" = {};
+        servers."localhost:9001" = {};
         extraConfig = "keepalive 4";
       };
       virtualHosts."prometheus.yui.home" = {

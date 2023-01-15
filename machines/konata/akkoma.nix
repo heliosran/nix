@@ -68,7 +68,7 @@
               port = 443;
             };
             http = {
-              ip = "127.0.0.1";
+              ip = "0.0.0.0";
               port = 4000;
             };
 
@@ -109,7 +109,7 @@
 
     nginx = {
       upstreams.akkoma = {
-        servers."http://localhost:4000" = {};
+        servers."localhost:4000" = {};
         extraConfig = "keepalive 16";
       };
 

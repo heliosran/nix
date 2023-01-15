@@ -7,7 +7,6 @@
         server = {
           domain = "yui.home";
           http_port = 2342;
-          http_addr = "127.0.0.1";
           root_url = "http://yui.home/";
         };
 
@@ -21,7 +20,7 @@
 
     nginx = {
       upstreams.grafana = {
-        servers."http://127.0.0.1:2342" = {};
+        servers."localhost:2342" = {};
         extraConfig = "keepalive 4";
       };
 

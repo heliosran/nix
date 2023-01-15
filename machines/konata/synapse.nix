@@ -43,7 +43,7 @@
 
     nginx = {
       upstreams.synapse = {
-        servers."http://localhost:8008" = {};
+        servers."localhost:8008" = {};
         extraConfig = "keepalive 16";
       };
 

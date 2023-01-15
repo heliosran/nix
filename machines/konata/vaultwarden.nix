@@ -36,11 +36,11 @@
     nginx = {
       upstreams = {
         vaultwarden = {
-          servers."http://localhost:8881" = {};
+          servers."localhost:8881" = {};
           extraConfig = "keepalive 16";
         };
         vaultwarden-ws = {
-          servers."http://localhost:3012" = {};
+          servers."localhost:3012" = {};
           extraConfig = "keepalive 16";
         };
       };

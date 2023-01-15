@@ -9,7 +9,7 @@
 
     nginx = {
       upstreams.api = {
-        servers."http://localhost:8000" = {};
+        servers."localhost:8000" = {};
         extraConfig = "keepalive 16";
       };
 
