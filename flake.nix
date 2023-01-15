@@ -147,6 +147,7 @@
       patches = f:
         with f; [
           (pr 198287) # kpackage hack
+          (pr 210767) # delta fix
         ];
     }; rec {
       nixosConfigurations = {
