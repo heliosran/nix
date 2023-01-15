@@ -68,7 +68,7 @@
               port = 443;
             };
             http = {
-              ip = "0.0.0.0";
+              ip = "127.0.0.1";
               port = 4000;
             };
 
@@ -109,7 +109,7 @@
 
     nginx = {
       upstreams.akkoma = {
-        servers."localhost:4000" = {};
+        servers."127.0.0.1:4000" = {};
         extraConfig = "keepalive 16;";
       };
 
@@ -122,7 +122,6 @@
           proxyWebsockets = true;
 
           extraConfig = ''
-            proxy_http_version 1.1;
             proxy_set_header Connection "";
             client_max_body_size 16m;
           '';

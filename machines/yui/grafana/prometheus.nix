@@ -2,13 +2,14 @@
   services = {
     prometheus = {
       enable = true;
+      listenAddress = "127.0.0.1";
       port = 9001;
       globalConfig.scrape_interval = "15s";
     };
 
     nginx = {
       upstreams.prometheus = {
-        servers."localhost:9001" = {};
+        servers."127.0.0.1:9001" = {};
         extraConfig = "keepalive 4;";
       };
       virtualHosts."prometheus.yui.home" = {
@@ -20,7 +21,6 @@
           proxyPass = "http://prometheus";
           proxyWebsockets = true;
           extraConfig = ''
-            proxy_http_version 1.1;
             proxy_set_header Connection "";
           '';
         };

@@ -19,7 +19,7 @@ in {
       sslCert = "${certsDirectory}/fullchain.pem";
       sslKey = "${certsDirectory}/key.pem";
 
-      extraConfig = "grpc = localhost:50051";
+      extraConfig = "grpc = 127.0.0.1:50051";
     };
 
     # add redirect page to Nginx

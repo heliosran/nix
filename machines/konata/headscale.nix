@@ -4,7 +4,7 @@
       enable = true;
 
       settings = {
-        listen_addr = "0.0.0.0:8085";
+        listen_addr = "127.0.0.1:8085";
         server_url = "https://ts.0upti.me/";
 
         db_type = "postgres";
@@ -36,7 +36,7 @@
 
     nginx = {
       upstreams.headscale = {
-        servers."localhost:8085" = {};
+        servers."127.0.0.1:8085" = {};
         extraConfig = "keepalive 16;";
       };
 
@@ -48,7 +48,6 @@
           proxyPass = "http://headscale";
           proxyWebsockets = true;
           extraConfig = ''
-            proxy_http_version 1.1;
             proxy_set_header Connection "";
           '';
         };

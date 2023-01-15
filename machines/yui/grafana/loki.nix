@@ -38,7 +38,7 @@
         ];
       };
 
-      ruler.alertmanager_url = "http://localhost:9001";
+      ruler.alertmanager_url = "http://127.0.0.1:9001";
     };
   };
 

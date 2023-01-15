@@ -4,12 +4,12 @@
   services = {
     zero-uptime-api = {
       enable = true;
-      listenAddress = "0.0.0.0:8000";
+      listenAddress = "127.0.0.1:8000";
     };
 
     nginx = {
       upstreams.api = {
-        servers."localhost:8000" = {};
+        servers."127.0.0.1:8000" = {};
         extraConfig = "keepalive 16;";
       };
 

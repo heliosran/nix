@@ -8,11 +8,11 @@
       dbBackend = "postgresql";
 
       config = {
-        rocketAddress = "0.0.0.0";
+        rocketAddress = "127.0.0.1";
         rocketPort = 8881;
 
         websocketEnabled = true;
-        websocketAddress = "0.0.0.0";
+        websocketAddress = "127.0.0.1";
         websocketPort = 3012;
 
         databaseUrl = "postgresql://vaultwarden@/vaultwarden";
@@ -36,12 +36,12 @@
     nginx = {
       upstreams = {
         vaultwarden = {
-          servers."localhost:8881" = {};
-          extraConfig = "keepalive 16";
+          servers."127.0.0.1:8881" = {};
+          extraConfig = "keepalive 16;";
         };
         vaultwarden-ws = {
-          servers."localhost:3012" = {};
-          extraConfig = "keepalive 16";
+          servers."127.0.0.1:3012" = {};
+          extraConfig = "keepalive 16;";
         };
       };
       virtualHosts."bw.0upti.me" = {
@@ -61,7 +61,6 @@
             proxyPass = "http://vaultwarden-ws";
             proxyWebsockets = true;
             extraConfig = ''
-              proxy_http_version 1.1;
               proxy_set_header Connection "";
             '';
           };

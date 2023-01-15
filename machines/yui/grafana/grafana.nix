@@ -6,6 +6,7 @@
       settings = {
         server = {
           domain = "yui.home";
+          http_addr = "127.0.0.1";
           http_port = 2342;
           root_url = "http://yui.home/";
         };
@@ -20,7 +21,7 @@
 
     nginx = {
       upstreams.grafana = {
-        servers."localhost:2342" = {};
+        servers."127.0.0.1:2342" = {};
         extraConfig = "keepalive 4;";
       };
 
@@ -33,7 +34,6 @@
           proxyPass = "http://grafana";
           proxyWebsockets = true;
           extraConfig = ''
-            proxy_http_version 1.1;
             proxy_set_header Connection "";
           '';
         };
