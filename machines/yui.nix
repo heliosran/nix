@@ -1,6 +1,7 @@
 {
   inputs,
   pkgs,
+  lib,
   ...
 }: {
   imports = [
@@ -31,6 +32,8 @@
     ./yui/3dp
     ./yui/succ-proxy.nix
   ];
+
+  boot.tmpOnTmpfs = lib.mkForce false;
 
   users.groups.acme = {};
 
