@@ -27,8 +27,10 @@ in {
   services = {
     openssh = {
       enable = true;
-      passwordAuthentication = false;
-      extraConfig = "AllowAgentForwarding yes";
+      settings = {
+        PasswordAuthentication = false;
+        AllowAgentForwarding = true;
+      };
     };
 
     journald.extraConfig = "SystemMaxUse=100M";
