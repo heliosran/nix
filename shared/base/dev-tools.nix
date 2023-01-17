@@ -4,8 +4,6 @@
   inputs,
   ...
 }: {
-  nixpkgs.overlays = [inputs.poetry2nix.overlay];
-
   environment = {
     systemPackages = with pkgs; [
       diskonaut
@@ -14,7 +12,7 @@
       wget # vscode server
 
       python310
-      poetry
+      (poetry.withPlugins (pps: [pps.poetry-plugin-up]))
       pre-commit
 
       rnix-lsp
