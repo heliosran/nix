@@ -150,6 +150,13 @@
           (pr 211231) # poetry plugins
         ];
     }; rec {
+      devShells.x86_64-linux.default = pkgs.mkShell {
+        packages = [
+          inputs.agenix.packages.x86_64-linux.agenix
+          inputs.deploy-rs.packages.x86_64-linux.deploy-rs
+        ];
+      };
+
       nixosConfigurations = {
         sayaka = mkSystem {hostname = "sayaka";};
         sayaka-wsl = mkWslSystem {hostname = "sayaka";};

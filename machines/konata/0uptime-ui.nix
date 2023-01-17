@@ -7,7 +7,7 @@
     forceSSL = true;
     useACMEHost = "main";
 
-    root = inputs.zero-uptime-ui.defaultPackage.${config.nixpkgs.system};
+    root = inputs.zero-uptime-ui.packages.${config.nixpkgs.system}.default;
 
     locations = {
       "/" = {

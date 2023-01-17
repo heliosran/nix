@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  imports = [inputs.zero-uptime-api.nixosModule];
+  imports = [inputs.zero-uptime-api.nixosModules.default];
 
   services = {
     zero-uptime-api = {

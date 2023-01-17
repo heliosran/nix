@@ -21,9 +21,6 @@
       gnumake
       just
 
-      inputs.agenix.defaultPackage."${config.nixpkgs.system}"
-      inputs.deploy-rs.defaultPackage."${config.nixpkgs.system}"
-
       nixpkgs-review
       nix-update
       nix-top

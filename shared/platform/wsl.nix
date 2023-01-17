@@ -6,7 +6,7 @@
   ...
 }: {
   imports = [
-    inputs.nixos-vscode-server.nixosModule
+    inputs.nixos-vscode-server.nixosModules.default
     inputs.nixos-wsl.nixosModules.wsl
   ];
 
@@ -24,7 +24,7 @@
   services.vscode-server.enable = true;
 
   environment.systemPackages = [
-    inputs.winhibit.defaultPackage."${config.nixpkgs.system}"
+    inputs.winhibit.packages."${config.nixpkgs.system}".winhibit
     pkgs.wslu
   ];
 }
