@@ -33,6 +33,7 @@ in {
       };
     };
 
+    dbus.implementation = "broker";
     journald.extraConfig = "SystemMaxUse=100M";
   };
 
@@ -143,6 +144,9 @@ in {
   # build takes forever
   documentation.nixos.enable = false;
 
-  # dbus-broker
-  services.dbus.implementation = "broker";
+  # oomd
+  systemd.oomd = {
+    enableRootSlice = true;
+    enableUserServices = true;
+  };
 }
