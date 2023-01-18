@@ -150,7 +150,7 @@
           (pr 211231) # poetry plugins
         ];
     }; rec {
-      devShells.x86_64-linux.default = pkgs.mkShell {
+      devShells.x86_64-linux.default = pkgs.mkShellNoCC {
         packages = [
           inputs.agenix.packages.x86_64-linux.agenix
           inputs.deploy-rs.packages.x86_64-linux.deploy-rs
