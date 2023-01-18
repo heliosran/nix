@@ -155,6 +155,7 @@
 
           submodule.recurse = true;
           fetch.recurseSubmodules = true;
+          push.recurseSubmodules = false;
 
           url = {
             "ssh://aur@aur.archlinux.org/".insteadOf = "aur:";
