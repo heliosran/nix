@@ -117,6 +117,7 @@ in {
       nix-tree
       nix-output-monitor
       rsync
+      libarchive # bsdtar
     ];
 
     pathsToLink = ["/share/zsh"];
