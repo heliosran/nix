@@ -177,6 +177,10 @@ in {
         {% set BED_TEMP = params.T_BED|default(60)|float %}
         {% set EXTRUDER_TEMP = params.T_EXTRUDER|default(200)|float %}
 
+        # load default bed level calibration
+        # see: https://github.com/Klipper3d/klipper/issues/5983
+        BED_MESH_PROFILE LOAD=default
+
         # start heating bed + nozzle
         M140 S{BED_TEMP}
         M104 S{EXTRUDER_TEMP}
