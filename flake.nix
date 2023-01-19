@@ -147,7 +147,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr 198287) # kpackage hack
           (pr 211231) # poetry plugins
         ];
     }; rec {
