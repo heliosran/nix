@@ -1,3 +1,3 @@
 {
-  imports = [../shared/yui-builder.nix];
+  imports = [../shared/homenet-builders.nix];
 }
