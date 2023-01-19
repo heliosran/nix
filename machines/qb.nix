@@ -2,6 +2,8 @@
   imports = [
     ../shared/platform/orangepi5.nix
     ../shared/server.nix
+
+    ../shared/server/tailscale.nix
   ];
 
   boot.tmpOnTmpfs = lib.mkForce false;
