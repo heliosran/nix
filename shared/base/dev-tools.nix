@@ -97,6 +97,12 @@
             user = "root";
             forwardAgent = true;
           };
+
+          "qb" = {
+            hostname = "qb.home";
+            user = "root";
+            forwardAgent = true;
+          };
         };
       };
 

@@ -220,6 +220,12 @@
           magicRollback = false;
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
         };
+
+        qb = {
+          hostname = "qb.home";
+          sshUser = "root";
+          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.qb;
+        };
       };
 
       checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks inputs.self.deploy) inputs.deploy-rs.lib;
