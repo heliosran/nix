@@ -12,6 +12,8 @@
     loader.generic-extlinux-compatible.enable = true;
   };
 
+  hardware.deviceTree.name = "rockchip/rk3588s-orangepi-5.dtb";
+
   fileSystems = {
     "/" = {
       device = "/dev/mmcblk0p1";
@@ -27,8 +29,7 @@
   # powerManagement.cpuFreqGovernor = "ondemand";
 
   system.build.sdImage = import "${inputs.nixpkgs}/nixos/lib/make-disk-image.nix" {
-    name = "opi5-sd-image";
+    name = "orangepi5-sd-image";
     inherit config lib pkgs;
-    partitionTableType = "legacy+gpt";
   };
 }

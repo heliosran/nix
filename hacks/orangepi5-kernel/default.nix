@@ -27,5 +27,6 @@
   allowImportFromDerivation = true;
 })
 .overrideAttrs (old: {
+  name = "k"; # dodge uboot length limits
   nativeBuildInputs = old.nativeBuildInputs ++ [ubootTools];
 })
