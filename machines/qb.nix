@@ -16,13 +16,13 @@
 
     networks = {
       wired = {
-        name = "eth0";
+        name = "end1";
         DHCP = "yes";
         domains = ["home"];
       };
 
       wireless = {
-        name = "wlx04421a5bae34";
+        name = "wlan0";
         DHCP = "yes";
         domains = ["home"];
       };
