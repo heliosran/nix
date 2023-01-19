@@ -158,25 +158,38 @@
       };
 
       nixosConfigurations = {
+        # Home desktop
         sayaka = mkSystem {hostname = "sayaka";};
         sayaka-wsl = mkWslSystem {hostname = "sayaka";};
 
+        # Personal laptop (new)
         akane = mkSystem {hostname = "akane";};
         akane-wsl = mkWslSystem {hostname = "akane";};
 
+        # Personal laptop (old)
         yuki = mkSystem {hostname = "yuki";};
         yuki-wsl = mkWslSystem {hostname = "yuki";};
 
+        # Work laptop
+        misaka = mkSystem {hostname = "misaka";};
+
+        # Steam Deck (unused)
         gura = mkSystem {hostname = "gura";};
 
+        # 0upti.me server
+        konata = mkSystem {hostname = "konata";};
+
+        # Raspberry Pi 4 SBC
         yui = mkSystem {
           hostname = "yui";
           system = "aarch64-linux";
         };
 
-        misaka = mkSystem {hostname = "misaka";};
-
-        konata = mkSystem {hostname = "konata";};
+        # Orange Pi 5 SBC
+        qb = mkSystem {
+          hostname = "qb";
+          system = "aarch64-linux";
+        };
       };
 
       allMachines = let

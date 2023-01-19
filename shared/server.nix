@@ -6,7 +6,7 @@
   # save some space on servers
   boot.enableContainers = false;
   environment.defaultPackages = [];
-  system.disableInstallerTools = true;
+  # system.disableInstallerTools = true;
   documentation.enable = false;
 
   # reduce logspam

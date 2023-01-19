@@ -22,6 +22,7 @@
       inherit system;
       config.allowUnfree = true;
     };
+  patchedNixpkgsHost = patchedNixpkgsFor builtins.currentSystem;
   mkSystem = {
     hostname,
     extraModules ? [],
@@ -51,7 +52,10 @@
         ]
         ++ machineSpecificModules
         ++ extraModules;
-      specialArgs = {inherit inputs;};
+      specialArgs = {
+        inherit inputs;
+        pkgsHost = patchedNixpkgsHost;
+      };
     };
   mkWslSystem = {hostname}:
     mkSystem {
@@ -60,5 +64,5 @@
     };
 in {
   inherit mkSystem mkWslSystem;
-  pkgs = patchedNixpkgsFor builtins.currentSystem;
+  pkgs = patchedNixpkgsHost;
 }
