@@ -8,6 +8,7 @@
 in {
   imports = [
     ../shared/desktop.nix
+    ../shared/yui-builder.nix
     nh.common-pc
     nh.common-cpu-amd
     nh.common-gpu-amd
