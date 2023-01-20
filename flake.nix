@@ -148,6 +148,7 @@
       patches = f:
         with f; [
           (pr 211231) # poetry plugins
+          (pr 211767) # plasma 5.27
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
