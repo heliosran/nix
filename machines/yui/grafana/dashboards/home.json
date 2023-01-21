@@ -1190,11 +1190,13 @@
           "selected": true,
           "text": [
             "konata",
-            "yui"
+            "yui",
+            "qb"
           ],
           "value": [
             "konata",
-            "yui"
+            "yui",
+            "qb"
           ]
         },
         "datasource": {

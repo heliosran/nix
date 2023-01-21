@@ -21,6 +21,8 @@
           org_role = "Admin";
         };
         auth.disable_login_form = true;
+
+        dashboards.default_home_dashboard_path = "${./dashboards/home.json}";
       };
 
       provision = {
