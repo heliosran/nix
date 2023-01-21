@@ -1,0 +1,79 @@
+{
+    "id": 3,
+    "uid": "8GCkbsRVk",
+    "orgID": 1,
+    "folderUID": "cgymyaj7z",
+    "ruleGroup": "Node",
+    "title": "systemd unit failed",
+    "condition": "B",
+    "data": [
+        {
+            "refId": "A",
+            "queryType": "",
+            "relativeTimeRange": {
+                "from": 60,
+                "to": 0
+            },
+            "datasourceUid": "ZZqQ__rnk",
+            "model": {
+                "editorMode": "code",
+                "expr": "node_systemd_unit_state{state=\"failed\"}",
+                "hide": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "range": true,
+                "refId": "A"
+            }
+        },
+        {
+            "refId": "B",
+            "queryType": "",
+            "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+            },
+            "datasourceUid": "-100",
+            "model": {
+                "conditions": [
+                    {
+                        "evaluator": {
+                            "params": [
+                                0
+                            ],
+                            "type": "gt"
+                        },
+                        "operator": {
+                            "type": "and"
+                        },
+                        "query": {
+                            "params": [
+                                "A"
+                            ]
+                        },
+                        "reducer": {
+                            "params": [],
+                            "type": "max"
+                        },
+                        "type": "query"
+                    }
+                ],
+                "datasource": {
+                    "type": "__expr__",
+                    "uid": "-100"
+                },
+                "hide": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "B",
+                "type": "classic_conditions"
+            }
+        }
+    ],
+    "updated": "2022-09-14T08:56:01Z",
+    "noDataState": "NoData",
+    "execErrState": "Alerting",
+    "for": "45s",
+    "annotations": {
+        "summary": "{{ .Labels.name }} on {{ .Labels.job }}"
+    }
+}

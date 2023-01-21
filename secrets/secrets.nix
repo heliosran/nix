@@ -13,4 +13,6 @@ in
     "akkoma/vapid_private_key.age".publicKeys = [k900 konata];
     "akkoma/vapid_public_key.age".publicKeys = [k900 konata];
     "akkoma/default_signer.age".publicKeys = [k900 konata];
+
+    "grafana_contact_points.age".publicKeys = [k900 yui];
   }

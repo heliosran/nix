@@ -1,4 +1,9 @@
 {
+  age.secrets.grafana_contact_points = {
+    file = ../../../secrets/grafana_contact_points.age;
+    owner = "grafana";
+  };
+
   services = {
     grafana = {
       enable = true;
@@ -16,6 +21,78 @@
           org_role = "Admin";
         };
         auth.disable_login_form = true;
+      };
+
+      provision = {
+        dashboards.settings = {
+          apiVersion = 1;
+          providers = [
+            {
+              name = "default";
+              options.path = ./dashboards;
+            }
+          ];
+        };
+
+        datasources.settings = {
+          apiVersion = 1;
+          datasources = [
+            {
+              name = "Prometheus";
+              type = "prometheus";
+              uid = "ZZqQ__rnk";
+              access = "proxy";
+              url = "http://127.0.0.1:9001/";
+            }
+            {
+              name = "Loki";
+              type = "loki";
+              uid = "LuXql_rnk";
+              access = "proxy";
+              url = "http://127.0.0.1:9090/";
+            }
+            {
+              name = "Tempo";
+              type = "tempo";
+              uid = "YklV3g3nz";
+              access = "proxy";
+              url = "http://127.0.0.1:9190/";
+            }
+          ];
+        };
+
+        alerting = {
+          contactPoints.path = "/run/agenix/grafana_contact_points";
+          rules.settings = {
+            apiVersion = 1;
+
+            groups = let
+              readRule = path: builtins.fromJSON (builtins.readFile path);
+              readRules = paths: builtins.map readRule paths;
+            in [
+              {
+                name = "Home";
+                folder = "Alerts";
+                interval = "30s";
+                rules = readRules [
+                  ./rules/co2.json
+                ];
+              }
+              {
+                name = "Node";
+                folder = "Alerts";
+                interval = "30s";
+                rules = readRules [
+                  ./rules/node_down.json
+                  ./rules/unit_down.json
+                  ./rules/network_down.json
+                  ./rules/scrape_failed.json
+                  ./rules/no_logs.json
+                ];
+              }
+            ];
+          };
+        };
       };
     };
 
