@@ -4,6 +4,10 @@
     ../shared/server.nix
 
     ../shared/server/tailscale.nix
+
+    ../shared/server/node_exporter.nix
+    ../shared/server/cadvisor.nix
+    ../shared/server/promtail.nix
   ];
 
   boot.tmpOnTmpfs = lib.mkForce false;

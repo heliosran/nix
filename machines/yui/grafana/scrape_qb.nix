@@ -1,0 +1,16 @@
+{
+  services.prometheus.scrapeConfigs = [
+    {
+      job_name = "qb";
+      static_configs = [
+        {
+          targets = [
+            "qb:9002" # node_exporter
+            "qb:9010" # cadvisor
+            "qb:9091" # promtail
+          ];
+        }
+      ];
+    }
+  ];
+}
