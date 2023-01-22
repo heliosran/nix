@@ -43,6 +43,12 @@
     variables.SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
   };
 
+  # keep build-deps around
+  nix.settings = {
+    keep-outputs = true;
+    keep-derivations = true;
+  };
+
   documentation.enable = true;
 
   virtualisation.docker = {
