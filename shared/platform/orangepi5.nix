@@ -8,8 +8,11 @@
 }: {
   boot = {
     kernelPackages = pkgs.linuxPackagesFor (pkgsHost.pkgsCross.aarch64-multiplatform.callPackage ../../hacks/orangepi5-kernel {});
-    loader.grub.enable = false;
-    loader.generic-extlinux-compatible.enable = true;
+    loader = {
+      grub.enable = false;
+      generic-extlinux-compatible.enable = true;
+    };
+    growPartition = true;
   };
 
   hardware.deviceTree.name = "rockchip/rk3588s-orangepi-5.dtb";
