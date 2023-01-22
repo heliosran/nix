@@ -33,6 +33,7 @@
 
   system.build.sdImage = import "${inputs.nixpkgs}/nixos/lib/make-disk-image.nix" {
     name = "orangepi5-sd-image";
+    copyChannel = false;
     inherit config lib pkgs;
   };
 }
