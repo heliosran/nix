@@ -12,6 +12,12 @@
 
   boot.tmpOnTmpfs = lib.mkForce false;
 
+  fileSystems."/mnt/junk" = {
+    device = "/dev/disk/by-label/junk";
+    fsType = "btrfs";
+    options = ["nofail"];
+  };
+
   networking = {
     useDHCP = false;
     wireless.iwd.enable = true;
