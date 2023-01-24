@@ -147,6 +147,7 @@
       inherit inputs;
       patches = f:
         with f; [
+          (pr 212300) # poetry build fix
           (pr 211231) # poetry plugins
           (pr 210505) # deploy-rs fix
           (pr 211767) # plasma 5.27
