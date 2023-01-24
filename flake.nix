@@ -26,9 +26,8 @@
       };
     };
 
-    # FIXME: unpin
     nixos-wsl = {
-      url = "github:K900/NixOS-WSL/the-biggest-oof";
+      url = "github:nix-community/NixOS-WSL";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
