@@ -5,21 +5,22 @@
     "folderUID": "cgymyaj7z",
     "ruleGroup": "Node",
     "title": "systemd unit failed",
-    "condition": "B",
+    "condition": "C",
     "data": [
         {
             "refId": "A",
             "queryType": "",
             "relativeTimeRange": {
-                "from": 60,
+                "from": 600,
                 "to": 0
             },
             "datasourceUid": "ZZqQ__rnk",
             "model": {
-                "editorMode": "code",
+                "editorMode": "builder",
                 "expr": "node_systemd_unit_state{state=\"failed\"}",
                 "hide": false,
                 "intervalMs": 1000,
+                "legendFormat": "__auto",
                 "maxDataPoints": 43200,
                 "range": true,
                 "refId": "A"
@@ -29,7 +30,50 @@
             "refId": "B",
             "queryType": "",
             "relativeTimeRange": {
-                "from": 0,
+                "from": 600,
+                "to": 0
+            },
+            "datasourceUid": "-100",
+            "model": {
+                "conditions": [
+                    {
+                        "evaluator": {
+                            "params": [],
+                            "type": "gt"
+                        },
+                        "operator": {
+                            "type": "and"
+                        },
+                        "query": {
+                            "params": [
+                                "B"
+                            ]
+                        },
+                        "reducer": {
+                            "params": [],
+                            "type": "last"
+                        },
+                        "type": "query"
+                    }
+                ],
+                "datasource": {
+                    "type": "__expr__",
+                    "uid": "-100"
+                },
+                "expression": "A",
+                "hide": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "reducer": "last",
+                "refId": "B",
+                "type": "reduce"
+            }
+        },
+        {
+            "refId": "C",
+            "queryType": "",
+            "relativeTimeRange": {
+                "from": 600,
                 "to": 0
             },
             "datasourceUid": "-100",
@@ -47,12 +91,12 @@
                         },
                         "query": {
                             "params": [
-                                "A"
+                                "C"
                             ]
                         },
                         "reducer": {
                             "params": [],
-                            "type": "max"
+                            "type": "last"
                         },
                         "type": "query"
                     }
@@ -61,18 +105,19 @@
                     "type": "__expr__",
                     "uid": "-100"
                 },
+                "expression": "B",
                 "hide": false,
                 "intervalMs": 1000,
                 "maxDataPoints": 43200,
-                "refId": "B",
-                "type": "classic_conditions"
+                "refId": "C",
+                "type": "threshold"
             }
         }
     ],
-    "updated": "2022-09-14T08:56:01Z",
+    "updated": "2023-01-24T07:33:39Z",
     "noDataState": "NoData",
-    "execErrState": "Alerting",
-    "for": "45s",
+    "execErrState": "Error",
+    "for": "0s",
     "annotations": {
         "summary": "{{ .Labels.name }} on {{ .Labels.job }}"
     }

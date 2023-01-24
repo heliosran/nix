@@ -11,7 +11,7 @@
             "refId": "A",
             "queryType": "",
             "relativeTimeRange": {
-                "from": 60,
+                "from": 600,
                 "to": 0
             },
             "datasourceUid": "ZZqQ__rnk",
@@ -30,7 +30,7 @@
             "refId": "B",
             "queryType": "",
             "relativeTimeRange": {
-                "from": 0,
+                "from": 600,
                 "to": 0
             },
             "datasourceUid": "-100",
@@ -38,17 +38,15 @@
                 "conditions": [
                     {
                         "evaluator": {
-                            "params": [
-                                1
-                            ],
-                            "type": "lt"
+                            "params": [],
+                            "type": "gt"
                         },
                         "operator": {
                             "type": "and"
                         },
                         "query": {
                             "params": [
-                                "A"
+                                "B"
                             ]
                         },
                         "reducer": {
@@ -78,7 +76,7 @@
             "refId": "C",
             "queryType": "",
             "relativeTimeRange": {
-                "from": 0,
+                "from": 600,
                 "to": 0
             },
             "datasourceUid": "-100",
@@ -87,42 +85,42 @@
                     {
                         "evaluator": {
                             "params": [
-                                0,
-                                0
+                                1
                             ],
-                            "type": "gt"
+                            "type": "lt"
                         },
                         "operator": {
                             "type": "and"
                         },
                         "query": {
-                            "params": []
+                            "params": [
+                                "C"
+                            ]
                         },
                         "reducer": {
                             "params": [],
-                            "type": "avg"
+                            "type": "last"
                         },
                         "type": "query"
                     }
                 ],
                 "datasource": {
-                    "name": "Expression",
                     "type": "__expr__",
-                    "uid": "__expr__"
+                    "uid": "-100"
                 },
-                "expression": "$B == 0",
+                "expression": "B",
                 "hide": false,
                 "intervalMs": 1000,
                 "maxDataPoints": 43200,
                 "refId": "C",
-                "type": "math"
+                "type": "threshold"
             }
         }
     ],
-    "updated": "2022-09-14T08:56:01Z",
+    "updated": "2023-01-24T07:33:39Z",
     "noDataState": "NoData",
-    "execErrState": "Alerting",
-    "for": "5m",
+    "execErrState": "Error",
+    "for": "0s",
     "annotations": {
         "summary": "{{ .Labels.job }}"
     }
