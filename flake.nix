@@ -148,6 +148,7 @@
         with f; [
           (pr 211231) # poetry plugins
           (pr 210505) # deploy-rs fix
+          (pr 212391) # synapse fix
           (pr 211767) # plasma 5.27
         ];
     }; rec {
