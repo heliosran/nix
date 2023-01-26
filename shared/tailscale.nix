@@ -1,4 +1,4 @@
-{
+{lib, ...}: {
   boot.kernel.sysctl = {
     "net.ipv4.conf.all.forwarding" = true;
     "net.ipv6.conf.all.forwarding" = true;
@@ -9,8 +9,5 @@
     useRoutingFeatures = "both";
   };
 
-  systemd.network = {
-    enable = true;
-    wait-online.ignoredInterfaces = ["tailscale0"];
-  };
+  systemd.network.wait-online.ignoredInterfaces = ["tailscale0"];
 }
