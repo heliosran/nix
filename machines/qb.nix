@@ -3,7 +3,7 @@
     ../shared/platform/orangepi5.nix
     ../shared/server.nix
 
-    ../shared/server/tailscale.nix
+    ../shared/tailscale.nix
 
     ../shared/server/node_exporter.nix
     ../shared/server/cadvisor.nix

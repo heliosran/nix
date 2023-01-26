@@ -10,7 +10,7 @@
 
     ../shared/server/acme.nix
     ../shared/server/nginx.nix
-    ../shared/server/tailscale.nix
+    ../shared/tailscale.nix
 
     ./yui/grafana/grafana.nix
     ./yui/grafana/prometheus.nix
