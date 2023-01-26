@@ -12,10 +12,9 @@
         servers."127.0.0.1:9001" = {};
         extraConfig = "keepalive 4;";
       };
-      virtualHosts."prometheus.yui.home" = {
-        addSSL = true;
-        sslCertificate = "/etc/nginx/ssl.cer";
-        sslCertificateKey = "/etc/nginx/ssl.key";
+      virtualHosts."prometheus.ts.0upti.me" = {
+        forceSSL = true;
+        useACMEHost = "main";
 
         locations."/" = {
           proxyPass = "http://prometheus";

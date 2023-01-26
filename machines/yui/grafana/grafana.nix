@@ -10,10 +10,10 @@
 
       settings = {
         server = {
-          domain = "yui.home";
+          domain = "grafana.ts.0upti.me";
           http_addr = "127.0.0.1";
           http_port = 2342;
-          root_url = "http://yui.home/";
+          root_url = "http://grafana.ts.0upti.me/";
         };
 
         "auth.anonymous" = {
@@ -104,10 +104,9 @@
         extraConfig = "keepalive 4;";
       };
 
-      virtualHosts."yui.home" = {
-        addSSL = true;
-        sslCertificate = "/etc/nginx/ssl.cer";
-        sslCertificateKey = "/etc/nginx/ssl.key";
+      virtualHosts."grafana.ts.0upti.me" = {
+        forceSSL = true;
+        useACMEHost = "main";
 
         locations."/" = {
           proxyPass = "http://grafana";

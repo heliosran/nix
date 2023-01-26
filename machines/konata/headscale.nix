@@ -15,6 +15,29 @@
         dns_config = {
           base_domain = "ts.0upti.me";
           override_local_dns = true;
+
+          extra_records = [
+            {
+              name = "prometheus.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.2";
+            }
+            {
+              name = "grafana.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.2";
+            }
+            {
+              name = "fluidd.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.2";
+            }
+            {
+              name = "succ.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.2";
+            }
+          ];
         };
 
         ip_prefixes = ["100.64.0.0/10" "fd7a:115c:a1e0::/48"];

@@ -8,8 +8,9 @@
     ../shared/platform/rpi4.nix
     ../shared/server.nix
 
-    ../shared/server/tailscale.nix
+    ../shared/server/acme.nix
     ../shared/server/nginx.nix
+    ../shared/server/tailscale.nix
 
     ./yui/grafana/grafana.nix
     ./yui/grafana/prometheus.nix

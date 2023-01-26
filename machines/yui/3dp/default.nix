@@ -73,11 +73,10 @@
 
     fluidd = {
       enable = true;
-      hostName = "fluidd.yui.home";
+      hostName = "fluidd.ts.0upti.me";
       nginx = {
-        addSSL = true;
-        sslCertificate = "/etc/nginx/ssl.cer";
-        sslCertificateKey = "/etc/nginx/ssl.key";
+        forceSSL = true;
+        useACMEHost = "main";
       };
     };
 

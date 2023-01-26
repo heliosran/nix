@@ -1,9 +1,7 @@
 {
-  services.nginx.virtualHosts."succ.yui.home" = {
-    serverAliases = ["yui.0uptime.ts.0upti.me"];
-    addSSL = true;
-    sslCertificate = "/etc/nginx/ssl.cer";
-    sslCertificateKey = "/etc/nginx/ssl.key";
+  services.nginx.virtualHosts."succ.ts.0upti.me" = {
+    forceSSL = true;
+    useACMEHost = "main";
 
     locations."/" = {
       proxyPass = "http://succ.home/";
