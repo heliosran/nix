@@ -14,6 +14,7 @@
 
         dns_config = {
           base_domain = "ts.0upti.me";
+          override_local_dns = true;
 
           extra_records = [
             {
