@@ -12,7 +12,7 @@
     certs = {
       main = {
         domain = "0upti.me";
-        extraDomainNames = ["*.0upti.me" "server.vpn.0upti.me"];
+        extraDomainNames = ["*.0upti.me" "*.ts.0upti.me" "*.vpn.0upti.me"];
         dnsProvider = "cloudflare";
         credentialsFile = "/run/agenix/dns";
       };
