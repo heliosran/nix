@@ -46,7 +46,7 @@
             # pin all the nixpkgs to the version in the flake
             nix = {
               registry.nixpkgs.flake = patchedNixpkgsDrv;
-              nixPath = ["nixpkgs=${patchedNixpkgsDrv}"];
+              nixPath = ["nixpkgs=flake:nixpkgs"];
             };
           }
         ]
