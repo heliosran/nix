@@ -171,7 +171,7 @@
 
           url = {
             "ssh://aur@aur.archlinux.org/".insteadOf = "aur:";
-            "ssh://git@gitlab.vkpay.ru/".insteadOf = "ipt:";
+            "ssh://git@gitlab.inplatlabs.ru/".insteadOf = "ipt:";
             "ssh://git@gitlab.com/".insteadOf = "gl:";
             "ssh://git@github.com/".insteadOf = "gh:";
           };
