@@ -14,6 +14,8 @@
     docker-native.enable = true;
   };
 
+  systemd.services.systemd-resolved.enable = lib.mkForce true;
+
   time.timeZone = "Europe/Moscow";
 
   # HACK for native systemd environment stuff
