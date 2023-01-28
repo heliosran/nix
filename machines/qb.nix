@@ -10,8 +10,6 @@
     ../shared/server/promtail.nix
   ];
 
-  boot.tmpOnTmpfs = lib.mkForce false;
-
   fileSystems."/mnt/junk" = {
     device = "/dev/disk/by-label/junk";
     fsType = "btrfs";
