@@ -6,7 +6,7 @@
       system = "aarch64-linux";
       maxJobs = 2;
       speedFactor = 1;
-      supportedFeatures = ["kvm"];
+      supportedFeatures = ["kvm" "nixos-test"];
     }
     {
       protocol = "ssh-ng";
@@ -14,7 +14,7 @@
       system = "aarch64-linux";
       maxJobs = 4;
       speedFactor = 3;
-      supportedFeatures = ["big-parallel" "kvm"];
+      supportedFeatures = ["big-parallel" "kvm" "nixos-test"];
     }
   ];
 }
