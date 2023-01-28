@@ -14,6 +14,8 @@
     docker-native.enable = true;
   };
 
+  boot.tmpOnTmpfs = lib.mkForce false;
+
   systemd.services.systemd-resolved.enable = lib.mkForce true;
 
   time.timeZone = "Europe/Moscow";
