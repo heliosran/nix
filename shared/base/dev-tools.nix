@@ -57,7 +57,10 @@
     daemon.settings.dns = ["172.17.0.1"];
   };
 
-  services.resolved.extraConfig = ''DNSStubListenerExtra=172.17.0.1'';
+  services.resolved = {
+    enable = true;
+    extraConfig = ''DNSStubListenerExtra=172.17.0.1'';
+  };
 
   systemd.services.ssh-agent = {
     wantedBy = ["multi-user.target"];
