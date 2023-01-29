@@ -78,6 +78,7 @@
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         poetry2nix.follows = "poetry2nix";
+        pre-commit-hooks.follows = "pre-commit-hooks";
       };
     };
 
@@ -86,6 +87,7 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
+        pre-commit-hooks.follows = "pre-commit-hooks";
       };
     };
 
