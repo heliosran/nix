@@ -139,6 +139,15 @@
         flake-utils.follows = "flake-utils";
       };
     };
+
+    pre-commit-hooks = {
+      url = "github:cachix/pre-commit-hooks.nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+        flake-compat.follows = "flake-compat";
+      };
+    };
   };
 
   outputs = inputs:
@@ -156,6 +165,19 @@
           inputs.agenix.packages.x86_64-linux.agenix
           inputs.deploy-rs.packages.x86_64-linux.deploy-rs
         ];
+
+        inherit (inputs.self.checks.x86_64-linux.pre-commit-check) shellHook;
+      };
+
+      checks.x86_64-linux = {
+        pre-commit-check = inputs.pre-commit-hooks.lib.x86_64-linux.run {
+          src = ./.;
+          hooks = {
+            alejandra.enable = true;
+            deadnix.enable = true;
+            statix.enable = true;
+          };
+        };
       };
 
       nixosConfigurations = {
@@ -228,7 +250,5 @@
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.qb;
         };
       };
-
-      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks inputs.self.deploy) inputs.deploy-rs.lib;
     };
 }

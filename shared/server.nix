@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{
   imports = [./base/common-config.nix];
 
   time.timeZone = "UTC";

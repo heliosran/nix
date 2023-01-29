@@ -5,7 +5,7 @@
   '';
 
   # use a branch with --local-id option
-  openconnect = pkgs.openconnect.overrideAttrs (old: {
+  openconnect = pkgs.openconnect.overrideAttrs (_: {
     src = pkgs.fetchFromGitLab {
       owner = "openconnect";
       repo = "openconnect";

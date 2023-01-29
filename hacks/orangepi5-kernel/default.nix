@@ -1,5 +1,4 @@
 {
-  lib,
   linuxManualConfig,
   fetchFromGitHub,
   ubootTools,

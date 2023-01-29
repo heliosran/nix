@@ -48,7 +48,7 @@
           then flattenAttrs value (pathSoFar ++ [name])
           else {
             path = pathSoFar ++ [name];
-            value = value;
+            inherit value;
           }
       )
       attrs);

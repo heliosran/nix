@@ -58,7 +58,7 @@
   };
 
   nixpkgs.overlays = [
-    (final: super: {makeModulesClosure = x: super.makeModulesClosure (x // {allowMissing = true;});})
+    (_: super: {makeModulesClosure = x: super.makeModulesClosure (x // {allowMissing = true;});})
   ];
 
   # powerManagement.cpuFreqGovernor = "ondemand";

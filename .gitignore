@@ -1,2 +1,5 @@
 .deploy-gc/
 .direnv/
+
+# Nix managed
+.pre-commit-config.yaml

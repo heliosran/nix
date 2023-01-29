@@ -1,4 +1,4 @@
-{lib, ...}: {
+{
   imports = [
     ../shared/platform/orangepi5.nix
     ../shared/server.nix

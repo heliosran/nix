@@ -1,6 +1,5 @@
 {
   config,
-  modulesPath,
   pkgs,
   inputs,
   ...

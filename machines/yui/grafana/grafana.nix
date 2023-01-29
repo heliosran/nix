@@ -70,7 +70,7 @@
 
             groups = let
               readRule = path: builtins.fromJSON (builtins.readFile path);
-              readRules = paths: builtins.map readRule paths;
+              readRules = builtins.map readRule;
             in [
               {
                 name = "Home";
