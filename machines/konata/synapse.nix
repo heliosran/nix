@@ -64,6 +64,7 @@
         "matrix.0upti.me" = {
           forceSSL = true;
           useACMEHost = "main";
+          http3 = true;
 
           locations."/" = {
             proxyPass = "http://synapse";

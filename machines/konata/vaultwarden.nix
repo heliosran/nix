@@ -47,6 +47,7 @@
       virtualHosts."bw.0upti.me" = {
         forceSSL = true;
         useACMEHost = "main";
+        http3 = true;
 
         locations = {
           "/" = {

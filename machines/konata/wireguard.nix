@@ -81,6 +81,7 @@ in {
 
       forceSSL = true;
       useACMEHost = "main";
+      http3 = true;
 
       locations."/check" = {
         return = "200";

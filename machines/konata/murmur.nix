@@ -25,6 +25,7 @@ in {
     nginx.virtualHosts."mumble.0upti.me" = {
       forceSSL = true;
       useACMEHost = "main";
+      http3 = true;
 
       locations."/".return = "301 mumble://0upti.me$request_uri";
     };
