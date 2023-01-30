@@ -23,7 +23,7 @@
           }
           {
             port = 9008;
-            bind_addresses = ["0.0.0.0" "::"];
+            bind_addresses = ["0.0.0.0"];
             type = "http";
             tls = false;
             resources = [
