@@ -26,6 +26,7 @@ in {
       forceSSL = true;
       useACMEHost = "main";
       http3 = true;
+      kTLS = true;
 
       locations."/".return = "301 mumble://0upti.me$request_uri";
     };

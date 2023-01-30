@@ -117,6 +117,7 @@
         forceSSL = true;
         useACMEHost = "main";
         http3 = true;
+        kTLS = true;
 
         locations."/" = {
           proxyPass = "http://akkoma";

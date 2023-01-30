@@ -7,6 +7,7 @@
     forceSSL = true;
     useACMEHost = "main";
     http3 = true;
+    kTLS = true;
 
     root = inputs.zero-uptime-ui.packages.${config.nixpkgs.system}.default;
 
