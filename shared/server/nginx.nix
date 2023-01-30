@@ -12,6 +12,13 @@
 
     # give Nginx access to our certs
     group = "acme";
+
+    appendConfig = ''
+      worker_processes auto;
+    '';
+    eventsConfig = ''
+      worker_connections 2048;
+    '';
   };
 
   networking.firewall = {
