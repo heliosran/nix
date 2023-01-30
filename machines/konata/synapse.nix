@@ -21,6 +21,11 @@
               }
             ];
           }
+          {
+            port = 9008;
+            bind_addresses = ["0.0.0.0" "::"];
+            type = "metrics";
+          }
         ];
 
         media_retention.remote_media_lifetime = "3d";
@@ -65,6 +70,7 @@
           forceSSL = true;
           useACMEHost = "main";
           http3 = true;
+          kTLS = true;
 
           locations."/" = {
             proxyPass = "http://synapse";
@@ -79,4 +85,6 @@
   };
 
   environment.systemPackages = [pkgs.matrix-synapse-tools.synadm];
+
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9008];
 }
