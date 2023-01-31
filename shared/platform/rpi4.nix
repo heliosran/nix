@@ -1,23 +1,13 @@
 {
   inputs,
   pkgs,
+  modulesPath,
   ...
 }: {
-  imports = [inputs.nixos-hardware.nixosModules.raspberry-pi-4];
-
-  fileSystems = {
-    "/" = {
-      device = "/dev/disk/by-label/root";
-      fsType = "f2fs";
-      options = ["noatime"];
-    };
-
-    "/boot" = {
-      device = "/dev/disk/by-label/boot";
-      fsType = "vfat";
-      neededForBoot = true;
-    };
-  };
+  imports = [
+    inputs.nixos-hardware.nixosModules.raspberry-pi-4
+    "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
+  ];
 
   hardware = {
     raspberry-pi."4".dwc2.enable = true;
