@@ -65,6 +65,6 @@
   services.scd4x-exporter = {
     enable = true;
     i2cDevice = "/dev/i2c-1";
-    listenAddress = "127.0.0.1:9099";
+    listenAddress = "0.0.0.0:9099";
   };
 }
