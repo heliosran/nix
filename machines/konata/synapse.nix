@@ -38,7 +38,7 @@
         media_retention.remote_media_lifetime = "3d";
       };
 
-      withJemalloc = true;
+      # withJemalloc = true;
     };
 
     postgresql = {
