@@ -20,12 +20,12 @@
             {
               name = "prometheus.ts.0upti.me";
               type = "A";
-              value = "100.64.0.2";
+              value = "100.64.0.4";
             }
             {
               name = "grafana.ts.0upti.me";
               type = "A";
-              value = "100.64.0.2";
+              value = "100.64.0.4";
             }
             {
               name = "fluidd.ts.0upti.me";
@@ -35,7 +35,7 @@
             {
               name = "succ.ts.0upti.me";
               type = "A";
-              value = "100.64.0.2";
+              value = "100.64.0.4";
             }
           ];
         };

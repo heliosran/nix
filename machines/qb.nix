@@ -3,11 +3,29 @@
     ../shared/platform/orangepi5.nix
     ../shared/server.nix
 
+    ../shared/server/acme.nix
+    ../shared/server/nginx.nix
     ../shared/tailscale.nix
 
     ../shared/server/node_exporter.nix
     ../shared/server/cadvisor.nix
     ../shared/server/promtail.nix
+    ../shared/server/nginx_exporter.nix
+
+    ./qb/grafana/grafana.nix
+    ./qb/grafana/prometheus.nix
+    ./qb/grafana/loki.nix
+    ./qb/grafana/tempo.nix
+
+    ./qb/grafana/blackbox_exporter.nix
+
+    ./qb/grafana/scrape_konata.nix
+    ./qb/grafana/scrape_qb.nix
+    ./qb/grafana/scrape_router.nix
+    ./qb/grafana/scrape_sayaka.nix
+    ./qb/grafana/scrape_yui.nix
+
+    ./qb/succ-proxy.nix
   ];
 
   fileSystems."/mnt/junk" = {

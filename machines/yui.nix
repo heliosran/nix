@@ -12,27 +12,14 @@
     ../shared/server/nginx.nix
     ../shared/tailscale.nix
 
-    ./yui/grafana/grafana.nix
-    ./yui/grafana/prometheus.nix
-    ./yui/grafana/loki.nix
-    ./yui/grafana/tempo.nix
-
-    ./yui/grafana/blackbox_exporter.nix
     ../shared/server/node_exporter.nix
     ../shared/server/nginx_exporter.nix
     ../shared/server/cadvisor.nix
     ../shared/server/promtail.nix
 
-    ./yui/grafana/scrape_konata.nix
-    ./yui/grafana/scrape_qb.nix
-    ./yui/grafana/scrape_router.nix
-    ./yui/grafana/scrape_sayaka.nix
-    ./yui/grafana/scrape_yui.nix
-
     inputs.scd4x-exporter.nixosModules.default
 
     ./yui/3dp
-    ./yui/succ-proxy.nix
   ];
 
   boot.tmpOnTmpfs = lib.mkForce false;
