@@ -1,5 +1,4 @@
 {
-  inputs,
   pkgs,
   lib,
   ...
@@ -17,14 +16,10 @@
     ../shared/server/cadvisor.nix
     ../shared/server/promtail.nix
 
-    inputs.scd4x-exporter.nixosModules.default
-
     ./yui/3dp
   ];
 
   boot.tmpOnTmpfs = lib.mkForce false;
-
-  users.groups.acme = {};
 
   networking = {
     useDHCP = false;
@@ -57,11 +52,5 @@
     font = "ter-i32b";
     packages = [pkgs.terminus_font];
     earlySetup = true;
-  };
-
-  services.scd4x-exporter = {
-    enable = true;
-    i2cDevice = "/dev/i2c-3";
-    listenAddress = "127.0.0.1:9099";
   };
 }

@@ -1,4 +1,4 @@
-{
+{inputs, ...}: {
   imports = [
     ../shared/platform/orangepi5.nix
     ../shared/server.nix
@@ -24,6 +24,8 @@
     ./qb/grafana/scrape_router.nix
     ./qb/grafana/scrape_sayaka.nix
     ./qb/grafana/scrape_yui.nix
+
+    inputs.scd4x-exporter.nixosModules.default
 
     ./qb/succ-proxy.nix
   ];
@@ -59,4 +61,10 @@
   };
 
   hardware.enableRedistributableFirmware = true;
+
+  services.scd4x-exporter = {
+    enable = true;
+    i2cDevice = "/dev/i2c-1";
+    listenAddress = "127.0.0.1:9099";
+  };
 }

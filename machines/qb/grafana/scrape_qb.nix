@@ -10,6 +10,7 @@
             "qb:9091" # promtail
             "qb:9090" # loki
             "qb:9190" # tempo
+            "qb:9099" # scd4x
           ];
         }
       ];
