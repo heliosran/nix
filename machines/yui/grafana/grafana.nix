@@ -107,7 +107,6 @@
       virtualHosts."grafana.ts.0upti.me" = {
         forceSSL = true;
         useACMEHost = "main";
-        http3 = true;
         kTLS = true;
 
         locations."/" = {

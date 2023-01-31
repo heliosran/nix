@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   services.nginx = {
     enable = true;
-    package = pkgs.nginxQuic;
+    package = pkgs.nginxMainline;
 
     recommendedOptimisation = true;
     recommendedTlsSettings = true;
