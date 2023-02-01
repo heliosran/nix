@@ -26,8 +26,9 @@
       };
     };
 
+    # FIXME: unpin
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL";
+      url = "github:K900/NixOS-WSL/until-morale-improves";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
