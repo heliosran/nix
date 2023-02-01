@@ -1,9 +1,4 @@
 {pkgs}: let
-  vpncScript = pkgs.writeShellScriptBin "vpnc-script" ''
-    export CISCO_SPLIT_DNS="inplatlabs.ru inplatdev.ru ipt-lab.ru ipt-merch.ru inplat-tech.ru"
-    exec ${pkgs.vpnc-scripts}/bin/vpnc-script
-  '';
-
   # use a branch with --local-id option
   openconnect = pkgs.openconnect.overrideAttrs (_: {
     src = pkgs.fetchFromGitLab {
@@ -35,6 +30,5 @@ in
       --servercert=pin-sha256:88fmkeVtZklRxmd4WxSFxNy0c5n31M1YBG1U4h9Z3Gk= \
       --local-id=device_uniqueid=$(get_uuid) \
       --interface=ipt0 \
-      --script=${vpncScript}/bin/vpnc-script \
       vpn.inplatlabs.ru
   ''
