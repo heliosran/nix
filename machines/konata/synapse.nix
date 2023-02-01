@@ -2,10 +2,17 @@
   services = {
     matrix-synapse = {
       enable = true;
+      withJemalloc = true;
+
+      # FIXME: remove when nixpkgs switches to 3.11
+      package = pkgs.callPackage ../../hacks/synapse.nix {};
 
       settings = {
         server_name = "0upti.me";
         enable_metrics = true;
+
+        # perf?
+        presence.enabled = false;
 
         listeners = [
           {
@@ -37,8 +44,6 @@
 
         media_retention.remote_media_lifetime = "3d";
       };
-
-      # withJemalloc = true;
     };
 
     postgresql = {
