@@ -160,6 +160,7 @@
           (pr 211231) # poetry plugins
           (pr 210505) # deploy-rs fix
           (pr 211767) # plasma 5.27
+          (pr 214169) # gear 22.12.2
           (pr 214054) # py-spy
         ];
     }; rec {
