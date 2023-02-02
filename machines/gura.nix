@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
@@ -27,15 +28,14 @@
 
   fileSystems = {
     "/" = {
-      device = "/dev/disk/by-label/root";
-      fsType = "btrfs";
-      options = ["subvol=@"];
+      device = "/dev/disk/by-label/nixos";
+      fsType = "ext4";
+      autoResize = true;
     };
 
     "/boot" = {
-      device = "/dev/disk/by-label/boot";
+      device = "/dev/disk/by-label/ESP";
       fsType = "vfat";
-      neededForBoot = false;
     };
   };
 
@@ -96,5 +96,13 @@
         esac
       done
     '';
+  };
+
+  system.build.sdImage = import "${inputs.nixpkgs}/nixos/lib/make-disk-image.nix" {
+    name = "gura-sd-image";
+    partitionTableType = "efi";
+    fsType = "ext4";
+    copyChannel = false;
+    inherit config lib pkgs;
   };
 }
