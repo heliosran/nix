@@ -19,6 +19,8 @@
     loader = {
       timeout = 0;
       systemd-boot.enable = true;
+      # don't mess with stock bootloader
+      efi.canTouchEfiVariables = false;
     };
     plymouth.enable = true;
     kernelParams = ["quiet"];
