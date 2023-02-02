@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  inputs,
+  lib,
+  ...
+}: {
   imports = [
     ../shared/platform/orangepi5.nix
     ../shared/server.nix
@@ -29,6 +33,8 @@
 
     ./qb/succ-proxy.nix
   ];
+
+  boot.tmpOnTmpfs = lib.mkForce false;
 
   fileSystems."/mnt/junk" = {
     device = "/dev/disk/by-label/junk";
@@ -61,6 +67,7 @@
   };
 
   hardware.enableRedistributableFirmware = true;
+  powerManagement.cpuFreqGovernor = "ondemand";
 
   services.scd4x-exporter = {
     enable = true;
