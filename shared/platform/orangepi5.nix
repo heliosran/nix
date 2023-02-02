@@ -7,7 +7,7 @@
   ...
 }: {
   boot = {
-    kernelPackages = pkgs.linuxPackagesFor (pkgsHost.pkgsCross.aarch64-multiplatform.callPackage ../../hacks/orangepi5-kernel {});
+    kernelPackages = let crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform; in crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5-kernel {});
     loader = {
       grub.enable = false;
       generic-extlinux-compatible.enable = true;
