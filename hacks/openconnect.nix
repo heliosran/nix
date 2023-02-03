@@ -1,6 +1,6 @@
 {pkgs}: let
   vpncScript = pkgs.writeShellScriptBin "vpnc-script" ''
-    export CISCO_SPLIT_DNS="inplatlabs.ru inplatdev.ru ipt-lab.ru ipt-merch.ru inplat-tech.ru"
+    export CISCO_SPLIT_DNS="inplatlabs.ru inplatlabs-test.ru inplatdev.ru ipt-lab.ru ipt-merch.ru inplat-tech.ru"
     exec ${pkgs.vpnc-scripts}/bin/vpnc-script
   '';
 
