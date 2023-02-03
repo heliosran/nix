@@ -500,11 +500,11 @@
     "poetry-zsh-plugin": {
       "flake": false,
       "locked": {
-        "lastModified": 1594728246,
-        "narHash": "sha256-syXRdwipq3HzRZg+Z291M1qCbYpspZ11Ivvofg9omvY=",
+        "lastModified": 1675434987,
+        "narHash": "sha256-V987JLkdn7P+QxXuA2srfq+cX1uwrHAPpU8CyUdh6GI=",
         "owner": "K900",
         "repo": "poetry-zsh-plugin",
-        "rev": "f73a41c5d7801cfa9e6ab6402f15fed23ad7abe6",
+        "rev": "059c14bb4df01383cfbaf63dfaad770caa4dba92",
         "type": "gitlab"
       },
       "original": {
