@@ -59,6 +59,8 @@ for keymap in "emacs" "viins"; do
     bindkey -M "$keymap" "$key_info[Up]" fzf-history-widget
 done
 
+setopt noextendedglob
+
 if [ -f ~/.config/rbw/config.json ]; then
     rbw unlock
     if ! ssh-add -l | grep -q stdin; then
