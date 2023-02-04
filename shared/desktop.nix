@@ -199,6 +199,7 @@
       mimeApps = {
         enable = true;
         defaultApplications = {
+          "text/plain" = "code.desktop";
           "application/pdf" = "org.kde.okular.desktop";
           "application/xml" = "code.desktop";
         };
