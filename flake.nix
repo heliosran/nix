@@ -157,10 +157,8 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr 211231) # poetry plugins
           (pr 210505) # deploy-rs fix
           (pr 211767) # plasma 5.27
-          (pr 214317) # tempo bump
           (pr 201963) # moonraker bump
         ];
     }; rec {
