@@ -199,6 +199,7 @@
       mimeApps = {
         enable = true;
         defaultApplications = {
+          "text/markdown" = "code.desktop";
           "text/plain" = "code.desktop";
           "text/x-csv" = "code.desktop";
           "text/x-log" = "code.desktop";
