@@ -195,16 +195,25 @@
       (pkgs.callPackage ../hacks/openconnect.nix {})
     ];
 
-    xdg.userDirs = {
-      enable = true;
-      desktop = "$HOME/";
-      documents = "$HOME/";
-      download = "$HOME/downloads";
-      music = "$HOME/";
-      pictures = "$HOME/";
-      publicShare = "$HOME/";
-      templates = "$HOME/";
-      videos = "$HOME/";
+    xdg = {
+      mimeApps = {
+        enable = true;
+        defaultApplications = {
+          "application/pdf" = "org.kde.okular.desktop";
+          "application/xml" = "code.desktop";
+        };
+      };
+      userDirs = {
+        enable = true;
+        desktop = "$HOME/";
+        documents = "$HOME/";
+        download = "$HOME/downloads";
+        music = "$HOME/";
+        pictures = "$HOME/";
+        publicShare = "$HOME/";
+        templates = "$HOME/";
+        videos = "$HOME/";
+      };
     };
 
     plasma = {
