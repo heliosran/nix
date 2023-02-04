@@ -8,6 +8,7 @@
     ./base/common-config.nix
     ./base/dev-tools.nix
     ./tailscale.nix
+    ../hacks/kwallet-fdo.nix
   ];
 
   hardware = {
