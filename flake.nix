@@ -161,7 +161,6 @@
           (pr 210505) # deploy-rs fix
           (pr 211767) # plasma 5.27
           (pr 201963) # moonraker bump
-          ./hacks/revert-elementpath.patch # synapse build fix
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
