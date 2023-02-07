@@ -7,7 +7,7 @@
   ...
 }: {
   boot = {
-    kernelPackages = let crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform; in crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5-kernel {});
+    kernelPackages = let crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform; in crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5/kernel {});
     loader = {
       grub.enable = false;
       generic-extlinux-compatible.enable = true;
@@ -15,58 +15,69 @@
     growPartition = true;
   };
 
-  hardware.deviceTree = {
-    name = "rockchip/rk3588s-orangepi-5.dtb";
-    overlays = [
-      {
-        name = "orangepi5-sata-overlay";
-        dtsText = ''
-          // Orange Pi 5 Pcie M.2 to sata
-          /dts-v1/;
-          /plugin/;
+  hardware = {
+    deviceTree = {
+      name = "rockchip/rk3588s-orangepi-5.dtb";
+      overlays = [
+        {
+          name = "orangepi5-sata-overlay";
+          dtsText = ''
+            // Orange Pi 5 Pcie M.2 to sata
+            /dts-v1/;
+            /plugin/;
 
-          / {
-            compatible = "rockchip,rk3588s-orangepi-5";
+            / {
+              compatible = "rockchip,rk3588s-orangepi-5";
 
-            fragment@0 {
-              target = <&sata0>;
+              fragment@0 {
+                target = <&sata0>;
 
-              __overlay__ {
-                status = "okay";
+                __overlay__ {
+                  status = "okay";
+                };
+              };
+
+              fragment@1 {
+                target = <&pcie2x1l2>;
+
+                __overlay__ {
+                  status = "disabled";
+                };
               };
             };
+          '';
+        }
+        {
+          name = "orangepi5-i2c-overlay";
+          dtsText = ''
+            /dts-v1/;
+            /plugin/;
 
-            fragment@1 {
-              target = <&pcie2x1l2>;
+            / {
+              compatible = "rockchip,rk3588s-orangepi-5";
 
-              __overlay__ {
-                status = "disabled";
+              fragment@0 {
+                target = <&i2c1>;
+
+                __overlay__ {
+                  status = "okay";
+                  pinctrl-names = "default";
+                  pinctrl-0 = <&i2c1m2_xfer>;
+                };
               };
             };
-          };
-        '';
-      }
-      {
-        name = "orangepi5-i2c-overlay";
-        dtsText = ''
-          /dts-v1/;
-          /plugin/;
+          '';
+        }
+      ];
+    };
 
-          / {
-            compatible = "rockchip,rk3588s-orangepi-5";
+    opengl = {
+      enable = true;
+      package = (pkgs.callPackage ../../hacks/orangepi5/mesa {}).drivers;
+    };
 
-            fragment@0 {
-              target = <&i2c1>;
-
-              __overlay__ {
-                status = "okay";
-                pinctrl-names = "default";
-                pinctrl-0 = <&i2c1m2_xfer>;
-              };
-            };
-          };
-        '';
-      }
+    firmware = [
+      (pkgs.callPackage ../../hacks/orangepi5/mali-firmware {})
     ];
   };
 
