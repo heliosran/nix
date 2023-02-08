@@ -40,8 +40,9 @@
       flake = false;
     };
 
+    # FIXME: unpin
     nixos-vscode-server = {
-      url = "github:msteen/nixos-vscode-server";
+      url = "github:K900/nixos-vscode-server/revert-node-18";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
