@@ -161,7 +161,6 @@
         with f; [
           (pr 210505) # deploy-rs fix
           (pr 211767) # plasma 5.27
-          (pr 215276) # kio-admin
           (pr 201963) # moonraker bump
         ];
     }; rec {
