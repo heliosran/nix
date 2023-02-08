@@ -221,11 +221,11 @@
     "fzf-tab-completion": {
       "flake": false,
       "locked": {
-        "lastModified": 1674432909,
-        "narHash": "sha256-NRbFfGKbxjBfUQLIbMjM964hSNaaPd9F0AICGFIiZbM=",
+        "lastModified": 1675829186,
+        "narHash": "sha256-1SRJ00b8LbjDeAvlD9gcgtN37A3BuuZbyFHObhj3qCY=",
         "owner": "lincheney",
         "repo": "fzf-tab-completion",
-        "rev": "7cf54d920d6f0820c62e3153cbd55483bc3a2008",
+        "rev": "fe55b78679227a477cc4987299d432e5726aee9d",
         "type": "github"
       },
       "original": {
@@ -265,11 +265,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1675637696,
-        "narHash": "sha256-tilJS8zCS3PaDfVOfsBZ4zspuam8tc7IMZxtGa/K/uo=",
+        "lastModified": 1675811720,
+        "narHash": "sha256-WXWChFo1DAUK+/YkeLwzZQDsH43y7c1JWozRuVNQYg8=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "c43d4a3d6d9ef8ddbe2438362f5c775b4186000b",
+        "rev": "6d95d98b6b4876c9ab589327331196b2893581c5",
         "type": "github"
       },
       "original": {
