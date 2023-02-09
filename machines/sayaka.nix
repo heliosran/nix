@@ -58,12 +58,19 @@ in {
     };
   };
 
-  hardware.enableRedistributableFirmware = true;
+  hardware = {
+    enableRedistributableFirmware = true;
+    # disable some useless amdgpu stuff
+    amdgpu = {
+      amdvlk = false;
+      opencl = false;
+    };
+  };
 
   services = {
     xserver = {
       dpi = 120;
-      videoDrivers = ["amdgpu"];
+      videoDrivers = ["modesetting"];
     };
 
     # for udev rules

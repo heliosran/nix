@@ -48,7 +48,15 @@ in {
     };
   };
 
-  hardware.enableRedistributableFirmware = true;
+  hardware = {
+    enableRedistributableFirmware = true;
+
+    # disable some useless amdgpu stuff
+    amdgpu = {
+      amdvlk = false;
+      opencl = false;
+    };
+  };
 
   services = {
     xserver = {
