@@ -397,16 +397,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1675865596,
-        "narHash": "sha256-e2ex4mO4q6UBoJvPSRdYBX1vIvpulqs6SNxvdSsL6uE=",
-        "owner": "K900",
+        "lastModified": 1676069104,
+        "narHash": "sha256-FDdYE+bwS2GTgcCKDuIIEMtXIw2Sq5aRHgHtUXw4xdk=",
+        "owner": "msteen",
         "repo": "nixos-vscode-server",
-        "rev": "4af88c59ad0cb9e2f18d82912ecc018622b68707",
+        "rev": "404880f6e3cb53225aa6b1b3f8b309dbbada66b6",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
-        "ref": "revert-node-18",
+        "owner": "msteen",
         "repo": "nixos-vscode-server",
         "type": "github"
       }
