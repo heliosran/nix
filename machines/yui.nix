@@ -32,7 +32,7 @@
 
     networks = {
       wired = {
-        name = "eth0";
+        name = "end0";
         DHCP = "yes";
         domains = ["home"];
       };
