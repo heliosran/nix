@@ -75,6 +75,7 @@
       enable = true;
       hostName = "fluidd.ts.0upti.me";
       nginx = {
+        serverAliases = ["yui.home"];
         forceSSL = true;
         useACMEHost = "main";
       };
