@@ -159,7 +159,6 @@
       patches = f:
         with f; [
           (pr 210505) # deploy-rs fix
-          (pr 215956) # kf 5.103
           (pr 211767) # plasma 5.27
           (pr 201963) # moonraker bump
         ];
