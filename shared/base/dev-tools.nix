@@ -196,5 +196,7 @@
     };
   };
 
+  programs.command-not-found.enable = false;
+
   users.users.k900.extraGroups = ["docker"];
 }
