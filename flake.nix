@@ -127,6 +127,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # FIXME: hack to pin mmdoc
+    mmdoc = {
+      url = "github:ryantm/mmdoc";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        nixpkgs-for-manual.follows = "nixpkgs";
+      };
+    };
+
+    nixpkgs-update = {
+      url = "github:ryantm/nixpkgs-update";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        mmdoc.follows = "mmdoc";
+      };
+    };
+
     bootis = {
       url = "gitlab:K900/bootis";
       inputs = {

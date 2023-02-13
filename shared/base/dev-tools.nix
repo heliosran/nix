@@ -27,6 +27,7 @@
 
       nixpkgs-review
       nix-update
+      inputs.nixpkgs-update.packages.${config.nixpkgs.system}.default
       nix-top
       alejandra
       cachix
