@@ -39,7 +39,7 @@
   fileSystems."/mnt/junk" = {
     device = "/dev/disk/by-label/junk";
     fsType = "btrfs";
-    options = ["nofail"];
+    options = ["nofail" "compress=zstd"];
   };
 
   networking = {

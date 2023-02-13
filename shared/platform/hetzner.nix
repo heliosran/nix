@@ -18,6 +18,7 @@
   fileSystems."/" = {
     device = "/dev/sda1";
     fsType = "btrfs";
+    options = ["compress=zstd"];
   };
 
   networking = {

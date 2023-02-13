@@ -36,6 +36,7 @@ in {
     "/" = {
       device = "/dev/disk/by-label/nixos_root";
       fsType = "btrfs";
+      options = ["compress=zstd"];
     };
 
     "/boot" = {
