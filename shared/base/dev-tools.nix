@@ -4,6 +4,10 @@
   inputs,
   ...
 }: {
+  imports = [
+    inputs.nix-index-database.nixosModules.nix-index
+  ];
+
   environment = {
     systemPackages = with pkgs; [
       diskonaut
@@ -189,10 +193,7 @@
       };
 
       man.enable = true;
-      nix-index.enable = true;
     };
-
-    home.file.".cache/nix-index/files".source = inputs.nix-index-database.legacyPackages.${config.nixpkgs.system}.database;
   };
 
   users.users.k900.extraGroups = ["docker"];
