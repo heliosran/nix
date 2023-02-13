@@ -1,0 +1,13 @@
+diff --git a/pkgs/servers/akkoma/default.nix b/pkgs/servers/akkoma/default.nix
+index e63ac1abe98..2b2e73e31c2 100644
+--- a/pkgs/servers/akkoma/default.nix
++++ b/pkgs/servers/akkoma/default.nix
+@@ -16,7 +16,7 @@ beamPackages.mixRelease rec {
+     owner = "AkkomaGang";
+     repo = "akkoma";
+     rev = "v${version}";
+-    hash = "sha256-azddvApD/L1h0AAAzON5QeYOSC+tpJHfbZ74JinaxKI=";
++    hash = "sha256-Ovi2AnfkeCDlv3INomPxu8R1ARexOzZHC8dOLucrDaQ=";
+   };
+
+   postPatch = ''
