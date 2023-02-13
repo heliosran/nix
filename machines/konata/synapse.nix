@@ -5,7 +5,7 @@
       withJemalloc = true;
 
       # FIXME: remove when nixpkgs switches to 3.11
-      package = pkgs.callPackage ../../hacks/synapse.nix {};
+      package = pkgs.matrix-synapse.override {python3 = pkgs.python311;};
 
       settings = {
         server_name = "0upti.me";
