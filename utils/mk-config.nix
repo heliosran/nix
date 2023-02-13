@@ -3,7 +3,7 @@
   patches ? _: [],
 }: let
   patchFetchers = {
-    pr = id: builtins.fetchurl "https://github.com/NixOS/nixpkgs/pull/${builtins.toString id}.patch";
+    pr = id: builtins.fetchurl "https://github.com/NixOS/nixpkgs/pull/${builtins.toString id}.diff";
   };
   pkgsForPatching = import inputs.nixpkgs {system = builtins.currentSystem;};
   patchesToApply = patches patchFetchers;
