@@ -343,11 +343,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1669050835,
-        "narHash": "sha256-4ppYRBBY6lIqwMNYp0XA2mku1lSPyX4JaoTf+gt5NDg=",
+        "lastModified": 1676408840,
+        "narHash": "sha256-R7UiEf3sZD9OxFw7wGq7ph28lSQjZZh3Be6sejjOa5Y=",
         "owner": "ryantm",
         "repo": "mmdoc",
-        "rev": "cec02bafac9456bd1ed9b261b8d163a893885e5b",
+        "rev": "108e309d0b79815d6358d6405636f0a8215d9a9a",
         "type": "github"
       },
       "original": {
@@ -420,11 +420,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1676401857,
-        "narHash": "sha256-csgHlSFu2nqz1IXp8LDAMqol5gKTizwkthULJe3sKCk=",
+        "lastModified": 1676410770,
+        "narHash": "sha256-l5zlP7GufAOzn+CgcR+FawbiISnv3fb6ycfsGkg4+O0=",
         "owner": "msteen",
         "repo": "nixos-vscode-server",
-        "rev": "93517f56ac57dbe07a2eb209cc51e4f1725ebb51",
+        "rev": "99d03660a98e1480d3a45d01853622b2f73ce559",
         "type": "github"
       },
       "original": {
