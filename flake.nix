@@ -179,7 +179,6 @@
           (pr 211767) # plasma 5.27
           (pr 201963) # moonraker bump
           (pr 216072) # akkoma bump
-          ./hacks/akkoma-hash.diff
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
