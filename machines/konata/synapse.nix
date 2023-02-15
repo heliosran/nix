@@ -43,6 +43,14 @@
         ];
 
         media_retention.remote_media_lifetime = "3d";
+        experimental_features = {
+          msc2654_enabled = true; # unread counts
+          msc2815_enabled = true; # let mods see redacted events
+          msc3266_enabled = true; # room summary API
+          msc3773_enabled = true; # thread notifications
+          msc3952_intentional_mentions = true;
+          msc3958_supress_edit_notifs = true;
+        };
       };
     };
 
