@@ -173,13 +173,6 @@
   outputs = inputs:
     with import ./utils/mk-config.nix {
       inherit inputs;
-      patches = f:
-        with f; [
-          (pr 210505) # deploy-rs fix
-          (pr 211767) # plasma 5.27
-          (pr 201963) # moonraker bump
-          (pr 216072) # akkoma bump
-        ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
         packages = [
