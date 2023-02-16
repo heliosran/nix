@@ -37,6 +37,7 @@
       enable = true;
       plugins = lib.mkForce [];
       wifi.backend = "iwd";
+      connectionConfig."connection.mdns" = 2; # enabled
     };
     firewall.enable = false;
   };
