@@ -150,21 +150,4 @@ in {
     enableRootSlice = true;
     enableUserServices = true;
   };
-
-  # FIXME: remove when stable
-  hardware.opengl = let
-    overrideVersion = mesa:
-      mesa.overrideAttrs (_: rec {
-        version = "23.0.0-rc5";
-        src = pkgs.fetchurl {
-          url = "https://archive.mesa3d.org/mesa-${version}.tar.xz";
-          hash = "sha256-rER8jsVMgUK/xLNNWpfWDW2pUJh9z2p8FrCSiLFlQ+0=";
-        };
-      });
-    mesa23 = overrideVersion pkgs.mesa;
-    mesa23_32 = overrideVersion pkgs.pkgsi686Linux.mesa;
-  in {
-    package = mesa23.drivers;
-    package32 = mesa23_32.drivers;
-  };
 }
