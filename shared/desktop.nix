@@ -147,6 +147,8 @@
       latest.firefox-nightly-bin
 
       ark
+      skanpage
+
       vscode
       yakuake
 
