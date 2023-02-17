@@ -40,9 +40,8 @@
       flake = false;
     };
 
-    # FIXME: unpin again
     nixos-vscode-server = {
-      url = "github:K900/nixos-vscode-server/patch-1";
+      url = "github:msteen/nixos-vscode-server";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
