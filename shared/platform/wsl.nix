@@ -20,7 +20,10 @@
     wslConf.network.hostname = config.networking.hostName;
   };
 
-  services.vscode-server.enable = true;
+  services.vscode-server = {
+    enable = true;
+    enableFHS = true;
+  };
 
   environment.systemPackages = [
     inputs.winhibit.packages."${config.nixpkgs.system}".winhibit
