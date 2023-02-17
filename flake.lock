@@ -421,7 +421,7 @@
       },
       "locked": {
         "lastModified": 1676501444,
-        "narHash": "sha256-0hjV8f0VoTRPIq/7Zbh8tgxc3rvjiEdwJWhmr79lI2c=",
+        "narHash": "sha256-j/gxtXTKqW4tifMoLCly2GxkniR6smM6MlIkFVNOBpU=",
         "type": "git",
         "url": "file:///home/k900/nixos-vscode-server"
       },
