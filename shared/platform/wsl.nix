@@ -4,10 +4,7 @@
   inputs,
   ...
 }: {
-  imports = [
-    inputs.nixos-vscode-server.nixosModules.default
-    inputs.nixos-wsl.nixosModules.wsl
-  ];
+  imports = [inputs.nixos-wsl.nixosModules.wsl];
 
   wsl = {
     enable = true;
@@ -18,11 +15,6 @@
     interop.includePath = false;
 
     wslConf.network.hostname = config.networking.hostName;
-  };
-
-  services.vscode-server = {
-    enable = true;
-    enableFHS = true;
   };
 
   environment.systemPackages = [

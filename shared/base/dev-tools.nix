@@ -197,7 +197,10 @@
     };
   };
 
-  programs.command-not-found.enable = false;
+  programs = {
+    command-not-found.enable = false; # replaced with nix-index
+    nix-ld.enable = true;
+  };
 
   users.users.k900.extraGroups = ["docker"];
 }
