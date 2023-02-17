@@ -420,16 +420,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1676571066,
-        "narHash": "sha256-8Wk9LX05dWQSVZw3+q2HbxTNL3eITj6telRAACtNMCg=",
-        "owner": "K900",
+        "lastModified": 1676501444,
+        "narHash": "sha256-H+uQetkzd5GIga56HmCDwl5eihdQgeN2jVdNrkXzDyo=",
+        "owner": "msteen",
         "repo": "nixos-vscode-server",
-        "rev": "ef4a697a993e86ba6798e9e55d9f37b6913efaba",
+        "rev": "57f1716bc625d2892579294cc207956679e3d94c",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
-        "ref": "patch-1",
+        "owner": "msteen",
         "repo": "nixos-vscode-server",
         "type": "github"
       }
