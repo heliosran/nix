@@ -421,16 +421,13 @@
       },
       "locked": {
         "lastModified": 1676501444,
-        "narHash": "sha256-H+uQetkzd5GIga56HmCDwl5eihdQgeN2jVdNrkXzDyo=",
-        "owner": "msteen",
-        "repo": "nixos-vscode-server",
-        "rev": "57f1716bc625d2892579294cc207956679e3d94c",
-        "type": "github"
+        "narHash": "sha256-0hjV8f0VoTRPIq/7Zbh8tgxc3rvjiEdwJWhmr79lI2c=",
+        "type": "git",
+        "url": "file:///home/k900/nixos-vscode-server"
       },
       "original": {
-        "owner": "msteen",
-        "repo": "nixos-vscode-server",
-        "type": "github"
+        "type": "git",
+        "url": "file:///home/k900/nixos-vscode-server"
       }
     },
     "nixos-wsl": {
