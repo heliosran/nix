@@ -170,7 +170,7 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr 216583)
+          # intentionally left blank
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
