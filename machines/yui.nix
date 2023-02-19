@@ -23,7 +23,10 @@
 
   networking = {
     useDHCP = false;
-    wireless.iwd.enable = true;
+    wireless.iwd = {
+      enable = true;
+      settings.General.Country = "RU";
+    };
   };
 
   systemd.network = {
