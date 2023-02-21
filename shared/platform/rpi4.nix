@@ -9,6 +9,13 @@
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
   ];
 
+  # kill ZFS
+  nixpkgs.overlays = [
+    (_: super: {
+      zfs = super.zfs // {meta.platforms = [];};
+    })
+  ];
+
   hardware = {
     raspberry-pi."4".dwc2.enable = true;
     wirelessRegulatoryDatabase = true;
