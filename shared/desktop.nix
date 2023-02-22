@@ -176,7 +176,10 @@
   programs = {
     kdeconnect.enable = true;
     adb.enable = true;
-    steam.enable = true;
+    steam = {
+      enable = true;
+      package = pkgs.steam-small;
+    };
 
     wireshark = {
       enable = true;
