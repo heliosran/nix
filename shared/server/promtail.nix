@@ -8,7 +8,7 @@
       };
       clients = [
         {
-          url = "http://qb:9090/api/prom/push"; # yui
+          url = "http://qb.0uptime.ts.0upti.me:9090/api/prom/push";
         }
       ];
       scrape_configs = [

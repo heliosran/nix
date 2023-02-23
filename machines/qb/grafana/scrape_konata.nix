@@ -21,7 +21,7 @@
       metrics_path = "/_synapse/metrics";
       static_configs = [
         {
-          targets = ["konata:9008"];
+          targets = ["konata.0uptime.ts.0upti.me:9008"];
         }
       ];
     }
