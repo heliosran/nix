@@ -4,10 +4,6 @@
   inputs,
   ...
 }: {
-  imports = [
-    inputs.nix-index-database.nixosModules.nix-index
-  ];
-
   environment = {
     systemPackages = with pkgs; [
       diskonaut
@@ -80,6 +76,10 @@
   systemd.services.nix-daemon.environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
 
   home-manager.users.k900 = {
+    imports = [
+      inputs.nix-index-database.hmModules.nix-index
+    ];
+
     programs = {
       rbw = {
         enable = true;
