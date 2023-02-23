@@ -109,7 +109,10 @@
 
   virtualisation.libvirtd = {
     enable = true;
-    qemu.ovmf.packages = [pkgs.OVMFFull.fd];
+    qemu = {
+      ovmf.packages = [pkgs.OVMFFull.fd];
+      swtpm.enable = true;
+    };
   };
 
   security.polkit.enable = true;
