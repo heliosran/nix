@@ -11,10 +11,10 @@
     ../shared/server/nginx.nix
     ../shared/tailscale.nix
 
-    ../shared/server/node_exporter.nix
+    ../shared/node_exporter.nix
     ../shared/server/nginx_exporter.nix
-    ../shared/server/cadvisor.nix
-    ../shared/server/promtail.nix
+    ../shared/cadvisor.nix
+    ../shared/promtail.nix
 
     ./yui/3dp
   ];

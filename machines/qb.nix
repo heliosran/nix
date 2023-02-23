@@ -11,9 +11,9 @@
     ../shared/server/nginx.nix
     ../shared/tailscale.nix
 
-    ../shared/server/node_exporter.nix
-    ../shared/server/cadvisor.nix
-    ../shared/server/promtail.nix
+    ../shared/node_exporter.nix
+    ../shared/cadvisor.nix
+    ../shared/promtail.nix
     ../shared/server/nginx_exporter.nix
 
     ./qb/grafana/grafana.nix
@@ -23,6 +23,7 @@
 
     ./qb/grafana/blackbox_exporter.nix
 
+    ./qb/grafana/scrape_akane.nix
     ./qb/grafana/scrape_konata.nix
     ./qb/grafana/scrape_qb.nix
     ./qb/grafana/scrape_router.nix

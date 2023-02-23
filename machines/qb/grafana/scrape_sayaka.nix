@@ -5,8 +5,10 @@
       static_configs = [
         {
           targets = [
-            "sayaka.home:9182" # ohmgraphite
-            "sayaka.home:9183" # wmi_exporter
+            "sayaka.0uptime.ts.0upti.me:9002" # node_exporter
+            "sayaka.0uptime.ts.0upti.me:9010" # cadvisor
+            "sayaka.0uptime.ts.0upti.me:9182" # ohmgraphite
+            "sayaka.0uptime.ts.0upti.me:9183" # wmi_exporter
           ];
         }
       ];

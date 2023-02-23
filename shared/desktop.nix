@@ -7,7 +7,13 @@
   imports = [
     ./base/common-config.nix
     ./base/dev-tools.nix
+
     ./tailscale.nix
+
+    ./cadvisor.nix
+    ./node_exporter.nix
+    ./promtail.nix
+
     ../hacks/kwallet-fdo.nix
   ];
 
