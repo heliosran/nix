@@ -73,7 +73,7 @@
 
     opengl = {
       enable = true;
-      package = (pkgs.callPackage ../../hacks/orangepi5/mesa {}).drivers;
+      package = lib.mkForce (pkgs.callPackage ../../hacks/orangepi5/mesa {}).drivers;
     };
 
     firmware = [
