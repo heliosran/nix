@@ -149,11 +149,9 @@
     '';
   };
 
-  nixpkgs.overlays = [inputs.nixpkgs-mozilla.overlays.firefox];
-
   environment = {
     systemPackages = with pkgs; [
-      latest.firefox-nightly-bin
+      inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
 
       ark
       skanpage

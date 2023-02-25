@@ -1,11 +1,12 @@
 {
   inputs,
   patches ? _: [],
+  hostSystem ? builtins.currentSystem,
 }: let
   patchFetchers = {
     pr = id: builtins.fetchurl "https://github.com/NixOS/nixpkgs/pull/${builtins.toString id}.diff";
   };
-  pkgsForPatching = import inputs.nixpkgs {system = builtins.currentSystem;};
+  pkgsForPatching = import inputs.nixpkgs {system = hostSystem;};
   patchesToApply = patches patchFetchers;
   patchedNixpkgsDrv =
     if patchesToApply != []
@@ -22,7 +23,7 @@
       inherit system;
       config.allowUnfree = true;
     };
-  patchedNixpkgsHost = patchedNixpkgsFor builtins.currentSystem;
+  patchedNixpkgsHost = patchedNixpkgsFor hostSystem;
   mkSystem = {
     hostname,
     extraModules ? [],

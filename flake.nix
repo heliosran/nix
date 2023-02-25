@@ -16,7 +16,13 @@
       inputs.flake-utils.follows = "flake-utils";
     };
 
-    nixpkgs-mozilla.url = "github:mozilla/nixpkgs-mozilla";
+    firefox = {
+      url = "github:colemickens/flake-firefox-nightly";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        cachix.follows = "nixpkgs";
+      };
+    };
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -167,6 +173,7 @@
 
   outputs = inputs:
     with import ./utils/mk-config.nix {
+      hostSystem = "x86_64-linux";
       inherit inputs;
       patches = f:
         with f; [
