@@ -18,7 +18,7 @@
   };
 
   environment.systemPackages = [
-    inputs.winhibit.packages."${config.nixpkgs.system}".winhibit
+    inputs.winhibit.packages."${pkgs.system}".winhibit
     pkgs.wslu
   ];
 

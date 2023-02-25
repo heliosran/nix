@@ -1,6 +1,6 @@
 {
-  config,
   inputs,
+  pkgs,
   ...
 }: {
   services.nginx.virtualHosts."0upti.me" = {
@@ -8,7 +8,7 @@
     useACMEHost = "main";
     kTLS = true;
 
-    root = inputs.zero-uptime-ui.packages.${config.nixpkgs.system}.default;
+    root = inputs.zero-uptime-ui.packages.${pkgs.system}.default;
 
     locations = {
       "/" = {
