@@ -18,4 +18,6 @@
       };
     };
   };
+
+  systemd.services.nginx.after = ["acme-main.service"];
 }

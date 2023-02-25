@@ -32,7 +32,10 @@ in {
   };
 
   # allow Murmur to access our certs
-  systemd.services.murmur.serviceConfig.Group = lib.mkForce "acme";
+  systemd.services.murmur = {
+    after = ["acme-main.service"];
+    serviceConfig.Group = lib.mkForce "acme";
+  };
 
   networking.firewall = {
     allowedTCPPorts = [64738];
