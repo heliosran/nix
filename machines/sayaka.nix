@@ -60,11 +60,9 @@ in {
 
   hardware = {
     enableRedistributableFirmware = true;
-    # disable some useless amdgpu stuff
-    amdgpu = {
-      amdvlk = false;
-      opencl = false;
-    };
+
+    # disable amd vendor driver to save some space
+    amdgpu.amdvlk = false;
   };
 
   services = {
