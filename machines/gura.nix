@@ -15,6 +15,13 @@
     devices.steamdeck.enable = true;
   };
 
+  # force steam-small for jovian stuff
+  nixpkgs.overlays = [
+    (_: super: {
+      steam = super.steam-small;
+    })
+  ];
+
   boot = {
     loader = {
       timeout = 0;
