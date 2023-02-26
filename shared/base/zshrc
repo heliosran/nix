@@ -18,7 +18,6 @@ function up() {
 
     nixos-rebuild switch \
         --flake "$flake" \
-        --impure \
         --use-remote-sudo \
         $@
 }

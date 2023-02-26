@@ -84,7 +84,7 @@ def up [...args] {
     nix flake update --commit-lock-file
     git push
 
-    nixos-rebuild switch --flake $realFlake --impure --use-remote-sudo $args
+    nixos-rebuild switch --flake $realFlake --use-remote-sudo $args
 }
 
 def win [...cmd] {
