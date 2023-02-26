@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1677447903,
-        "narHash": "sha256-OC8CgmdkDvYlbwcpRFkSjL3gpt6idZSsnbljRAjk8cY=",
+        "lastModified": 1677453742,
+        "narHash": "sha256-/DNOThcCGz21Met/aMhm7NGqughtpxQzrlAqTuq+YZQ=",
         "owner": "ryantm",
         "repo": "agenix",
-        "rev": "faf978f7f32ba85c3cd956ddf195a8279479f863",
+        "rev": "4828951d9d05accd244bf8c24706f046b485aceb",
         "type": "github"
       },
       "original": {
@@ -60,11 +60,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1677445102,
-        "narHash": "sha256-7k6GWffWv2gGchkCtJr0+0/6Yd2NTinlRF+Mn5q8cZE=",
+        "lastModified": 1677455256,
+        "narHash": "sha256-OAHg7A2WE6iK2qRyuvNFMHUPLZNPr9RmlaEmboz0I5g=",
         "ref": "refs/heads/master",
-        "rev": "b771ae8c13c62a57673f37b69b109892a3a048b3",
-        "revCount": 1604,
+        "rev": "83f3ca2dcf250571a83000e25828cc170b894473",
+        "revCount": 1605,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -560,11 +560,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1674917871,
-        "narHash": "sha256-0dLfkWyWWeKDZhupteyBNlastcEzrCmCTdFGtcj7F10=",
+        "lastModified": 1677455280,
+        "narHash": "sha256-7sFPBzw84q1zINwHeDs79ZUemg7zXAvT4E+ajp4/9q8=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "860530598f2ab9a9a0e89dc79851d14b0aed3bf7",
+        "rev": "15704efac9c475667afa29fca6c8ed894fa413c3",
         "type": "github"
       },
       "original": {
