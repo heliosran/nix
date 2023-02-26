@@ -6,7 +6,6 @@
 
   security.acme = {
     defaults.email = "me@0upti.me";
-    preliminarySelfsigned = false;
     acceptTerms = true;
 
     certs = {
@@ -18,6 +17,4 @@
       };
     };
   };
-
-  systemd.services.nginx.after = ["acme-main.service"];
 }
