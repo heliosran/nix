@@ -29,23 +29,28 @@
     };
   };
 
-  systemd.network = {
-    enable = true;
-    wait-online.anyInterface = true;
+  systemd = {
+    network = {
+      enable = true;
+      wait-online.anyInterface = true;
 
-    networks = {
-      wired = {
-        name = "end0";
-        DHCP = "yes";
-        domains = ["home"];
-      };
+      networks = {
+        wired = {
+          name = "end0";
+          DHCP = "yes";
+          domains = ["home"];
+        };
 
-      wireless = {
-        name = "wlan0";
-        DHCP = "yes";
-        domains = ["home"];
+        wireless = {
+          name = "wlan0";
+          DHCP = "yes";
+          domains = ["home"];
+        };
       };
     };
+
+    # if we're stuck, it's probably OOM
+    watchdog.runtimeTime = "30s";
   };
 
   environment.systemPackages = with pkgs; [iw iotop];
