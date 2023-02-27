@@ -131,10 +131,7 @@
     # FIXME: hack to pin mmdoc
     mmdoc = {
       url = "github:ryantm/mmdoc";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        nixpkgs-for-manual.follows = "nixpkgs";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixpkgs-update = {
