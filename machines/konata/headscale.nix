@@ -37,6 +37,11 @@
               type = "A";
               value = "100.64.0.4";
             }
+            {
+              name = "cd.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.4";
+            }
           ];
         };
 

@@ -33,6 +33,8 @@
     inputs.scd4x-exporter.nixosModules.default
 
     ./qb/succ-proxy.nix
+
+    ./qb/changedetection-io.nix
   ];
 
   boot.tmpOnTmpfs = lib.mkForce false;
