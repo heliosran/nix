@@ -57,7 +57,7 @@
       ensureUsers = [
         {
           name = "headscale";
-          ensurePermissions."DATABASE chinatsu" = "ALL PRIVILEGES";
+          ensurePermissions."DATABASE headscale" = "ALL PRIVILEGES";
         }
       ];
     };
