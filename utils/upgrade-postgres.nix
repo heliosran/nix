@@ -5,7 +5,7 @@
 }: {
   containers.temp-pg.config.services.postgresql = {
     enable = true;
-    package = pkgs.postgresql_14;
+    package = pkgs.postgresql_15;
   };
 
   environment.systemPackages = let
