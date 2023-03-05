@@ -56,11 +56,7 @@ in {
   };
 
   services = {
-    xserver = {
-      dpi = 120;
-      videoDrivers = ["modesetting"];
-    };
-
+    xserver.dpi = 120;
     asusd.enable = true;
   };
 

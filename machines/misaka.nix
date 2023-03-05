@@ -24,13 +24,7 @@ in {
 
   hardware.enableRedistributableFirmware = true;
 
-  services = {
-    xserver = {
-      dpi = 120;
-      videoDrivers = ["modesetting"];
-    };
-    power-profiles-daemon.enable = true;
-  };
+  services.xserver.dpi = 120;
 
   fileSystems = {
     "/" = {

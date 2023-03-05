@@ -55,10 +55,7 @@ in {
   hardware.enableRedistributableFirmware = true;
 
   services = {
-    xserver = {
-      dpi = 120;
-      videoDrivers = ["modesetting"];
-    };
+    xserver.dpi = 120;
 
     # disable dGPU, see https://github.com/geminis3/envycontrol/blob/main/envycontrol.py#L28
     udev.extraRules = ''

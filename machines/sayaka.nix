@@ -66,10 +66,7 @@ in {
   };
 
   services = {
-    xserver = {
-      dpi = 120;
-      videoDrivers = ["modesetting"];
-    };
+    xserver.dpi = 120;
 
     # for udev rules
     udev.packages = [pkgs.via pkgs.qmk-udev-rules];
