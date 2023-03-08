@@ -9,18 +9,14 @@
   modDirVersion = "5.10.110";
 
   src = fetchFromGitHub {
-    owner = "radxa";
-    repo = "kernel";
-    rev = "ba392dc725fab56eb5847ce04fded8e151c3f4bf";
-    hash = "sha256-vCsGkimINy3ibf3SJrzm36YkUI580ODXSoV8STouVDk=";
+    owner = "armbian";
+    repo = "linux-rockchip";
+    rev = "57139b9b7c211879e7b1701f97fe8c1270ed880c";
+    hash = "sha256-7xQniebNod6ajF6SCnFXIvoZ3zE9naVCImol3CrVvsg=";
   };
 
   configfile = ./orangepi5_config;
 
-  kernelPatches = builtins.map (x: {
-    name = x;
-    patch = "${./patches}/${x}";
-  }) (builtins.attrNames (builtins.readDir ./patches));
   extraMeta.branch = "5.10";
 
   allowImportFromDerivation = true;
