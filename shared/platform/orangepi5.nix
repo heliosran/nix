@@ -83,7 +83,7 @@
 
   fileSystems = {
     "/" = {
-      device = "/dev/mmcblk0p1";
+      device = "/dev/disk/by-label/nixos";
       fsType = "ext4";
       options = ["noatime"];
     };
