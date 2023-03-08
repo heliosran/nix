@@ -702,11 +702,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1678276499,
-        "narHash": "sha256-rvGt9oe11aH0ylKmDBvMGVg0q6HTm7Lxr2kMRgnWknI=",
+        "lastModified": 1678276864,
+        "narHash": "sha256-h4MR1d7pAS/OQymyILqJNtTUItBE4YKd8filEF6VJwU=",
         "ref": "refs/heads/master",
-        "rev": "6ede24d906f434f10de6d151425093b71451ce6b",
-        "revCount": 175,
+        "rev": "cc8dc16359869c744dd466bc55ad00b7ec225102",
+        "revCount": 176,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
