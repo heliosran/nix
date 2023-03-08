@@ -18,7 +18,7 @@ in {
       sslCert = "${certsDirectory}/fullchain.pem";
       sslKey = "${certsDirectory}/key.pem";
 
-      extraConfig = "grpc = 127.0.0.1:50051";
+      dbus = "system";
     };
 
     # add redirect page to Nginx

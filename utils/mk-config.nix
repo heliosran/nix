@@ -4,7 +4,11 @@
   hostSystem ? builtins.currentSystem,
 }: let
   patchFetchers = {
-    pr = id: builtins.fetchurl "https://github.com/NixOS/nixpkgs/pull/${builtins.toString id}.diff";
+    pr = id: hash:
+      builtins.fetchurl {
+        url = "https://github.com/NixOS/nixpkgs/pull/${builtins.toString id}.diff";
+        sha256 = hash;
+      };
   };
   pkgsForPatching = import inputs.nixpkgs {system = hostSystem;};
   patchesToApply = patches patchFetchers;
