@@ -178,11 +178,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1678273542,
-        "narHash": "sha256-QizzWjuOM1RNM6hLnCXWOM7QKYx3fZaLPYeo6DyZpvw=",
+        "lastModified": 1678275969,
+        "narHash": "sha256-8w924a6CuMT6HplueXNx/szozXVDRu0cr3t34K7eYKY=",
         "owner": "colemickens",
         "repo": "flake-firefox-nightly",
-        "rev": "12c47dfaa3b6f597adffa6fc9e4d183daa411b28",
+        "rev": "1feea7c883c2b097f49cc95d3d9b0dc43d8b2fe0",
         "type": "github"
       },
       "original": {
@@ -702,11 +702,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1677444673,
-        "narHash": "sha256-ds1R6F79qpA/mDMXrRNQfn5im6fc1SSxodSmBchH4SQ=",
+        "lastModified": 1678276499,
+        "narHash": "sha256-rvGt9oe11aH0ylKmDBvMGVg0q6HTm7Lxr2kMRgnWknI=",
         "ref": "refs/heads/master",
-        "rev": "3489d1ce026bb45ddbe52aaf10ebe493bd978248",
-        "revCount": 174,
+        "rev": "6ede24d906f434f10de6d151425093b71451ce6b",
+        "revCount": 175,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
