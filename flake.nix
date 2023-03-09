@@ -174,7 +174,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr 218530 "0ql3pc2rdypxh3fi3a8a8qv619rvy4nfsxh160fc1cf87d3j2znz")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
