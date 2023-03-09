@@ -199,6 +199,8 @@
 
     programs.mpv = {
       enable = true;
+      defaultProfiles = ["gpu-hq"];
+      scripts = [pkgs.mpvScripts.uosc];
       config = {
         hwdec = "auto";
         ytdl-format = "bestvideo+bestaudio";
