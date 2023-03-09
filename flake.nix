@@ -174,6 +174,7 @@
       inherit inputs;
       patches = f:
         with f; [
+          ./hacks/pw-yeet.diff
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
