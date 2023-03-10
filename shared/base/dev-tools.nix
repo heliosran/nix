@@ -159,6 +159,8 @@
 
           rhh = "reset --hard HEAD";
           alias = "config --get-regexp ^alias\\.";
+
+          slurp = ''!f() { git add "$@"; git absorb --and-rebase; }; f'';
         };
 
         extraConfig = {
