@@ -1,6 +1,6 @@
 {
   inputs,
-  pkgs,
+  pkgsHost,
   modulesPath,
   ...
 }: {
@@ -74,9 +74,17 @@
   };
 
   boot = {
-    # HACK: pin to LTS for now until the wireless issues with 6.2 are resolved
-    # see: https://lore.kernel.org/linux-wireless/d6851c2b-7966-6cb4-a51c-7268c60e0a86@marcan.st/
-    kernelPackages = pkgs.linuxPackages_6_1;
+    kernelPackages = let crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform; in crossPkgs.linuxPackagesFor crossPkgs.linux_latest;
+    kernelPatches = [
+      {
+        name = "revert-wireless-breakage";
+        patch = pkgsHost.fetchpatch {
+          url = "https://github.com/gregkh/linux/commit/f4b6a138efb8.patch";
+          revert = true;
+          hash = "sha256-U/qfETlLCh15umlYYLt/kvMkXZTHqRP9tQvt87sULwE=";
+        };
+      }
+    ];
     kernelModules = ["g_serial"];
   };
 
