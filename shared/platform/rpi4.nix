@@ -74,7 +74,9 @@
   };
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
+    # HACK: pin to LTS for now until the wireless issues with 6.2 are resolved
+    # see: https://lore.kernel.org/linux-wireless/d6851c2b-7966-6cb4-a51c-7268c60e0a86@marcan.st/
+    kernelPackages = pkgs.linuxPackages_6_1;
     kernelModules = ["g_serial"];
   };
 
