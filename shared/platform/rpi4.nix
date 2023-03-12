@@ -1,6 +1,6 @@
 {
   inputs,
-  pkgsHost,
+  pkgs,
   modulesPath,
   ...
 }: {
@@ -74,17 +74,7 @@
   };
 
   boot = {
-    kernelPackages = let crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform; in crossPkgs.linuxPackagesFor crossPkgs.linux_latest;
-    kernelPatches = [
-      {
-        name = "revert-wireless-breakage";
-        patch = pkgsHost.fetchpatch {
-          url = "https://github.com/gregkh/linux/commit/f4b6a138efb8.patch";
-          revert = true;
-          hash = "sha256-U/qfETlLCh15umlYYLt/kvMkXZTHqRP9tQvt87sULwE=";
-        };
-      }
-    ];
+    kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = ["g_serial"];
   };
 
