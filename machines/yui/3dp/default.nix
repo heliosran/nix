@@ -48,7 +48,7 @@
           max_y = 230.0;
         };
 
-        virtual_sdcard.path = "/var/lib/moonraker/gcode";
+        virtual_sdcard.path = "/var/lib/moonraker/gcodes";
       };
     };
 
