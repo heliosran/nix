@@ -175,6 +175,8 @@
       patches = f:
         with f; [
           ./hacks/pw-yeet.diff
+          (pr 221732 "sha256:0043r9srb3b75dqh4z1n8q0f55k2zl07p8ngrdwnlg3x1vzk4p32")
+          (pr 221733 "sha256:02kgib6i3sgkqpw0w0x9v1k817b39z9dmw2a1fhms72454ayzcak")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
