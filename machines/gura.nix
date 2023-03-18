@@ -8,6 +8,9 @@
   imports = [
     ../shared/desktop.nix
     "${inputs.jovian}/modules"
+
+    inputs.bootis.nixosModules.default
+    inputs.bootis.nixosModules.theme-regular
   ];
 
   jovian = {
@@ -23,14 +26,37 @@
   ];
 
   boot = {
-    loader = {
-      timeout = 0;
-      systemd-boot.enable = true;
-      # don't mess with stock bootloader
-      efi.canTouchEfiVariables = false;
-    };
     plymouth.enable = true;
     kernelParams = ["quiet"];
+
+    loader = {
+      bootis = {
+        enable = true;
+
+        extraConfig = {
+          use_nvram = "false";
+
+          resolution = "max";
+          use_graphics_for = ["linux" "windows"];
+
+          scanfor = ["manual" "external"];
+        };
+
+        extraEntries."SteamOS" = {
+          volume = "8ba6df20-6262-4243-83f8-e0a92a08544b";
+          loader = "/EFI/steamos/steamcl.efi";
+        };
+
+        refind.theme.regular = {
+          enable = true;
+          color = "dark";
+          size = "s";
+          font.size = 18;
+        };
+      };
+
+      efi.canTouchEfiVariables = true;
+    };
   };
 
   hardware.enableRedistributableFirmware = true;
