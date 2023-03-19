@@ -166,6 +166,21 @@
         flake-compat.follows = "flake-compat";
       };
     };
+
+    mesa-staging = {
+      url = "gitlab:mesa/mesa/staging/23.0?host=gitlab.freedesktop.org";
+      flake = false;
+    };
+
+    mesa-panfork = {
+      url = "gitlab:panfork/mesa/csf";
+      flake = false;
+    };
+
+    linux-rockchip = {
+      url = "github:armbian/linux-rockchip/rockchip-5.10";
+      flake = false;
+    };
   };
 
   outputs = inputs:

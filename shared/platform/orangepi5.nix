@@ -7,7 +7,12 @@
   ...
 }: {
   boot = {
-    kernelPackages = let crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform; in crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5/kernel {});
+    kernelPackages = let
+      crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
+    in
+      crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5/kernel {
+        src = inputs.linux-rockchip;
+      });
     loader = {
       grub.enable = false;
       generic-extlinux-compatible.enable = true;
@@ -73,7 +78,19 @@
 
     opengl = {
       enable = true;
-      package = lib.mkForce (pkgs.callPackage ../../hacks/orangepi5/mesa {}).drivers;
+      package = let
+        mesa =
+          (mesa.override {
+            galliumDrivers = ["panfrost" "swrast"];
+            vulkanDrivers = ["swrast"];
+          })
+          .overrideAttrs (_: {
+            pname = "mesa-panfork";
+            version = "23.0.0-panfork";
+            src = inputs.mesa-panfork;
+          });
+      in
+        lib.mkForce mesa.drivers;
     };
 
     firmware = [

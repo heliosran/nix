@@ -154,12 +154,9 @@ in {
   # FIXME: pick Mesa 23 update
   hardware.opengl = let
     overrideVersion = mesa:
-      mesa.overrideAttrs (_: rec {
-        version = "23.0.0";
-        src = pkgs.fetchurl {
-          url = "https://archive.mesa3d.org/mesa-${version}.tar.xz";
-          hash = "sha256-AfPP83Y/CeCtq8uAEeSuvGrUj2pN1LrpBP6RhwfSU+Q=";
-        };
+      mesa.overrideAttrs (_: {
+        version = "23.0.0-staging";
+        src = inputs.mesa-staging;
       });
     mesa23 = overrideVersion pkgs.mesa;
     mesa23_32 = overrideVersion pkgs.pkgsi686Linux.mesa;
