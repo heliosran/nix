@@ -80,7 +80,7 @@
       enable = true;
       package = let
         mesa =
-          (mesa.override {
+          (pkgs.mesa.override {
             galliumDrivers = ["panfrost" "swrast"];
             vulkanDrivers = ["swrast"];
           })
