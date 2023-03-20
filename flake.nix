@@ -190,7 +190,7 @@
       patches = f:
         with f; [
           ./hacks/pw-yeet.diff
-          (pr 221733 "sha256:02kgib6i3sgkqpw0w0x9v1k817b39z9dmw2a1fhms72454ayzcak")
+          (pr 221733 "04h70kv45538ax69pc81gkdx5q35wj2157biiizxhwvifyjkgk1y")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
