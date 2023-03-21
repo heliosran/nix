@@ -178,11 +178,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1679401195,
-        "narHash": "sha256-iWUEVGEjfeYKxl8JE1Yjezhs6czuYUe8KeoELdsp6lk=",
+        "lastModified": 1679421341,
+        "narHash": "sha256-B76nqYA/s9+4NSghrJi5mK+lO59EgfsyKcP/qxISQTQ=",
         "owner": "colemickens",
         "repo": "flake-firefox-nightly",
-        "rev": "909458958c0598d07b5e34666914b8901a12dcf9",
+        "rev": "a60327f3320998d2e11de8bb7be0b684305b48e3",
         "type": "github"
       },
       "original": {
@@ -372,11 +372,11 @@
       "flake": false,
       "locked": {
         "host": "gitlab.freedesktop.org",
-        "lastModified": 1679360433,
-        "narHash": "sha256-x0wxZI+ByIl0pRnj+g/E39yok0iiw4dhi/Stj3+7pJ0=",
+        "lastModified": 1679422579,
+        "narHash": "sha256-98gppCdZEGmBYmNiytiNEEVMBHctkl/bdX9UoAyf9sU=",
         "owner": "mesa",
         "repo": "mesa",
-        "rev": "ec111eb5a7506e9c7e62eec2f0febdd81c15d098",
+        "rev": "6c5f4371fe9c46981be8ece950ed420e9d9b3ae1",
         "type": "gitlab"
       },
       "original": {
