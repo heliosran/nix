@@ -164,4 +164,7 @@ in {
     package = lib.mkOverride 99 mesa23.drivers;
     package32 = lib.mkOverride 99 mesa23_32.drivers;
   };
+
+  # enable nftables based firewall
+  networking.nftables.enable = true;
 }
