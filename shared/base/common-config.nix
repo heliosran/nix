@@ -161,7 +161,7 @@ in {
     mesa23 = overrideVersion pkgs.mesa;
     mesa23_32 = overrideVersion pkgs.pkgsi686Linux.mesa;
   in {
-    package = mesa23.drivers;
-    package32 = mesa23_32.drivers;
+    package = lib.mkOverride 99 mesa23.drivers;
+    package32 = lib.mkOverride 99 mesa23_32.drivers;
   };
 }
