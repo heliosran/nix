@@ -114,9 +114,6 @@
         locations."/" = {
           proxyPass = "http://grafana";
           proxyWebsockets = true;
-          extraConfig = ''
-            proxy_set_header Connection "";
-          '';
         };
       };
     };

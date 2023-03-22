@@ -17,13 +17,7 @@
         forceSSL = true;
         useACMEHost = "main";
 
-        locations."/" = {
-          proxyPass = "http://api";
-          extraConfig = ''
-            proxy_http_version 1.1;
-            proxy_set_header Connection "";
-          '';
-        };
+        locations."/".proxyPass = "http://api";
       };
     };
   };

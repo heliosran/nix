@@ -20,9 +20,6 @@
         locations."/" = {
           proxyPass = "http://prometheus";
           proxyWebsockets = true;
-          extraConfig = ''
-            proxy_set_header Connection "";
-          '';
         };
       };
     };

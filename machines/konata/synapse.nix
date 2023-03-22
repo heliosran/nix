@@ -91,13 +91,7 @@
           useACMEHost = "main";
           kTLS = true;
 
-          locations."/" = {
-            proxyPass = "http://synapse";
-            extraConfig = ''
-              proxy_http_version 1.1;
-              proxy_set_header Connection "";
-            '';
-          };
+          locations."/".proxyPass = "http://synapse";
         };
       };
     };

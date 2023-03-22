@@ -123,7 +123,6 @@
           proxyWebsockets = true;
 
           extraConfig = ''
-            proxy_set_header Connection "";
             client_max_body_size 16m;
           '';
         };

@@ -50,29 +50,14 @@
         kTLS = true;
 
         locations = {
-          "/" = {
-            proxyPass = "http://vaultwarden";
-            extraConfig = ''
-              proxy_http_version 1.1;
-              proxy_set_header Connection "";
-            '';
-          };
+          "/".proxyPass = "http://vaultwarden";
 
           "/notifications/hub" = {
             proxyPass = "http://vaultwarden-ws";
             proxyWebsockets = true;
-            extraConfig = ''
-              proxy_set_header Connection "";
-            '';
           };
 
-          "/notifications/hub/negotiate" = {
-            proxyPass = "http://vaultwarden";
-            extraConfig = ''
-              proxy_http_version 1.1;
-              proxy_set_header Connection "";
-            '';
-          };
+          "/notifications/hub/negotiate".proxyPass = "http://vaultwarden";
         };
       };
     };

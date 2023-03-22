@@ -76,9 +76,6 @@
         locations."/" = {
           proxyPass = "http://headscale";
           proxyWebsockets = true;
-          extraConfig = ''
-            proxy_set_header Connection "";
-          '';
         };
       };
     };
