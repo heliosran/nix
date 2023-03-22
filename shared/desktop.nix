@@ -62,16 +62,7 @@
   services = {
     xserver = {
       enable = true;
-
-      desktopManager.plasma5 = {
-        enable = true;
-        excludePackages = with pkgs.plasma5Packages; [
-          oxygen
-          plasma-browser-integration
-          elisa
-          khelpcenter
-        ];
-      };
+      desktopManager.plasma5.enable = true;
 
       displayManager = {
         sddm.enable = true;
@@ -153,7 +144,6 @@
     systemPackages = with pkgs; [
       inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
 
-      ark
       skanpage
 
       vscode
@@ -178,6 +168,13 @@
     etc."gnutls/pkcs11.conf" = {
       text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
     };
+
+    plasma5.excludePackages = with pkgs.plasma5Packages; [
+      oxygen
+      plasma-browser-integration
+      elisa
+      khelpcenter
+    ];
   };
 
   programs = {
