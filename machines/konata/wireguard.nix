@@ -7,6 +7,13 @@ in {
       enable = true;
       enableIPv6 = true;
       internalInterfaces = ["wg0"];
+      forwardPorts = [
+        {
+          destination = "127.0.0.1:51820";
+          proto = "udp";
+          sourcePort = 51821;
+        }
+      ];
     };
 
     firewall = {
@@ -15,7 +22,6 @@ in {
         allowedTCPPorts = [53];
         allowedUDPPorts = [53];
       };
-      extraCommands = "ip46tables -t nat -A PREROUTING -p udp --dport 51821 -j REDIRECT --to-port 51820";
     };
   };
 
