@@ -6,6 +6,9 @@
     };
   };
 
+  # refuses to stop correctly
+  systemd.services."changedetection-io".serviceConfig.TimeoutStopSec = 2;
+
   services.nginx.virtualHosts."cd.ts.0upti.me" = {
     forceSSL = true;
     useACMEHost = "main";
