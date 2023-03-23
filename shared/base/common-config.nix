@@ -70,6 +70,8 @@ in {
     };
   };
 
+  programs.zsh.enable = true;
+
   users = {
     mutableUsers = false;
 
