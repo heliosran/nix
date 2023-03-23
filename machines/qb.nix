@@ -34,7 +34,7 @@
 
     ./qb/succ-proxy.nix
 
-    ./qb/changedetection-io.nix
+    ./qb/urlwatch.nix
   ];
 
   boot.tmpOnTmpfs = lib.mkForce false;
