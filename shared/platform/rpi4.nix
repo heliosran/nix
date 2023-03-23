@@ -20,7 +20,6 @@
     raspberry-pi."4".dwc2.enable = true;
     wirelessRegulatoryDatabase = true;
 
-    opengl.enable = true;
     deviceTree.overlays = [
       {
         name = "rpi4-cma-overlay";
