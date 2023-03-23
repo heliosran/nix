@@ -192,8 +192,6 @@
           ./hacks/pw-yeet.diff
           # kde gear 23.04
           (pr 221733 "04h70kv45538ax69pc81gkdx5q35wj2157biiizxhwvifyjkgk1y")
-          # nftables downgrade
-          (pr 222545 "0zr3bqrcjnkfakxf1sv7fwdxjc849jxbk190h2rdjw6v6v3dg1fv")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
