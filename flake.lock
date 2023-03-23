@@ -372,11 +372,11 @@
       "flake": false,
       "locked": {
         "host": "gitlab.freedesktop.org",
-        "lastModified": 1679595908,
-        "narHash": "sha256-8pYDYA4w2LG+w9Ij5MGoyaA5qB32oJ8vv5mIspTkCog=",
+        "lastModified": 1679595907,
+        "narHash": "sha256-RqsWEiQ28iKDLGGtwjPHvxdIEM6uS0BRoDlCMFuzAIQ=",
         "owner": "mesa",
         "repo": "mesa",
-        "rev": "254b33d9a2fc7258b3e7c2749ceca2ae722398f3",
+        "rev": "0bf345fbcc31f3da5206061aaef524fad3022cdd",
         "type": "gitlab"
       },
       "original": {
@@ -490,11 +490,11 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1679224149,
-        "narHash": "sha256-TSY37Zv0icF/aijR3/KWGLVBlnKKHlG9QTj7vHbF/UU=",
+        "lastModified": 1679598117,
+        "narHash": "sha256-Vs1f/7imI77OkMOQhO3xgx4jalN2Gx3D3C2wmnlpWJM=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "a4bc66709604ab78abc575b60baa6d23ae027a59",
+        "rev": "648021dcb2b65498eed3ea3a7339cdfc3bea4d82",
         "type": "github"
       },
       "original": {
