@@ -368,25 +368,6 @@
         "type": "gitlab"
       }
     },
-    "mesa-staging": {
-      "flake": false,
-      "locked": {
-        "host": "gitlab.freedesktop.org",
-        "lastModified": 1679713478,
-        "narHash": "sha256-3YV49lwZ4qUHcBVW/4SVnOYfs93CJvAS1MJ8W772o20=",
-        "owner": "mesa",
-        "repo": "mesa",
-        "rev": "b590fd1951a1949e5fe2bbfd61f0814c402af263",
-        "type": "gitlab"
-      },
-      "original": {
-        "host": "gitlab.freedesktop.org",
-        "owner": "mesa",
-        "ref": "mesa-23.0.1",
-        "repo": "mesa",
-        "type": "gitlab"
-      }
-    },
     "minecraft-servers": {
       "inputs": {
         "nixpkgs": [
@@ -667,7 +648,6 @@
         "jq-zsh-plugin": "jq-zsh-plugin",
         "linux-rockchip": "linux-rockchip",
         "mesa-panfork": "mesa-panfork",
-        "mesa-staging": "mesa-staging",
         "minecraft-servers": "minecraft-servers",
         "mmdoc": "mmdoc",
         "nix-index-database": "nix-index-database",

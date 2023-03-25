@@ -167,11 +167,6 @@
       };
     };
 
-    mesa-staging = {
-      url = "gitlab:mesa/mesa/mesa-23.0.1?host=gitlab.freedesktop.org";
-      flake = false;
-    };
-
     mesa-panfork = {
       url = "gitlab:panfork/mesa/csf";
       flake = false;
@@ -192,6 +187,10 @@
           ./hacks/pw-yeet.diff
           # kde gear 23.04
           (pr 221733 "04h70kv45538ax69pc81gkdx5q35wj2157biiizxhwvifyjkgk1y")
+          # postgres jit
+          (pr 221851 "0js5qzyfi5nkhpnr8s3j8610f7gxz7iglq38fr4cvzb6ysqmpdir")
+          # mesa 23
+          (pr 217883 "1fbv8mmfgwxd5v52d9fr5x6266j291hq6ji9x10mkb474icb6pdz")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {

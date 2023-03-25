@@ -153,20 +153,6 @@ in {
     enableUserServices = true;
   };
 
-  # FIXME: pick Mesa 23 update
-  hardware.opengl = let
-    overrideVersion = mesa:
-      mesa.overrideAttrs (_: {
-        version = "23.0.0-staging";
-        src = inputs.mesa-staging;
-      });
-    mesa23 = overrideVersion pkgs.mesa;
-    mesa23_32 = overrideVersion pkgs.pkgsi686Linux.mesa;
-  in {
-    package = lib.mkOverride 99 mesa23.drivers;
-    package32 = lib.mkOverride 99 mesa23_32.drivers;
-  };
-
   # enable nftables based firewall
   networking.nftables.enable = true;
 }
