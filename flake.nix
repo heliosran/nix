@@ -168,7 +168,7 @@
     };
 
     mesa-staging = {
-      url = "gitlab:mesa/mesa/staging/23.0?host=gitlab.freedesktop.org";
+      url = "gitlab:mesa/mesa/mesa-23.0.1?host=gitlab.freedesktop.org";
       flake = false;
     };
 
