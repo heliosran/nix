@@ -184,7 +184,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          ./hacks/pw-yeet.diff
           # kde gear 23.04
           (pr 221733 "04h70kv45538ax69pc81gkdx5q35wj2157biiizxhwvifyjkgk1y")
           # postgres jit
