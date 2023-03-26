@@ -155,10 +155,4 @@ in {
 
   # enable nftables based firewall
   networking.nftables.enable = true;
-
-  # FIXME: remove
-  hardware.opengl = {
-    package = lib.mkOverride 99 pkgs.mesa_23;
-    package32 = lib.mkOverride 99 pkgs.pkgsi686Linux.mesa_23;
-  };
 }
