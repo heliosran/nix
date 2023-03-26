@@ -56,8 +56,9 @@ in {
     serviceConfig = {
       DynamicUser = true;
       StateDirectory = "matrix-syncv3";
+      WorkingDirectory = "/var/lib/matrix-syncv3";
       Environment = [
-        "SYNCV3_SERVER=http://localhost:8008"
+        "SYNCV3_SERVER=https://matrix.0upti.me"
         "SYNCV3_DB=postgresql:///matrix-syncv3?host=/run/postgresql"
         "SYNCV3_BINDADDR=127.0.0.1:8088"
       ];
