@@ -82,7 +82,7 @@
           locations."= /.well-known/matrix/client".extraConfig = ''
             add_header Content-Type application/json;
             add_header Access-Control-Allow-Origin *;
-            return 200 '{"m.homeserver": {"base_url": "https://matrix.0upti.me/"}, "m.identity_server": {"base_url": "https://matrix.org/"}}';
+            return 200 '{"m.homeserver": {"base_url": "https://matrix.0upti.me/"}, "m.identity_server": {"base_url": "https://matrix.org/"}, "org.matrix.msc3575.proxy": {"url": "https://syncv3.matrix.0upti.me"}}';
           '';
         };
 

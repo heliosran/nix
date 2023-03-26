@@ -20,6 +20,7 @@
 
     ./konata/akkoma.nix
     ./konata/synapse.nix
+    ./konata/synapse-sliding-sync.nix
     ./konata/vaultwarden.nix
 
     ./konata/headscale.nix
