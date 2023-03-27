@@ -33,7 +33,7 @@
     };
 
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL/bash-wrapper-environment";
+      url = "github:nix-community/NixOS-WSL";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
@@ -185,7 +185,7 @@
       patches = f:
         with f; [
           # kde gear 23.04
-          (pr 221733 "04h70kv45538ax69pc81gkdx5q35wj2157biiizxhwvifyjkgk1y")
+          (pr 221733 "1fph8lp4k0mqh1liay1p174k4x0lf1yzpbjj2dhyi91fjmzfj24q")
           # postgres jit
           (pr 221851 "0js5qzyfi5nkhpnr8s3j8610f7gxz7iglq38fr4cvzb6ysqmpdir")
         ];
