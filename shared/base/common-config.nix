@@ -155,4 +155,9 @@ in {
 
   # enable nftables based firewall
   networking.nftables.enable = true;
+
+  hardware.opengl = lib.mkOverride 99 {
+    mesaPackage = pkgs.mesa_23;
+    mesaPackage32 = pkgs.pkgsi686Linux.mesa_23;
+  };
 }
