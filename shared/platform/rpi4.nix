@@ -1,11 +1,9 @@
 {
-  inputs,
   pkgs,
   modulesPath,
   ...
 }: {
   imports = [
-    inputs.nixos-hardware.nixosModules.raspberry-pi-4
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
   ];
 
@@ -17,8 +15,7 @@
   ];
 
   hardware = {
-    raspberry-pi."4".dwc2.enable = true;
-    wirelessRegulatoryDatabase = true;
+    enableRedistributableFirmware = true;
 
     deviceTree.overlays = [
       {
@@ -69,12 +66,41 @@
           };
         '';
       }
+      {
+        name = "rpi4-dwc2-overlay";
+        dtsText = ''
+          // SPDX-License-Identifier: GPL-2.0
+          /dts-v1/;
+          /plugin/;
+          / {
+            compatible = "brcm,bcm2711";
+            fragment@0 {
+              target = <&usb>;
+              #address-cells = <0x01>;
+              #size-cells = <0x01>;
+              __overlay__ {
+                compatible = "brcm,bcm2835-usb";
+                dr_mode = "otg";
+                g-np-tx-fifo-size = <0x20>;
+                g-rx-fifo-size = <0x22e>;
+                g-tx-fifo-size = <0x200 0x200 0x200 0x200 0x200 0x100 0x100>;
+                status = "okay";
+                phandle = <0x01>;
+              };
+            };
+          };
+        '';
+      }
     ];
   };
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = ["g_serial"];
+    loader = {
+      grub.enable = false;
+      generic-extlinux-compatible.enable = true;
+    };
   };
 
   systemd.services."serial-getty@ttyGS0" = {
