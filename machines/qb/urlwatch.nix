@@ -14,7 +14,7 @@
     timers.urlwatch = {
       description = "Watch URLs for changes";
       wantedBy = ["timers.target"];
-      timerConfig.OnCalendar = "*:0/15";
+      timerConfig.OnCalendar = "*:0";
     };
   };
 
