@@ -185,7 +185,7 @@
       patches = f:
         with f; [
           # kde gear 23.04
-          (pr 221733 "1fph8lp4k0mqh1liay1p174k4x0lf1yzpbjj2dhyi91fjmzfj24q")
+          (pr 221733 "1zjqj3hm6p4mpcfcj224vw4ahbqvf5wsgxgcqsmr2ry0igiw9dc8")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
