@@ -5,7 +5,7 @@
     "folderUID": "cgymyaj7z",
     "ruleGroup": "Node",
     "title": "Network down",
-    "condition": "B",
+    "condition": "C",
     "data": [
         {
             "refId": "A",
@@ -35,17 +35,15 @@
                 "conditions": [
                     {
                         "evaluator": {
-                            "params": [
-                                1
-                            ],
-                            "type": "lt"
+                            "params": [],
+                            "type": "gt"
                         },
                         "operator": {
                             "type": "and"
                         },
                         "query": {
                             "params": [
-                                "A"
+                                "B"
                             ]
                         },
                         "reducer": {
@@ -59,11 +57,60 @@
                     "type": "__expr__",
                     "uid": "-100"
                 },
+                "expression": "A",
                 "hide": false,
                 "intervalMs": 1000,
                 "maxDataPoints": 43200,
+                "reducer": "last",
                 "refId": "B",
-                "type": "classic_conditions"
+                "settings": {
+                    "mode": ""
+                },
+                "type": "reduce"
+            }
+        },
+        {
+            "refId": "C",
+            "queryType": "",
+            "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+            },
+            "datasourceUid": "-100",
+            "model": {
+                "conditions": [
+                    {
+                        "evaluator": {
+                            "params": [
+                                1
+                            ],
+                            "type": "lt"
+                        },
+                        "operator": {
+                            "type": "and"
+                        },
+                        "query": {
+                            "params": [
+                                "C"
+                            ]
+                        },
+                        "reducer": {
+                            "params": [],
+                            "type": "last"
+                        },
+                        "type": "query"
+                    }
+                ],
+                "datasource": {
+                    "type": "__expr__",
+                    "uid": "-100"
+                },
+                "expression": "B",
+                "hide": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "C",
+                "type": "threshold"
             }
         }
     ],
