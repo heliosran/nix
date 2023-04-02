@@ -25,6 +25,8 @@
         dashboards.default_home_dashboard_path = "${./dashboards/home.json}";
 
         feature_toggles.enable = "newPanelChromeUI topnav topNavCommandPalette";
+
+        "unified_alerting.screenshots".capture = true;
       };
 
       provision = {
@@ -98,6 +100,11 @@
           };
         };
       };
+    };
+
+    grafana-image-renderer = {
+      enable = true;
+      provisionGrafana = true;
     };
 
     nginx = {

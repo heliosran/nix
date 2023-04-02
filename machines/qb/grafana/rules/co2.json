@@ -121,5 +121,7 @@
     "updated": "2022-08-21T06:18:38Z",
     "noDataState": "NoData",
     "execErrState": "Alerting",
-    "for": "45s"
+    "for": "45s",
+    "dashboardUid": "0B7PU-jnk",
+    "panelId": 64
 }
