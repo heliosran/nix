@@ -186,8 +186,6 @@
         with f; [
           # kde gear 23.04
           (pr 221733 "1zjqj3hm6p4mpcfcj224vw4ahbqvf5wsgxgcqsmr2ry0igiw9dc8")
-          # grafana-image-renderer fix
-          (pr 224369 "0kdwqbkw8r7rymhdxhfhix8wdzpcqrbn3fl3cxwgb6wl941qkr6n")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
