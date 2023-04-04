@@ -21,9 +21,4 @@
     inputs.winhibit.packages."${pkgs.system}".winhibit
     pkgs.wslu
   ];
-
-  systemd.services."user-runtime-dir@".serviceConfig = {
-    ExecStart = ["" "${pkgs.coreutils}/bin/true"];
-    ExecStop = ["" "${pkgs.coreutils}/bin/true"];
-  };
 }
