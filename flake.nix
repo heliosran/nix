@@ -186,8 +186,6 @@
         with f; [
           # kde gear 23.04
           (pr 221733 "1zjqj3hm6p4mpcfcj224vw4ahbqvf5wsgxgcqsmr2ry0igiw9dc8")
-          # vlc build fix
-          (pr 225109 "08h4v8zl6y897km056nic6gsjkapp99jhv94jrbmrs5pj1vx86ql")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
