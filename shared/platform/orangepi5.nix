@@ -78,17 +78,20 @@
 
     opengl = {
       enable = true;
-      mesaPackage = lib.mkForce (
-        (pkgs.mesa.override {
-          galliumDrivers = ["panfrost" "swrast"];
-          vulkanDrivers = ["swrast"];
-        })
-        .overrideAttrs (_: {
-          pname = "mesa-panfork";
-          version = "23.0.0-panfork";
-          src = inputs.mesa-panfork;
-        })
-      );
+      package =
+        lib.mkForce
+        (
+          (pkgs.mesa.override {
+            galliumDrivers = ["panfrost" "swrast"];
+            vulkanDrivers = ["swrast"];
+          })
+          .overrideAttrs (_: {
+            pname = "mesa-panfork";
+            version = "23.0.0-panfork";
+            src = inputs.mesa-panfork;
+          })
+        )
+        .drivers;
     };
 
     firmware = [

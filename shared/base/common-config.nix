@@ -157,7 +157,7 @@ in {
   networking.nftables.enable = true;
 
   hardware.opengl = lib.mkOverride 99 {
-    mesaPackage = pkgs.mesa_23;
-    mesaPackage32 = pkgs.pkgsi686Linux.mesa_23;
+    package = pkgs.mesa_23.drivers;
+    package32 = pkgs.pkgsi686Linux.mesa_23.drivers;
   };
 }
