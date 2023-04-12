@@ -225,7 +225,7 @@
         misaka = mkSystem {hostname = "misaka";};
 
         # Steam Deck (unused)
-        gura = mkSystem {hostname = "gura";};
+        # gura = mkSystem {hostname = "gura";};
 
         # 0upti.me server
         konata = mkSystem {hostname = "konata";};
@@ -253,11 +253,11 @@
         pkgs.linkFarm "all-machines" links;
 
       deploy.nodes = with inputs.deploy-rs.lib; {
-        gura = {
-          hostname = "gura.home";
-          sshUser = "root";
-          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.gura;
-        };
+        # gura = {
+        #   hostname = "gura.home";
+        #   sshUser = "root";
+        #   profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.gura;
+        # };
 
         konata = {
           hostname = "konata.0upti.me";
