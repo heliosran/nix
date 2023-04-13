@@ -188,6 +188,8 @@
           (pr 221733 "1zjqj3hm6p4mpcfcj224vw4ahbqvf5wsgxgcqsmr2ry0igiw9dc8")
           # mangohud fix
           (pr 225985 "01bz45lx7b328p0rkw4m276nvrvdi9s2d2arjhc4p7c9idij3fsa")
+          # promtail fix
+          (pr 225996 "0nms0g126yjc0bv2p1xzd0nb6f8jf19f9j9jdgmd6hm71rvckq1w")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
