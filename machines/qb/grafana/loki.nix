@@ -27,9 +27,9 @@
         configs = [
           {
             from = "2022-05-15";
-            store = "boltdb-shipper";
+            store = "tsdb";
             object_store = "filesystem";
-            schema = "v11";
+            schema = "v12";
             index = {
               prefix = "index_";
               period = "24h";
