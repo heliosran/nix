@@ -37,7 +37,7 @@
     # ./qb/urlwatch.nix
   ];
 
-  boot.tmpOnTmpfs = lib.mkForce false;
+  boot.tmp.useTmpfs = lib.mkForce false;
 
   fileSystems."/mnt/junk" = {
     device = "/dev/disk/by-label/junk";

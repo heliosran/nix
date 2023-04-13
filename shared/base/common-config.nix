@@ -12,9 +12,11 @@ in {
   ];
 
   boot = {
-    tmpOnTmpfs = true;
-    # make sure we can fit builds
-    tmpOnTmpfsSize = "80%";
+    tmp = {
+      useTmpfs = true;
+      # make sure we can fit builds
+      tmpfsSize = "80%";
+    };
 
     initrd.systemd = {
       enable = true;

@@ -19,7 +19,7 @@
     ./yui/3dp
   ];
 
-  boot.tmpOnTmpfs = lib.mkForce false;
+  boot.tmp.useTmpfs = lib.mkForce false;
 
   networking = {
     useDHCP = false;
