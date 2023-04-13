@@ -186,6 +186,8 @@
         with f; [
           # kde gear 23.04
           (pr 221733 "1zjqj3hm6p4mpcfcj224vw4ahbqvf5wsgxgcqsmr2ry0igiw9dc8")
+          # mangohud fix
+          (pr 225985 "01bz45lx7b328p0rkw4m276nvrvdi9s2d2arjhc4p7c9idij3fsa")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
@@ -225,7 +227,7 @@
         misaka = mkSystem {hostname = "misaka";};
 
         # Steam Deck (unused)
-        # gura = mkSystem {hostname = "gura";};
+        gura = mkSystem {hostname = "gura";};
 
         # 0upti.me server
         konata = mkSystem {hostname = "konata";};
@@ -253,11 +255,11 @@
         pkgs.linkFarm "all-machines" links;
 
       deploy.nodes = with inputs.deploy-rs.lib; {
-        # gura = {
-        #   hostname = "gura.home";
-        #   sshUser = "root";
-        #   profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.gura;
-        # };
+        gura = {
+          hostname = "gura.home";
+          sshUser = "root";
+          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.gura;
+        };
 
         konata = {
           hostname = "konata.0upti.me";
