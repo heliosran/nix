@@ -2,6 +2,7 @@
   inputs,
   patches ? _: [],
   hostSystem ? builtins.currentSystem,
+  targetSystems ? ["x86_64-linux" "aarch64-linux"],
 }: let
   patchFetchers = {
     pr = id: hash:
@@ -22,12 +23,12 @@
       }
     else inputs.nixpkgs;
   patchedNixpkgs = import patchedNixpkgsDrv;
-  patchedNixpkgsFor = system:
+  patchedNixpkgsBySystem = pkgsForPatching.lib.attrsets.genAttrs targetSystems (system:
     patchedNixpkgs {
       inherit system;
       config.allowUnfree = true;
-    };
-  patchedNixpkgsHost = patchedNixpkgsFor hostSystem;
+    });
+  patchedNixpkgsHost = patchedNixpkgsBySystem.${hostSystem};
   mkSystem = {
     hostname,
     extraModules ? [],
@@ -38,7 +39,7 @@
       if builtins.pathExists machineSpecificConfig
       then [machineSpecificConfig]
       else [];
-    pkgs = patchedNixpkgsFor system;
+    pkgs = patchedNixpkgsBySystem.${system};
   in
     import "${patchedNixpkgsDrv}/nixos/lib/eval-config.nix" {
       inherit system;
