@@ -6,12 +6,12 @@
 
   # use a branch with --local-id option
   openconnect = pkgs.openconnect.overrideAttrs (_: {
-    src = pkgs.fetchFromGitLab {
-      owner = "openconnect";
-      repo = "openconnect";
-      rev = "5de221ff6cfecbf33dca725e84ff803fd2f6f36f";
-      sha256 = "sha256-C7oPen7wfyLKGFdTCKAaFwWlfIKhY3Ok50d2MlseYYo=";
-    };
+    patches = [
+      (pkgs.fetchpatch {
+        url = "https://gitlab.com/openconnect/openconnect/-/commit/b729fbe06f7cf38126ab15bd8646b89be34ecb58.diff";
+        hash = "sha256-YUUhZVH6jyPTI5FsSpHC93BDSDMyA9QOY6/C7POXnlU=";
+      })
+    ];
   });
 in
   pkgs.writeShellScriptBin "ipt-vpn" ''
@@ -33,7 +33,7 @@ in
       --certificate="pkcs11:id=%01;pin-value=$pin" \
       --authgroup=Dev_"''${1:-test}" \
       --servercert=pin-sha256:88fmkeVtZklRxmd4WxSFxNy0c5n31M1YBG1U4h9Z3Gk= \
-      --local-id=device_uniqueid=$(get_uuid) \
+      --unique-id=$(get_uuid) \
       --interface=ipt0 \
       --script=${vpncScript}/bin/vpnc-script \
       vpn.inplatlabs.ru
