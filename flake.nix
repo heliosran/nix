@@ -21,6 +21,7 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         cachix.follows = "nixpkgs";
+        flake-compat.follows = "flake-compat";
       };
     };
 
