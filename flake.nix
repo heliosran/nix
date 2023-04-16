@@ -184,8 +184,6 @@
         with f; [
           # kde gear 23.04
           (pr 221733 "1zjqj3hm6p4mpcfcj224vw4ahbqvf5wsgxgcqsmr2ry0igiw9dc8")
-          # jdk fix
-          (pr 226242 "15hf68d20fq4sbn6kvjxk46wz5v6cpgvip19rkpsx1sfdiav6agq")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
