@@ -39,8 +39,9 @@
       };
     };
 
+    # FIXME: unfork
     jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
+      url = "github:K900/Jovian-NixOS/mangohud-update";
       flake = false;
     };
 

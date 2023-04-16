@@ -308,15 +308,16 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1681078890,
-        "narHash": "sha256-zcRbZ12jl6MB1UMLH6daBIrc5XVw0IskZD8b6Zps/aQ=",
-        "owner": "Jovian-Experiments",
+        "lastModified": 1681632680,
+        "narHash": "sha256-6eutVLZlaCoF1Ab5x9KzgDh5OrOtiPFnENssdU8USks=",
+        "owner": "K900",
         "repo": "Jovian-NixOS",
-        "rev": "0586e3d1f3689ccd4c8820d2fd7775b39eb14c0d",
+        "rev": "dc365da27a3119a2ba1e858c46d7a67edae1822d",
         "type": "github"
       },
       "original": {
-        "owner": "Jovian-Experiments",
+        "owner": "K900",
+        "ref": "mangohud-update",
         "repo": "Jovian-NixOS",
         "type": "github"
       }
