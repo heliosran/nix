@@ -41,7 +41,7 @@
 
     # FIXME: unfork
     jovian = {
-      url = "github:K900/Jovian-NixOS/mangohud-update";
+      url = "github:K900/Jovian-NixOS/haxes";
       flake = false;
     };
 
