@@ -7,6 +7,12 @@
       listenAddress = "127.0.0.1:8000";
     };
 
+    zero-uptime-exporter = {
+      enable = true;
+      listenAddress = "0.0.0.0:9005";
+      databaseUrl = "postgres:///chinatsu?user=chinatsu&host=/run/postgresql";
+    };
+
     nginx = {
       upstreams.api = {
         servers."127.0.0.1:8000" = {};
@@ -21,4 +27,6 @@
       };
     };
   };
+
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9005];
 }
