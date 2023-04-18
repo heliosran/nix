@@ -198,7 +198,7 @@
             "uid": "ZZqQ__rnk"
           },
           "editorMode": "code",
-          "expr": "rate(zerouptime_wireguard_traffic_total{direction=\"rx\"}[$__rate_interval]) != 0 ",
+          "expr": "rate(zerouptime_wireguard_traffic{direction=\"rx\"}[$__rate_interval]) != 0 ",
           "legendFormat": "{{peer}}",
           "range": true,
           "refId": "A"
@@ -209,7 +209,7 @@
             "uid": "ZZqQ__rnk"
           },
           "editorMode": "code",
-          "expr": "-rate(zerouptime_wireguard_traffic_total{direction=\"tx\"}[$__rate_interval]) != 0",
+          "expr": "-rate(zerouptime_wireguard_traffic{direction=\"tx\"}[$__rate_interval]) != 0",
           "hide": false,
           "legendFormat": "{{peer}}",
           "range": true,
