@@ -185,6 +185,8 @@
         with f; [
           # kde gear 23.04
           (pr 221733 "1zjqj3hm6p4mpcfcj224vw4ahbqvf5wsgxgcqsmr2ry0igiw9dc8")
+          # akkoma
+          (pr 227040 "1y2wa6cpfpg2x9kyk9zm0rjbwibp2lkrqc0vm1m7fxh2wbmb5pm9")
         ];
     }; rec {
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
