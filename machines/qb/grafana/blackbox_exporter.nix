@@ -19,7 +19,7 @@ let
       }
       {
         target_label = "__address__";
-        replacement = "localhost:9003";
+        replacement = "localhost:9009";
       }
     ];
   };
@@ -28,7 +28,7 @@ in {
     exporters.blackbox = {
       enable = true;
       configFile = ./blackbox_exporter.yaml;
-      port = 9003;
+      port = 9009;
       extraFlags = ["--log.level=debug"];
     };
 
