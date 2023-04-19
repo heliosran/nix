@@ -16,6 +16,12 @@
           root_url = "http://grafana.ts.0upti.me/";
         };
 
+        database = {
+          type = "postgres";
+          user = "grafana";
+          host = "/run/postgresql";
+        };
+
         "auth.anonymous" = {
           enabled = true;
           org_role = "Admin";
@@ -98,6 +104,16 @@
           };
         };
       };
+    };
+
+    postgresql = {
+      ensureDatabases = ["grafana"];
+      ensureUsers = [
+        {
+          name = "grafana";
+          ensurePermissions."DATABASE grafana" = "ALL PRIVILEGES";
+        }
+      ];
     };
 
     nginx = {
