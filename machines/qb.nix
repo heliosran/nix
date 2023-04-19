@@ -9,12 +9,15 @@
 
     ../shared/server/acme.nix
     ../shared/server/nginx.nix
-    ../shared/tailscale.nix
+    ../shared/server/postgres.nix
 
     ../shared/node_exporter.nix
+    ../shared/server/nginx_exporter.nix
+    ../shared/server/postgres_exporter.nix
     ../shared/cadvisor.nix
     ../shared/promtail.nix
-    ../shared/server/nginx_exporter.nix
+
+    ../shared/tailscale.nix
 
     ./qb/grafana/grafana.nix
     ./qb/grafana/prometheus.nix
