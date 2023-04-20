@@ -184,7 +184,7 @@
       patches = f:
         with f; [
           # kde gear 23.04
-          (pr 221733 "1zjqj3hm6p4mpcfcj224vw4ahbqvf5wsgxgcqsmr2ry0igiw9dc8")
+          (pr 221733 "0xnw18asg1n8225jkwarrwvmjsqh5k099ppjhsddbjg3mpfpsmf8")
           # akkoma
           (pr 227040 "1y2wa6cpfpg2x9kyk9zm0rjbwibp2lkrqc0vm1m7fxh2wbmb5pm9")
         ];
