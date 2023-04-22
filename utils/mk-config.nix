@@ -51,7 +51,10 @@
 
             # pin all the nixpkgs to the version in the flake
             nix = {
-              registry.nixpkgs.flake = patchedNixpkgsDrv;
+              registry = {
+                self.flake = inputs.self;
+                nixpkgs.flake = patchedNixpkgsDrv;
+              };
               nixPath = ["nixpkgs=flake:nixpkgs"];
             };
           }
@@ -69,6 +72,6 @@
       extraModules = [../shared/wsl.nix];
     };
 in {
-  inherit mkSystem mkWslSystem;
+  inherit mkSystem mkWslSystem patchedNixpkgsBySystem;
   pkgs = patchedNixpkgsHost;
 }

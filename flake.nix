@@ -183,6 +183,8 @@
       inherit inputs;
       patches = _: [];
     }; rec {
+      legacyPackages = patchedNixpkgsBySystem;
+
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
         packages = [
           inputs.agenix.packages.x86_64-linux.agenix
