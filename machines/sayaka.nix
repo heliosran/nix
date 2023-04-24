@@ -19,8 +19,8 @@ in {
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
-    blacklistedKernelModules = ["acpi-cpufreq"];
-    kernelModules = ["kvm-amd" "amd-pstate"];
+    kernelModules = ["kvm-amd"];
+    kernelParams = ["amd_pstate=active"];
 
     loader = {
       bootis = {
