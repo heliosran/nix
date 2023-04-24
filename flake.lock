@@ -308,11 +308,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1681665901,
-        "narHash": "sha256-ynmQpHVEgdHvkhqVSzW6z/cee8wEhs2dRfM5Pp6E290=",
+        "lastModified": 1682340323,
+        "narHash": "sha256-pT/4hivU+45Mdl43zD5KQh7FYnO0B2xHlWjwiMoGyl0=",
         "owner": "K900",
         "repo": "Jovian-NixOS",
-        "rev": "7b754a9c444085a78386823d8ff23097cf9b7ae3",
+        "rev": "d40d2c5c9402fdc4044220c5e94a34e62156e011",
         "type": "github"
       },
       "original": {
