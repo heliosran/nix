@@ -21,9 +21,6 @@ in {
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
     blacklistedKernelModules = ["acpi-cpufreq"];
     kernelModules = ["kvm-amd" "amd-pstate"];
-    extraModprobeConfig = ''
-      options amd_pstate shared_mem=1
-    '';
 
     loader = {
       bootis = {
