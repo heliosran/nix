@@ -89,7 +89,7 @@ def up [...args] {
 
 def win [...cmd] {
     with-env [PATH ($env.PATH | append $env.WSLPATH)] {
-        nu -c ($cmd | str collect ' ')
+        nu -c ($cmd | str join ' ')
     }
 }
 
