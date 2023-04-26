@@ -181,7 +181,11 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = _: [];
+      patches = f:
+        with f; [
+          # tdesktop fix
+          (pr 228410 "sha256:1c4k9fr9v0vim6cskxig73sisrvadii99kkmzqbgmil2cs51maz4")
+        ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
