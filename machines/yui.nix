@@ -50,7 +50,7 @@
     };
 
     # if we're stuck, it's probably OOM
-    watchdog.runtimeTime = "30s";
+    watchdog.runtimeTime = "15s";
   };
 
   environment.systemPackages = with pkgs; [iw iotop];
