@@ -2,7 +2,7 @@
   # group that will own the certificates
   users.groups.acme = {};
 
-  age.secrets.dns.file = ../../secrets/dns.age;
+  age.secrets.dns.file = ../../../secrets/dns.age;
 
   security.acme = {
     defaults.email = "me@0upti.me";
