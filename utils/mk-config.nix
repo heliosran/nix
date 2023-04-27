@@ -77,7 +77,7 @@
       pkgs = patchedNixpkgsBySystem.${system};
       modules =
         [
-          ./shared/home
+          ../shared/home
           {
             home = {
               inherit username;
