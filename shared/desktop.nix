@@ -1,5 +1,4 @@
 {
-  inputs,
   pkgs,
   lib,
   ...
@@ -8,11 +7,8 @@
     ./base/common-config.nix
     ./base/dev-tools.nix
 
-    ./tailscale.nix
-
-    ./cadvisor.nix
-    ./node_exporter.nix
-    ./promtail.nix
+    ./applications/tailscale.nix
+    ./applications/monitoring
 
     ../hacks/kwallet-fdo.nix
   ];
@@ -48,16 +44,12 @@
     firewall.enable = false;
   };
 
-  sound.enable = true;
-
-  i18n = {
-    extraLocaleSettings = {
-      LC_TIME = "en_DK.UTF-8";
-      LC_NUMERIC = "ru_RU.UTF-8";
-      LC_MONETARY = "ru_RU.UTF-8";
-      LC_PAPER = "ru_RU.UTF-8";
-      LC_TELEPHONE = "ru_RU.UTF-8";
-    };
+  i18n.extraLocaleSettings = {
+    LC_TIME = "en_DK.UTF-8";
+    LC_NUMERIC = "ru_RU.UTF-8";
+    LC_MONETARY = "ru_RU.UTF-8";
+    LC_PAPER = "ru_RU.UTF-8";
+    LC_TELEPHONE = "ru_RU.UTF-8";
   };
 
   services = {
@@ -113,6 +105,8 @@
     };
   };
 
+  environment.systemPackages = [pkgs.virt-manager];
+
   security.polkit.enable = true;
 
   console.useXkbConfig = true;
@@ -142,29 +136,6 @@
   };
 
   environment = {
-    systemPackages = with pkgs; [
-      inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
-
-      skanpage
-
-      vscode
-      yakuake
-
-      tdesktop
-
-      libreoffice-qt
-
-      rbw
-      pinentry
-
-      arc-kde-theme
-      arc-theme
-      papirus-icon-theme
-      libsForQt5.qtstyleplugin-kvantum
-
-      virt-manager
-    ];
-
     # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
     etc."gnutls/pkcs11.conf" = {
       text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
@@ -179,7 +150,6 @@
   };
 
   programs = {
-    kdeconnect.enable = true;
     adb.enable = true;
     steam = {
       enable = true;
@@ -192,74 +162,7 @@
     };
   };
 
-  home-manager.users.k900 = {
-    imports = [../hacks/plasma.nix];
-
-    programs.mpv = {
-      enable = true;
-      defaultProfiles = ["gpu-hq"];
-      scripts = [pkgs.mpvScripts.uosc];
-      config = {
-        hwdec = "auto";
-        ytdl-format = "bestvideo+bestaudio";
-      };
-    };
-
-    home.packages = [
-      (pkgs.callPackage ../hacks/openconnect.nix {})
-    ];
-
-    xdg = {
-      mimeApps = {
-        enable = true;
-        defaultApplications = {
-          "text/markdown" = "code.desktop";
-          "text/plain" = "code.desktop";
-          "text/x-csv" = "code.desktop";
-          "text/x-log" = "code.desktop";
-          "application/pdf" = "org.kde.okular.desktop";
-          "application/xml" = "code.desktop";
-          "application/x-yaml" = "code.desktop";
-        };
-      };
-      userDirs = {
-        enable = true;
-        desktop = "$HOME/";
-        documents = "$HOME/";
-        download = "$HOME/downloads";
-        music = "$HOME/";
-        pictures = "$HOME/";
-        publicShare = "$HOME/";
-        templates = "$HOME/";
-        videos = "$HOME/";
-      };
-    };
-
-    plasma = {
-      kconfig = {
-        kdeglobals = {
-          General.ColorScheme = "ArcDark";
-          Icons.Theme = "Papirus-Dark";
-          KDE.widgetStyle = "kvantum";
-        };
-        "Kvantum/kvantum.kvconfig".General.theme = "KvArcDark";
-        plasmarc.Theme.name = "Arc-Dark";
-        kscreenlockerrc.Greeter = {
-          Theme = "com.github.varlesh.arc-dark";
-          Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
-        };
-        ksplashrc.KSplash = {
-          Engine = "KSplashQML";
-          Theme = "com.github.varlesh.arc-dark";
-        };
-        kwinrc."org.kde.kdecoration2" = {
-          library = "org.kde.kwin.aurorae";
-          theme = "__aurorae__svg__Arc-Dark";
-        };
-      };
-      wallpaper = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
-    };
-  };
+  home-manager.users.k900.imports = [./home/graphical.nix];
 
   time.timeZone = "Europe/Moscow";
 

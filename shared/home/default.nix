@@ -12,9 +12,32 @@
       "$HOME/.cargo/bin"
       "$HOME/.yarn/bin"
     ];
+    sessionVariables.RIPGREP_CONFIG_PATH = let
+      ripgreprc = pkgs.writeTextFile {
+        name = "ripgreprc";
+        text = ''
+          --smart-case
+          --pretty
+        '';
+      };
+    in "${ripgreprc}";
 
     # shut up prezto
     file.".zlogout".text = lib.mkForce "";
+
+    packages = with pkgs; [
+      # used by micro
+      editorconfig-core-c
+
+      # misc utils
+      ripgrep
+      exa
+      fd
+      jq
+      ldns # drill
+      nix-tree
+      rsync
+    ];
   };
 
   programs = {

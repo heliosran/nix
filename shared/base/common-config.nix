@@ -94,36 +94,7 @@ in {
   };
 
   environment = {
-    variables = {
-      NIXPKGS_ALLOW_UNFREE = "1";
-      RIPGREP_CONFIG_PATH = let
-        ripgreprc = pkgs.writeTextFile {
-          name = "ripgreprc";
-          text = ''
-            --smart-case
-            --pretty
-          '';
-        };
-      in "${ripgreprc}";
-    };
-    systemPackages = with pkgs; [
-      editorconfig-core-c
-
-      # dotfiles
-      ripgrep
-      exa
-      bat
-      fd
-      jq
-
-      # utils
-      ldns # drill
-      nix-tree
-      nix-output-monitor
-      rsync
-      libarchive # bsdtar
-    ];
-
+    variables.NIXPKGS_ALLOW_UNFREE = "1";
     pathsToLink = ["/share/zsh"];
   };
 
@@ -137,12 +108,8 @@ in {
 
   home-manager = {
     useGlobalPkgs = true;
-    users = let
-      common = import ./common-home.nix;
-    in {
-      k900 = common;
-      root = common;
-    };
+    users.k900.imports = [../home];
+    users.root.imports = [../home];
     extraSpecialArgs = {inherit inputs;};
   };
 

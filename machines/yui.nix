@@ -7,14 +7,13 @@
     ../shared/platform/rpi4.nix
     ../shared/server.nix
 
-    ../shared/server/acme.nix
-    ../shared/server/nginx.nix
-    ../shared/tailscale.nix
+    ../shared/applications/server/acme.nix
+    ../shared/applications/server/nginx.nix
 
-    ../shared/node_exporter.nix
-    ../shared/server/nginx_exporter.nix
-    ../shared/cadvisor.nix
-    ../shared/promtail.nix
+    ../shared/applications/monitoring
+    ../shared/applications/monitoring/nginx_exporter.nix
+
+    ../shared/applications/tailscale.nix
 
     ./yui/3dp
   ];
