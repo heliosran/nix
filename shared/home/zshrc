@@ -13,13 +13,27 @@ function up() {
         git push
     }
 
-    local flake=$(_resolve_flake /etc/nixos)
-    (cd "$flake"; _update_flake)
+    function _update_nixos() {
+        local flake=$(_resolve_flake /etc/nixos)
+        (cd "$flake"; _update_flake)
 
-    nixos-rebuild switch \
-        --flake "$flake" \
-        --use-remote-sudo \
-        $@
+        nixos-rebuild switch \
+            --flake "$flake" \
+            --use-remote-sudo \
+            $@
+    }
+
+    function _update_hm() {
+        local flake=$(_resolve_flake ~/.config/home-manager)
+        (cd "$flake"; _update_flake)
+
+        home-manager switch \
+            --flake "$flake" \
+            $@
+    }
+
+    [ -e /etc/nixos ] && _update_nixos
+    [ -e ~/.config/home-manager ] && _update_hm
 }
 
 function bump() {
