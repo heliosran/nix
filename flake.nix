@@ -211,6 +211,18 @@
         };
       };
 
+      homeConfigurations = {
+        # default user on Steam Deck / SteamOS
+        deck = inputs.home-manager.lib.homeManagerConfiguration {
+          pkgs = patchedNixpkgsBySystem.x86_64-linux;
+          modules = [
+            ./shared/home
+            ./shared/home/dev-tools.nix
+          ];
+          extraSpecialArgs = {inherit inputs;};
+        };
+      };
+
       nixosConfigurations = {
         # Home desktop
         sayaka = mkSystem {hostname = "sayaka";};
