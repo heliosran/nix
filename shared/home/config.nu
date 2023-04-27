@@ -56,16 +56,6 @@ let-env config = {
   completions: { algorithm: "fuzzy" }
   cd: { abbreviations: true }
   show_banner: false
-
-  hooks: {
-    pre_prompt: [{
-      code: "
-        let direnv = (direnv export json | from json)
-        let direnv = if ($direnv | length) == 1 { $direnv } else { {} }
-        $direnv | load-env
-      "
-    }]
-  }
 }
 
 # all very WIP
