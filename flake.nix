@@ -217,7 +217,6 @@
           pkgs = patchedNixpkgsBySystem.x86_64-linux;
           modules = [
             ./shared/home
-            ./shared/home/dev-tools.nix
             {
               home = {
                 username = "deck";
