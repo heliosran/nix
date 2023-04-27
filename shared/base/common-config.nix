@@ -41,6 +41,8 @@ in {
   };
 
   nix = {
+    nixPath = ["nixpkgs=flake:nixpkgs"];
+
     distributedBuilds = true;
     daemonCPUSchedPolicy = "batch";
 

@@ -1,10 +1,18 @@
 {
+  inputs,
   lib,
   pkgs,
   ...
 }: {
   nix = {
     package = lib.mkForce pkgs.nix;
+
+    # pin all the nixpkgs to the version in the flake
+    registry = {
+      self.flake = inputs.self;
+      nixpkgs.flake = inputs.nixpkgs;
+    };
+
     settings = {
       trusted-users = ["k900"];
       show-trace = true;

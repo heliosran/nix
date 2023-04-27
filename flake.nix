@@ -213,20 +213,7 @@
 
       homeConfigurations = {
         # default user on Steam Deck / SteamOS
-        deck = inputs.home-manager.lib.homeManagerConfiguration {
-          pkgs = patchedNixpkgsBySystem.x86_64-linux;
-          modules = [
-            ./shared/home
-            {
-              home = {
-                username = "deck";
-                homeDirectory = "/home/deck";
-              };
-              programs.home-manager.enable = true;
-            }
-          ];
-          extraSpecialArgs = {inherit inputs;};
-        };
+        deck = mkHome {username = "deck";};
       };
 
       nixosConfigurations = {

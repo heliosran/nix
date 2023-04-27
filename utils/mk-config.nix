@@ -29,6 +29,14 @@
       config.allowUnfree = true;
     });
   patchedNixpkgsHost = patchedNixpkgsBySystem.${hostSystem};
+  specialArgs = {
+    inputs =
+      inputs
+      // {
+        nixpkgs = patchedNixpkgsDrv;
+      };
+    pkgsHost = patchedNixpkgsHost;
+  };
   mkSystem = {
     hostname,
     extraModules ? [],
@@ -48,30 +56,40 @@
           {
             networking.hostName = hostname;
             nixpkgs.pkgs = pkgs;
-
-            # pin all the nixpkgs to the version in the flake
-            nix = {
-              registry = {
-                self.flake = inputs.self;
-                nixpkgs.flake = patchedNixpkgsDrv;
-              };
-              nixPath = ["nixpkgs=flake:nixpkgs"];
-            };
           }
         ]
         ++ machineSpecificModules
         ++ extraModules;
-      specialArgs = {
-        inherit inputs;
-        pkgsHost = patchedNixpkgsHost;
-      };
+      inherit specialArgs;
     };
   mkWslSystem = {hostname}:
     mkSystem {
       hostname = "${hostname}-wsl";
       extraModules = [../shared/wsl.nix];
     };
+
+  mkHome = {
+    username,
+    extraModules ? [],
+    system ? "x86_64-linux",
+  }:
+    inputs.home-manager.lib.homeManagerConfiguration rec {
+      pkgs = patchedNixpkgsBySystem.${system};
+      modules =
+        [
+          ./shared/home
+          {
+            home = {
+              inherit username;
+              homeDirectory = pkgs.lib.mkDefault "/home/${username}";
+            };
+            programs.home-manager.enable = true;
+          }
+        ]
+        ++ extraModules;
+      extraSpecialArgs = specialArgs;
+    };
 in {
-  inherit mkSystem mkWslSystem patchedNixpkgsBySystem;
+  inherit mkSystem mkWslSystem mkHome patchedNixpkgsBySystem;
   pkgs = patchedNixpkgsHost;
 }

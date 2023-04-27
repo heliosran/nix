@@ -15,15 +15,19 @@
       "$HOME/.cargo/bin"
       "$HOME/.yarn/bin"
     ];
-    sessionVariables.RIPGREP_CONFIG_PATH = let
-      ripgreprc = pkgs.writeTextFile {
-        name = "ripgreprc";
-        text = ''
-          --smart-case
-          --pretty
-        '';
-      };
-    in "${ripgreprc}";
+    sessionVariables = {
+      RIPGREP_CONFIG_PATH = let
+        ripgreprc = pkgs.writeTextFile {
+          name = "ripgreprc";
+          text = ''
+            --smart-case
+            --pretty
+          '';
+        };
+      in "${ripgreprc}";
+
+      NIX_PATH = "nixpkgs=flake:nixpkgs";
+    };
 
     # shut up prezto
     file.".zlogout".text = lib.mkForce "";
