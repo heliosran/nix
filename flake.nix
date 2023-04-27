@@ -218,6 +218,13 @@
           modules = [
             ./shared/home
             ./shared/home/dev-tools.nix
+            {
+              home = {
+                username = "deck";
+                homeDirectory = "/home/deck";
+              };
+              programs.home-manager.enable = true;
+            }
           ];
           extraSpecialArgs = {inherit inputs;};
         };
