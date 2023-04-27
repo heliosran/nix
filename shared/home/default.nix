@@ -5,6 +5,9 @@
   inputs,
   ...
 }: {
+  # intentionally duplicated
+  imports = [../base/nix-settings.nix];
+
   home = {
     stateVersion = "22.11";
     sessionPath = [
