@@ -341,11 +341,11 @@
     "linux-rockchip": {
       "flake": false,
       "locked": {
-        "lastModified": 1682080187,
-        "narHash": "sha256-C+nYk3OAdkc5VKGCVxLQrKUwwkOMf/enmUVvrBu1KOs=",
+        "lastModified": 1682583286,
+        "narHash": "sha256-SbpFc83wqE67e5YwgkAowqRNlYI9QQnXbviOQdbFZ38=",
         "owner": "armbian",
         "repo": "linux-rockchip",
-        "rev": "39866cd74e5f63fd625b34fa4bd13adce52f4604",
+        "rev": "47d5b49c605828f7c5367ad837c45811bb3e711d",
         "type": "github"
       },
       "original": {
