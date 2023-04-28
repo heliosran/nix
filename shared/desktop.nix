@@ -105,8 +105,6 @@
     };
   };
 
-  environment.systemPackages = [pkgs.virt-manager];
-
   security.polkit.enable = true;
 
   console.useXkbConfig = true;
@@ -140,6 +138,14 @@
     etc."gnutls/pkcs11.conf" = {
       text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
     };
+
+    systemPackages = with pkgs; [
+      arc-kde-theme
+      arc-theme
+      papirus-icon-theme
+      libsForQt5.qtstyleplugin-kvantum
+      virt-manager
+    ];
 
     plasma5.excludePackages = with pkgs.plasma5Packages; [
       oxygen

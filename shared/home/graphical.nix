@@ -20,11 +20,6 @@
     rbw
     pinentry
 
-    arc-kde-theme
-    arc-theme
-    papirus-icon-theme
-    libsForQt5.qtstyleplugin-kvantum
-
     (pkgs.callPackage ../../hacks/openconnect.nix {})
   ];
 
