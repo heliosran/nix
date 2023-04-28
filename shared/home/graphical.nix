@@ -84,5 +84,32 @@
     wallpaper = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
   };
 
+  gtk = {
+    enable = true;
+    theme = {
+      package = pkgs.arc-theme;
+      name = "Arc-Dark";
+    };
+    cursorTheme = {
+      package = pkgs.plasma5Packages.breeze-icons;
+      name = "Breeze_Snow";
+    };
+    iconTheme = {
+      package = pkgs.papirus-icon-theme;
+      name = "Papirus-Dark";
+    };
+    gtk2.extraConfig = ''
+      gtk-alternative-button-order = 1
+    '';
+    gtk3.extraConfig = {
+      gtk-application-prefer-dark-theme = true;
+      gtk-decoration-layout = "icon:minimize,maximize,close";
+    };
+    gtk4.extraConfig = {
+      gtk-application-prefer-dark-theme = true;
+      gtk-decoration-layout = "icon:minimize,maximize,close";
+    };
+  };
+
   services.kdeconnect.enable = true;
 }

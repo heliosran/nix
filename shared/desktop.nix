@@ -157,6 +157,8 @@
 
   programs = {
     adb.enable = true;
+    dconf.enable = true;
+
     steam = {
       enable = true;
       package = pkgs.steam-small;
