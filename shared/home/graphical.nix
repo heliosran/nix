@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   pkgs,
   ...
@@ -98,9 +99,12 @@
       package = pkgs.papirus-icon-theme;
       name = "Papirus-Dark";
     };
-    gtk2.extraConfig = ''
-      gtk-alternative-button-order = 1
-    '';
+    gtk2 = {
+      configLocation = "${config.xdg.configHome}/gtk-2.0/gtkrc";
+      extraConfig = ''
+        gtk-alternative-button-order = 1
+      '';
+    };
     gtk3.extraConfig = {
       gtk-application-prefer-dark-theme = true;
       gtk-decoration-layout = "icon:minimize,maximize,close";
