@@ -39,9 +39,8 @@
       };
     };
 
-    # FIXME: unfork
     jovian = {
-      url = "github:K900/Jovian-NixOS/haxes";
+      url = "github:Jovian-Experiments/Jovian-NixOS";
       flake = false;
     };
 
