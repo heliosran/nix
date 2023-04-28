@@ -183,10 +183,10 @@
       inherit inputs;
       patches = f:
         with f; [
-          # tdesktop fix
-          (pr 228410 "sha256:1c4k9fr9v0vim6cskxig73sisrvadii99kkmzqbgmil2cs51maz4")
           # tempo update
           (pr 228381 "sha256:11im719v05wwv7z5d4fvcibfcpbqkbdh8db846yqgm1k70vfjr5s")
+          # loki update
+          (pr 228583 "sha256:0dq0y9akl6cm0agwlxd2hffbs5r5qsphv0pr1v14j0har2jv5vrr")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
