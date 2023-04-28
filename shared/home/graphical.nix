@@ -81,6 +81,7 @@
         library = "org.kde.kwin.aurorae";
         theme = "__aurorae__svg__Arc-Dark";
       };
+      kcminputrc.Mouse.cursorTheme = "Breeze_Snow";
     };
     wallpaper = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
   };
