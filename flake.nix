@@ -180,11 +180,7 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; [
-          # loki update
-          (pr 228583 "sha256:0dq0y9akl6cm0agwlxd2hffbs5r5qsphv0pr1v14j0har2jv5vrr")
-        ];
+      patches = _: [];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
