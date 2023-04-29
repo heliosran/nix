@@ -32,8 +32,8 @@ function up() {
             $@
     }
 
-    [ -e /etc/nixos ] && _update_nixos
-    [ -e ~/.config/home-manager ] && _update_hm
+    [ -e /etc/nixos ] && _update_nixos $@
+    [ -e ~/.config/home-manager ] && _update_hm $@
 }
 
 function bump() {
