@@ -22,6 +22,9 @@
     pinentry
 
     (pkgs.callPackage ../../hacks/openconnect.nix {})
+    trayscale
+
+    qbittorrent
   ];
 
   programs.mpv = {

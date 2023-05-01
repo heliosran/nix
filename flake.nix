@@ -182,7 +182,10 @@
       inherit inputs;
       patches = f:
         with f; [
+          # vulkan fixes
           (pr 229273 "sha256:0nv7pb03v2gi0fn0zrhs106k5fdnvp7bf06v15ha4zdmg8ylbma5")
+          # trayscale
+          (pr 229323 "sha256:1hhfk121sfs1pz479rzjrhdpnhxq79b9v5giwwkggamsslbwjvnc")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
