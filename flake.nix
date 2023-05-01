@@ -182,7 +182,7 @@
       inherit inputs;
       patches = f:
         with f; [
-          (pr 229273 "sha256:15czyfpl49zbwsw34jcngd8s9m78pmaq0jwy6yxqkcpvjqi3fn27")
+          (pr 229273 "sha256:0nv7pb03v2gi0fn0zrhs106k5fdnvp7bf06v15ha4zdmg8ylbma5")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
