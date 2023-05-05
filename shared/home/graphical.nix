@@ -4,7 +4,10 @@
   pkgs,
   ...
 }: {
-  imports = [../../hacks/hm-kconfig.nix];
+  imports = [
+    ../../hacks/hm-kconfig.nix
+    inputs.spicetify-nix.homeManagerModules.default
+  ];
 
   home.packages = with pkgs; [
     inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
@@ -24,9 +27,21 @@
     (pkgs.callPackage ../../hacks/openconnect.nix {})
     trayscale
 
-    spotify
     qbittorrent
   ];
+
+  programs.spicetify = let
+    spicePkgs = inputs.spicetify-nix.packages.${pkgs.system}.default;
+  in {
+    enable = true;
+    theme = spicePkgs.themes.catppuccin-mocha;
+
+    enabledExtensions = with spicePkgs.extensions; [
+      adblock
+      fullAppDisplay
+      history
+    ];
+  };
 
   programs.mpv = {
     enable = true;
