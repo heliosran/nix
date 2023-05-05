@@ -24,6 +24,7 @@
     (pkgs.callPackage ../../hacks/openconnect.nix {})
     trayscale
 
+    spotify
     qbittorrent
   ];
 
