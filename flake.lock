@@ -175,7 +175,9 @@
         "flake-compat": [
           "flake-compat"
         ],
-        "mozilla": "mozilla",
+        "mozilla": [
+          "tmpzilla"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -414,22 +416,6 @@
         "type": "github"
       }
     },
-    "mozilla": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1677493379,
-        "narHash": "sha256-A1gO8zlWLv3+tZ3cGVB1WYvvoN9pbFyv0xIJHcTsckw=",
-        "owner": "mozilla",
-        "repo": "nixpkgs-mozilla",
-        "rev": "78e723925daf5c9e8d0a1837ec27059e61649cb6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mozilla",
-        "repo": "nixpkgs-mozilla",
-        "type": "github"
-      }
-    },
     "naersk": {
       "inputs": {
         "nixpkgs": [
@@ -663,6 +649,7 @@
         "pre-commit-hooks": "pre-commit-hooks",
         "scd4x-exporter": "scd4x-exporter",
         "spicetify-nix": "spicetify-nix",
+        "tmpzilla": "tmpzilla",
         "winhibit": "winhibit",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
@@ -761,6 +748,21 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "tmpzilla": {
+      "locked": {
+        "lastModified": 1683474308,
+        "narHash": "sha256-ZB/BuyF7hZr+2VDjev/yqxcpvfA0B90OIxeBW8s7kws=",
+        "ref": "edf73d54c2ab6cf3e485bae9e7e917ea63da51be",
+        "rev": "edf73d54c2ab6cf3e485bae9e7e917ea63da51be",
+        "revCount": 253,
+        "type": "git",
+        "url": "file:///home/k900/nixpkgs-mozilla"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/k900/nixpkgs-mozilla"
       }
     },
     "winhibit": {
