@@ -26,6 +26,25 @@
       enable = true;
       extraBackends = [pkgs.sane-airscan];
     };
+
+    opengl = let
+      patchMesa = mesa: let
+        mesa' = mesa.overrideAttrs (old: {
+          patches =
+            old.patches
+            ++ [
+              (pkgs.fetchpatch {
+                url = "https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/20197.diff";
+                hash = "sha256-tJfhFj9uD+Qqt28KCluzwx+Xw5/SVsW4aYNo9x61Zd4=";
+              })
+            ];
+        });
+      in
+        mesa'.drivers;
+    in {
+      package = patchMesa pkgs.mesa;
+      package32 = patchMesa pkgs.pkgsi686Linux.mesa;
+    };
   };
 
   zramSwap = {
