@@ -16,12 +16,16 @@
       inputs.flake-utils.follows = "flake-utils";
     };
 
+    # FIXME: unpin
+    mozilla.url = "github:K900/nixpkgs-mozilla";
+
     firefox = {
       url = "github:colemickens/flake-firefox-nightly";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         cachix.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
+        mozilla.follows = "mozilla";
       };
     };
 

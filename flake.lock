@@ -176,7 +176,7 @@
           "flake-compat"
         ],
         "mozilla": [
-          "tmpzilla"
+          "mozilla"
         ],
         "nixpkgs": [
           "nixpkgs"
@@ -416,6 +416,21 @@
         "type": "github"
       }
     },
+    "mozilla": {
+      "locked": {
+        "lastModified": 1683474720,
+        "narHash": "sha256-1f9obDGllf6G2zCxTH/LXMb9xFuUc2+cqZH/ESSf8RU=",
+        "owner": "K900",
+        "repo": "nixpkgs-mozilla",
+        "rev": "45e270e97b9ec4c1aea9af8d989a0fcb2f3aac14",
+        "type": "github"
+      },
+      "original": {
+        "owner": "K900",
+        "repo": "nixpkgs-mozilla",
+        "type": "github"
+      }
+    },
     "naersk": {
       "inputs": {
         "nixpkgs": [
@@ -639,6 +654,7 @@
         "mesa-panfork": "mesa-panfork",
         "minecraft-servers": "minecraft-servers",
         "mmdoc": "mmdoc",
+        "mozilla": "mozilla",
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
@@ -649,7 +665,6 @@
         "pre-commit-hooks": "pre-commit-hooks",
         "scd4x-exporter": "scd4x-exporter",
         "spicetify-nix": "spicetify-nix",
-        "tmpzilla": "tmpzilla",
         "winhibit": "winhibit",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
@@ -748,21 +763,6 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
-      }
-    },
-    "tmpzilla": {
-      "locked": {
-        "lastModified": 1683474308,
-        "narHash": "sha256-ZB/BuyF7hZr+2VDjev/yqxcpvfA0B90OIxeBW8s7kws=",
-        "ref": "edf73d54c2ab6cf3e485bae9e7e917ea63da51be",
-        "rev": "edf73d54c2ab6cf3e485bae9e7e917ea63da51be",
-        "revCount": 253,
-        "type": "git",
-        "url": "file:///home/k900/nixpkgs-mozilla"
-      },
-      "original": {
-        "type": "git",
-        "url": "file:///home/k900/nixpkgs-mozilla"
       }
     },
     "winhibit": {
