@@ -104,5 +104,6 @@ in {
   };
 
   # enable nftables based firewall
-  networking.nftables.enable = true;
+  # FIXME: reenable once IPv6 thing is fixed
+  # networking.nftables.enable = true;
 }
