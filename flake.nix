@@ -194,7 +194,10 @@
       inherit inputs;
       patches = f:
         with f; [
+          # plasma 5.27.5
           (pr 230897 "sha256:1yf0kypd2pqh6k9j7mvhdb0f2s5a74ibclsasn3sffr5bg31905f")
+          # steam fix
+          (pr 230375 "sha256:089w07ndvj2skf9iy0l3nz0lc70mcq3h6n7jjkn522zqkw7nan4c")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
