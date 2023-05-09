@@ -192,7 +192,10 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = _: [];
+      patches = f:
+        with f; [
+          (pr 230897 "sha256:1yf0kypd2pqh6k9j7mvhdb0f2s5a74ibclsasn3sffr5bg31905f")
+        ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
