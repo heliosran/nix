@@ -32,7 +32,7 @@ in
     sudo ${openconnect}/bin/openconnect \
       --certificate="pkcs11:id=%01;pin-value=$pin" \
       --authgroup=Dev_"''${1:-test}" \
-      --servercert=pin-sha256:88fmkeVtZklRxmd4WxSFxNy0c5n31M1YBG1U4h9Z3Gk= \
+      --servercert=pin-sha256:VaVD3uSPu/7S1lN8r11cVF56LE8waK7WSxb7WM3oHxo= \
       --unique-id=$(get_uuid) \
       --interface=ipt0 \
       --script=${vpncScript}/bin/vpnc-script \
