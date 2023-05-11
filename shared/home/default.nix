@@ -96,6 +96,10 @@
 
     zellij = {
       enable = true;
+
+      # disable autostart
+      enableZshIntegration = false;
+
       settings = {
         theme = "one-half-dark";
         themes.one-half-dark = {
