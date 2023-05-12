@@ -195,7 +195,11 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = _: [];
+      patches = f:
+        with f; [
+          # kde gear update
+          (pr 231421 "sha256:0sy5r954ymzibnyb07f6236fbch8wd26a9y8p621y7wlkfh2xzky")
+        ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
