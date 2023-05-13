@@ -75,7 +75,10 @@
 
     winhibit = {
       url = "gitlab:K900/winhibit";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        pre-commit-hooks.follows = "pre-commit-hooks";
+      };
     };
 
     poetry2nix = {
