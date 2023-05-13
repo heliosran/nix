@@ -198,7 +198,9 @@
       patches = f:
         with f; [
           # kde gear update
-          (pr 231421 "sha256:0sy5r954ymzibnyb07f6236fbch8wd26a9y8p621y7wlkfh2xzky")
+          (pr 231421 "sha256:0s44kp076jmcyd715pkpxz3d9irxydl184wmgmp4s2xv8zv81xa5")
+          # kf5 update
+          (pr 231652 "sha256:15qdjr6c1wq3vq95j6z675im12djqdh5mxx474fvmasf9wd7g0kn")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
