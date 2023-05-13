@@ -158,6 +158,15 @@
       };
     };
 
+    nix-output-monitor = {
+      url = "github:maralorn/nix-output-monitor";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+        pre-commit-hooks.follows = "pre-commit-hooks";
+      };
+    };
+
     bootis = {
       url = "gitlab:K900/bootis";
       inputs = {

@@ -480,6 +480,32 @@
         "type": "github"
       }
     },
+    "nix-output-monitor": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pre-commit-hooks": [
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1682582149,
+        "narHash": "sha256-AfQi8gkkOR31lDEiMpvDLk1XdyJOod9wcho8+Wj1kHM=",
+        "owner": "maralorn",
+        "repo": "nix-output-monitor",
+        "rev": "791e8e0436fbdba86032c2b99bcb96a5e22b99eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "maralorn",
+        "repo": "nix-output-monitor",
+        "type": "github"
+      }
+    },
     "nixos-hardware": {
       "locked": {
         "lastModified": 1683965003,
@@ -663,6 +689,7 @@
         "mmdoc": "mmdoc",
         "mozilla": "mozilla",
         "nix-index-database": "nix-index-database",
+        "nix-output-monitor": "nix-output-monitor",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
