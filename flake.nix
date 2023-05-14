@@ -129,11 +129,6 @@
       flake = false;
     };
 
-    poetry-zsh-plugin = {
-      url = "gitlab:K900/poetry-zsh-plugin";
-      flake = false;
-    };
-
     fzf-tab-completion = {
       url = "github:lincheney/fzf-tab-completion";
       flake = false;

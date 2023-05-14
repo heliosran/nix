@@ -245,10 +245,6 @@
           src = pkgs.zsh-nix-shell;
         }
         {
-          name = "poetry";
-          src = inputs.poetry-zsh-plugin;
-        }
-        {
           name = "jq";
           src = inputs.jq-zsh-plugin;
         }

@@ -602,22 +602,6 @@
         "type": "github"
       }
     },
-    "poetry-zsh-plugin": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1675434987,
-        "narHash": "sha256-V987JLkdn7P+QxXuA2srfq+cX1uwrHAPpU8CyUdh6GI=",
-        "owner": "K900",
-        "repo": "poetry-zsh-plugin",
-        "rev": "059c14bb4df01383cfbaf63dfaad770caa4dba92",
-        "type": "gitlab"
-      },
-      "original": {
-        "owner": "K900",
-        "repo": "poetry-zsh-plugin",
-        "type": "gitlab"
-      }
-    },
     "poetry2nix": {
       "inputs": {
         "flake-utils": [
@@ -694,7 +678,6 @@
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "nixpkgs-update": "nixpkgs-update",
-        "poetry-zsh-plugin": "poetry-zsh-plugin",
         "poetry2nix": "poetry2nix",
         "pre-commit-hooks": "pre-commit-hooks",
         "scd4x-exporter": "scd4x-exporter",
