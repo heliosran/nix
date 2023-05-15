@@ -24,18 +24,12 @@
   systemd.services.nix-daemon.environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
   environment.variables.SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
 
-  # enable docker
-  virtualisation.docker = {
+  # enable podman, pretend it's docker
+  virtualisation.podman = {
     enable = true;
-    storageDriver = "overlay2";
-    daemon.settings.dns = ["172.17.0.1"];
+    defaultNetwork.settings.dns_enabled = true;
   };
-
-  # sneak systemd-resolved into docker
-  services.resolved = {
-    enable = true;
-    extraConfig = ''DNSStubListenerExtra=172.17.0.1'';
-  };
+  environment.variables.DOCKER_HOST = "unix:///run/podman/podman.sock";
 
   programs = {
     command-not-found.enable = false; # replaced with nix-index
@@ -58,5 +52,5 @@
 
   home-manager.users.k900.imports = [../home/dev-tools.nix];
 
-  users.users.k900.extraGroups = ["docker"];
+  users.users.k900.extraGroups = ["podman"];
 }

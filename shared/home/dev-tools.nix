@@ -41,6 +41,7 @@
       git-revise
       git-absorb
 
+      docker
       docker-compose
       kubectl
       kubernetes-helm
