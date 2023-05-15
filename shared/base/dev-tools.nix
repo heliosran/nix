@@ -29,7 +29,7 @@
     enable = true;
     defaultNetwork.settings.dns_enabled = true;
   };
-  environment.variables.DOCKER_HOST = "unix:///run/podman/podman.sock";
+  systemd.tmpfiles.rules = ["L! /var/run/docker.sock - - - - /run/podman/podman.sock"];
 
   programs = {
     command-not-found.enable = false; # replaced with nix-index
