@@ -30,7 +30,6 @@
   ];
 
   networking.firewall.enable = false;
-  systemd.services.systemd-resolved.enable = lib.mkForce true;
 
   time.timeZone = "Europe/Moscow";
 
