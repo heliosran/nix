@@ -493,11 +493,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1684104883,
-        "narHash": "sha256-a/ElUwtp4BYiy83t5JxNhrpIkLZ/KVjZ8RMOl9UthC4=",
+        "lastModified": 1684242710,
+        "narHash": "sha256-D9CNx1YecBjBw4vjI5g4QH/eg8ufFr9PCxtKb7rDrm0=",
         "owner": "maralorn",
         "repo": "nix-output-monitor",
-        "rev": "61082c52bd663dfd9b588dde14d60d023e732316",
+        "rev": "5e518388023bd082cec4f49df1093e0ecc03ff8d",
         "type": "github"
       },
       "original": {
