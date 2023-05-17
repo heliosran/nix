@@ -32,6 +32,7 @@
     loader = {
       bootis = {
         enable = true;
+        installAsFallback = true;
 
         extraConfig = {
           use_nvram = "false";
