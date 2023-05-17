@@ -182,9 +182,7 @@
         "flake-compat": [
           "flake-compat"
         ],
-        "mozilla": [
-          "mozilla"
-        ],
+        "mozilla": "mozilla",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -424,16 +422,17 @@
       }
     },
     "mozilla": {
+      "flake": false,
       "locked": {
-        "lastModified": 1683888841,
-        "narHash": "sha256-SZcJEM+NnLr8ctzeQf1BGAqBHzJ3jn+tdSeO7lszIJc=",
-        "owner": "K900",
+        "lastModified": 1683884346,
+        "narHash": "sha256-cS1aAmCV2DlLzPwXjiZfE7yd097zxthAUzxyNY5RtKE=",
+        "owner": "mozilla",
         "repo": "nixpkgs-mozilla",
-        "rev": "b3f599df3400fa072d337579f29d8f09ca8ff9c0",
+        "rev": "c7104980ce2fa4c962097c767bd84dafc782b708",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
+        "owner": "mozilla",
         "repo": "nixpkgs-mozilla",
         "type": "github"
       }
@@ -671,7 +670,6 @@
         "mesa-panfork": "mesa-panfork",
         "minecraft-servers": "minecraft-servers",
         "mmdoc": "mmdoc",
-        "mozilla": "mozilla",
         "nix-index-database": "nix-index-database",
         "nix-output-monitor": "nix-output-monitor",
         "nixos-hardware": "nixos-hardware",

@@ -10,14 +10,11 @@
       flake = false;
     };
 
-    # FIXME: hack to pin flake-utils
+    # FIXME: hack to pin minecraft-servers->flake-utils-plus->flake-utils
     flake-utils-plus = {
       url = "github:gytis-ivaskevicius/flake-utils-plus";
       inputs.flake-utils.follows = "flake-utils";
     };
-
-    # FIXME: unpin
-    mozilla.url = "github:K900/nixpkgs-mozilla";
 
     firefox = {
       url = "github:colemickens/flake-firefox-nightly";
@@ -25,7 +22,6 @@
         nixpkgs.follows = "nixpkgs";
         cachix.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
-        mozilla.follows = "mozilla";
       };
     };
 
@@ -139,7 +135,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # FIXME: hack to pin mmdoc
+    # FIXME: hack to pin nixpkgs-update->mmdoc->nixpkgs
     mmdoc = {
       url = "github:ryantm/mmdoc";
       inputs.nixpkgs.follows = "nixpkgs";
