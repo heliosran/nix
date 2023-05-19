@@ -13,10 +13,6 @@ def up [...args] {
 
     git pull origin master --rebase
 
-    if (".git/hooks/pre-commit" | path exists) {
-      pre-commit install
-    }
-
     nix flake update --commit-lock-file
     git push
 
@@ -30,13 +26,15 @@ def win [...cmd] {
 }
 
 def bump [] {
-    pre-commit install
     if ("flake.lock" | path exists) { nix flake update }
     if ("Cargo.lock" | path exists) { cargo update }
     if ("pyproject.toml" | path exists) { poetry update -vvv --lock }
     if ("yarn.lock" | path exists) { yarn upgrade }
-    if (".pre-commit-config.yaml" | path exists) { pre-commit autoupdate }
     if (".envrc" | path exists) { direnv reload }
+    if (".pre-commit-config.yaml" | path exists) {
+      pre-commit install
+      pre-commit autoupdate
+    }
     if (".git" | path exists) { git ci -m "chore: bump" }
 }
 

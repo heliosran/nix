@@ -7,8 +7,6 @@ function up() {
     function _update_flake() {
         git pull origin master --rebase || return 1
 
-        [ -f ".git/hooks/pre-commit" ] && pre-commit install
-
         nix flake update --commit-lock-file
         git push
     }
@@ -37,12 +35,16 @@ function up() {
 }
 
 function bump() {
-    pre-commit install
     [ -f flake.lock ] && nix flake update && direnv reload
     [ -f Cargo.lock ] && cargo update
     [ -f pyproject.toml ] && poetry update --lock
     [ -f yarn.lock ] && yarn upgrade
-    [ -f .pre-commit-config.yaml ] && pre-commit autoupdate
+
+    if [ -f .pre-commit-config.yaml ]; then
+        pre-commit install
+        pre-commit autoupdate
+    fi
+
     [ -d .git ] && git ci -m "chore: bump"
 }
 
