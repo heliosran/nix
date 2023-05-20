@@ -95,9 +95,9 @@
     };
 
     git = {
-      delta = {
+      difftastic = {
         enable = true;
-        options.syntax-theme = "OneHalfDark";
+        background = "dark";
       };
       lfs.enable = true;
 
