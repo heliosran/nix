@@ -98,6 +98,7 @@
       difftastic = {
         enable = true;
         background = "dark";
+        display = "inline";
       };
       lfs.enable = true;
 
