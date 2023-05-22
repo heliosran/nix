@@ -198,7 +198,13 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = _: [];
+      patches = f:
+        with f; [
+          # steam fix
+          (pr 233360 "sha256:0agwadvchdvq5c2j4p2fyvbdcsvaarnphzlhadc9im8baccpsx82")
+          # vscode fix
+          (pr 233369 "sha256:0vwdbfb0s17mragg6llz7gagndx7nzvz9kix85zgvzdm52x2im4k")
+        ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
