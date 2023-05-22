@@ -16,7 +16,6 @@
     defaultUser = "k900";
     startMenuLaunchers = false;
     nativeSystemd = true;
-    docker-native.enable = true;
 
     # slows down completion way too much
     interop.includePath = false;
