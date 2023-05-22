@@ -84,9 +84,8 @@
       kdeglobals = {
         General.ColorScheme = "ArcDark";
         Icons.Theme = "Papirus-Dark";
-        KDE.widgetStyle = "kvantum";
+        KDE.widgetStyle = "Breeze";
       };
-      "Kvantum/kvantum.kvconfig".General.theme = "KvArcDark";
       plasmarc.Theme.name = "Arc-Dark";
       kscreenlockerrc.Greeter = {
         Theme = "com.github.varlesh.arc-dark";
@@ -108,8 +107,8 @@
   gtk = {
     enable = true;
     theme = {
-      package = pkgs.arc-theme;
-      name = "Arc-Dark";
+      package = pkgs.plasma5Packages.breeze-gtk;
+      name = "Breeze";
     };
     cursorTheme = {
       package = pkgs.plasma5Packages.breeze-icons;
