@@ -200,8 +200,6 @@
       inherit inputs;
       patches = f:
         with f; [
-          # steam fix
-          (pr 233360 "sha256:0agwadvchdvq5c2j4p2fyvbdcsvaarnphzlhadc9im8baccpsx82")
           # vscode fix
           (pr 233369 "sha256:0v96bcrjzcckqikp73r3lm6qlam1b1hj7q7y322m5n91i1hxpalw")
         ];
