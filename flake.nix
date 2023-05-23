@@ -202,6 +202,7 @@
         with f; [
           # vscode fix
           (pr 233369 "sha256:0v96bcrjzcckqikp73r3lm6qlam1b1hj7q7y322m5n91i1hxpalw")
+          ./hacks/new-firmware.diff
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
