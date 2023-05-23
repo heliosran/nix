@@ -4,7 +4,6 @@ in
   with keys; {
     "chinatsu.age".publicKeys = [k900 konata];
     "dns.age".publicKeys = [k900 konata yui qb];
-    "vaultwarden.age".publicKeys = [k900 konata];
     "wireguard.age".publicKeys = [k900 konata];
 
     "akkoma/secret_key_base.age".publicKeys = [k900 konata];

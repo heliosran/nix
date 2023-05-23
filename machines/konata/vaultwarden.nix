@@ -1,6 +1,4 @@
 {
-  age.secrets.vaultwarden.file = ../../secrets/vaultwarden.age;
-
   services = {
     vaultwarden = {
       enable = true;
@@ -19,9 +17,9 @@
 
         domain = "https://bw.0upti.me";
         signupsAllowed = false;
-      };
 
-      environmentFile = "/run/agenix/vaultwarden";
+        adminToken = "$argon2id$v=19$m=65540,t=3,p=4$PeWUrIvbcfehEQDpQOLX+IpjA52E5ylIiIGeKobYbjE$fCq+36koSJQ4vfAiGNEhQXI03wFuopjefv5gRQE+Jm0";
+      };
     };
 
     postgresql = {
