@@ -1,8 +1,4 @@
-{
-  inputs,
-  lib,
-  ...
-}: {
+{inputs, ...}: {
   imports = [
     ../shared/platform/orangepi5.nix
     ../shared/server.nix
@@ -37,8 +33,6 @@
 
     # ./qb/urlwatch.nix
   ];
-
-  boot.tmp.useTmpfs = lib.mkForce false;
 
   fileSystems."/mnt/junk" = {
     device = "/dev/disk/by-label/junk";

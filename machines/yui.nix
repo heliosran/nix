@@ -1,8 +1,4 @@
-{
-  pkgs,
-  lib,
-  ...
-}: {
+{pkgs, ...}: {
   imports = [
     ../shared/platform/rpi4.nix
     ../shared/server.nix
@@ -17,8 +13,6 @@
 
     ./yui/3dp
   ];
-
-  boot.tmp.useTmpfs = lib.mkForce false;
 
   networking = {
     useDHCP = false;
