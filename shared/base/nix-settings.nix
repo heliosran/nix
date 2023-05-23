@@ -5,7 +5,7 @@
   ...
 }: {
   nix = {
-    package = lib.mkForce pkgs.nix;
+    package = lib.mkForce pkgs.nixUnstable;
 
     # pin all the nixpkgs to the version in the flake
     registry = {
