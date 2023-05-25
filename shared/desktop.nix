@@ -59,6 +59,7 @@
 
       displayManager = {
         sddm.enable = true;
+        defaultSession = "plasmawayland";
         autoLogin = {
           enable = true;
           user = "k900";
