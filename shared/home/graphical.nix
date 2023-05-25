@@ -9,26 +9,31 @@
     inputs.spicetify-nix.homeManagerModules.default
   ];
 
-  home.packages = with pkgs; [
-    inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
+  home = {
+    sessionVariables.GTK_USE_PORTAL = "1";
 
-    skanpage
+    packages = with pkgs; [
+      inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
 
-    vscode
-    yakuake
+      skanpage
 
-    telegram-desktop
+      vscode
+      yakuake
 
-    libreoffice-qt
+      telegram-desktop
 
-    rbw
-    pinentry
+      libreoffice-qt
 
-    (pkgs.callPackage ../../hacks/openconnect.nix {})
-    trayscale
+      rbw
+      pinentry
 
-    qbittorrent
-  ];
+      (pkgs.callPackage ../../hacks/openconnect.nix {})
+      trayscale
+
+      qbittorrent
+      yt-dlp
+    ];
+  };
 
   programs.spicetify = let
     spicePkgs = inputs.spicetify-nix.packages.${pkgs.system}.default;
