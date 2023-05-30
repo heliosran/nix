@@ -5,8 +5,8 @@
   ...
 }:
 (linuxManualConfig {
-  version = "5.10.110-rockchip-rk3588";
-  modDirVersion = "5.10.110";
+  version = "5.10.160-rockchip-rk3588";
+  modDirVersion = "5.10.160";
 
   inherit src;
 
