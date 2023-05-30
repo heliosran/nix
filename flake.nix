@@ -189,7 +189,7 @@
     };
 
     linux-rockchip = {
-      url = "github:armbian/linux-rockchip/rockchip-5.10";
+      url = "github:armbian/linux-rockchip/rk-5.10-rkr4";
       flake = false;
     };
   };
