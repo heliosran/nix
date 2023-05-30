@@ -46,6 +46,8 @@
       kubectl
       kubernetes-helm
       minikube
+
+      tio
     ];
   };
 
