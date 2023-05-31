@@ -23,8 +23,6 @@
       builders-use-substitutes = true;
       log-lines = 9999;
 
-      use-xdg-base-directories = true;
-
       substituters = [
         "https://cache.nixos.org"
         "https://nix-community.cachix.org"
