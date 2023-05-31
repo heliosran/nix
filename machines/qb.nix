@@ -34,12 +34,6 @@
     # ./qb/urlwatch.nix
   ];
 
-  fileSystems."/mnt/junk" = {
-    device = "/dev/disk/by-label/junk";
-    fsType = "btrfs";
-    options = ["nofail" "compress=zstd"];
-  };
-
   networking = {
     useDHCP = false;
     wireless.iwd = {
