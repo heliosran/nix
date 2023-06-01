@@ -1,7 +1,8 @@
 default: update deploy
 
 deploy +TARGETS=".#konata .#yui .#qb":
-    @deploy --targets {{TARGETS}} --keep-result --skip-checks -- --verbose -j12 --show-trace -L
+    # FIXME: remove impure
+    @deploy --targets {{TARGETS}} --keep-result --skip-checks -- --verbose -j12 --show-trace -L --impure
 
 update:
     @nix flake update --commit-lock-file
