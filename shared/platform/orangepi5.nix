@@ -16,10 +16,15 @@
       crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5/kernel {
         src = inputs.linux-rockchip;
       });
+
+    kernelModules = ["nfnetlink" "nft_ct" "nft_fib_inet"];
+
     loader = {
       grub.enable = false;
       generic-extlinux-compatible.enable = true;
     };
+
+    initrd.includeDefaultModules = false;
   };
 
   hardware = {
