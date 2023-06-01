@@ -6,6 +6,9 @@
   inputs,
   ...
 }: {
+  # FIXME: hack for util-linux issue, remove when fixed
+  imports = [../../hacks/orangepi5/old-kernel.nix];
+
   boot = {
     kernelPackages = let
       crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
