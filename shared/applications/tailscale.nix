@@ -1,13 +1,10 @@
-{
-  boot.kernel.sysctl = {
-    "net.ipv4.conf.all.forwarding" = true;
-    "net.ipv6.conf.all.forwarding" = true;
-  };
-
+{config, ...}: {
   services.tailscale = {
     enable = true;
     useRoutingFeatures = "both";
   };
 
   systemd.network.wait-online.ignoredInterfaces = ["tailscale0"];
+
+  networking.firewall.allowedUDPPorts = [config.services.tailscale.port];
 }
