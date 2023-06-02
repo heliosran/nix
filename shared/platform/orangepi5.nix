@@ -112,10 +112,6 @@
     };
   };
 
-  nixpkgs.overlays = [
-    (_: super: {makeModulesClosure = x: super.makeModulesClosure (x // {allowMissing = true;});})
-  ];
-
   # powerManagement.cpuFreqGovernor = "ondemand";
 
   system.build.sdImage = import "${inputs.nixpkgs}/nixos/lib/make-disk-image.nix" {
