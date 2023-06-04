@@ -27,6 +27,7 @@
 
   boot = {
     plymouth.enable = true;
+    kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
     kernelParams = ["quiet"];
 
     loader = {
