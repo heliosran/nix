@@ -1,8 +1,7 @@
 default: update deploy
 
 deploy +TARGETS=".#konata .#yui .#qb":
-    # FIXME: remove impure
-    @deploy --targets {{TARGETS}} --keep-result --skip-checks -- --verbose -j12 --show-trace -L --impure
+    @deploy --targets {{TARGETS}} --keep-result --skip-checks -- --verbose -j12 --show-trace -L
 
 update:
     @nix flake update --commit-lock-file
@@ -14,7 +13,7 @@ wat OPTION HOST="$(hostname)":
     @nix eval ".#nixosConfigurations.{{HOST}}.config.{{OPTION}}"
 
 push:
-    @nom build ".#allMachines" --verbose -j12 --show-trace -L --out-link .deploy-gc/all-machines --keep-going --impure
+    @nom build ".#allMachines" --verbose -j12 --show-trace -L --out-link .deploy-gc/all-machines --keep-going
     @cachix push 0uptime .deploy-gc/all-machines
 
 sd TARGET:
