@@ -36,7 +36,6 @@
 
       tealdeer
 
-      gh
       glab
       git-revise
       git-absorb
@@ -165,6 +164,11 @@
           smtpserverport = 587;
         };
       };
+    };
+
+    gh = {
+      enable = true;
+      enableGitCredentialHelper = true;
     };
 
     man.enable = true;

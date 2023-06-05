@@ -38,7 +38,6 @@
 
       # misc utils
       ripgrep
-      exa
       fd
       jq
       ldns # drill
@@ -48,6 +47,17 @@
   };
 
   programs = {
+    exa = {
+      enable = true;
+      enableAliases = true;
+      extraOptions = [
+        "--group-directories-first"
+        "--classify"
+        "--git"
+        "--color-scale"
+      ];
+    };
+
     micro = {
       enable = true;
       settings = {
@@ -256,8 +266,6 @@
       ];
 
       shellAliases = {
-        ls = "exa --group-directories-first --classify --git --color-scale";
-        l = "exa -la --group-directories-first --classify --git --color-scale";
         ip = "ip --color=auto";
         ccat = "bat";
       };
