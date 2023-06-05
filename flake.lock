@@ -315,15 +315,16 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1683159631,
-        "narHash": "sha256-L+OYHlKDCZ+jNUi6wpVWlx6JTRB3pJ/8lvzOsIf5lVs=",
-        "owner": "Jovian-Experiments",
+        "lastModified": 1685972585,
+        "narHash": "sha256-tUP045XGI9+Af2YUTu01i2yCCecoph+8uUBNqzJoHPo=",
+        "owner": "K900",
         "repo": "Jovian-NixOS",
-        "rev": "2a00ed5b1578bdb42af22f4ce6afe0ef524a7688",
+        "rev": "5868955d4a10523e2aa937e56330ef70ea985d8d",
         "type": "github"
       },
       "original": {
-        "owner": "Jovian-Experiments",
+        "owner": "K900",
+        "ref": "let-there-be-sound",
         "repo": "Jovian-NixOS",
         "type": "github"
       }
