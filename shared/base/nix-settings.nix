@@ -5,7 +5,8 @@
   ...
 }: {
   nix = {
-    package = lib.mkForce pkgs.nixUnstable;
+    # FIXME: update to latest when symlink error is fixed
+    package = lib.mkForce pkgs.nixVersions.nix_2_15;
 
     # pin all the nixpkgs to the version in the flake
     registry = {
