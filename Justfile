@@ -1,7 +1,7 @@
 default: update deploy
 
 deploy +TARGETS=".#konata .#yui .#qb":
-    @deploy --targets {{TARGETS}} --keep-result --skip-checks -- --verbose -j12 --show-trace -L
+    @deploy --targets {{TARGETS}} --skip-checks -- --verbose -j12 --show-trace -L
 
 update:
     @nix flake update --commit-lock-file
