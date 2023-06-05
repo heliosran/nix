@@ -362,23 +362,6 @@
         "type": "github"
       }
     },
-    "mesa-panfork": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1670633863,
-        "narHash": "sha256-4eZHMiYS+sRDHNBtLZTA8ELZnLns7yT3USU5YQswxQ0=",
-        "owner": "panfork",
-        "repo": "mesa",
-        "rev": "120202c675749c5ef81ae4c8cdc30019b4de08f4",
-        "type": "gitlab"
-      },
-      "original": {
-        "owner": "panfork",
-        "ref": "csf",
-        "repo": "mesa",
-        "type": "gitlab"
-      }
-    },
     "minecraft-servers": {
       "inputs": {
         "nixpkgs": [
@@ -668,7 +651,6 @@
         "jovian": "jovian",
         "jq-zsh-plugin": "jq-zsh-plugin",
         "linux-rockchip": "linux-rockchip",
-        "mesa-panfork": "mesa-panfork",
         "minecraft-servers": "minecraft-servers",
         "mmdoc": "mmdoc",
         "nix-index-database": "nix-index-database",

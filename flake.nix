@@ -184,11 +184,6 @@
       };
     };
 
-    mesa-panfork = {
-      url = "gitlab:panfork/mesa/csf";
-      flake = false;
-    };
-
     linux-rockchip = {
       url = "github:armbian/linux-rockchip/rk-5.10-rkr4";
       flake = false;
