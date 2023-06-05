@@ -198,6 +198,8 @@
         with f; [
           # xsession-wrapper fix
           (pr 233981 "sha256:1ag46zapfgwyk120smj34p8p2gz7z7nnjv1pc553y0n1bsngkv4x")
+          # cp -n fixes
+          (pr 236109 "sha256:08m1ilh196mj4g3hjm9whd5khb5mhsjsa3nvc48sly3299m66jp5")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
