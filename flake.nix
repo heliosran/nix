@@ -39,9 +39,8 @@
       };
     };
 
-    # FIXME: unpin
     jovian = {
-      url = "github:K900/Jovian-NixOS/let-there-be-sound";
+      url = "github:Jovian-Experiments/Jovian-NixOS";
       flake = false;
     };
 
