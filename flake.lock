@@ -188,11 +188,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1685966165,
-        "narHash": "sha256-v9yf9GqOA/nqtPoBofwYhuYm/HK4rBMmyTPuDAaUYG4=",
+        "lastModified": 1686008188,
+        "narHash": "sha256-98kAEQ0ZQ2NFedRtbALuc8+1ZN5zjieqIUCjl+ReZQ0=",
         "owner": "colemickens",
         "repo": "flake-firefox-nightly",
-        "rev": "e3c116f455e892a8eab939cab23dda20a2b9d20f",
+        "rev": "b33493dd7e13967eb19fa546fdf4581e49f05897",
         "type": "github"
       },
       "original": {
@@ -258,11 +258,11 @@
     "fzf-tab-completion": {
       "flake": false,
       "locked": {
-        "lastModified": 1685665971,
-        "narHash": "sha256-0R6zBfv1KKYxR0AU8v1Jv3ufw0jrh+GrCuOEeQaCWOg=",
+        "lastModified": 1686028441,
+        "narHash": "sha256-jXXqZfoKKaIyz40mmY8ZeMxuHCGQWRJVtLk/fFiaf+k=",
         "owner": "lincheney",
         "repo": "fzf-tab-completion",
-        "rev": "ea4a447e7ea82e4e333fd6c0e06e8ea34af193d5",
+        "rev": "4b383118c66c055911b2c6ea850cf1cb540dbc09",
         "type": "github"
       },
       "original": {
@@ -299,11 +299,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1685885003,
-        "narHash": "sha256-+OB0EvZBfGvnlTGg6mtyUCqkMnUp9DkmRUU4d7BZBVE=",
+        "lastModified": 1685999310,
+        "narHash": "sha256-gaRMZhc7z4KeU/xS3IWv3kC+WhVcAXOLXXGKLe5zn1Y=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "607d8fad96436b134424b9935166a7cd0884003e",
+        "rev": "28614ed7a1e3ace824c122237bdc0e5e0b62c5c3",
         "type": "github"
       },
       "original": {
@@ -315,15 +315,16 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1683159631,
-        "narHash": "sha256-L+OYHlKDCZ+jNUi6wpVWlx6JTRB3pJ/8lvzOsIf5lVs=",
-        "owner": "Jovian-Experiments",
+        "lastModified": 1685972585,
+        "narHash": "sha256-tUP045XGI9+Af2YUTu01i2yCCecoph+8uUBNqzJoHPo=",
+        "owner": "K900",
         "repo": "Jovian-NixOS",
-        "rev": "2a00ed5b1578bdb42af22f4ce6afe0ef524a7688",
+        "rev": "5868955d4a10523e2aa937e56330ef70ea985d8d",
         "type": "github"
       },
       "original": {
-        "owner": "Jovian-Experiments",
+        "owner": "K900",
+        "ref": "let-there-be-sound",
         "repo": "Jovian-NixOS",
         "type": "github"
       }
@@ -347,11 +348,11 @@
     "linux-rockchip": {
       "flake": false,
       "locked": {
-        "lastModified": 1685954125,
-        "narHash": "sha256-oLXp/g6hru6VDVNQTWO+pSGYmuDcLm03dG4S8C/vg3E=",
+        "lastModified": 1686017087,
+        "narHash": "sha256-eZSjHn95LX/Agw3d2JJBmIs6DBhZxvLyIBfNPGsOonE=",
         "owner": "armbian",
         "repo": "linux-rockchip",
-        "rev": "c60540eca62b6bad4c24f1e937d710be5c8514ef",
+        "rev": "8d2dbf76ae898501f8d571f4dc575928a082b2fc",
         "type": "github"
       },
       "original": {
