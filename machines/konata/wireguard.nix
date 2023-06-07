@@ -6,7 +6,8 @@ in {
     nat = {
       enable = true;
       enableIPv6 = true;
-      internalInterfaces = ["wg0"];
+      internalIPs = ["${ipv4}/16"];
+      internalIPv6s = ["${ipv6}/48"];
       forwardPorts = [
         {
           destination = "127.0.0.1:51820";
