@@ -87,6 +87,12 @@
           user = "root";
           forwardAgent = true;
         };
+
+        "gura" = {
+          hostname = "gura.home";
+          user = "k900";
+          forwardAgent = true;
+        };
       };
     };
 
