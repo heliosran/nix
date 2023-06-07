@@ -39,7 +39,7 @@ in {
     };
     networks.wg0 = {
       name = "wg0";
-      address = ["${ipv4}/16" "${ipv6}/48"];
+      address = ["${ipv4}/16" "${ipv6}/48" "2a01:4f9:c010:45c2::1/64"];
     };
   };
 
@@ -61,6 +61,17 @@ in {
         cache-size = 5000;
         hostsdir = "/run/chinatsu/hosts";
         host-record = "server.vpn.0upti.me,${ipv4},${ipv6}";
+      };
+    };
+
+    ndppd = {
+      enable = true;
+      proxies.wireguard = {
+        interface = "enp1s0";
+        rules.wireguard = {
+          network = "2a01:4f9:c010:45c2::/64";
+          method = "static";
+        };
       };
     };
 

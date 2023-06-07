@@ -34,5 +34,5 @@
   ];
 
   networking.nameservers = ["1.1.1.1" "1.0.0.1" "8.8.8.8"];
-  systemd.network.networks.hetzner.address = ["95.216.204.176/32" "2a01:4f9:c010:45c2::1/64"];
+  systemd.network.networks.hetzner.address = ["95.216.204.176/32" "2a01:4f9:c010:45c2::1/128"];
 }
