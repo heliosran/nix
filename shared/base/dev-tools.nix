@@ -4,12 +4,6 @@
   pkgs,
   ...
 }: {
-  # keep build-deps around
-  nix.settings = {
-    keep-outputs = true;
-    keep-derivations = true;
-  };
-
   # shared ssh-agent
   systemd.services.ssh-agent = {
     wantedBy = ["multi-user.target"];
