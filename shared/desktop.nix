@@ -44,6 +44,9 @@
     firewall.enable = false;
   };
 
+  # FIXME: kill nm-wait-online, it doesn't work
+  systemd.services.NetworkManager-wait-online.enable = false;
+
   i18n.extraLocaleSettings = {
     LC_TIME = "en_DK.UTF-8";
     LC_NUMERIC = "ru_RU.UTF-8";
