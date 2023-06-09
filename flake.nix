@@ -221,7 +221,11 @@
         };
       };
 
-      homeConfigurations.k900 = mkHome {username = "k900";};
+      # weird steam deck setup
+      homeConfigurations.k900 = mkHome {
+        username = "k900";
+        homeDirectory = "/home/deck";
+      };
 
       nixosConfigurations = {
         # Home desktop

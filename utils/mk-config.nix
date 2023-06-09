@@ -73,18 +73,18 @@
 
   mkHome = {
     username,
+    homeDirectory ? "/home/${username}",
     extraModules ? [],
     system ? "x86_64-linux",
   }:
-    inputs.home-manager.lib.homeManagerConfiguration rec {
+    inputs.home-manager.lib.homeManagerConfiguration {
       pkgs = patchedNixpkgsBySystem.${system};
       modules =
         [
           ../shared/home
           {
             home = {
-              inherit username;
-              homeDirectory = pkgs.lib.mkDefault "/home/${username}";
+              inherit username homeDirectory;
             };
             programs.home-manager.enable = true;
           }
