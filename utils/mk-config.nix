@@ -26,7 +26,10 @@
   patchedNixpkgsBySystem = pkgsForPatching.lib.attrsets.genAttrs targetSystems (system:
     patchedNixpkgs {
       inherit system;
-      config.allowUnfree = true;
+      config = {
+        allowUnfree = true;
+        allowInsecurePredicate = p: p.pname == "nodejs";
+      };
     });
   patchedNixpkgsHost = patchedNixpkgsBySystem.${hostSystem};
   specialArgs = {
