@@ -221,10 +221,7 @@
         };
       };
 
-      homeConfigurations = {
-        # default user on Steam Deck / SteamOS
-        deck = mkHome {username = "deck";};
-      };
+      homeConfigurations.k900 = mkHome {username = "k900";};
 
       nixosConfigurations = {
         # Home desktop
