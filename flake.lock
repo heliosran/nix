@@ -188,11 +188,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1686557894,
-        "narHash": "sha256-443mXlA/bB25xMS8/SIcnhl7PSZ/AEUF/41SgVB23B4=",
+        "lastModified": 1686569775,
+        "narHash": "sha256-/D+DcwaSH7buuvDahdRfRuk5wGCZ9HXmZJqySalnv8Y=",
         "owner": "colemickens",
         "repo": "flake-firefox-nightly",
-        "rev": "dbf62886a9919b583b67ac4cae68b5db5da37d8a",
+        "rev": "32fea22f4eb075625f59755d264921ce323d86e1",
         "type": "github"
       },
       "original": {
@@ -449,11 +449,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1685764721,
-        "narHash": "sha256-CIy1iwQTEKfZRrid4gBLA+r/LPGA9IUFo0lKJVyECGI=",
+        "lastModified": 1686570379,
+        "narHash": "sha256-h3ub8JsBa0n4EWQWkLjziUE/3sCNYkog2YHFAM9vGLM=",
         "owner": "Mic92",
         "repo": "nix-index-database",
-        "rev": "669ca1f2e2bc401abab6b837ae9c51503edc9b49",
+        "rev": "6bf1f5593f768be3a6f3c86b256fa5e723b8155a",
         "type": "github"
       },
       "original": {
