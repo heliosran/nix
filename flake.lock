@@ -299,11 +299,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1686604884,
-        "narHash": "sha256-AkfxSmGGvNMtyXt1us9Lm8cMeIwqxpkSTeNeBQ00SL8=",
+        "lastModified": 1686647276,
+        "narHash": "sha256-ic82o42F9EDAMgHoMwrIG8UuRejI7sSYgc77bYnwLcA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b01eb1eb3b579c74e6a4189ef33cc3fa24c40613",
+        "rev": "d9a97e8b33227a6086538ac2d3d1960b03ed940c",
         "type": "github"
       },
       "original": {
@@ -347,11 +347,11 @@
     "linux-rockchip": {
       "flake": false,
       "locked": {
-        "lastModified": 1686620671,
-        "narHash": "sha256-ZZ9S5/+ge0mOTxYKKO3JB79s3u0eIpQPQZiYNftiZU4=",
+        "lastModified": 1686652514,
+        "narHash": "sha256-bVTtIT2ILe08Qfbjih0V9I60pxG1jhEt+/KgVYhRA0M=",
         "owner": "armbian",
         "repo": "linux-rockchip",
-        "rev": "be5fdd2918337df69f73cfe0b6eff27b57ddee50",
+        "rev": "5b9674e380f2557549a71b3309ca7fc3c45ba636",
         "type": "github"
       },
       "original": {
