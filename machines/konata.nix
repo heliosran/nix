@@ -17,6 +17,7 @@
     ./konata/murmur.nix
 
     ./konata/akkoma.nix
+    ./konata/conduit.nix
     ./konata/synapse.nix
     ./konata/synapse-sliding-sync.nix
     ./konata/vaultwarden.nix

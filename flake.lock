@@ -76,6 +76,22 @@
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       }
     },
+    "conduit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1686411322,
+        "narHash": "sha256-ufDLrsDUAQNUsWLGVAFsPA2W/u8pmyMVyed5xUI11FQ=",
+        "owner": "famedly",
+        "repo": "conduit",
+        "rev": "def079267d3a4255df2c3dd38ed317ca65df5416",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "famedly",
+        "repo": "conduit",
+        "type": "gitlab"
+      }
+    },
     "cross": {
       "inputs": {
         "fenix": "fenix",
@@ -640,6 +656,7 @@
         "agenix": "agenix",
         "bootis": "bootis",
         "chinatsu": "chinatsu",
+        "conduit": "conduit",
         "deploy-rs": "deploy-rs",
         "firefox": "firefox",
         "flake-compat": "flake-compat",

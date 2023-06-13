@@ -187,6 +187,11 @@
       url = "github:armbian/linux-rockchip/rk-5.10-rkr4";
       flake = false;
     };
+
+    conduit = {
+      url = "gitlab:famedly/conduit";
+      flake = false;
+    };
   };
 
   outputs = inputs:
