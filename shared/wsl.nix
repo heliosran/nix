@@ -33,7 +33,7 @@
 
   time.timeZone = "Europe/Moscow";
 
-  # HACK for native systemd environment stuff
+  # FIXME: hack for native systemd environment stuff
   users.users = let
     wrapper = pkgs.writeShellScriptBin "shell-wrapper" ''
       . /etc/set-environment
@@ -43,5 +43,11 @@
   in {
     k900.shell = forceWrapper;
     root.shell = forceWrapper;
+  };
+
+  # FIXME: hack for systemd WSL runtime dir race
+  systemd.services."user-runtime-dir@".serviceConfig = {
+    ExecStart = [""];
+    ExecStop = [""];
   };
 }
