@@ -1,4 +1,10 @@
-{inputs, ...}: {
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [
     ../shared/desktop.nix
     "${inputs.jovian}/modules"
