@@ -139,9 +139,7 @@
 
   environment = {
     # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
-    etc."gnutls/pkcs11.conf" = {
-      text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
-    };
+    etc."gnutls/pkcs11.conf".text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
 
     systemPackages = with pkgs; [
       arc-kde-theme
