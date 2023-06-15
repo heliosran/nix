@@ -18,8 +18,8 @@
 
     ./konata/akkoma.nix
     ./konata/conduit.nix
-    ./konata/synapse.nix
-    ./konata/synapse-sliding-sync.nix
+    # ./konata/synapse.nix
+    # ./konata/synapse-sliding-sync.nix
     ./konata/vaultwarden.nix
 
     ./konata/headscale.nix
