@@ -34,11 +34,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1686838506,
-        "narHash": "sha256-c6qspPAdfvxgINldTVEw4Qw7OaElGFjtLRzZUndN9Sw=",
+        "lastModified": 1686840480,
+        "narHash": "sha256-D/aafdtsSBcVQP0uXdDMnvBTvOYY7X9IMdbyDwz1jVs=",
         "owner": "K900",
         "repo": "bootis",
-        "rev": "061b61615b1b2c4883233c8b24f01907cbcd0fe1",
+        "rev": "63291e116e18e6b44e222e48c3f6cd7414b08e18",
         "type": "gitlab"
       },
       "original": {
@@ -506,11 +506,11 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1686452266,
-        "narHash": "sha256-zLKiX0iu6jZFeZDpR1gE6fNyMr8eiM8GLnj9SoUCjFs=",
+        "lastModified": 1686838567,
+        "narHash": "sha256-aqKCUD126dRlVSKV6vWuDCitfjFrZlkwNuvj5LtjRRU=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "2a807ad6e8dc458db08588b78cc3c0f0ec4ff321",
+        "rev": "429f232fe1dc398c5afea19a51aad6931ee0fb89",
         "type": "github"
       },
       "original": {
