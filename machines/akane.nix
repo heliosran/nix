@@ -19,9 +19,7 @@ in {
     kernelParams = ["amd_pstate=active"];
 
     loader.bootis = {
-      extraEntries."Windows 11" = {
-        loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
-      };
+      extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
 
       refind.theme.regular = {
         size = "m";

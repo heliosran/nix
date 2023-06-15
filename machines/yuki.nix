@@ -20,9 +20,7 @@ in {
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
 
     loader.bootis = {
-      extraEntries."Windows 11" = {
-        loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
-      };
+      extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
 
       refind.theme.regular = {
         size = "m";
