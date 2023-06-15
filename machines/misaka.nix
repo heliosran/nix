@@ -15,11 +15,6 @@ in {
     kernelPackages = pkgs.linuxPackages_latest;
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
     kernelModules = ["kvm-intel"];
-
-    loader.systemd-boot = {
-      enable = true;
-      consoleMode = "auto";
-    };
   };
 
   hardware.enableRedistributableFirmware = true;
