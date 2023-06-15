@@ -203,7 +203,7 @@
           # xsession-wrapper fix
           (pr 233981 "sha256:1ag46zapfgwyk120smj34p8p2gz7z7nnjv1pc553y0n1bsngkv4x")
           # plymouth rewrite
-          (pr 237908 "sha256:1vhr86bnndm09dr55r4hww3lqzqy3wlk69nah4zfw8ajmvfmqdck")
+          (pr 237908 "sha256:1dqkzllgl35xqds8h7qgksjrnpna0yfcr6jkk1n6p5258349q1hc")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
