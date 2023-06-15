@@ -16,7 +16,11 @@ in {
     kernelModules = ["kvm-amd"];
 
     initrd.availableKernelModules = ["nvme" "xhci_pci" "usbhid" "usb_storage" "sd_mod" "sdhci_pci"];
-    kernelParams = ["amd_pstate=active"];
+    kernelParams = [
+      "amd_pstate=active"
+      # shut up about ACPI errors
+      "loglevel=3"
+    ];
 
     loader.bootis = {
       extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
