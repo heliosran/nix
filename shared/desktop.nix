@@ -18,8 +18,9 @@
   ];
 
   boot = {
-    kernelParams = ["quiet"];
     plymouth.enable = true;
+    consoleLogLevel = 3;
+    kernelParams = ["quiet"];
 
     loader.bootis = {
       enable = true;
