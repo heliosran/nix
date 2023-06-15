@@ -1,6 +1,7 @@
 {pkgs, ...}: let
   ipv4 = "10.10.0.1";
   ipv6 = "fdb0:6e09:474b::1";
+  ndproxy = pkgs.callPackage ../../hacks/ndproxy {};
 in {
   networking = {
     nat = {
@@ -64,17 +65,6 @@ in {
       };
     };
 
-    ndppd = {
-      enable = true;
-      proxies.wireguard = {
-        interface = "enp1s0";
-        rules.wireguard = {
-          network = "2a01:4f9:c010:45c2::/64";
-          method = "static";
-        };
-      };
-    };
-
     nginx.virtualHosts."server.vpn.0upti.me" = {
       listen = [
         {
@@ -108,5 +98,19 @@ in {
     };
   };
 
-  environment.systemPackages = [pkgs.wireguard-tools];
+  systemd = {
+    packages = [ndproxy];
+    services.ndproxy.wantedBy = ["multi-user.target"];
+  };
+
+  environment = {
+    systemPackages = [pkgs.wireguard-tools];
+    etc."ndproxy.toml".source = (pkgs.formats.toml {}).generate "ndproxy.toml" {
+      ndp."ndp.wireguard" = {
+        type = "static";
+        proxied_prefix = "2a01:4f9:c010:45c2::/64";
+        proxied_ifaces = ["enp1s0"];
+      };
+    };
+  };
 }
