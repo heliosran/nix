@@ -10,46 +10,25 @@ in {
     ../shared/desktop.nix
     nh.common-pc
     nh.lenovo-thinkpad-x1-extreme
-    inputs.bootis.nixosModules.default
-    inputs.bootis.nixosModules.theme-regular
   ];
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
 
     kernelModules = ["kvm-intel"];
-
+    blacklistedKernelModules = ["nouveau"];
     initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
 
-    loader = {
-      bootis = {
-        enable = true;
-
-        extraConfig = {
-          use_nvram = "false";
-
-          resolution = "max";
-          use_graphics_for = ["linux" "windows"];
-
-          showtools = ["memtest" "firmware"];
-          scanfor = ["manual" "external"];
-        };
-
-        extraEntries."Windows 11" = {
-          loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
-        };
-
-        refind.theme.regular = {
-          enable = true;
-          color = "dark";
-          size = "m";
-          font.size = 28;
-        };
+    loader.bootis = {
+      extraEntries."Windows 11" = {
+        loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
       };
-      efi.canTouchEfiVariables = false;
-    };
 
-    blacklistedKernelModules = ["nouveau"];
+      refind.theme.regular = {
+        size = "m";
+        font.size = 28;
+      };
+    };
   };
 
   hardware.enableRedistributableFirmware = true;

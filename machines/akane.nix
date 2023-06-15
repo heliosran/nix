@@ -9,8 +9,6 @@ in {
   imports = [
     ../shared/desktop.nix
     nh.asus-zephyrus-ga402
-    inputs.bootis.nixosModules.default
-    inputs.bootis.nixosModules.theme-regular
   ];
 
   boot = {
@@ -20,32 +18,15 @@ in {
     initrd.availableKernelModules = ["nvme" "xhci_pci" "usbhid" "usb_storage" "sd_mod" "sdhci_pci"];
     kernelParams = ["amd_pstate=active"];
 
-    loader = {
-      bootis = {
-        enable = true;
-
-        extraConfig = {
-          use_nvram = "false";
-
-          resolution = "max";
-          use_graphics_for = ["linux" "windows"];
-
-          showtools = ["memtest" "firmware"];
-          scanfor = ["manual" "external"];
-        };
-
-        extraEntries."Windows 11" = {
-          loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
-        };
-
-        refind.theme.regular = {
-          enable = true;
-          color = "dark";
-          size = "m";
-          font.size = 28;
-        };
+    loader.bootis = {
+      extraEntries."Windows 11" = {
+        loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
       };
-      efi.canTouchEfiVariables = false;
+
+      refind.theme.regular = {
+        size = "m";
+        font.size = 28;
+      };
     };
   };
 

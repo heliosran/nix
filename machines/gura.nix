@@ -1,16 +1,7 @@
-{
-  config,
-  inputs,
-  lib,
-  pkgs,
-  ...
-}: {
+{inputs, ...}: {
   imports = [
     ../shared/desktop.nix
     "${inputs.jovian}/modules"
-
-    inputs.bootis.nixosModules.default
-    inputs.bootis.nixosModules.theme-regular
   ];
 
   jovian = {
@@ -25,39 +16,17 @@
     })
   ];
 
-  boot = {
-    plymouth.enable = true;
-    kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
-    kernelParams = ["quiet"];
+  boot.loader.bootis = {
+    installAsFallback = true;
 
-    loader = {
-      bootis = {
-        enable = true;
-        installAsFallback = true;
+    extraEntries."SteamOS" = {
+      volume = "8ba6df20-6262-4243-83f8-e0a92a08544b";
+      loader = "/EFI/steamos/steamcl.efi";
+    };
 
-        extraConfig = {
-          use_nvram = "false";
-
-          resolution = "max";
-          use_graphics_for = ["linux" "windows"];
-
-          scanfor = ["manual" "external"];
-        };
-
-        extraEntries."SteamOS" = {
-          volume = "8ba6df20-6262-4243-83f8-e0a92a08544b";
-          loader = "/EFI/steamos/steamcl.efi";
-        };
-
-        refind.theme.regular = {
-          enable = true;
-          color = "dark";
-          size = "s";
-          font.size = 18;
-        };
-      };
-
-      efi.canTouchEfiVariables = true;
+    refind.theme.regular = {
+      size = "s";
+      font.size = 18;
     };
   };
 

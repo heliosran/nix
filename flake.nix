@@ -202,6 +202,8 @@
         with f; [
           # xsession-wrapper fix
           (pr 233981 "sha256:1ag46zapfgwyk120smj34p8p2gz7z7nnjv1pc553y0n1bsngkv4x")
+          # plymouth rewrite
+          (pr 237908 "sha256:1vhr86bnndm09dr55r4hww3lqzqy3wlk69nah4zfw8ajmvfmqdck")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;

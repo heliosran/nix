@@ -1,6 +1,7 @@
 {
-  pkgs,
+  inputs,
   lib,
+  pkgs,
   ...
 }: {
   imports = [
@@ -11,7 +12,35 @@
     ./applications/monitoring
 
     ../hacks/kwallet-fdo.nix
+
+    inputs.bootis.nixosModules.default
+    inputs.bootis.nixosModules.theme-regular
   ];
+
+  boot = {
+    kernelParams = ["quiet"];
+    plymouth.enable = true;
+
+    loader.bootis = {
+      enable = true;
+
+      # FIXME: WHY IS IT DOING THIS FFS
+      drivers = ["hfs"];
+
+      extraConfig = {
+        resolution = "max";
+        use_graphics_for = ["linux" "windows"];
+
+        showtools = ["memtest" "firmware"];
+        scanfor = ["manual" "external"];
+      };
+
+      refind.theme.regular = {
+        enable = true;
+        color = "dark";
+      };
+    };
+  };
 
   hardware = {
     bluetooth = {

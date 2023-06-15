@@ -12,8 +12,6 @@ in {
     nh.common-pc
     nh.common-cpu-amd
     nh.common-gpu-amd
-    inputs.bootis.nixosModules.default
-    inputs.bootis.nixosModules.theme-regular
   ];
 
   boot = {
@@ -22,36 +20,15 @@ in {
     kernelModules = ["kvm-amd"];
     kernelParams = ["amd_pstate=active"];
 
-    loader = {
-      bootis = {
-        enable = true;
-
-        # FIXME: WHY IS IT DOING THIS FFS
-        drivers = ["hfs"];
-
-        extraConfig = {
-          use_nvram = "false";
-          resolution = "max";
-          use_graphics_for = ["linux" "windows"];
-
-          showtools = ["memtest" "firmware"];
-          scanfor = ["manual" "external"];
-        };
-
-        extraEntries."Windows 11" = {
-          loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
-        };
-
-        logLevel = "debug";
-
-        refind.theme.regular = {
-          enable = true;
-          color = "dark";
-          size = "m";
-          font.size = 32;
-        };
+    loader.bootis = {
+      extraEntries."Windows 11" = {
+        loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
       };
-      efi.canTouchEfiVariables = false;
+
+      refind.theme.regular = {
+        size = "m";
+        font.size = 32;
+      };
     };
   };
 
