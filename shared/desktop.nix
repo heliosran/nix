@@ -28,6 +28,8 @@
       # FIXME: WHY IS IT DOING THIS FFS
       drivers = ["hfs"];
 
+      extraEntryConfig.graphics = "on";
+
       extraConfig = {
         resolution = "max";
         use_graphics_for = ["linux" "windows"];
