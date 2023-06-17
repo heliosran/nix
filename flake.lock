@@ -331,15 +331,16 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1686515824,
-        "narHash": "sha256-UOcde/nuFMYn43Azm00YN4VZQKapz9rUhlsfi0Xhwts=",
-        "owner": "Jovian-Experiments",
+        "lastModified": 1687033746,
+        "narHash": "sha256-H3BKqE/LqJ7Fn92vYafAtRX4Nz/dZ4yT+BAk9gaNoEA=",
+        "owner": "K900",
         "repo": "Jovian-NixOS",
-        "rev": "7628d6bd42b7475d2bca380ea98fad37305d2141",
+        "rev": "234bc7d0843e01cf921978924f18c9f29178aa91",
         "type": "github"
       },
       "original": {
-        "owner": "Jovian-Experiments",
+        "owner": "K900",
+        "ref": "mesa-patches-23.1.2",
         "repo": "Jovian-NixOS",
         "type": "github"
       }
