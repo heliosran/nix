@@ -39,9 +39,8 @@
       };
     };
 
-    # FIXME: unpin
     jovian = {
-      url = "github:K900/Jovian-NixOS/mesa-patches-23.1.2";
+      url = "github:Jovian-Experiments/Jovian-NixOS";
       flake = false;
     };
 
