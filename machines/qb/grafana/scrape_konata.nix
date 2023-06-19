@@ -16,14 +16,14 @@
         }
       ];
     }
-    {
-      job_name = "synapse";
-      metrics_path = "/_synapse/metrics";
-      static_configs = [
-        {
-          targets = ["konata.0uptime.ts.0upti.me:9008"];
-        }
-      ];
-    }
+    # {
+    #   job_name = "synapse";
+    #   metrics_path = "/_synapse/metrics";
+    #   static_configs = [
+    #     {
+    #       targets = ["konata.0uptime.ts.0upti.me:9008"];
+    #     }
+    #   ];
+    # }
   ];
 }
