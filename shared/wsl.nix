@@ -9,7 +9,6 @@
     ./base/common-config.nix
     ./base/dev-tools.nix
     inputs.nixos-wsl.nixosModules.wsl
-    ./applications/vscode-remote.nix
   ];
 
   wsl = {
