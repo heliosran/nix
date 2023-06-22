@@ -5,6 +5,9 @@
   pkgs,
   ...
 }: {
+  imports = [inputs.nixseparatedebuginfod.nixosModules.default];
+  services.nixseparatedebuginfod.enable = true;
+
   # shared ssh-agent
   systemd.services.ssh-agent = {
     wantedBy = ["multi-user.target"];
