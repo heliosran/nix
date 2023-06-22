@@ -204,11 +204,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1687386478,
-        "narHash": "sha256-fHcymxELsecpAu6UlxIt8e6E65fLPOa64Q0iE1KUDaw=",
+        "lastModified": 1687432707,
+        "narHash": "sha256-zr7A27pnjO6vhd4jlMGLL4KePDw4PEox/+nNYoaZWCU=",
         "owner": "colemickens",
         "repo": "flake-firefox-nightly",
-        "rev": "5270ad71c8a066d3b013420a52c5ae64dfb28f39",
+        "rev": "08dec8587ca7c6b30ddbfad4a864248ab23df1f2",
         "type": "github"
       },
       "original": {
@@ -627,6 +627,29 @@
         "type": "github"
       }
     },
+    "nixseparatedebuginfod": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1687089600,
+        "narHash": "sha256-Na4biGGcbKalhb2dvT/uh2t0fLI4voL6jZa1KKs8MkE=",
+        "owner": "symphorien",
+        "repo": "nixseparatedebuginfod",
+        "rev": "04562dd327ff04b5ccbaa7f99cd6f46cb9ecf6d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "symphorien",
+        "repo": "nixseparatedebuginfod",
+        "type": "github"
+      }
+    },
     "poetry2nix": {
       "inputs": {
         "flake-utils": [
@@ -703,6 +726,7 @@
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "nixpkgs-update": "nixpkgs-update",
+        "nixseparatedebuginfod": "nixseparatedebuginfod",
         "poetry2nix": "poetry2nix",
         "pre-commit-hooks": "pre-commit-hooks",
         "scd4x-exporter": "scd4x-exporter",
