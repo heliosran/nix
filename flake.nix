@@ -40,7 +40,7 @@
     };
 
     nix-ld-rs = {
-      url = "github:zhaofengli-wip/nix-ld-rs";
+      url = "github:nix-community/nix-ld-rs";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";

@@ -494,13 +494,13 @@
       "locked": {
         "lastModified": 1687311860,
         "narHash": "sha256-pbiaB93z9WtAM5ZOpQT0KiB1ZxHzmpTW+stLURG6Ud0=",
-        "owner": "zhaofengli-wip",
+        "owner": "nix-community",
         "repo": "nix-ld-rs",
         "rev": "7c3de9ae4339a2599efe478eb6c40a5b35bf3136",
         "type": "github"
       },
       "original": {
-        "owner": "zhaofengli-wip",
+        "owner": "nix-community",
         "repo": "nix-ld-rs",
         "type": "github"
       }
