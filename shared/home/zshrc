@@ -15,12 +15,10 @@ function up() {
         local flake=$(_resolve_flake /etc/nixos)
         (cd "$flake"; _update_flake)
 
-        nixos-rebuild switch \
+        sudo sh -c 'nixos-rebuild switch \
             --flake "$flake" \
-            --use-remote-sudo \
             --log-format internal-json \
-            --verbose \
-            $@ |& nom --json
+            $@ |& nom --json'
     }
 
     function _update_hm() {
