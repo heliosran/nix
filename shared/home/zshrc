@@ -18,7 +18,8 @@ function up() {
         nixos-rebuild switch \
             --flake "$flake" \
             --use-remote-sudo \
-            $@
+            --log-format internal-json \
+            $@ | nix-output-monitor
     }
 
     function _update_hm() {
