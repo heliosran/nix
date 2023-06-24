@@ -222,7 +222,7 @@
           # plymouth rewrite
           (pr 237908 "sha256:1dqkzllgl35xqds8h7qgksjrnpna0yfcr6jkk1n6p5258349q1hc")
           # sddm 0.20.0
-          (pr 239389 "sha256:0c1hjsm7nzghkfqhlz5fsmb8mfvanbj29w1rsrj4nnwf1kvx9hm2")
+          # (pr 239389 "sha256:0c1hjsm7nzghkfqhlz5fsmb8mfvanbj29w1rsrj4nnwf1kvx9hm2")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
