@@ -79,11 +79,11 @@
     "conduit": {
       "flake": false,
       "locked": {
-        "lastModified": 1687763780,
-        "narHash": "sha256-RryecaFMq+Fplzl9Po5EfpxPe40c3obsZP0ti4zIG9s=",
+        "lastModified": 1687806766,
+        "narHash": "sha256-YQguPVmaWVoDklYMe1x7xDqYFzXQ3NHhPz8J5e36AQc=",
         "owner": "famedly",
         "repo": "conduit",
-        "rev": "63cbaedb79554e6afe908952eb60ed4c39a1edf5",
+        "rev": "dbd360ebb9b74a598f16366e83dd907143659811",
         "type": "gitlab"
       },
       "original": {
