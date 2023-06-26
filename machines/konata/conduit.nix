@@ -17,7 +17,7 @@
           outputHashes = {
             "heed-0.10.6" = "sha256-rm02pJ6wGYN4SsAbp85jBVHDQ5ITjZZd+79EC2ubRsY=";
             "reqwest-0.11.9" = "sha256-wH/q7REnkz30ENBIK5Rlxnc1F6vOyuEANMHFmiVPaGw=";
-            "ruma-0.8.2" = "sha256-tgqUqiN6LNUyz5I6797J0YFsiFyYWfexa7n2jwUoHWA=";
+            "ruma-0.8.2" = "sha256-TdhJaL08vNEb+OEMyxspgAVoRMUgvU2wqQHmAUEpQTM=";
           };
         };
 
