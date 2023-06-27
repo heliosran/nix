@@ -28,6 +28,9 @@
     defaultNetwork.settings.dns_enabled = true;
   };
   systemd.tmpfiles.rules = ["L! /var/run/docker.sock - - - - /run/podman/podman.sock"];
+  security.sudo.extraConfig = ''
+    %podman ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/podman
+  '';
 
   programs = {
     command-not-found.enable = false; # replaced with nix-index
