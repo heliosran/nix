@@ -163,9 +163,9 @@ in {
     "gcode_macro _PROBE_RESET" = {
       description = "(internal) Reset bed probe";
       gcode = macro ''
-        SET_PIN PIN=probe_reset_pin VALUE=0
+        SET_PIN PIN=PROBE_RESET VALUE=0
         G4 P300 # sleep 300ms
-        SET_PIN PIN=probe_reset_pin VALUE=1
+        SET_PIN PIN=PROBE_RESET VALUE=1
         G4 P100 # sleep 100ms
       '';
     };
