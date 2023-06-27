@@ -16,6 +16,30 @@
       inputs.flake-utils.follows = "flake-utils";
     };
 
+    # FIXME: hack to pin conduit->crane->flake-compat
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
+    };
+
+    crane = {
+      url = "github:ipetkov/crane";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+        flake-compat.follows = "flake-compat";
+        rust-overlay.follows = "rust-overlay";
+      };
+    };
+
+    fenix = {
+      url = "github:nix-community/fenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     firefox = {
       url = "github:colemickens/flake-firefox-nightly";
       inputs = {
@@ -45,6 +69,7 @@
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         flake-compat.follows = "flake-compat";
+        rust-overlay.follows = "rust-overlay";
       };
     };
 
@@ -86,11 +111,21 @@
       };
     };
 
+    rust-cross-windows = {
+      url = "gitlab:K900/rust-cross-windows";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        pre-commit-hooks.follows = "pre-commit-hooks";
+        fenix.follows = "fenix";
+      };
+    };
+
     winhibit = {
       url = "gitlab:K900/winhibit";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         pre-commit-hooks.follows = "pre-commit-hooks";
+        cross.follows = "rust-cross-windows";
       };
     };
 
@@ -207,7 +242,12 @@
 
     conduit = {
       url = "gitlab:famedly/conduit";
-      flake = false;
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+        crane.follows = "crane";
+        fenix.follows = "fenix";
+      };
     };
   };
 

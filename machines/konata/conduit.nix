@@ -6,24 +6,7 @@
   services = {
     matrix-conduit = {
       enable = true;
-      package = pkgs.rustPlatform.buildRustPackage {
-        pname = "matrix-conduit";
-        version = "0.6.0";
-
-        src = inputs.conduit;
-
-        cargoLock = {
-          lockFile = "${inputs.conduit}/Cargo.lock";
-          outputHashes = {
-            "heed-0.10.6" = "sha256-rm02pJ6wGYN4SsAbp85jBVHDQ5ITjZZd+79EC2ubRsY=";
-            "reqwest-0.11.9" = "sha256-wH/q7REnkz30ENBIK5Rlxnc1F6vOyuEANMHFmiVPaGw=";
-            "ruma-0.8.2" = "sha256-TdhJaL08vNEb+OEMyxspgAVoRMUgvU2wqQHmAUEpQTM=";
-          };
-        };
-
-        nativeBuildInputs = [pkgs.rustPlatform.bindgenHook];
-        doCheck = false; # slow
-      };
+      package = inputs.conduit.packages.${pkgs.system}.default;
       settings.global = {
         address = "127.0.0.1";
         server_name = "conduit.0upti.me";
