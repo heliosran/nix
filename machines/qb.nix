@@ -29,6 +29,8 @@
 
     inputs.scd4x-exporter.nixosModules.default
 
+    ./qb/hass/hass.nix
+    ./qb/hass/mosquitto.nix
     ./qb/succ-proxy.nix
 
     # ./qb/urlwatch.nix
