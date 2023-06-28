@@ -246,7 +246,7 @@
       };
 
       enableCompletion = true;
-      enableSyntaxHighlighting = true;
+      syntaxHighlighting.enable = true;
 
       plugins = [
         {
