@@ -67,7 +67,7 @@ in {
       "i" = "games3";
     };
 
-  environment.systemPackages = [pkgs.via];
+  environment.systemPackages = [pkgs.via pkgs.prusa-slicer];
   programs.corectrl = {
     enable = true;
     gpuOverclock = {

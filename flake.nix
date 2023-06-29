@@ -263,6 +263,8 @@
           (pr 237908 "sha256:1dqkzllgl35xqds8h7qgksjrnpna0yfcr6jkk1n6p5258349q1hc")
           # sddm 0.20.0
           # (pr 239389 "sha256:0c1hjsm7nzghkfqhlz5fsmb8mfvanbj29w1rsrj4nnwf1kvx9hm2")
+          # prusa slicer 2.6.0
+          (pr 238921 "sha256:1c90gdfzhpb25w4in1xwsr0m11msyavq1vswvdb1z6d3sbbc4kfn")
         ];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
