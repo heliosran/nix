@@ -44,11 +44,16 @@
       device = "/dev/disk/by-label/NIXOS-ESP";
       fsType = "vfat";
     };
+
+    "/mnt/games" = {
+      device = "/dev/disk/by-label/games";
+      fsType = "ext4";
+    };
   };
 
   environment.systemPackages = [pkgs.steamdeck-firmware];
 
-  powerManagement.cpuFreqGovernor = "ondemand";
+  powerManagement.cpuFreqGovernor = "schedutil";
 
   services.xserver.displayManager = {
     sddm.enable = lib.mkForce false;
