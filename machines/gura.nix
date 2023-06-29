@@ -23,10 +23,8 @@
   ];
 
   boot.loader.bootis = {
-    installAsFallback = true;
-
     extraEntries."SteamOS" = {
-      volume = "8ba6df20-6262-4243-83f8-e0a92a08544b";
+      volume = "a869a310-14c3-f048-9ebb-5a20102478ac";
       loader = "/EFI/steamos/steamcl.efi";
     };
 
@@ -40,11 +38,10 @@
     "/" = {
       device = "/dev/disk/by-label/nixos";
       fsType = "ext4";
-      autoResize = true;
     };
 
     "/boot" = {
-      device = "/dev/disk/by-label/ESP";
+      device = "/dev/disk/by-label/NIXOS-ESP";
       fsType = "vfat";
     };
   };
