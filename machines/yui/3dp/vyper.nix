@@ -222,9 +222,9 @@ in {
       gcode = macro ''
         {% set S = params.S|default(1000)|int %} # frequency, Hz
         {% set P = params.P|default(100)|int %} # duration, ms
-        SET_PIN PIN=beeper_pin VALUE=0.85 CYCLE_TIME={ 1.0/S if S > 0 else 1 } # beep
+        SET_PIN PIN=BEEP VALUE=0.85 CYCLE_TIME={ 1.0/S if S > 0 else 1 } # beep
         G4 P{P} # sleep for duration
-        SET_PIN PIN=beeper_pin VALUE=0
+        SET_PIN PIN=BEEP VALUE=0
       '';
     };
 
