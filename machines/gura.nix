@@ -55,14 +55,17 @@
     };
   };
 
-  environment.systemPackages = [pkgs.steamdeck-firmware];
+  environment.systemPackages = [
+    pkgs.steamdeck-firmware
+    pkgs.heroic
+    pkgs.syncthingtray
+  ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
 
   services.xserver.displayManager = {
     sddm.enable = lib.mkForce false;
     lightdm.enable = lib.mkForce false;
-    startx.enable = true;
   };
 
   systemd.services.gamescope-switcher = {
@@ -88,10 +91,6 @@
     };
 
     script = ''
-      set-session () {
-        mkdir -p ~/.local/state
-        >~/.local/state/steamos-session-select echo "$1"
-      }
       consume-session () {
         if [[ -e ~/.local/state/steamos-session-select ]]; then
           cat ~/.local/state/steamos-session-select
@@ -104,7 +103,7 @@
         session=$(consume-session)
         case "$session" in
           plasma)
-            ${pkgs.xorg.xinit}/bin/startx ${pkgs.plasma5Packages.plasma-workspace}/bin/startplasma-x11
+            ${pkgs.plasma5Packages.plasma-workspace}/bin/startplasma-wayland
             ;;
           gamescope)
             steam-session
