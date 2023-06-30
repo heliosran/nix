@@ -29,6 +29,7 @@
       volume = "a869a310-14c3-f048-9ebb-5a20102478ac";
       loader = "/EFI/steamos/steamcl.efi";
       icon = "/EFI/refind/themes/regular/icons/128-48/os_steam.png";
+      graphics = "on";
     };
 
     refind.theme.regular = {
