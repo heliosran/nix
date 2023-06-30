@@ -18,7 +18,7 @@
   # force steam-small for jovian stuff
   nixpkgs.overlays = [
     (_: super: {
-      steam = super.steam-small;
+      steam = super.steam.override {withGameSpecificLibraries = false;};
     })
   ];
 
