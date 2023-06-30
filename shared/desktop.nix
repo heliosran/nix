@@ -178,6 +178,9 @@
       arc-theme
       papirus-icon-theme
       virt-manager
+
+      maliit-framework
+      maliit-keyboard
     ];
 
     plasma5.excludePackages = with pkgs.plasma5Packages; [

@@ -15,13 +15,9 @@
     devices.steamdeck.enable = true;
   };
 
-  # HACK: force steam-small for jovian stuff
-  # need to upstream
+  # force steam-small for jovian stuff
   nixpkgs.overlays = [
-    (_: super: rec {
-      steam = super.steam.override {withGameSpecificLibraries = false;};
-      steam-small = steam;
-    })
+    (_: super: {steam = super.steam-small;})
   ];
 
   boot.loader.bootis = {
