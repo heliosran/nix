@@ -17,6 +17,7 @@
       trusted-users = ["k900"];
       show-trace = true;
       keep-going = true;
+      keep-derivations = false;
 
       experimental-features = ["nix-command" "flakes"];
 
