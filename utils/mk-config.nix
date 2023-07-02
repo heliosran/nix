@@ -82,6 +82,7 @@
       modules =
         [
           ../shared/home
+          ../shared/home/dev-tools.nix
           {
             home = {
               inherit username homeDirectory;
