@@ -1,0 +1,16 @@
+diff --git a/mqttpacket.cpp b/mqttpacket.cpp
+index f3102d2..19c54ac 100644
+--- a/mqttpacket.cpp
++++ b/mqttpacket.cpp
+@@ -1040,11 +1040,6 @@ void MqttPacket::handleSubscribe()
+ 
+     const uint16_t packet_id = readTwoBytesToUInt16();
+ 
+-    if (packet_id == 0)
+-    {
+-        throw ProtocolError("Packet ID 0 when subscribing is invalid.", ReasonCodes::MalformedPacket); // [MQTT-2.3.1-1]
+-    }
+-
+     if (protocolVersion == ProtocolVersion::Mqtt5)
+     {
+         const size_t proplen = decodeVariableByteIntAtPos();
