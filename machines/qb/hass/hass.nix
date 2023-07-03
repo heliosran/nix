@@ -18,6 +18,36 @@
         };
 
         default_config = {};
+
+        mqtt.number = [
+          {
+            unique_id = "kettle_temp";
+            name = "Kettle temperature";
+            unit_of_measurement = "°C";
+            availability = [
+              {
+                topic = "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection";
+                payload_available = "false";
+                payload_not_available = "true";
+              }
+            ];
+            state_topic = "polaris/86/f1e588819e63a63209881c99892af916/state/sensor/temperature";
+            command_topic = "polaris/86/f1e588819e63a63209881c99892af916/control/temperature";
+          }
+          {
+            unique_id = "kettle_mode";
+            name = "Kettle mode";
+            availability = [
+              {
+                topic = "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection";
+                payload_available = "false";
+                payload_not_available = "true";
+              }
+            ];
+            state_topic = "polaris/86/f1e588819e63a63209881c99892af916/state/mode";
+            command_topic = "polaris/86/f1e588819e63a63209881c99892af916/control/mode";
+          }
+        ];
       };
 
       extraPackages = ps: [
