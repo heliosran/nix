@@ -56,6 +56,7 @@
 
         # TV
         ps.aiowebostv
+        ps.androidtvremote2
 
         # Google Cast
         ps.pychromecast
