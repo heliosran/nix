@@ -1,0 +1,19 @@
+diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
+index 48263c1f309..913b95fc8ef 100644
+--- a/pkgs/tools/package-management/poetry/default.nix
++++ b/pkgs/tools/package-management/poetry/default.nix
+@@ -55,12 +55,12 @@ let
+           self.time-machine
+         ];
+       });
+-      poetry-plugin-export = super.poetry-plugin-export.overridePythonAttrs(old: {
++      poetry-plugin-export = super.poetry-plugin-export.overridePythonAttrs(old: rec {
+         version = "1.4.0";
+         src = fetchFromGitHub {
+           owner = "python-poetry";
+           repo = old.pname;
+-          rev = "refs/tags/${old.version}";
++          rev = "refs/tags/${version}";
+           hash = "sha256-okI91Z9u5w7IHpPb9jL4Hb8+MkYJEF2qm0mqqCdyKbk=";
+         };
+       });
