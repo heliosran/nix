@@ -17,7 +17,7 @@
       wget # vscode server
 
       python310
-      (poetry.withPlugins (pps: [pps.poetry-plugin-up]))
+      poetry
       pre-commit
 
       nil
