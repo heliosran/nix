@@ -17,3 +17,27 @@ index 48263c1f309..913b95fc8ef 100644
            hash = "sha256-okI91Z9u5w7IHpPb9jL4Hb8+MkYJEF2qm0mqqCdyKbk=";
          };
        });
+diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
+index 4c1264b51bb..022d41243b4 100644
+--- a/pkgs/tools/package-management/poetry/unwrapped.nix
++++ b/pkgs/tools/package-management/poetry/unwrapped.nix
+@@ -40,6 +40,7 @@
+ , pytest-mock
+ , pytest-xdist
+ , pythonAtLeast
++, pythonRelaxDepsHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -58,6 +59,11 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     installShellFiles
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "cachecontrol"
+   ];
+ 
+   propagatedBuildInputs = [
