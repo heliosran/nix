@@ -10,8 +10,6 @@
   ];
 
   home = {
-    sessionVariables.GTK_USE_PORTAL = "1";
-
     packages = with pkgs; [
       inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
 

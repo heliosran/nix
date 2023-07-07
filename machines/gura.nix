@@ -59,10 +59,7 @@
 
   powerManagement.cpuFreqGovernor = "schedutil";
 
-  services.xserver.displayManager = {
-    sddm.enable = lib.mkForce false;
-    lightdm.enable = lib.mkForce false;
-  };
+  services.xserver.displayManager.sddm.enable = lib.mkForce false;
 
   systemd.services.gamescope-switcher = {
     wantedBy = ["graphical.target"];

@@ -93,7 +93,7 @@
       desktopManager.plasma5.enable = true;
 
       displayManager = {
-        lightdm.enable = true;
+        sddm.enable = true;
         defaultSession = "plasmawayland";
         autoLogin = {
           enable = true;
