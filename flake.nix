@@ -262,7 +262,7 @@
           # plymouth rewrite
           (pr 237908 "sha256:1dqkzllgl35xqds8h7qgksjrnpna0yfcr6jkk1n6p5258349q1hc")
           # sddm 0.20.0
-          (pr 239389 "sha256:0d1snkwqwpj6p1j5xfh32f6frb7haqkbnvxwm281qhx18ci65a32")
+          (pr 239389 "sha256:1f9qygrlw479ay0rs6yrh494647i7xx8718k175sakbmgshgnvzx")
           # vscode update
           (pr 241961 "sha256:1yw163n42i4fkyxh83l9dyik40f8wr3g7fm37a2x50lxs066llvh")
         ];
