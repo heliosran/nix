@@ -81,8 +81,9 @@
       };
     };
 
+    # FIXME: unpin
     jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
+      url = "github:K900/Jovian-NixOS/nm-permissions";
       flake = false;
     };
 
