@@ -344,16 +344,15 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1688731353,
+        "lastModified": 1688784595,
         "narHash": "sha256-BWkLBVPu1vaQxXXS7OW1EaI4OrSL/2Abmm7PFcR+Itg=",
-        "owner": "K900",
+        "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "77b6d2e680b00b760ba8f36844a7a52240c10c17",
+        "rev": "8b4fa13979cb5f3d995d607aa86bca98b52227e9",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
-        "ref": "nm-permissions",
+        "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
         "type": "github"
       }
