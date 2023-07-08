@@ -103,6 +103,8 @@
         theme = "__aurorae__svg__Arc-Dark";
       };
       kcminputrc.Mouse.cursorTheme = "Breeze_Snow";
+      # don't mess with GTK settings
+      kded5rc."Module-gtkconfig".autoload = false;
     };
     wallpaper = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
   };
