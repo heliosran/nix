@@ -258,7 +258,7 @@
       patches = f:
         with f; [
           # xsession-wrapper fix
-          (pr 233981 "sha256:1ag46zapfgwyk120smj34p8p2gz7z7nnjv1pc553y0n1bsngkv4x")
+          (pr 233981 "sha256:0pm7qy1ccv0p52l5c7fkvs6ljmva9lwwwwzgyg4405qimhrm32i5")
           # plymouth rewrite
           (pr 237908 "sha256:1dqkzllgl35xqds8h7qgksjrnpna0yfcr6jkk1n6p5258349q1hc")
           # sddm 0.20.0
