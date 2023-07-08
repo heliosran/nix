@@ -257,12 +257,8 @@
       inherit inputs;
       patches = f:
         with f; [
-          # xsession-wrapper fix
-          (pr 233981 "sha256:0pm7qy1ccv0p52l5c7fkvs6ljmva9lwwwwzgyg4405qimhrm32i5")
           # plymouth rewrite
           (pr 237908 "sha256:1dqkzllgl35xqds8h7qgksjrnpna0yfcr6jkk1n6p5258349q1hc")
-          # sddm 0.20.0
-          (pr 239389 "sha256:1f9qygrlw479ay0rs6yrh494647i7xx8718k175sakbmgshgnvzx")
           # poetry update
           (pr 241458 "sha256:1x4i6y63ap0hnmplw2ss5xwcaizf6y49jmxvay1cncxibp0psj3v")
           ./hacks/fix-poetry.diff
