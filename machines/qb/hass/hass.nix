@@ -48,6 +48,15 @@
             command_topic = "polaris/86/f1e588819e63a63209881c99892af916/control/mode";
           }
         ];
+
+        samsung_soundbar.devices = [
+          {
+            name = "Soundbar";
+            api_key = "!secret samsung_api_key";
+            device_id = "!secret samsung_device_id";
+            max_volume = 100;
+          }
+        ];
       };
 
       extraPackages = ps: [
