@@ -255,14 +255,7 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; [
-          # plymouth rewrite
-          (pr 237908 "sha256:1dqkzllgl35xqds8h7qgksjrnpna0yfcr6jkk1n6p5258349q1hc")
-          # poetry update
-          (pr 241458 "sha256:1x4i6y63ap0hnmplw2ss5xwcaizf6y49jmxvay1cncxibp0psj3v")
-          ./hacks/fix-poetry.diff
-        ];
+      patches = _: [];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
