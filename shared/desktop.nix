@@ -12,6 +12,7 @@
     ./applications/monitoring
 
     ../hacks/kwallet-fdo.nix
+    ../hacks/sddm-weston.nix
 
     inputs.bootis.nixosModules.default
     inputs.bootis.nixosModules.theme-regular
