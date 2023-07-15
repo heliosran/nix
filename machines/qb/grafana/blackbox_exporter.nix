@@ -48,11 +48,11 @@ in {
         targets = ["google.com"];
       }
 
-      {
-        name = "ipv6";
-        module = "icmp_v6";
-        targets = ["google.com"];
-      }
+      # {
+      #   name = "ipv6";
+      #   module = "icmp_v6";
+      #   targets = ["google.com"];
+      # }
     ];
   };
 }
