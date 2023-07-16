@@ -148,11 +148,16 @@
 
   fonts = {
     fonts = with pkgs; [
+      dejavu_fonts
       fira-code
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
       noto-fonts-emoji-blob-bin
+      paratype-pt-sans
+      paratype-pt-mono
+      paratype-pt-serif
+      roboto
     ];
     enableDefaultFonts = false;
 
