@@ -26,8 +26,8 @@
   virtualisation.podman = {
     enable = true;
     defaultNetwork.settings.dns_enabled = true;
+    dockerSocket = true;
   };
-  systemd.tmpfiles.rules = ["L! /var/run/docker.sock - - - - /run/podman/podman.sock"];
   security.sudo.extraConfig = ''
     %podman ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/podman
   '';
