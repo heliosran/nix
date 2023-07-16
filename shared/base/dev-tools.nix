@@ -26,7 +26,7 @@
   virtualisation.podman = {
     enable = true;
     defaultNetwork.settings.dns_enabled = true;
-    dockerSocket = true;
+    dockerSocket.enable = true;
   };
   security.sudo.extraConfig = ''
     %podman ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/podman
