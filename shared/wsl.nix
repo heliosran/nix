@@ -43,10 +43,4 @@
     k900.shell = forceWrapper;
     root.shell = forceWrapper;
   };
-
-  # FIXME: hack for systemd WSL runtime dir race
-  systemd.services."user-runtime-dir@".serviceConfig = {
-    ExecStart = [""];
-    ExecStop = [""];
-  };
 }
