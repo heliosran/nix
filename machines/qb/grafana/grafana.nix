@@ -102,6 +102,15 @@
               }
             ];
           };
+          policies.settings = {
+            apiVersion = 1;
+            policies = [
+              {
+                receiver = "Telegram";
+                group_by = ["grafana_folder" "alertname"];
+              }
+            ];
+          };
         };
       };
     };
