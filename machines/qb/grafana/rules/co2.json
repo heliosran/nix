@@ -109,7 +109,7 @@
                     "type": "__expr__",
                     "uid": "__expr__"
                 },
-                "expression": "$B \u003e 750",
+                "expression": "$B \u003e 1000",
                 "hide": false,
                 "intervalMs": 1000,
                 "maxDataPoints": 43200,
