@@ -261,7 +261,7 @@
             # sdgyrodsu
             # (jpr 38 "0q5hini9r8a0qk5db36wjiv03r01c7h0hiw4p5yc9by3jmazgg93")
             # desktop switcher
-            (jpr 84 "0r7qj724r6dw1j7xawhb788b8cw6ygaaccx48l538qh8r8iv411s")
+            (jpr 84 "1xgcw7l7sdja4wqlsgv6hzcm25k1001fr4kp059blb55mkzyi0zi")
             # decky
             (jpr 111 "1jv2x3ipprgg67fz0fa1qrjdfisxzm0rbwdqcqgkb3hzvb64wmlh")
           ];
