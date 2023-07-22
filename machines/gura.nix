@@ -11,14 +11,27 @@
   ];
 
   jovian = {
-    steam.enable = true;
-    devices.steamdeck.enable = true;
+    steam = {
+      enable = true;
+      autoStart = true;
+      user = "k900";
+      desktopSession = "plasma-wayland";
+    };
+    decky-loader.enable = true;
+    devices.steamdeck = {
+      enable = true;
+      # enableGyroDsuService = true;
+    };
   };
 
   # force steam-small for jovian stuff
   nixpkgs.overlays = [
     (_: super: {steam = super.steam-small;})
   ];
+
+  services.xserver.displayManager = {
+    sddm.enable = lib.mkForce false;
+  };
 
   boot.loader.bootis = {
     extraEntries."SteamOS" = {
@@ -58,56 +71,6 @@
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
-
-  services.xserver.displayManager = {
-    sddm.enable = lib.mkForce false;
-    lightdm.enable = lib.mkForce false;
-  };
-
-  systemd.services.gamescope-switcher = {
-    wantedBy = ["graphical.target"];
-    serviceConfig = {
-      User = 1000;
-      PAMName = "login";
-      WorkingDirectory = "~";
-
-      TTYPath = "/dev/tty7";
-      TTYReset = "yes";
-      TTYVHangup = "yes";
-      TTYVTDisallocate = "yes";
-
-      StandardInput = "tty-fail";
-      StandardOutput = "journal";
-      StandardError = "journal";
-
-      UtmpIdentifier = "tty7";
-      UtmpMode = "user";
-
-      Restart = "always";
-    };
-
-    script = ''
-      consume-session () {
-        if [[ -e ~/.local/state/steamos-session-select ]]; then
-          cat ~/.local/state/steamos-session-select
-          rm ~/.local/state/steamos-session-select
-        else
-          echo "gamescope"
-        fi
-      }
-      while :; do
-        session=$(consume-session)
-        case "$session" in
-          plasma)
-            ${pkgs.plasma5Packages.plasma-workspace}/bin/startplasma-wayland
-            ;;
-          gamescope)
-            steam-session
-            ;;
-        esac
-      done
-    '';
-  };
 
   system.build.sdImage = import "${inputs.nixpkgs}/nixos/lib/make-disk-image.nix" {
     name = "gura-sd-image";

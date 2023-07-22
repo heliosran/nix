@@ -1,28 +1,42 @@
 {
   inputs,
-  patches ? _: [],
+  patches ? _: {},
   hostSystem ? builtins.currentSystem,
   targetSystems ? ["x86_64-linux" "aarch64-linux"],
 }: let
-  patchFetchers = {
-    pr = id: hash:
+  patchFetchers = rec {
+    pr = repo: id: hash:
       builtins.fetchurl {
-        url = "https://github.com/NixOS/nixpkgs/pull/${builtins.toString id}.diff";
+        url = "https://github.com/${repo}/pull/${builtins.toString id}.diff";
         sha256 = hash;
       };
+    npr = pr "NixOS/nixpkgs";
+    jpr = pr "Jovian-Experiments/Jovian-NixOS";
   };
+
   pkgsForPatching = import inputs.nixpkgs {system = hostSystem;};
-  patchesToApply = patches patchFetchers;
-  patchedNixpkgsDrv =
-    if patchesToApply != []
-    then
-      pkgsForPatching.applyPatches {
-        name = "nixpkgs-patched";
-        src = inputs.nixpkgs;
-        patches = patchesToApply;
-      }
-    else inputs.nixpkgs;
-  patchedNixpkgs = import patchedNixpkgsDrv;
+
+  fetchedPatches = patches patchFetchers;
+
+  patchInput = name: value:
+    if (fetchedPatches.${name} or []) != []
+    then let
+      patchedSrc = pkgsForPatching.applyPatches {
+        name = "${name}-patched";
+        src = value;
+        patches = fetchedPatches.${name};
+      };
+      wasFlake = (value._type or "plain") == "flake";
+    in
+      if wasFlake
+      then builtins.getFlake patchedSrc
+      else patchedSrc
+    else value;
+
+  patchedInputs = builtins.mapAttrs patchInput inputs;
+
+  patchedNixpkgs = import patchedInputs.nixpkgs;
+
   patchedNixpkgsBySystem = pkgsForPatching.lib.attrsets.genAttrs targetSystems (system:
     patchedNixpkgs {
       inherit system;
@@ -32,14 +46,12 @@
       };
     });
   patchedNixpkgsHost = patchedNixpkgsBySystem.${hostSystem};
+
   specialArgs = {
-    inputs =
-      inputs
-      // {
-        nixpkgs = patchedNixpkgsDrv;
-      };
+    inputs = patchedInputs;
     pkgsHost = patchedNixpkgsHost;
   };
+
   mkSystem = {
     hostname,
     extraModules ? [],
@@ -52,7 +64,7 @@
       else [];
     pkgs = patchedNixpkgsBySystem.${system};
   in
-    import "${patchedNixpkgsDrv}/nixos/lib/eval-config.nix" {
+    import "${patchedInputs.nixpkgs}/nixos/lib/eval-config.nix" {
       inherit system;
       modules =
         [
@@ -77,7 +89,7 @@
     extraModules ? [],
     system ? "x86_64-linux",
   }:
-    inputs.home-manager.lib.homeManagerConfiguration {
+    patchedInputs.home-manager.lib.homeManagerConfiguration {
       pkgs = patchedNixpkgsBySystem.${system};
       modules =
         [
