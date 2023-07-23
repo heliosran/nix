@@ -257,6 +257,9 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            (npr 244985 "071yff1ngq11ncppv69a008vi60lmg4kzjq9zv0xiwapndn4mz7g")
+          ];
           jovian = [
             # sdgyrodsu
             # (jpr 38 "0q5hini9r8a0qk5db36wjiv03r01c7h0hiw4p5yc9by3jmazgg93")
