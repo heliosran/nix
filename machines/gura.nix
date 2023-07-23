@@ -15,7 +15,8 @@
       enable = true;
       autoStart = true;
       user = "k900";
-      desktopSession = "plasma-wayland";
+      # FIXME: Wayland broken by some greetd thing?
+      desktopSession = "plasma";
     };
     decky-loader.enable = true;
     devices.steamdeck = {
@@ -71,6 +72,7 @@
     pkgs.steamdeck-firmware
     pkgs.heroic
     pkgs.syncthingtray
+    pkgs.yuzu-ea
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
