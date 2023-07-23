@@ -1,5 +1,4 @@
 {
-  config,
   inputs,
   lib,
   pkgs,
@@ -76,12 +75,4 @@
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
-
-  system.build.sdImage = import "${inputs.nixpkgs}/nixos/lib/make-disk-image.nix" {
-    name = "gura-sd-image";
-    partitionTableType = "efi";
-    fsType = "ext4";
-    copyChannel = false;
-    inherit config lib pkgs;
-  };
 }
