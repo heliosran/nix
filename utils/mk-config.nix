@@ -26,11 +26,12 @@
         src = value;
         patches = fetchedPatches.${name};
       };
-      wasFlake = (value._type or "plain") == "flake";
+      # wasFlake = (value._type or "plain") == "flake";
     in
-      if wasFlake
-      then builtins.getFlake patchedSrc
-      else patchedSrc
+      # if wasFlake
+      # then builtins.getFlake patchedSrc
+      # else patchedSrc
+      patchedSrc
     else value;
 
   patchedInputs = builtins.mapAttrs patchInput inputs;
