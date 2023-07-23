@@ -24,6 +24,9 @@
     };
   };
 
+  # used by Decky PowerTools
+  programs.nix-ld.libraries = [pkgs.pciutils];
+
   # force steam-small for jovian stuff
   nixpkgs.overlays = [
     (_: super: {steam = super.steam-small;})
