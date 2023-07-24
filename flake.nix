@@ -261,12 +261,10 @@
             (npr 244985 "071yff1ngq11ncppv69a008vi60lmg4kzjq9zv0xiwapndn4mz7g")
           ];
           jovian = [
-            # sdgyrodsu
-            # (jpr 38 "0q5hini9r8a0qk5db36wjiv03r01c7h0hiw4p5yc9by3jmazgg93")
             # desktop switcher
-            (jpr 84 "15b8x6rifcm6mkv88p43jszpjqmsf27y71ajk2h3gl0rf6fdrba9")
+            (jpr 84 "1rcggxmdgsk5n2fs110hwqfxfdv795p23z4s7jaysv4liqbzdpjq")
             # decky
-            (jpr 111 "00w58qq00brn1m88fvm8has5wwmji632086hj37d9mnw5akqvdzn")
+            # (jpr 111 "0x7x7c4ji7raxnr10yb8kidah0fbdrykr1hlm70njl1wfk2sjlwc")
           ];
         };
     }; rec {

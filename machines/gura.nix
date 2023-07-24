@@ -17,10 +17,10 @@
       # FIXME: Wayland broken by some greetd thing?
       desktopSession = "plasma";
     };
-    decky-loader.enable = true;
+    # decky-loader.enable = true;
     devices.steamdeck = {
       enable = true;
-      # enableGyroDsuService = true;
+      enableGyroDsuService = true;
     };
   };
 
