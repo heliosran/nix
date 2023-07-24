@@ -40,7 +40,7 @@ function bump() {
     [ -f pyproject.toml ] && poetry update --lock
     [ -f yarn.lock ] && yarn upgrade
 
-    if [ -f .pre-commit-config.yaml ]; then
+    if [ -e .pre-commit-config.yaml ] && [ ! -L .pre-commit-config.yaml ]; then
         pre-commit install
         pre-commit autoupdate
     fi
