@@ -147,7 +147,7 @@
   console.useXkbConfig = true;
 
   fonts = {
-    fonts = with pkgs; [
+    packages = with pkgs; [
       dejavu_fonts
       fira-code
       noto-fonts
@@ -159,7 +159,7 @@
       paratype-pt-serif
       roboto
     ];
-    enableDefaultFonts = false;
+    enableDefaultPackages = false;
 
     fontconfig.localConf = ''
       <?xml version="1.0" encoding="UTF-8"?>
