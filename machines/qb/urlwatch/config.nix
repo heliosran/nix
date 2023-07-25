@@ -17,6 +17,11 @@
           {
             css = "#releases td:nth-child(2)";
           }
+          "html2text"
+          "strip"
+          {
+            grepi = "next";
+          }
         ];
       }
       {
@@ -24,8 +29,21 @@
         url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/refs/";
         filter = [
           {
-            css = "table.list";
+            css = "table.list td:nth-child(1)";
           }
+          "html2text"
+          "strip"
+        ];
+      }
+      {
+        name = "steamdeck";
+        url = "https://steamdeck-images.steamos.cloud/steamdeck/";
+        filter = [
+          {
+            css = "td.link";
+          }
+          "html2text"
+          "strip"
         ];
       }
     ];
