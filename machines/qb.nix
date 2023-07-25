@@ -33,7 +33,7 @@
     ./qb/hass/flashmq
     ./qb/succ-proxy.nix
 
-    # ./qb/urlwatch.nix
+    ./qb/urlwatch/config.nix
   ];
 
   networking = {

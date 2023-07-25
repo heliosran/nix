@@ -2,8 +2,9 @@ let
   keys = import ../keys.nix;
 in
   with keys; {
-    "chinatsu.age".publicKeys = [k900 konata];
     "dns.age".publicKeys = [k900 konata yui qb];
+
+    "chinatsu.age".publicKeys = [k900 konata];
     "vaultwarden.age".publicKeys = [k900 konata];
     "wireguard.age".publicKeys = [k900 konata];
 
@@ -14,5 +15,6 @@ in
     "akkoma/vapid_public_key.age".publicKeys = [k900 konata];
     "akkoma/default_signer.age".publicKeys = [k900 konata];
 
-    "grafana_contact_points.age".publicKeys = [k900 yui qb];
+    "grafana_contact_points.age".publicKeys = [k900 qb];
+    "urlwatch.age".publicKeys = [k900 qb];
   }
