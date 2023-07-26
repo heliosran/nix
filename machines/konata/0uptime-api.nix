@@ -24,6 +24,11 @@
         useACMEHost = "main";
 
         locations."/".proxyPass = "http://api";
+
+        extraConfig = ''
+          proxy_buffer_size 256k;
+          proxy_buffers 8 256k;
+        '';
       };
     };
   };
