@@ -20,7 +20,7 @@
 
       telegram-desktop
 
-      libreoffice-fresh
+      libreoffice-qt
 
       rbw
       pinentry
