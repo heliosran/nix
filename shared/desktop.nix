@@ -132,6 +132,8 @@
     resolved.enable = true;
 
     fwupd.enable = true;
+
+    ratbagd.enable = true;
   };
 
   virtualisation.libvirtd = {

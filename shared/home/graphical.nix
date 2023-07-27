@@ -30,6 +30,8 @@
 
       qbittorrent
       yt-dlp
+
+      piper
     ];
   };
 
