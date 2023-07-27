@@ -31,6 +31,7 @@
   security.sudo.extraConfig = ''
     %podman ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/podman
   '';
+  environment.variables.CONTAINER_HOST = "unix:///run/podman/podman.sock";
 
   programs = {
     command-not-found.enable = false; # replaced with nix-index
