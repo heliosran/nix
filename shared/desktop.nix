@@ -189,6 +189,7 @@
     systemPackages = with pkgs; [
       arc-kde-theme
       arc-theme
+      plasma5Packages.kzones
       papirus-icon-theme
       virt-manager
 

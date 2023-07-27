@@ -258,7 +258,7 @@
       patches = f:
         with f; {
           nixpkgs = [
-            (npr 244985 "071yff1ngq11ncppv69a008vi60lmg4kzjq9zv0xiwapndn4mz7g")
+            (npr 245725 "sha256:1w5973z8gc9l9zvgilr7672z9nlmz3l0vijwz5xdasghfyvc54qa")
           ];
           jovian = [
             # desktop switcher
