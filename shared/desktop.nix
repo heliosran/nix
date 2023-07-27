@@ -125,7 +125,12 @@
       };
     };
 
-    printing.enable = true;
+    printing = {
+      enable = true;
+      browsedConf = ''
+        CreateIPPPrinterQueues Driverless
+      '';
+    };
     avahi.enable = true;
     pcscd.enable = true;
 
