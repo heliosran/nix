@@ -14,8 +14,7 @@
       enable = true;
       autoStart = true;
       user = "k900";
-      # FIXME: Wayland broken by some greetd thing?
-      desktopSession = "plasma";
+      desktopSession = "plasmawayland";
     };
     # decky-loader.enable = true;
     devices.steamdeck = {
