@@ -66,12 +66,10 @@
     };
   };
 
-  environment.systemPackages = [
-    pkgs.heroic
-    pkgs.yuzu-ea
-  ];
+  environment.systemPackages = [pkgs.yuzu-ea];
 
-  home-manager.users.k900.xdg.mimeApps.defaultApplications."x-scheme-handler/heroic" = "com.heroicgameslauncher.hgl.desktop";
+  # FIXME: Nixpkgs Heroic is a huge mess
+  services.flatpak.enable = true;
 
   powerManagement.cpuFreqGovernor = "schedutil";
 }
