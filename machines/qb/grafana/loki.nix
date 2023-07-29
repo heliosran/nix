@@ -39,6 +39,8 @@
       };
 
       ruler.alertmanager_url = "http://127.0.0.1:9001";
+
+      query_scheduler.max_outstanding_requests_per_tenant = 1024;
     };
   };
 
