@@ -28,6 +28,8 @@
       (pkgs.callPackage ../../hacks/openconnect.nix {})
       trayscale
 
+      syncthingtray
+
       qbittorrent
       yt-dlp
 
@@ -141,5 +143,8 @@
     };
   };
 
-  services.kdeconnect.enable = true;
+  services = {
+    kdeconnect.enable = true;
+    syncthing.enable = true;
+  };
 }
