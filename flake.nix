@@ -258,7 +258,10 @@
       patches = f:
         with f; {
           nixpkgs = [
+            # kzones update
             (npr 245725 "sha256:1w5973z8gc9l9zvgilr7672z9nlmz3l0vijwz5xdasghfyvc54qa")
+            # syncthingtray fix
+            (npr 246098 "sha256:0rjkxcib75gcxl7fassva9syin4d9c4y2n932dip8jsj2mxkxq8y")
             # Fix Heroic generated shortcuts in Steam
             ./hacks/heroic.patch
           ];

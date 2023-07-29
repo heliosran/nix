@@ -67,7 +67,6 @@
   };
 
   environment.systemPackages = [
-    pkgs.steamdeck-firmware
     pkgs.heroic
     pkgs.syncthingtray
     pkgs.yuzu-ea
