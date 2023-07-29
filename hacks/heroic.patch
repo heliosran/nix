@@ -1,0 +1,12 @@
+diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+index 1baf9cbf8163..38395ed526b8 100644
+--- a/pkgs/games/heroic/default.nix
++++ b/pkgs/games/heroic/default.nix
+@@ -77,6 +77,7 @@ in stdenv.mkDerivation rec {
+     ln -s "${gogdl}/bin/gogdl" "${legendary-gl}/bin/legendary" "$out/share/${appName}/build/bin/${binPlatform}"
+ 
+     makeWrapper "${electron}/bin/electron" "$out/bin/heroic" \
++      --set APPIMAGE "heroic" \
+       --inherit-argv0 \
+       --add-flags --disable-gpu-compositing \
+       --add-flags $out/share/${appName} \
