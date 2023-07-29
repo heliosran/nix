@@ -67,7 +67,15 @@
   };
 
   environment.systemPackages = [
-    pkgs.heroic
+    # FIXME: this prevents Heroic from fucking with node-modules
+    # and causing explosions a la https://github.com/flightlessmango/MangoHud/issues/1026
+    (pkgs.heroic.override {
+      heroic-unwrapped = pkgs.heroic-unwrapped.overrideAttrs (_: {
+        preBuild = ''
+          rm -rfv node_modules/register-scheme
+        '';
+      });
+    })
     pkgs.yuzu-ea
   ];
 
