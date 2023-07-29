@@ -16,7 +16,7 @@
       user = "k900";
       desktopSession = "plasmawayland";
     };
-    # decky-loader.enable = true;
+    decky-loader.enable = true;
     devices.steamdeck = {
       enable = true;
       enableGyroDsuService = true;

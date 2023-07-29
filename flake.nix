@@ -264,7 +264,7 @@
             # desktop switcher
             (jpr 84 "1rcggxmdgsk5n2fs110hwqfxfdv795p23z4s7jaysv4liqbzdpjq")
             # decky
-            # (jpr 111 "0x7x7c4ji7raxnr10yb8kidah0fbdrykr1hlm70njl1wfk2sjlwc")
+            (jpr 111 "1p8j03sy085pnm56hmgdaxyj3bp3zzg5zmk1z5v8m1l60jpcyyyf")
             # assorted bumps
             # kernel
             (jpr 113 "1r242gqjrxv3acglznrrkzz8lq8g8jfrcda2x28lczlcrlzs94v3")
@@ -272,6 +272,8 @@
             (jpr 114 "0fhiffya2wr17w9rsp4xg0ccrhk0nbnh03bka649194jn0d6jhis")
             # hw-support
             (jpr 115 "19mb2fsg2p713wf7vqfs1gkcb6hx25hsbwx8mzf1garbfnx8km3s")
+            # unlogspam
+            (jpr 116 "1b250k3gni0hs8sg0xq44yk7f58iswdrhiwkr6dmxb5rqld33z46")
           ];
         };
     }; rec {
