@@ -84,6 +84,8 @@
       templates = "$HOME/";
       videos = "$HOME/";
     };
+
+    configFile."mimeapps.list".force = true;
   };
 
   plasma = {

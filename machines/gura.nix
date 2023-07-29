@@ -71,10 +71,7 @@
     pkgs.yuzu-ea
   ];
 
-  home-manager.users.k900 = {
-    xdg.mimeApps.defaultApplications."x-scheme-handler/heroic" = "com.heroicgameslauncher.hgl.desktop";
-    home.file.".config/mimeapps.list".force = true;
-  };
+  home-manager.users.k900.xdg.mimeApps.defaultApplications."x-scheme-handler/heroic" = "com.heroicgameslauncher.hgl.desktop";
 
   powerManagement.cpuFreqGovernor = "schedutil";
 }
