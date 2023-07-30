@@ -92,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1690642842,
-        "narHash": "sha256-Oy6bCEHHfZNrv8LX9UQ0iO57xAYSWUK/cA71QarK5os=",
+        "lastModified": 1690660551,
+        "narHash": "sha256-4F5dkDy52pLeP8Pnxz/rFzFx6ckL7bZkY0VazaEcr7U=",
         "owner": "famedly",
         "repo": "conduit",
-        "rev": "2b4a6c96eee95c5efe43803d247469fd6d67075f",
+        "rev": "afd8112e25a86918c7f9ac657523698b2e0315f4",
         "type": "gitlab"
       },
       "original": {
@@ -344,11 +344,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1690158936,
-        "narHash": "sha256-g1Fy+6fTV18n7i2IOjc8S2DidCgnW65gLgmPaJ1WmI8=",
+        "lastModified": 1690671089,
+        "narHash": "sha256-civtFla54/oEmeAQwZfNZqwMbC1YBRVkSrn2xu+Kew0=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "f64c5540ba8106a87dff9648db675a55e982fe9c",
+        "rev": "71992b6adf8db5dc44e31c905ac49b0f56b8e69b",
         "type": "github"
       },
       "original": {
@@ -421,11 +421,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1690642604,
-        "narHash": "sha256-N7TllKeD9slBZFxFX3OSLJ0MrxCATCs1BFMMNiowZAw=",
+        "lastModified": 1690657872,
+        "narHash": "sha256-8CRGNuKGAq9IzFoLaKcFqW/+N7JfLdqNA00fiibdaaQ=",
         "owner": "ryantm",
         "repo": "mmdoc",
-        "rev": "fe0ff1ad8a7548d05f16908084ca03b3d3f8dea1",
+        "rev": "61758c84f9b8e22dcc8868568360a7fe48b67280",
         "type": "github"
       },
       "original": {
