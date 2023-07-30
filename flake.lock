@@ -217,11 +217,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1690676403,
-        "narHash": "sha256-ww2UA142lopRFZvkW+hXG6jiQM3moLCQn37XvRXlark=",
+        "lastModified": 1690717563,
+        "narHash": "sha256-RTu78rud74Wurz8cdK6Qjjqp1yZ4L/U1L7AzRirF8FM=",
         "owner": "colemickens",
         "repo": "flake-firefox-nightly",
-        "rev": "ade9d1bd6c197b99a5ebc60ed7037682aeb187c6",
+        "rev": "121c1642db29e6ed12dbf0def201cdbc3e4884a7",
         "type": "github"
       },
       "original": {
@@ -376,11 +376,11 @@
     "linux-rockchip": {
       "flake": false,
       "locked": {
-        "lastModified": 1690512415,
-        "narHash": "sha256-xzzUc8I2fx2fwy1gS+8Y8vZ8QTL6yvHNmRDasARmBdI=",
+        "lastModified": 1690718925,
+        "narHash": "sha256-bHPhAXLBShPzOR5KqBhMYXpMdn2EC0Ki1o+fYVNos0E=",
         "owner": "armbian",
         "repo": "linux-rockchip",
-        "rev": "cf5505fba2f13fe869d9e7f3a8ba89c52ee10487",
+        "rev": "d4e474aabc51f42fd10a0e9a11a95d6f0147489b",
         "type": "github"
       },
       "original": {
@@ -569,11 +569,11 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1690200740,
-        "narHash": "sha256-aRkEXGmCbAGcvDcdh/HB3YN+EvoPoxmJMOaqRZmf6vM=",
+        "lastModified": 1690704397,
+        "narHash": "sha256-sgIWjcz0e+x87xlKg324VtHgH55J5rIuFF0ZWRDvQoE=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "ba9650b14e83b365fb9e731f7d7c803f22d2aecf",
+        "rev": "96e5a0a0e8568c998135ea05575a9ed2c87f5492",
         "type": "github"
       },
       "original": {
