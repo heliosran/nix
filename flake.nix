@@ -267,7 +267,7 @@
             # desktop switcher
             (jpr 84 "1rcggxmdgsk5n2fs110hwqfxfdv795p23z4s7jaysv4liqbzdpjq")
             # decky
-            (jpr 111 "1p8j03sy085pnm56hmgdaxyj3bp3zzg5zmk1z5v8m1l60jpcyyyf")
+            (jpr 111 "0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
             # assorted bumps
             # kernel
             (jpr 113 "1r242gqjrxv3acglznrrkzz8lq8g8jfrcda2x28lczlcrlzs94v3")
