@@ -29,8 +29,6 @@
       trayscale
 
       syncthingtray
-      plasma5Packages.krfb
-      plasma5Packages.krdc
 
       qbittorrent
       yt-dlp
