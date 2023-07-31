@@ -260,6 +260,8 @@
           nixpkgs = [
             # plymouth update
             (npr 244582 "sha256:0sg91jbzi7gnvxf0xg2a3dazlb6bna55y2ldcmcfym8msmf8jrwc")
+            # spectacle fix
+            (npr 246372 "sha256:0in33imzvfl1bp1a0z9r0jhvcg60kkw8kmhmbvaardlmhfpwj46x")
           ];
           jovian = [
             # desktop switcher
