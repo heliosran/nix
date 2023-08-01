@@ -260,8 +260,6 @@
           nixpkgs = [
             # plymouth update
             (npr 244582 "sha256:0sg91jbzi7gnvxf0xg2a3dazlb6bna55y2ldcmcfym8msmf8jrwc")
-            # plasma update
-            (npr 246549 "sha256:15wlg3gp147zlmlh60l7dqw3idr02nk409ra2av2gf87dnnfghyr")
           ];
           jovian = [
             # desktop switcher
