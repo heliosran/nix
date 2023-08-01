@@ -66,7 +66,10 @@
     };
   };
 
-  environment.systemPackages = [pkgs.yuzu-ea];
+  environment.systemPackages = [
+    pkgs.yuzu-ea
+    pkgs.steam-rom-manager
+  ];
 
   # FIXME: Nixpkgs Heroic is a huge mess
   services.flatpak.enable = true;
