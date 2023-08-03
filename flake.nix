@@ -260,8 +260,6 @@
           nixpkgs = [
             # plymouth update
             (npr 244582 "sha256:0sg91jbzi7gnvxf0xg2a3dazlb6bna55y2ldcmcfym8msmf8jrwc")
-            # steam-rom-manager update
-            (npr 246595 "sha256:07acn3ykppk4xfvb2fpw0dnhd53bn06wdmf7hi9672f0vpzirsr9")
           ];
           jovian = [
             # desktop switcher
