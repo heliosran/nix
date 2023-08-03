@@ -174,7 +174,7 @@
 
     gh = {
       enable = true;
-      enableGitCredentialHelper = true;
+      gitCredentialHelper.enable = true;
     };
 
     man.enable = true;
