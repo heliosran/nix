@@ -1,7 +1,7 @@
 {
   services.prometheus.scrapeConfigs = [
     {
-      job_name = "konata";
+      job_name = "gura";
       static_configs = [
         {
           targets = [
