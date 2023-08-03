@@ -265,7 +265,7 @@
           ];
           jovian = [
             # desktop switcher
-            (jpr 84 "1rcggxmdgsk5n2fs110hwqfxfdv795p23z4s7jaysv4liqbzdpjq")
+            (jpr 84 "0whdw9c51j5ffsyxp3dq2dhba57dj3hvynn9wk4zs14d5hhq0f5w")
             # decky
             (jpr 111 "0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
           ];
