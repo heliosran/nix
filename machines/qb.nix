@@ -21,6 +21,7 @@
     ./qb/grafana/blackbox_exporter.nix
 
     ./qb/grafana/scrape_akane.nix
+    ./qb/grafana/scrape_gura.nix
     ./qb/grafana/scrape_konata.nix
     ./qb/grafana/scrape_qb.nix
     ./qb/grafana/scrape_router.nix
