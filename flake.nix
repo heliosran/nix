@@ -268,13 +268,6 @@
             (jpr 84 "1rcggxmdgsk5n2fs110hwqfxfdv795p23z4s7jaysv4liqbzdpjq")
             # decky
             (jpr 111 "0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
-            # assorted bumps
-            # kernel
-            (jpr 113 "1r242gqjrxv3acglznrrkzz8lq8g8jfrcda2x28lczlcrlzs94v3")
-            # gamescope
-            (jpr 114 "0fhiffya2wr17w9rsp4xg0ccrhk0nbnh03bka649194jn0d6jhis")
-            # hw-support
-            (jpr 115 "19mb2fsg2p713wf7vqfs1gkcb6hx25hsbwx8mzf1garbfnx8km3s")
           ];
         };
     }; rec {
