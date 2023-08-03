@@ -17,7 +17,7 @@
             "datasourceUid": "ZZqQ__rnk",
             "model": {
                 "editorMode": "code",
-                "expr": "up{job!=\"sayaka\",job!=\"akane\"}",
+                "expr": "up{job!=\"sayaka\",job!=\"akane\",job!=\"gura\"}",
                 "hide": false,
                 "intervalMs": 1000,
                 "maxDataPoints": 43200,
