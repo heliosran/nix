@@ -877,11 +877,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1691162241,
-        "narHash": "sha256-oVQv+ENUWL8ALs535tFjn++euDKT9qZXZsI1kuPRjms=",
+        "lastModified": 1691164102,
+        "narHash": "sha256-6IIW9wbavLptd0FDbVwBAGftuqcVO+kg66DN7ne5Hp8=",
         "owner": "the-argus",
         "repo": "spicetify-nix",
-        "rev": "4526c4ac541ad3f07cd262e276f2285aee1d1b1e",
+        "rev": "48dd31ec1d13638d0818349a9f9a2463f29c9a2a",
         "type": "github"
       },
       "original": {
