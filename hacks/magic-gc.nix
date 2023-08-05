@@ -8,7 +8,7 @@
     set -eu
 
     if [ $(id -u) -ne 0 ]; then
-      exec sudo $0
+      exec sudo $0 $@
     fi
 
     log() {
@@ -16,6 +16,8 @@
       echo -n $@
       echo -e '\033[0m'
     }
+
+    time=''${1:-old}
 
     for profile in \
       /home/*/.local/state/nix/profiles/home-manager \
@@ -25,7 +27,7 @@
     ; do
       if [ -d $profile ]; then
         log "Cleaning up profile $profile..."
-        nix-env --profile $profile --delete-generations 1d
+        nix-env --profile $profile --delete-generations $time
       fi
     done
 
@@ -39,7 +41,7 @@ in {
     services.magic-gc = {
       path = [config.nix.package];
       unitConfig.Description = "Magic GC";
-      serviceConfig.ExecStart = "${magic-gc}/bin/gc";
+      serviceConfig.ExecStart = "${magic-gc}/bin/gc 1d";
     };
     timers.magic-gc.timerConfig = {
       OnCalendar = "daily";
