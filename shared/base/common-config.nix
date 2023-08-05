@@ -10,6 +10,7 @@ in {
     inputs.agenix.nixosModules.age
     inputs.home-manager.nixosModules.home-manager
     ./nix-settings.nix
+    ../../hacks/magic-gc.nix
   ];
 
   boot = {
@@ -45,12 +46,6 @@ in {
 
     distributedBuilds = true;
     daemonCPUSchedPolicy = "batch";
-
-    gc = {
-      automatic = true;
-      options = "--delete-older-than 1d";
-      dates = "daily";
-    };
   };
 
   programs.zsh.enable = true;

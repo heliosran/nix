@@ -48,12 +48,6 @@ function bump() {
     [ -d .git ] && git ci -m "chore: bump"
 }
 
-function gc() {
-    # need both to collect user + system profiles
-    nix-collect-garbage -d
-    sudo nix-collect-garbage -d
-}
-
 export DIRENV_LOG_FORMAT=""
 
 zstyle ':completion:*' list-dirs-first true
