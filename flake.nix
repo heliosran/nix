@@ -260,8 +260,6 @@
           nixpkgs = [
             # plymouth update
             (npr 244582 "sha256:0sg91jbzi7gnvxf0xg2a3dazlb6bna55y2ldcmcfym8msmf8jrwc")
-            # vscode update
-            (npr 247017 "sha256:090hnkpjcy2hmi8i94hxj8xqbd3yj9hjn79bg0k1clyflnsh0aa6")
           ];
           jovian = [
             # desktop switcher
