@@ -189,7 +189,17 @@
     systemPackages = with pkgs; [
       arc-kde-theme
       arc-theme
-      plasma5Packages.kzones
+
+      # HACK: unpin in next release
+      (plasma5Packages.kzones.overrideAttrs (_: {
+        src = pkgs.fetchFromGitHub {
+          owner = "gerritdevriese";
+          repo = "kzones";
+          rev = "3354fb29e61a7e298264f1529d06fe133ddb7eea";
+          hash = "sha256-VODgR8tI3I9Swj1PbFAzgt0d6txS01NdC9Ksx5LLokM=";
+        };
+      }))
+
       papirus-icon-theme
       virt-manager
 
