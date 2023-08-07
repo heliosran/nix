@@ -260,12 +260,14 @@
           nixpkgs = [
             # plymouth update
             (npr 244582 "sha256:0sg91jbzi7gnvxf0xg2a3dazlb6bna55y2ldcmcfym8msmf8jrwc")
+            # kzones update
+            (npr 247685 "sha256:0w0d5mpa97zmcj0yqx0hnv20xmavb42rlwb5rykn9hqlrvdx84xh")
           ];
           jovian = [
             # desktop switcher
-            (jpr 84 "0m7zmgmscdsn4bb254iri1bd28h4jl0fycw8m551krfxhmxvnazn")
+            (jpr 84 "sha256:0m7zmgmscdsn4bb254iri1bd28h4jl0fycw8m551krfxhmxvnazn")
             # decky
-            (jpr 111 "0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
+            (jpr 111 "sha256:0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
           ];
         };
     }; rec {
