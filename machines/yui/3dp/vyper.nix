@@ -146,7 +146,7 @@ in {
       off_below = 0.4;
       max_temp = 100;
       min_temp = 20;
-      target_temp = 50;
+      target_temp = 70;
       max_speed = 1;
       min_speed = 0.3;
       control = "pid";
