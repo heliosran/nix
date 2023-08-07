@@ -125,10 +125,10 @@ in {
       cycle_time = 0.001;
     };
 
-    "filament_switch_sensor runout" = {
-      switch_pin = "PA5";
-      pause_on_runout = true;
-    };
+    # "filament_switch_sensor runout" = {
+    #   switch_pin = "PA5";
+    #   pause_on_runout = true;
+    # };
 
     "temperature_sensor Host" = {
       sensor_type = "temperature_host";
@@ -241,7 +241,7 @@ in {
 
         {% set max_z = printer.toolhead.axis_maximum.z|float %}
         {% set act_z = printer.toolhead.position.z|float %}
-        {% set lift_z = z|abs %}
+
         {% if act_z < (max_z - 2.0) %}
             {% set z_safe = 2.0 %}
         {% else %}
