@@ -5,6 +5,7 @@ in
     "dns.age".publicKeys = [k900 konata yui qb];
 
     "chinatsu.age".publicKeys = [k900 konata];
+    "shadowsocks.age".publicKeys = [k900 konata];
     "vaultwarden.age".publicKeys = [k900 konata];
     "wireguard.age".publicKeys = [k900 konata];
 

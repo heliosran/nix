@@ -24,6 +24,7 @@
     ./konata/vaultwarden.nix
 
     ./konata/headscale.nix
+    ./konata/shadowsocks.nix
     ./konata/wireguard.nix
 
     ./konata/0uptime-api.nix
