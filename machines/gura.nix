@@ -5,7 +5,7 @@
   ...
 }: {
   imports = [
-    ../shared/desktop.nix
+    ../shared/desktop-base.nix
     "${inputs.jovian}/modules"
   ];
 

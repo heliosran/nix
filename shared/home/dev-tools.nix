@@ -47,6 +47,8 @@
       minikube
 
       tio
+
+      (pkgs.callPackage ../../hacks/openconnect.nix {})
     ];
   };
 

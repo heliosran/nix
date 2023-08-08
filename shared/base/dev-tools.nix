@@ -6,7 +6,11 @@
   ...
 }: {
   imports = [inputs.nixseparatedebuginfod.nixosModules.default];
-  services.nixseparatedebuginfod.enable = true;
+
+  services = {
+    nixseparatedebuginfod.enable = true;
+    pcscd.enable = true;
+  };
 
   # shared ssh-agent
   systemd.services.ssh-agent = {
@@ -20,20 +24,25 @@
   };
 
   systemd.services.nix-daemon.environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
-  environment.variables.SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
 
-  # enable podman, pretend it's docker
-  virtualisation.podman = {
-    enable = true;
-    defaultNetwork.settings.dns_enabled = true;
-    dockerSocket.enable = true;
+  virtualisation = {
+    podman = {
+      enable = true;
+      defaultNetwork.settings.dns_enabled = true;
+      dockerSocket.enable = true;
+    };
+
+    libvirtd = {
+      enable = true;
+      qemu = {
+        ovmf.packages = [pkgs.OVMFFull.fd];
+        swtpm.enable = true;
+      };
+    };
   };
-  security.sudo.extraConfig = ''
-    %podman ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/podman
-  '';
-  environment.variables.CONTAINER_HOST = "unix:///run/podman/podman.sock";
 
   programs = {
+    adb.enable = true;
     command-not-found.enable = false; # replaced with nix-index
     nix-ld = {
       enable = true;
@@ -51,9 +60,32 @@
           pkgs.libglvnd
         ];
     };
+    wireshark = {
+      enable = true;
+      package = pkgs.wireshark-qt;
+    };
   };
+
+  environment = {
+    # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
+    etc."gnutls/pkcs11.conf".text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
+
+    systemPackages = with pkgs; [virt-manager];
+
+    variables = {
+      # always use rootful podman
+      CONTAINER_HOST = "unix:///run/podman/podman.sock";
+      # use shared ssh agent
+      SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
+    };
+  };
+
+  # allow podman without sudo for minikube
+  security.sudo.extraConfig = ''
+    %podman ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/podman
+  '';
 
   home-manager.users.k900.imports = [../home/dev-tools.nix];
 
-  users.users.k900.extraGroups = ["podman"];
+  users.users.k900.extraGroups = ["adbusers" "libvirtd" "podman" "wireshark"];
 }
