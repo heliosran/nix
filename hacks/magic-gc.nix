@@ -20,8 +20,8 @@
     time=''${1:-old}
 
     for profile in \
-      /home/*/.local/state/nix/profiles/home-manager \
-      /root/.local/state/nix/profiles/home-manager \
+      /home/*/.local/state/nix/profiles/{profile,home-manager} \
+      /root/.local/state/nix/profiles/{profile,home-manager} \
       /nix/var/nix/profiles/per-user/*/{profile,home-manager} \
       /nix/var/nix/profiles/system \
     ; do
