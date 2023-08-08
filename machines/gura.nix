@@ -69,6 +69,8 @@
   environment.systemPackages = [
     pkgs.yuzu-ea
     pkgs.steam-rom-manager
+    pkgs.nvtop-amd
+    (pkgs.callPackage ../hacks/krdp.nix {})
   ];
 
   # FIXME: Nixpkgs Heroic is a huge mess
