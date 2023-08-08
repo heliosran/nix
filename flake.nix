@@ -264,8 +264,6 @@
             (npr 247685 "sha256:19ixgzl938p7536q1h4i1gazbc8l0wlpr76qgm5jzipj26b6z6j7")
           ];
           jovian = [
-            # desktop switcher
-            (jpr 84 "sha256:0m7zmgmscdsn4bb254iri1bd28h4jl0fycw8m551krfxhmxvnazn")
             # decky
             (jpr 111 "sha256:0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
           ];
