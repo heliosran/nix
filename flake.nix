@@ -262,6 +262,8 @@
             (npr 244582 "sha256:0sg91jbzi7gnvxf0xg2a3dazlb6bna55y2ldcmcfym8msmf8jrwc")
             # kzones update
             (npr 247685 "sha256:19ixgzl938p7536q1h4i1gazbc8l0wlpr76qgm5jzipj26b6z6j7")
+            # moonraker update
+            (npr 248156 "sha256:0wkk7d7p1sf8qhn3l31722wmhm1ffdvr24yw4qsx08c7snl7zxw6")
           ];
           jovian = [
             # decky
