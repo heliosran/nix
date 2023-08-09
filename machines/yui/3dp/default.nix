@@ -1,4 +1,8 @@
 {
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [./vyper.nix];
 
   services = {
@@ -72,6 +76,12 @@
             "::/0"
           ];
         };
+        "webcam Camera" = rec {
+          service = "iframe";
+          stream_url = "https://go2rtc.ts.0upti.me/stream.html?src=printer";
+          snapshot_url = stream_url;
+          aspect_ratio = "16:9";
+        };
       };
     };
 
@@ -85,7 +95,35 @@
       };
     };
 
-    nginx.clientMaxBodySize = "500M";
+    go2rtc = {
+      enable = true;
+      settings = {
+        streams.printer = "ffmpeg:device?video=0&input_format=h264";
+        ffmpeg.bin = "${lib.getBin pkgs.ffmpeg_6-full}/bin/ffmpeg";
+        webrtc.candidates = ["100.64.0.11:8555"];
+      };
+    };
+
+    nginx = {
+      clientMaxBodySize = "500M";
+
+      virtualHosts."go2rtc.ts.0upti.me" = {
+        forceSSL = true;
+        useACMEHost = "main";
+        kTLS = true;
+
+        locations."/" = {
+          proxyPass = "http://localhost:1984";
+          proxyWebsockets = true;
+        };
+      };
+    };
+  };
+
+  # allow webrtc
+  networking.firewall = {
+    allowedTCPPorts = [8555];
+    allowedUDPPorts = [8555];
   };
 
   # mostly unnecessary but sure

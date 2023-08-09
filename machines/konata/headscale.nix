@@ -33,6 +33,11 @@
               value = "100.64.0.11";
             }
             {
+              name = "go2rtc.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.11";
+            }
+            {
               name = "succ.ts.0upti.me";
               type = "A";
               value = "100.64.0.4";
