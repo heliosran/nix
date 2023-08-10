@@ -92,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1691682616,
-        "narHash": "sha256-J4T+TT0LLrj1AL1RtwQxI+mHSa3U/yfxxtchMWhJWgs=",
+        "lastModified": 1691686727,
+        "narHash": "sha256-TpNssMHvSKcxJMas5lQNWEbIv09u4/niBN2C27Mp0JY=",
         "owner": "famedly",
         "repo": "conduit",
-        "rev": "b7b2eb9d0539016c4ea5f094e1d9ff9ea1bf7d09",
+        "rev": "4bf8ee1f7481a222efe87235fa400f6cd14ebd11",
         "type": "gitlab"
       },
       "original": {
