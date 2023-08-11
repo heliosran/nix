@@ -262,6 +262,8 @@
             (npr 244582 "sha256:0sg91jbzi7gnvxf0xg2a3dazlb6bna55y2ldcmcfym8msmf8jrwc")
             # moonraker update
             (npr 248156 "sha256:0wkk7d7p1sf8qhn3l31722wmhm1ffdvr24yw4qsx08c7snl7zxw6")
+            # vscode update
+            (npr 248438 "sha256:0pcbj6h61sijaixlja7b1w1d18arz902m87mwhipql9h9d25rpcf")
           ];
           jovian = [
             # decky
