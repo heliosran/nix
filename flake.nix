@@ -271,7 +271,7 @@
             # decky
             (jpr 111 "sha256:0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
             # hardware survey
-            (jpr 124 "sha256:192wr16gdsygclchqff2qplk3vraz6wwa2xha0gk0ral0pyczix4")
+            (jpr 124 "sha256:0ycfqfbdpgnf93fdxr56lxaizjwi0069103wf89vgm2rgyxyag57")
           ];
         };
     }; rec {
