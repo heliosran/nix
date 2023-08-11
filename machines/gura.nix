@@ -52,7 +52,8 @@
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/nixos";
-      fsType = "ext4";
+      fsType = "btrfs";
+      options = ["compress=zstd"];
     };
 
     "/boot" = {
@@ -62,7 +63,8 @@
 
     "/mnt/games" = {
       device = "/dev/disk/by-label/games";
-      fsType = "ext4";
+      fsType = "btrfs";
+      options = ["compress=zstd"];
     };
   };
 
