@@ -43,6 +43,7 @@
       ldns # drill
       nix-tree
       rsync
+      erdtree
     ];
   };
 
