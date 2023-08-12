@@ -650,11 +650,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1691856828,
-        "narHash": "sha256-zbvhnk3GjV9Yy1Z29nVUiiBi1WXrQxbitWM+WK0DoLI=",
+        "lastModified": 1691868376,
+        "narHash": "sha256-n0E8Z5YWSJQls20QqdiUzFpWrP3NeaY6+Xj5rYVMKxc=",
         "owner": "ryantm",
         "repo": "nixpkgs-update",
-        "rev": "b43e41fc14a92732c93524d5365349c07e0be1bb",
+        "rev": "1f73d81521cbb5f178bc9ad64138f78b91ecdc99",
         "type": "github"
       },
       "original": {
