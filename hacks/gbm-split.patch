@@ -1,21 +1,5 @@
-diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-index 29c449c16946..485ac197eb82 100644
---- a/nixos/modules/programs/steam.nix
-+++ b/nixos/modules/programs/steam.nix
-@@ -45,10 +45,7 @@ in {
-       apply = steam: steam.override (prev: {
-         extraLibraries = pkgs: let
-           prevLibs = if prev ? extraLibraries then prev.extraLibraries pkgs else [ ];
--          additionalLibs = with config.hardware.opengl;
--            if pkgs.stdenv.hostPlatform.is64bit
--            then [ package ] ++ extraPackages
--            else [ package32 ] ++ extraPackages32;
-+          additionalLibs = [];
-         in prevLibs ++ additionalLibs;
-       } // optionalAttrs (cfg.gamescopeSession.enable && gamescopeCfg.capSysNice)
-       {
 diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 392786524a87..057581fbe354 100644
+index 392786524a87..d89de3225722 100644
 --- a/pkgs/development/libraries/mesa/default.nix
 +++ b/pkgs/development/libraries/mesa/default.nix
 @@ -135,6 +135,7 @@ self = stdenv.mkDerivation {
@@ -26,11 +10,12 @@ index 392786524a87..057581fbe354 100644
    ];
  
    postPatch = ''
-@@ -187,14 +188,14 @@ self = stdenv.mkDerivation {
+@@ -187,14 +188,15 @@ self = stdenv.mkDerivation {
      "-Domx-libs-path=${placeholder "drivers"}/lib/bellagio"
      "-Dva-libs-path=${placeholder "drivers"}/lib/dri"
      "-Dd3d-drivers-path=${placeholder "drivers"}/lib/d3d"
 +    "-Dgbm-backends-path=${placeholder "drivers"}/lib/gbm"
++    "-Dglapi-path=${placeholder "drivers"}/lib"
 +    # To enable non-mesa gbm backends to be found (e.g. Nvidia)
 +    "-Dgbm-backends-search-path=${libglvnd.driverLink}/lib/gbm"
  
@@ -46,20 +31,25 @@ index 392786524a87..057581fbe354 100644
  
 diff --git a/pkgs/development/libraries/mesa/gbm-split.patch b/pkgs/development/libraries/mesa/gbm-split.patch
 new file mode 100644
-index 000000000000..ca75c1f44fcc
+index 000000000000..81fb66e03a9d
 --- /dev/null
 +++ b/pkgs/development/libraries/mesa/gbm-split.patch
-@@ -0,0 +1,229 @@
+@@ -0,0 +1,246 @@
 +diff --git a/meson_options.txt b/meson_options.txt
-+index 379aea30e4b..df014bf7572 100644
++index 379aea30e4b..4b61661f960 100644
 +--- a/meson_options.txt
 ++++ b/meson_options.txt
-+@@ -327,6 +327,11 @@ option(
++@@ -327,6 +327,16 @@ option(
 +                 'separated list. Default: $libdir/gbm.'
 + )
 + 
 ++option(
 ++  'gbm-backends-search-path',
+++  type : 'string',
+++)
+++
+++option(
+++  'glapi-path',
 ++  type : 'string',
 ++)
 ++
@@ -279,16 +269,15 @@ index 000000000000..ca75c1f44fcc
 + if with_tests
 +   abi_check = executable('gbm_abi_check', 'main/gbm_abi_check.c')
 +   test('gbm-abi-check', abi_check, suite : ['gbm'])
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index bf27895c20f7..2ae43b070c36 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -33,7 +33,7 @@ let
-     xdg-user-dirs
- 
-     # electron based launchers need newer versions of these libraries than what runtime provides
--    mesa
-+    libglvnd
-     sqlite
-   ] ++ extraPkgs pkgs;
- 
++diff --git a/src/mapi/shared-glapi/meson.build b/src/mapi/shared-glapi/meson.build
++index bf84745d19d..0d7813f7341 100644
++--- a/src/mapi/shared-glapi/meson.build
+++++ b/src/mapi/shared-glapi/meson.build
++@@ -63,6 +63,7 @@ libglapi = shared_library(
++   version : '0.0.0',
++   name_prefix : host_machine.system() == 'windows' ? 'lib' : [],  # always use lib, but avoid warnings on !windows
++   install : true,
+++  install_dir: get_option('glapi-path')
++ )
++ libglapi_build_dir = meson.current_build_dir()
++ 
