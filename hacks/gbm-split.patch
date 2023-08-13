@@ -1,9 +1,19 @@
-commit 71eee2d45524f3cfaba75967be6228c1b91dcba6
-Author: K900 <me@0upti.me>
-Date:   Sun Aug 13 10:32:59 2023 +0300
-
-    crimes (heinous)
-
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index 29c449c16946..485ac197eb82 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -45,10 +45,7 @@ in {
+       apply = steam: steam.override (prev: {
+         extraLibraries = pkgs: let
+           prevLibs = if prev ? extraLibraries then prev.extraLibraries pkgs else [ ];
+-          additionalLibs = with config.hardware.opengl;
+-            if pkgs.stdenv.hostPlatform.is64bit
+-            then [ package ] ++ extraPackages
+-            else [ package32 ] ++ extraPackages32;
++          additionalLibs = [];
+         in prevLibs ++ additionalLibs;
+       } // optionalAttrs (cfg.gamescopeSession.enable && gamescopeCfg.capSysNice)
+       {
 diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
 index 392786524a87..057581fbe354 100644
 --- a/pkgs/development/libraries/mesa/default.nix
@@ -269,3 +279,16 @@ index 000000000000..ca75c1f44fcc
 + if with_tests
 +   abi_check = executable('gbm_abi_check', 'main/gbm_abi_check.c')
 +   test('gbm-abi-check', abi_check, suite : ['gbm'])
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index bf27895c20f7..2ae43b070c36 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -33,7 +33,7 @@ let
+     xdg-user-dirs
+ 
+     # electron based launchers need newer versions of these libraries than what runtime provides
+-    mesa
++    libglvnd
+     sqlite
+   ] ++ extraPkgs pkgs;
+ 
