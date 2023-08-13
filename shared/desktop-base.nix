@@ -61,15 +61,17 @@
 
     opengl = let
       overrideMesa = mesa:
-        mesa.overrideAttrs (_: rec {
-          version = "23.1.5";
+        mesa.overrideAttrs (old: rec {
+          version = "23.2.0-rc2";
           src = pkgs.fetchFromGitLab {
             domain = "gitlab.freedesktop.org";
             owner = "mesa";
             repo = "mesa";
             rev = "mesa-${version}";
-            hash = "sha256-zzwtqSWrXAm/dqU3xbMuK0W61/sGeTHNSw2XbsMYWzw=";
+            hash = "sha256-GsJTdclooQfiDUftgQgca92l1/mivow13pQdP+CJm0I=";
           };
+
+          mesonFlags = map (builtins.replaceStrings ["virtio-experimental"] ["virtio"]) old.mesonFlags;
         });
       forceMesa = mesa: lib.mkForce (overrideMesa mesa).drivers;
     in {
