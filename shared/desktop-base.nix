@@ -58,6 +58,24 @@
       enable = true;
       extraBackends = [pkgs.sane-airscan];
     };
+
+    opengl = let
+      overrideMesa = mesa:
+        mesa.overrideAttrs (_: rec {
+          version = "23.1.5";
+          src = pkgs.fetchFromGitLab {
+            domain = "gitlab.freedesktop.org";
+            owner = "mesa";
+            repo = "mesa";
+            rev = "mesa-${version}";
+            hash = "sha256-zzwtqSWrXAm/dqU3xbMuK0W61/sGeTHNSw2XbsMYWzw=";
+          };
+        });
+      forceMesa = mesa: lib.mkForce (overrideMesa mesa).drivers;
+    in {
+      package = forceMesa pkgs.mesa;
+      package32 = forceMesa pkgs.pkgsi686Linux.mesa;
+    };
   };
 
   zramSwap = {
