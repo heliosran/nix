@@ -23,7 +23,7 @@
       /home/*/.local/state/nix/profiles/{profile,home-manager} \
       /root/.local/state/nix/profiles/{profile,home-manager} \
       /nix/var/nix/profiles/per-user/*/{profile,home-manager} \
-      /nix/var/nix/profiles/system \
+      /nix/var/nix/profiles/{system,default} \
     ; do
       if [ -d $profile ]; then
         log "Cleaning up profile $profile..."
