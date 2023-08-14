@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
@@ -8,6 +9,8 @@
     ../shared/desktop-base.nix
     "${inputs.jovian}/modules"
   ];
+
+  boot.extraModulePackages = [config.boot.kernelPackages.rtw88];
 
   jovian = {
     steam = {

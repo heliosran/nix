@@ -24,6 +24,9 @@ in {
       enable = true;
       emergencyAccess = true;
     };
+
+    # enable TCP BBR for hopefully better utilization
+    kernel.sysctl."net.ipv4.tcp_congestion_control" = "bbr";
   };
 
   i18n.defaultLocale = "en_US.UTF-8";
