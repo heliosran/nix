@@ -46,6 +46,8 @@
       graphics = "on";
     };
 
+    extraConfig.resolution = lib.mkForce "1280 800";
+
     refind.theme.regular = {
       size = "s";
       font.size = 18;
