@@ -258,10 +258,6 @@
       patches = f:
         with f; {
           nixpkgs = [
-            # yuzu update
-            (npr 249055 "sha256:1j5fz0d04kiihbsbnq0xlp2s5kj4xw753gl7y5xz8nlwn3xqdh26")
-            # libreoffice fix
-            (npr 249059 "sha256:0zibbf7gqr3pbhyls16x7670awpdf2byfl7ijb5arljc97f1gkqx")
             # rtw88 update
             (npr 249086 "sha256:019s6zw7f89l2wgalphgsyq8fjhza99vjxwa4jy9gn906vzcllr5")
           ];
