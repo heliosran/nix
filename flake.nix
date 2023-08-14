@@ -337,7 +337,13 @@
         };
         links = pkgs.lib.mapAttrsToList toLink nixosConfigurations;
       in
-        pkgs.linkFarm "all-machines" links;
+        pkgs.linkFarm "all-machines" (links
+          ++ [
+            {
+              name = "shell";
+              path = devShells.x86_64-linux.default.inputDerivation;
+            }
+          ]);
 
       deploy.nodes = with inputs.deploy-rs.lib; {
         gura = {

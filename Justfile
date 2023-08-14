@@ -14,8 +14,7 @@ wat OPTION HOST="$(hostname)":
 
 push:
     @nom build ".#allMachines" --verbose -j12 --show-trace -L --out-link .deploy-gc/all-machines --keep-going
-    @nom develop --profile .deploy-gc/shell -c true
-    @cachix push 0uptime .deploy-gc/all-machines .deploy-gc/shell
+    @cachix push 0uptime .deploy-gc/all-machines
 
 sd TARGET:
     @nom build ".#nixosConfigurations.{{TARGET}}.config.system.build.sdImage" --verbose -j12 --show-trace -L
