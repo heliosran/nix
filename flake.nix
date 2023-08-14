@@ -258,10 +258,6 @@
       patches = f:
         with f; {
           nixpkgs = [
-            # plymouth update
-            (npr 244582 "sha256:0sg91jbzi7gnvxf0xg2a3dazlb6bna55y2ldcmcfym8msmf8jrwc")
-            # moonraker update
-            (npr 248156 "sha256:0wkk7d7p1sf8qhn3l31722wmhm1ffdvr24yw4qsx08c7snl7zxw6")
           ];
           jovian = [
             # decky
