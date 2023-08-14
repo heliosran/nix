@@ -43,9 +43,13 @@ in {
       unitConfig.Description = "Magic GC";
       serviceConfig.ExecStart = "${magic-gc}/bin/gc 1d";
     };
-    timers.magic-gc.timerConfig = {
-      OnCalendar = "daily";
-      Persistent = true;
+    timers.magic-gc = {
+      wantedBy = ["timers.target"];
+
+      timerConfig = {
+        OnCalendar = "daily";
+        Persistent = true;
+      };
     };
   };
 }
