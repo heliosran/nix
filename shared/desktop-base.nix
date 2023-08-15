@@ -205,7 +205,14 @@
     ];
   };
 
-  programs.dconf.enable = true;
+  programs = {
+    dconf.enable = true;
+
+    steam = {
+      enable = true;
+      package = pkgs.steam-small;
+    };
+  };
 
   home-manager.users.k900.imports = [./home/graphical-base.nix];
 
