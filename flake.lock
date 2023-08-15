@@ -344,11 +344,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1692074069,
-        "narHash": "sha256-fTiZRsVqE3doLdO7/zGa7Kl4ld4F2zmSFnT9qeE9dgw=",
+        "lastModified": 1692123064,
+        "narHash": "sha256-Q8FW2CxDeF6d4oxd0IYDT4ETehJptayIJl63+IhFSrI=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "f12792390def9b0bc557b7f9c9fe6f73abafa097",
+        "rev": "1e60eef773cb8e34d679827f67821107944e13ae",
         "type": "github"
       },
       "original": {
@@ -610,11 +610,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1692078446,
-        "narHash": "sha256-Wq7dbQ4a+nP/Cx1eAoPKpgsuV4/5jKkD7eDFHI477R0=",
+        "lastModified": 1692107313,
+        "narHash": "sha256-NA5eS6s55vlLSjC+vD90tUtnQABF+gdKS/3prXDYpjk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "b51db7ec1be773cc478a3f7060e04721f2a5c881",
+        "rev": "0adcffa35b231e2dc1f08206b71accc3130a14bd",
         "type": "github"
       },
       "original": {
