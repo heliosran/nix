@@ -266,6 +266,8 @@
             (jpr 111 "sha256:0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
             # hardware survey
             (jpr 124 "sha256:0ycfqfbdpgnf93fdxr56lxaizjwi0069103wf89vgm2rgyxyag57")
+            # kernel update
+            (jpr 136 "sha256:176fwi5p9rkmbyqygvmmabfiqag5hv1a2fc85irxn0vyr9a2k1f6")
           ];
         };
     }; rec {
