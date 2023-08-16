@@ -57,6 +57,7 @@
         "--git"
         "--color-scale"
       ];
+      package = pkgs.eza;
     };
 
     micro = {
