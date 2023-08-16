@@ -257,10 +257,6 @@
       inherit inputs;
       patches = f:
         with f; {
-          nixpkgs = [
-            # rtw88 update
-            (npr 249086 "sha256:019s6zw7f89l2wgalphgsyq8fjhza99vjxwa4jy9gn906vzcllr5")
-          ];
           jovian = [
             # decky
             (jpr 111 "sha256:0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
