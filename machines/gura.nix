@@ -80,11 +80,8 @@
     pkgs.yuzu-ea
     pkgs.steam-rom-manager
     pkgs.nvtop-amd
-    (pkgs.callPackage ../hacks/krdp.nix {})
+    (pkgs.callPackage ../hacks/heroic {})
   ];
-
-  # FIXME: Nixpkgs Heroic is a huge mess
-  services.flatpak.enable = true;
 
   powerManagement.cpuFreqGovernor = "schedutil";
 }

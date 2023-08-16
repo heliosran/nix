@@ -176,6 +176,8 @@
     # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
     etc."gnutls/pkcs11.conf".text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
 
+    sessionVariables.NIXOS_OZONE_WL = "1";
+
     systemPackages = with pkgs; [
       arc-kde-theme
       arc-theme
