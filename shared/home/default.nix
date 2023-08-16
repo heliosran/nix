@@ -37,6 +37,7 @@
       editorconfig-core-c
 
       # misc utils
+      eza
       ripgrep
       fd
       jq
@@ -48,18 +49,6 @@
   };
 
   programs = {
-    exa = {
-      enable = true;
-      enableAliases = true;
-      extraOptions = [
-        "--group-directories-first"
-        "--classify"
-        "--git"
-        "--color-scale"
-      ];
-      package = pkgs.eza;
-    };
-
     micro = {
       enable = true;
       settings = {
@@ -270,6 +259,8 @@
       shellAliases = {
         ip = "ip --color=auto";
         ccat = "bat";
+        eza = "eza --classify --color-scale --git --group-directories-first";
+        ls = "eza";
       };
 
       localVariables = {
