@@ -257,6 +257,10 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            # xwayland update
+            (npr 249514 "sha256:1m0s858m43m1zpc8a46c2n2b2zfj2yfaf1gcv7q1dfv6gp6dy8ls")
+          ];
           jovian = [
             # decky
             (jpr 111 "sha256:0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
