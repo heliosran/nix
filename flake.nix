@@ -111,11 +111,6 @@
       };
     };
 
-    "41pha1-spicetify-extensions" = {
-      url = "github:41pha1/spicetify-extensions";
-      flake = false;
-    };
-
     rust-cross-windows = {
       url = "gitlab:K900/rust-cross-windows";
       inputs = {

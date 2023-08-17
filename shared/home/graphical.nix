@@ -33,10 +33,6 @@
       fullAppDisplayMod
       goToSong
       history
-      {
-        src = "${inputs."41pha1-spicetify-extensions"}/romaji-lyrics";
-        filename = "romaji_lyrics.js";
-      }
     ];
   };
 }

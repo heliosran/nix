@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "41pha1-spicetify-extensions": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1671998562,
-        "narHash": "sha256-vuVQjWGZ5ApHn/pZd4r86sY/0nkjdcjvJWIh+KCV5xM=",
-        "owner": "41pha1",
-        "repo": "spicetify-extensions",
-        "rev": "e100b877408539fcaa4f8c7572c832b65f0dce3a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "41pha1",
-        "repo": "spicetify-extensions",
-        "type": "github"
-      }
-    },
     "agenix": {
       "inputs": {
         "darwin": "darwin",
@@ -756,7 +740,6 @@
     },
     "root": {
       "inputs": {
-        "41pha1-spicetify-extensions": "41pha1-spicetify-extensions",
         "agenix": "agenix",
         "bootis": "bootis",
         "chinatsu": "chinatsu",
