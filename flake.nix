@@ -262,6 +262,8 @@
             (npr 249514 "sha256:1m0s858m43m1zpc8a46c2n2b2zfj2yfaf1gcv7q1dfv6gp6dy8ls")
             # heroic update
             (npr 246288 "sha256:05mca211ii8sp636i5i5him35d7qg3sl651izs8n3d041slqbj3i")
+            # mumble update
+            (npr 249762 "sha256:01vk7p1pih44imamdfq4s66lcri6rgk7b58d0s629glp3b0svaf4")
           ];
           jovian = [
             # decky
