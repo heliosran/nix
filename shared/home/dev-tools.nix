@@ -27,7 +27,8 @@
 
       (lib.hiPrio nixpkgs-review) # FIXME: collides with nix-zsh-completions
       nix-update
-      inputs.nixpkgs-update.packages.${pkgs.system}.default
+      # FIXME: doesn't build
+      # inputs.nixpkgs-update.packages.${pkgs.system}.default
       nix-top
       nix-diff
       inputs.nix-output-monitor.packages.${pkgs.system}.default
