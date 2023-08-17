@@ -21,12 +21,22 @@
     spicePkgs = inputs.spicetify-nix.packages.${pkgs.system}.default;
   in {
     enable = true;
-    theme = spicePkgs.themes.catppuccin-mocha;
+    theme = spicePkgs.themes.Ziro;
+
+    enabledCustomApps = with spicePkgs.apps; [
+      lyrics-plus
+      new-releases
+    ];
 
     enabledExtensions = with spicePkgs.extensions; [
       adblock
-      fullAppDisplay
+      fullAppDisplayMod
+      goToSong
       history
+      {
+        src = "${inputs."41pha1-spicetify-extensions"}/romaji-lyrics";
+        filename = "romaji_lyrics.js";
+      }
     ];
   };
 }
