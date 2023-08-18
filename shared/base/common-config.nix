@@ -51,7 +51,10 @@ in {
     daemonCPUSchedPolicy = "batch";
   };
 
-  programs.zsh.enable = true;
+  programs = {
+    zsh.enable = true;
+    nix-ld.package = inputs.nix-ld-rs.packages.${pkgs.system}.nix-ld-rs;
+  };
 
   users = {
     mutableUsers = false;

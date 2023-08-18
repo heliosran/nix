@@ -46,7 +46,6 @@
     command-not-found.enable = false; # replaced with nix-index
     nix-ld = {
       enable = true;
-      package = inputs.nix-ld-rs.packages.${pkgs.system}.nix-ld-rs;
 
       # for Slint language server
       libraries =
