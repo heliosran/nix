@@ -9,7 +9,6 @@ heroic.override {
       or []
       ++ [
         ./kill-discord-rpc.diff
-        ./non-steam-shortcuts.diff
       ];
   });
 }
