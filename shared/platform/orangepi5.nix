@@ -10,8 +10,8 @@
     kernelPackages = let
       crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
     in
-      crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5/kernel {
-        src = inputs.linux-rockchip;
+      crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5/kernel-collabora {
+        src = inputs.linux-rockchip-collabora;
       });
 
     loader = {
@@ -19,7 +19,7 @@
       generic-extlinux-compatible.enable = true;
     };
 
-    initrd.includeDefaultModules = false;
+    initrd.kernelModules = ["ahci_dwc"];
   };
 
   hardware = {
@@ -34,7 +34,7 @@
             /plugin/;
 
             / {
-              compatible = "rockchip,rk3588s-orangepi-5";
+              compatible = "xunlong,orangepi-5";
 
               fragment@0 {
                 target = <&sata0>;
@@ -61,15 +61,13 @@
             /plugin/;
 
             / {
-              compatible = "rockchip,rk3588s-orangepi-5";
+              compatible = "xunlong,orangepi-5";
 
               fragment@0 {
                 target = <&i2c1>;
 
                 __overlay__ {
                   status = "okay";
-                  pinctrl-names = "default";
-                  pinctrl-0 = <&i2c1m2_xfer>;
                 };
               };
             };

@@ -240,6 +240,11 @@
       flake = false;
     };
 
+    linux-rockchip-collabora = {
+      url = "gitlab:hardware-enablement%2Frockchip-3588/linux/rk3588?host=gitlab.collabora.com";
+      flake = false;
+    };
+
     conduit = {
       url = "gitlab:famedly/conduit";
       inputs = {
