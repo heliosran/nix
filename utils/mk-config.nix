@@ -43,7 +43,7 @@
       inherit system;
       config = {
         allowUnfree = true;
-        allowInsecurePredicate = p: p.pname == "nodejs";
+        allowInsecurePredicate = p: p.pname == "nodejs" || p.pname == "openssl";
       };
     });
   patchedNixpkgsHost = patchedNixpkgsBySystem.${hostSystem};
