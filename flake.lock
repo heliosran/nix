@@ -373,23 +373,6 @@
         "type": "github"
       }
     },
-    "linux-rockchip": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1692601198,
-        "narHash": "sha256-0LGiPqZkTrPUDZqex3lPP4vcV3xXTN+O8Td0i+Dpt1s=",
-        "owner": "armbian",
-        "repo": "linux-rockchip",
-        "rev": "9b903d55a525f6816c0528ed73a842fcbebb8aee",
-        "type": "github"
-      },
-      "original": {
-        "owner": "armbian",
-        "ref": "rk-5.10-rkr5.1",
-        "repo": "linux-rockchip",
-        "type": "github"
-      }
-    },
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
@@ -774,7 +757,6 @@
         "home-manager": "home-manager",
         "jovian": "jovian",
         "jq-zsh-plugin": "jq-zsh-plugin",
-        "linux-rockchip": "linux-rockchip",
         "linux-rockchip-collabora": "linux-rockchip-collabora",
         "minecraft-servers": "minecraft-servers",
         "mmdoc": "mmdoc",

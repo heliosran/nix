@@ -235,11 +235,6 @@
       };
     };
 
-    linux-rockchip = {
-      url = "github:armbian/linux-rockchip/rk-5.10-rkr5.1";
-      flake = false;
-    };
-
     linux-rockchip-collabora = {
       url = "gitlab:hardware-enablement%2Frockchip-3588/linux/rk3588?host=gitlab.collabora.com";
       flake = false;
