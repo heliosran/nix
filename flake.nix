@@ -257,6 +257,10 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            # klipper-genconf removal
+            (npr 250685 "sha256:03msahsbp6mwakcmg60m3r7138hhk754968dni1y4i40jm49z0il")
+          ];
           jovian = [
             # decky
             (jpr 111 "sha256:0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
