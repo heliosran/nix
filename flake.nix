@@ -263,7 +263,7 @@
           ];
           jovian = [
             # decky
-            (jpr 111 "sha256:0836hzay8k9nxj84f9mkvfd8m6r27lhzskzvw6gmab2yvq4wh73l")
+            (jpr 111 "sha256:13ladxps7fkqyyzzsw2bi91mfrnl58yllplg5rmy700mmbqrs27l")
             # hardware survey
             (jpr 124 "sha256:1lnk8rwzljgwz02ka7v8wy78lp4g5iz5wcqcy4xz9sdih9jkb7lg")
           ];
