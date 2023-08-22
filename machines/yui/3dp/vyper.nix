@@ -10,7 +10,7 @@ in {
   # These should generally not need to be tweaked.
   services.klipper = {
     firmwares.mcu = {
-      enable = true;
+      # enable = true;
       configFile = ./klipper.mk;
     };
 
