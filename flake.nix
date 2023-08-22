@@ -264,6 +264,7 @@
           jovian = [
             # decky
             (jpr 111 "sha256:13ladxps7fkqyyzzsw2bi91mfrnl58yllplg5rmy700mmbqrs27l")
+            ./hacks/decky-fixes.diff
             # hardware survey
             (jpr 124 "sha256:1lnk8rwzljgwz02ka7v8wy78lp4g5iz5wcqcy4xz9sdih9jkb7lg")
           ];

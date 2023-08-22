@@ -1,0 +1,34 @@
+diff --git a/pkgs/decky-loader/default.nix b/pkgs/decky-loader/default.nix
+index dc3e515..1bf68bc 100644
+--- a/pkgs/decky-loader/default.nix
++++ b/pkgs/decky-loader/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , nodePackages
+ , nodejs
+ , python3
+@@ -94,6 +95,13 @@ let
+     pname = "decky-loader";
+     inherit version src;
+
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/SteamDeckHomebrew/decky-loader/pull/528.patch";
++        hash = "sha256-A0NxdnJOWiwjHwLQUd6I8A4P9GZtnQCQCsYJ+W8mJCA=";
++      })
++    ];
++
+     buildInputs = [ pythonEnv ];
+
+     dontConfigure = true;
+@@ -112,6 +120,7 @@ let
+       cat << EOF >$out/bin/decky-loader
+       #!/bin/sh
+       export PATH=${pythonEnv}/bin:$PATH
++      export DECKY_VERSION=v${version}
+       exec ${pythonEnv}/bin/python3 $out/lib/decky-loader/main.py
+       EOF
+       chmod +x $out/bin/decky-loader
