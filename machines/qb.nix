@@ -32,7 +32,6 @@
 
     ./qb/hass/hass.nix
     ./qb/hass/flashmq
-    ./qb/hass/esphome.nix
     ./qb/succ-proxy.nix
 
     ./qb/urlwatch/config.nix

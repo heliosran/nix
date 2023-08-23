@@ -47,11 +47,6 @@
               type = "A";
               value = "100.64.0.4";
             }
-            {
-              name = "esphome.ts.0upti.me";
-              type = "A";
-              value = "100.64.0.4";
-            }
           ];
         };
 
