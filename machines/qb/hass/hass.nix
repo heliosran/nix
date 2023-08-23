@@ -2,6 +2,18 @@
   services = {
     home-assistant = {
       enable = true;
+
+      extraComponents = [
+        "androidtv"
+        "androidtv_remote"
+        "cast"
+        "esphome"
+        "mobile_app"
+        "mqtt"
+        "smartthings"
+        "webostv"
+      ];
+
       config = {
         http = {
           use_x_forwarded_for = true;
@@ -59,23 +71,8 @@
         ];
       };
 
-      extraPackages = ps: [
-        # ???
-        ps.radios
-
-        # TV
-        ps.aiowebostv
-        ps.androidtvremote2
-
-        # Google Cast
-        ps.pychromecast
-
-        # Printer
-        ps.moonraker-api
-
-        # MQTT
-        ps.paho-mqtt
-      ];
+      # custom moonraker integration
+      extraPackages = ps: [ps.moonraker-api];
     };
 
     nginx = {
