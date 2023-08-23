@@ -3,3 +3,6 @@
 
 # Nix managed
 .pre-commit-config.yaml
+
+# Secrets (ew)
+machines/qb/hass/esphome/secrets.yaml
