@@ -17,7 +17,7 @@ index dc3e515..1bf68bc 100644
 +    patches = [
 +      (fetchpatch {
 +        url = "https://github.com/SteamDeckHomebrew/decky-loader/pull/528.patch";
-+        hash = "sha256-A0NxdnJOWiwjHwLQUd6I8A4P9GZtnQCQCsYJ+W8mJCA=";
++        hash = "sha256-faRBLvIWK6q7cmzGpYphBQWHxvFGDsVMR7vCcV2B1Bc=";
 +      })
 +    ];
 +
