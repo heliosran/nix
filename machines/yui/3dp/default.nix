@@ -76,11 +76,29 @@
             "::/0"
           ];
         };
+
+        file_manager.queue_gcode_uploads = true;
+        job_queue.load_on_startup = true;
+
         "webcam Camera" = rec {
           service = "iframe";
           stream_url = "https://go2rtc.ts.0upti.me/stream.html?src=printer";
           snapshot_url = stream_url;
           aspect_ratio = "16:9";
+        };
+
+        "power Plug" = {
+          type = "homeassistant";
+          address = "hass.ts.0upti.me";
+          protocol = "https";
+          port = 443;
+          device = "printer_plug";
+          token = "";
+
+          off_when_shutdown = true;
+          on_when_job_queued = true;
+          locked_while_printing = true;
+          restart_klipper_when_powered = true;
         };
       };
     };
