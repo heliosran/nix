@@ -92,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1691746062,
-        "narHash": "sha256-FVVnNxCS2DHdo8mvRVvWZx1n2IWbdRZg+/QScTARaIY=",
+        "lastModified": 1692800322,
+        "narHash": "sha256-v3Q5JUQK9CCKWkKvtDAWhN+XZGtC7wKVFtItxkiTlsA=",
         "owner": "famedly",
         "repo": "conduit",
-        "rev": "6dfb262ddff306b6712ac568aa4d84e9026f9bc9",
+        "rev": "90fea00dc78a50e50aa0ebc4f4d23d9324066922",
         "type": "gitlab"
       },
       "original": {
@@ -251,11 +251,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1692792214,
-        "narHash": "sha256-voZDQOvqHsaReipVd3zTKSBwN7LZcUwi3/ThMxRZToU=",
+        "lastModified": 1692799911,
+        "narHash": "sha256-3eihraek4qL744EvQXsK1Ha6C3CR7nnT8X2qWap4RNk=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "1721b3e7c882f75f2301b00d48a2884af8c448ae",
+        "rev": "f9e7cf818399d17d347f847525c5a5a8032e4e44",
         "type": "github"
       },
       "original": {
@@ -699,11 +699,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1692727618,
-        "narHash": "sha256-nBJKxVesmtl/sm+aWqfPenQ99RuWRbyVcgJxqIO8DhU=",
+        "lastModified": 1692805385,
+        "narHash": "sha256-uxtywfopZm5P+utWodsVVgYgfoIxfuGd/5l2iUB8Ioc=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "6685b60cd98bc8f8d295a40fad5a9c8ef927a743",
+        "rev": "f7433bdfb093464d118ef854f66803fc50da62f9",
         "type": "github"
       },
       "original": {
