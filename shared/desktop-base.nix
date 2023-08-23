@@ -137,6 +137,8 @@
     fwupd.enable = true;
 
     ratbagd.enable = true;
+
+    flatpak.enable = true;
   };
 
   security.polkit.enable = true;
