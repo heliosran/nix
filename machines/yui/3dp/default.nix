@@ -92,8 +92,8 @@
           address = "hass.ts.0upti.me";
           protocol = "https";
           port = 443;
-          device = "printer_plug";
-          token = "";
+          device = "switch.printer_plug";
+          token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI0Mzg0MGJkZTViMWE0MDI4OTdjZGVhNzY3NDUyOGRlMCIsImlhdCI6MTY5MjgwNTY5MCwiZXhwIjoyMDA4MTY1NjkwfQ.Xzx8YMx_8CXxCF8JyvQRgHokOOou6jpG7DpHC3AsYKc";
 
           off_when_shutdown = true;
           on_when_job_queued = true;
