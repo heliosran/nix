@@ -8,6 +8,7 @@
         "androidtv_remote"
         "cast"
         "esphome"
+        "met"
         "mobile_app"
         "mqtt"
         "smartthings"
@@ -71,8 +72,13 @@
         ];
       };
 
-      # custom moonraker integration
-      extraPackages = ps: [ps.moonraker-api];
+      extraPackages = ps: [
+        # moonraker integration
+        ps.moonraker-api
+        # ThinQ integration
+        ps.pycountry
+        ps.xmltodict
+      ];
     };
 
     nginx = {
