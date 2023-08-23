@@ -67,7 +67,7 @@
 		vin-supply = <&vcc_3v3_s3>;
 	};
 
-	vbus_typec: vbus-typec-regulator {
+	vbus_typec: vbus_typec-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "vbus_typec";
 		enable-active-high;
@@ -140,6 +140,7 @@
 	cpu-supply = <&vdd_cpu_lit_s0>;
 	mem-supply = <&vdd_cpu_lit_mem_s0>;
 };
+
 &gmac1 {
 	clock_in_out = "output";
 	phy-handle = <&rgmii_phy1>;
@@ -194,12 +195,6 @@
 			regulator-off-in-suspend;
 		};
 	};
-};
-
-&i2c1 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&i2c1m2_xfer>;
-	status = "disabled";
 };
 
 &i2c2 {
@@ -277,14 +272,13 @@
 	};
 };
 
-
 &mdio1 {
 	rgmii_phy1: ethernet-phy@1 {
 		compatible = "ethernet-phy-ieee802.3-c22";
 		reg = <0x1>;
-		reset-gpio = <&gpio3 RK_PB2 GPIO_ACTIVE_LOW>;
 		reset-assert-us = <20000>;
 		reset-deassert-us = <100000>;
+		reset-gpios = <&gpio3 RK_PB2 GPIO_ACTIVE_LOW>;
 	};
 };
 
@@ -316,12 +310,6 @@
 			rockchip,pins = <3 RK_PC0 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
-
-	sata {
-		sata_reset:sata-reset{
-			rockchip,pins = <3 RK_PD1 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-	};
 };
 
 &saradc {
@@ -330,12 +318,12 @@
 };
 
 &sdmmc {
-	max-frequency = <150000000>;
-	no-sdio;
-	no-mmc;
 	bus-width = <4>;
 	cap-sd-highspeed;
 	disable-wp;
+	max-frequency = <150000000>;
+	no-mmc;
+	no-sdio;
 	sd-uhs-sdr104;
 	vmmc-supply = <&vcc_3v3_sd_s0>;
 	vqmmc-supply = <&vccio_sd_s0>;
@@ -345,6 +333,7 @@
 &sfc {
 	pinctrl-0 = <&fspim0_pins>;
 	pinctrl-names = "default";
+	status = "okay";
 
 	flash@0 {
 		compatible = "jedec,spi-nor";
@@ -479,6 +468,8 @@
 				regulator-name = "vdd2_ddr_s3";
 				regulator-always-on;
 				regulator-boot-on;
+				regulator-max-microvolt = <1100000>;
+				regulator-min-microvolt = <1100000>;
 
 				regulator-state-mem {
 					regulator-on-in-suspend;
@@ -685,10 +676,6 @@
 	status = "okay";
 };
 
-&sata0 {
-	status = "disabled";
-};
-
 &u2phy2 {
 	status = "okay";
 };
@@ -713,6 +700,18 @@
 	status = "okay";
 };
 
+&usb_host1_ehci {
+	status = "okay";
+};
+
+&usb_host1_ohci {
+	status = "okay";
+};
+
+&wdt {
+	status = "okay";
+};
+
 &usb_host0_xhci {
 	usb-role-switch;
 	dr_mode = "otg";
@@ -728,19 +727,11 @@
 	};
 };
 
-&usb_host1_ehci {
-	status = "okay";
-};
-
-&usb_host1_ohci {
-	status = "okay";
-};
-
 &usb_host2_xhci {
 	dr_mode = "host";
 	status = "okay";
 };
 
-&wdt {
-	status = "okay";
+&i2c1 {
+	pinctrl-0 = <&i2c1m2_xfer>;
 };

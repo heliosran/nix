@@ -17,7 +17,7 @@ index ca5389862887..b9649e27bc82 100644
 
 --- a/arch/arm64/boot/dts/rockchip/rk3588s.dtsi
 +++ b/arch/arm64/boot/dts/rockchip/rk3588s.dtsi
-@@ -1424,6 +1424,18 @@ sata-port@0 {
+@@ -1424,6 +1424,17 @@ sata-port@0 {
  		};
  	};
 
@@ -27,7 +27,6 @@ index ca5389862887..b9649e27bc82 100644
 +		interrupts = <GIC_SPI 206 IRQ_TYPE_LEVEL_HIGH 0>;
 +		clocks = <&cru SCLK_SFC>, <&cru HCLK_SFC>;
 +		clock-names = "clk_sfc", "hclk_sfc";
-+		assigned-clocks = <&cru SCLK_SFC>;
 +		#address-cells = <1>;
 +		#size-cells = <0>;
 +		status = "disabled";
