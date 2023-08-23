@@ -28,6 +28,20 @@
           temperature_unit = "C";
           longitude = "37.6173";
           latitude = "55.7558";
+
+          auth_providers = [
+            {
+              type = "trusted_networks";
+              trusted_networks = [
+                "192.168.0.0/16"
+                "100.64.0.0/16"
+              ];
+              allow_bypass_login = true;
+            }
+            {
+              type = "homeassistant";
+            }
+          ];
         };
 
         default_config = {};
