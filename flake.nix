@@ -259,7 +259,7 @@
         with f; {
           nixpkgs = [
             # KDE Gear update
-            (npr 251163 "sha256:0pvlln1cm1wsd3ykhq236ckr3qk02nww37jix08g324jd8cj4wnl")
+            (npr 251163 "sha256:1mphkbsv8xqnwkmwrgzvk8zb7isjk0kdd5kq4ix1xfhh768aw58r")
           ];
           jovian = [
             # decky
