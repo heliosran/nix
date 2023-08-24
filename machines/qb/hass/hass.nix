@@ -46,6 +46,8 @@
 
         default_config = {};
 
+        frontend.themes = "!include_dir_merge_named themes";
+
         mqtt.number = [
           {
             unique_id = "kettle_temp";
