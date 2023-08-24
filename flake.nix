@@ -260,6 +260,8 @@
           nixpkgs = [
             # KDE Gear update
             (npr 251163 "sha256:1mphkbsv8xqnwkmwrgzvk8zb7isjk0kdd5kq4ix1xfhh768aw58r")
+            # Heroic Wayland IME
+            (npr 250507 "sha256:07fnk7l9jwsdvz7azn9g99m0qa0z7hcbzkal5n2c39qh0mkbbm71")
           ];
           jovian = [
             # decky
