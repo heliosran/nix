@@ -257,6 +257,10 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            # KDE Gear update
+            (npr 251163 "sha256:0pvlln1cm1wsd3ykhq236ckr3qk02nww37jix08g324jd8cj4wnl")
+          ];
           jovian = [
             # decky
             (jpr 111 "sha256:1qlxgx3qqy50pa7cs82qrv50bzymgw4nzldjml4njjf65d0jbzhl")
