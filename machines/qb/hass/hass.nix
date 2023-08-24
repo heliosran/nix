@@ -87,6 +87,8 @@
       };
 
       extraPackages = ps: [
+        # HACS
+        ps.aiogithubapi
         # moonraker integration
         ps.moonraker-api
         # ThinQ integration
