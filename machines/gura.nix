@@ -83,7 +83,7 @@
     pkgs.yuzu-ea
     pkgs.steam-rom-manager
     pkgs.nvtop-amd
-    (pkgs.callPackage ../hacks/heroic {})
+    pkgs.heroic
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";

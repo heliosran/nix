@@ -257,10 +257,6 @@
       inherit inputs;
       patches = f:
         with f; {
-          nixpkgs = [
-            # Heroic Wayland IME
-            (npr 250507 "sha256:07fnk7l9jwsdvz7azn9g99m0qa0z7hcbzkal5n2c39qh0mkbbm71")
-          ];
           jovian = [
             # decky
             (jpr 111 "sha256:1qlxgx3qqy50pa7cs82qrv50bzymgw4nzldjml4njjf65d0jbzhl")
