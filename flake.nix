@@ -132,7 +132,7 @@
     poetry2nix = {
       url = "github:nix-community/poetry2nix";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        # nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
       };
     };
@@ -140,7 +140,7 @@
     chinatsu = {
       url = "git+ssh://git@gitlab.com/0upti.me/chinatsu";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        # nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         poetry2nix.follows = "poetry2nix";
         pre-commit-hooks.follows = "pre-commit-hooks";
