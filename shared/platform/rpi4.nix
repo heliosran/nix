@@ -1,4 +1,8 @@
-{modulesPath, ...}: {
+{
+  modulesPath,
+  pkgsHost,
+  ...
+}: {
   imports = [
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
   ];
@@ -91,6 +95,7 @@
   };
 
   boot = {
+    kernelPackages = pkgsHost.pkgsCross.aarch64-multiplatform.linuxPackages_latest;
     kernelModules = ["g_serial"];
     loader = {
       grub.enable = false;
