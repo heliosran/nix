@@ -6,6 +6,10 @@
       server = {
         http_listen_port = 9090;
         grpc_listen_port = 9095;
+
+        # 16M
+        grpc_server_max_recv_msg_size = 16777216;
+        grpc_server_max_send_msg_size = 16777216;
       };
 
       auth_enabled = false;
