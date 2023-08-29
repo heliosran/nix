@@ -258,10 +258,6 @@
       inherit inputs;
       patches = f:
         with f; {
-          nixpkgs = [
-            # kernel 6.5
-            (npr 251929 "sha256:03d5ljisqpj8zvh4a0g54rgbak53y5frl0irqld9i97w3b0qmqbr")
-          ];
           jovian = [
             # decky
             (jpr 111 "sha256:1qlxgx3qqy50pa7cs82qrv50bzymgw4nzldjml4njjf65d0jbzhl")
