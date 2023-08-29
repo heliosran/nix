@@ -25,20 +25,10 @@
 
   systemd.services.nix-daemon.environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
 
-  virtualisation = {
-    podman = {
-      enable = true;
-      defaultNetwork.settings.dns_enabled = true;
-      dockerSocket.enable = true;
-    };
-
-    libvirtd = {
-      enable = true;
-      qemu = {
-        ovmf.packages = [pkgs.OVMFFull.fd];
-        swtpm.enable = true;
-      };
-    };
+  virtualisation.podman = {
+    enable = true;
+    defaultNetwork.settings.dns_enabled = true;
+    dockerSocket.enable = true;
   };
 
   programs = {
@@ -69,8 +59,6 @@
     # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
     etc."gnutls/pkcs11.conf".text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
 
-    systemPackages = with pkgs; [virt-manager];
-
     variables = {
       # always use rootful podman
       CONTAINER_HOST = "unix:///run/podman/podman.sock";
@@ -86,5 +74,5 @@
 
   home-manager.users.k900.imports = [../home/dev-tools.nix];
 
-  users.users.k900.extraGroups = ["adbusers" "libvirtd" "podman" "wireshark"];
+  users.users.k900.extraGroups = ["adbusers" "podman" "wireshark"];
 }

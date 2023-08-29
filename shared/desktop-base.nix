@@ -195,7 +195,6 @@
       }))
 
       papirus-icon-theme
-      virt-manager
 
       maliit-framework
       maliit-keyboard
