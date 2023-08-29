@@ -1,4 +1,4 @@
-let-env config = {
+$env.config = {
   completions: { algorithm: "fuzzy" }
   cd: { abbreviations: true }
   show_banner: false
@@ -41,4 +41,4 @@ def bump [] {
 alias code = win code
 alias winget = win winget.exe
 
-let-env EDITOR = 'micro'
+$env.EDITOR = 'micro'
