@@ -76,7 +76,6 @@
 
   environment.systemPackages = [
     pkgs.steamdeck-firmware
-    pkgs.jovian-hardware-survey
 
     pkgs.yuzu-ea
     pkgs.steam-rom-manager
