@@ -217,11 +217,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1693319393,
-        "narHash": "sha256-rkSx2XsHUBZcV5qoMPp5Zg43nm1IBamred/NulockiU=",
+        "lastModified": 1693354599,
+        "narHash": "sha256-fZeaAkXQTXLk8KAvh9j23ch5WGkHJcg4KI++bh4osO8=",
         "owner": "colemickens",
         "repo": "flake-firefox-nightly",
-        "rev": "5658c15a1afe3ea27115f83b69a705fe1befd87c",
+        "rev": "b6e98d7e88e3d72671a0bae8a2da815e57b2dc4a",
         "type": "github"
       },
       "original": {
@@ -344,11 +344,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1692837535,
-        "narHash": "sha256-ixe4B/kUISjWECDro7LP7Lj8b6904DfNWXVdFQwFx4g=",
+        "lastModified": 1693367233,
+        "narHash": "sha256-hTucijQFiBmhy5w/Cc6OO2bWcUcW4wbyEGmx5gYLkkU=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "afc6b957bc0a1868a56703d24d0233a17f702e62",
+        "rev": "6cb6aa90749d6b11ed079989870a63153867c390",
         "type": "github"
       },
       "original": {
@@ -834,11 +834,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1693276701,
-        "narHash": "sha256-rz1vcG4UyxLTgJDHOnU/9Z0LthXi9o7YQxRV/m+LJ+U=",
+        "lastModified": 1693361441,
+        "narHash": "sha256-TRFdMQj9wSKMduNqe/1xF8TzcPWEdcn/hKWcVcZ5fO8=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "29d5b70c1fa6e1f9f3aa8f69361e09e95c609ab4",
+        "rev": "1fb2aa49635e9f30b6fa211ab7c454f7175e1ba3",
         "type": "github"
       },
       "original": {
