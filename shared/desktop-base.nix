@@ -147,6 +147,7 @@
 
   fonts = {
     packages = with pkgs; [
+      cantarell-fonts
       dejavu_fonts
       fira-code
       noto-fonts
@@ -157,6 +158,7 @@
       paratype-pt-mono
       paratype-pt-serif
       roboto
+      twemoji-color-font
     ];
     enableDefaultPackages = false;
 
