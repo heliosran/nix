@@ -262,6 +262,8 @@
             # decky
             (jpr 111 "sha256:13llm37d5zry84rzf7afpqvba45q4wyrcsd54gij49nj6x54w13j")
             ./hacks/decky-fixes.diff
+            # gamescope update
+            (jpr 156 "sha256:1rssv0p3mf368bv0h2j3v7ih54lsspinv6q7bb5g3r06qyh8zgxi")
           ];
         };
     }; rec {
