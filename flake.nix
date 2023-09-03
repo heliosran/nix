@@ -260,8 +260,7 @@
         with f; {
           jovian = [
             # decky
-            (jpr 111 "sha256:13llm37d5zry84rzf7afpqvba45q4wyrcsd54gij49nj6x54w13j")
-            ./hacks/decky-fixes.diff
+            (jpr 111 "sha256:1n2jpk4jl720npi14nyyrhmym4g9s54xxvzz7nafl30zf3v4whwr")
           ];
         };
     }; rec {
