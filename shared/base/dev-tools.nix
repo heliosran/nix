@@ -64,6 +64,8 @@
       CONTAINER_HOST = "unix:///run/podman/podman.sock";
       # use shared ssh agent
       SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
+      # shut up direnv
+      DIRENV_LOG_FORMAT = "";
     };
   };
 

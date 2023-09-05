@@ -48,8 +48,6 @@ function bump() {
     [ -d .git ] && git ci -m "chore: bump"
 }
 
-export DIRENV_LOG_FORMAT=""
-
 zstyle ':completion:*' list-dirs-first true
 zstyle ':completion:*:git-checkout:*' sort false
 zstyle -d ':completion:*' format
