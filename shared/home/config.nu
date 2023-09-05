@@ -1,3 +1,16 @@
+def "history fzf" [] {
+  commandline (
+    history
+      | each { |it| $it.command }
+      | uniq
+      | reverse
+      | str join (char -i 0)
+      | fzf --read0 --layout=reverse --height=40% -q (commandline)
+      | decode utf-8
+      | str trim
+  )
+}
+
 $env.config = {
   completions: { algorithm: "fuzzy" }
   cd: { abbreviations: true }
@@ -99,6 +112,21 @@ $env.config = {
         selected_text: { fg: "#dcdfe4", bg: "#5c6370" }
         description_text: "#56b6c2"
       }
+    }
+  ]
+  keybindings: [
+    # stolen from https://github.com/nushell/nushell/issues/1616
+    {
+      name: fuzzy_history
+      modifier: control
+      keycode: char_r
+      mode: [emacs, vi_normal, vi_insert]
+      event: [
+        {
+          send: ExecuteHostCommand
+          cmd: "history fzf"
+        }
+      ]
     }
   ]
 }
