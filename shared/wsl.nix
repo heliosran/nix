@@ -38,7 +38,7 @@
   users.users = let
     wrapper = pkgs.writeShellScriptBin "shell-wrapper" ''
       . /etc/set-environment
-      exec ${pkgs.zsh}/bin/zsh "$@"
+      exec ${pkgs.nushell}/bin/nu "$@"
     '';
     forceWrapper = lib.mkForce "${wrapper}/bin/shell-wrapper";
   in {
