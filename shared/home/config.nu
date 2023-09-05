@@ -120,15 +120,11 @@ def up [...args] {
   sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --use-remote-sudo ($args)"
 }
 
-def win [...cmd] {
-  let cmd = ($cmd | str join ' ') 
+def win [cmd, ...args] { 
   if "WSLPATH" in $env {
-    with-env { PATH: () } {
-      run-external $cmd
-    }
-  } else {
-    run-external $cmd
+    $env.PATH = $env.PATH + ":" + $env.WSLPATH
   }
+  run-external $cmd $args
 }
 
 def bump [] {
