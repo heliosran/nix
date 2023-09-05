@@ -103,6 +103,17 @@ $env.config = {
   ]
 }
 
+$env.ENV_CONVERSIONS = {
+  "PATH": {
+    from_string: { |s| $s | split row (char esep) | path expand --no-symlink }
+    to_string: { |v| $v | path expand --no-symlink | str join (char esep) }
+  }
+  "WSLPATH": {
+    from_string: { |s| $s | split row (char esep) | path expand --no-symlink }
+    to_string: { |v| $v | path expand --no-symlink | str join (char esep) }
+  }
+}
+
 # all very WIP
 alias ll = ls -la
 
@@ -122,7 +133,7 @@ def up [...args] {
 
 def win [cmd, ...args] { 
   if "WSLPATH" in $env {
-    $env.PATH = $env.PATH + ":" + $env.WSLPATH
+    $env.PATH = ($env.PATH | append $env.WSLPATH)
   }
   run-external $cmd $args
 }
