@@ -84,40 +84,61 @@ $env.config = {
     foreground: "#5c6370"
     cursor: "#5c6370"
   }
+  menus: [
+    {
+      name: completion_menu
+      only_buffer_difference: false
+      marker: "> "
+      type: {
+        layout: columnar
+        columns: 1
+        col_padding: 2
+      }
+      style: {
+        text: "#abb2bf"
+        selected_text: { fg: "#dcdfe4", bg: "#5c6370" }
+        description_text: "#56b6c2"
+      }
+    }
+  ]
 }
 
 # all very WIP
 alias ll = ls -la
 
 def up [...args] {
-    let realFlake = ("/etc/nixos/flake.nix" | path expand | path dirname)
-    cd $realFlake
+  let realFlake = ("/etc/nixos/flake.nix" | path expand | path dirname)
+  cd $realFlake
 
-    git pull origin master --rebase
+  git pull origin master --rebase
 
-    nix flake update --commit-lock-file
-    git push
+  nix flake update --commit-lock-file
+  git push
 
-    nixos-rebuild switch --flake $realFlake --use-remote-sudo $args
+  nixos-rebuild switch --flake $realFlake --use-remote-sudo $args
 }
 
 def win [...cmd] {
-    with-env { PATH: $env.WSLPATH } {
-        nu -c ($cmd | str join ' ')
+  if "WSLPATH" in $env {
+    with-env { PATH: () } {
+      run-external $cmd
     }
+  } else {
+    run-external $cmd
+  }
 }
 
 def bump [] {
-    if ("flake.lock" | path exists) { nix flake update }
-    if ("Cargo.lock" | path exists) { cargo update }
-    if ("pyproject.toml" | path exists) { poetry update -vvv --lock }
-    if ("yarn.lock" | path exists) { yarn upgrade }
-    if (".envrc" | path exists) { direnv reload }
-    if (".pre-commit-config.yaml" | path exists) {
-      pre-commit install
-      pre-commit autoupdate
-    }
-    if (".git" | path exists) { git ci -m "chore: bump" }
+  if ("flake.lock" | path exists) { nix flake update }
+  if ("Cargo.lock" | path exists) { cargo update }
+  if ("pyproject.toml" | path exists) { poetry update -vvv --lock }
+  if ("yarn.lock" | path exists) { yarn upgrade }
+  if (".envrc" | path exists) { direnv reload }
+  if (".pre-commit-config.yaml" | path exists) {
+    pre-commit install
+    pre-commit autoupdate
+  }
+  if (".git" | path exists) { git ci -m "chore: bump" }
 }
 
 alias code = win code
