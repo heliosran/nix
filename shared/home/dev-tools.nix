@@ -181,5 +181,11 @@
     };
 
     man.enable = true;
+
+    carapace = {
+      enable = true;
+      enableZshIntegration = true;
+      enableNushellIntegration = true;
+    };
   };
 }
