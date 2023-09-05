@@ -88,7 +88,7 @@ $env.config = {
     {
       name: completion_menu
       only_buffer_difference: false
-      marker: "> "
+      marker: ""
       type: {
         layout: columnar
         columns: 1
@@ -110,15 +110,18 @@ def up [...args] {
   let realFlake = ("/etc/nixos/flake.nix" | path expand | path dirname)
   cd $realFlake
 
+  let args = (args | str join ' ')
+
   git pull origin master --rebase
 
   nix flake update --commit-lock-file
   git push
 
-  nixos-rebuild switch --flake $realFlake --use-remote-sudo $args
+  sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --use-remote-sudo ($args)"
 }
 
 def win [...cmd] {
+  let cmd = (cmd | str join ' ') 
   if "WSLPATH" in $env {
     with-env { PATH: () } {
       run-external $cmd
@@ -134,7 +137,7 @@ def bump [] {
   if ("pyproject.toml" | path exists) { poetry update -vvv --lock }
   if ("yarn.lock" | path exists) { yarn upgrade }
   if (".envrc" | path exists) { direnv reload }
-  if (".pre-commit-config.yaml" | path exists) {
+  if ((".pre-commit-config.yaml" | path exists) and (".pre-commit-config.yaml" | path type) != symlink) {
     pre-commit install
     pre-commit autoupdate
   }
@@ -145,3 +148,10 @@ alias code = win code
 alias winget = win winget.exe
 
 $env.EDITOR = 'micro'
+
+if ("~/.config/rbw/config.json" | path exists) {
+    rbw unlock
+    if not (ssh-add -l | str contains "stdin") {
+        rbw get 'SSH key' | ssh-add -
+    }
+}
