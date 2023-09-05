@@ -110,7 +110,7 @@ def up [...args] {
   let realFlake = ("/etc/nixos/flake.nix" | path expand | path dirname)
   cd $realFlake
 
-  let args = (args | str join ' ')
+  let args = ($args | str join ' ')
 
   git pull origin master --rebase
 
@@ -121,7 +121,7 @@ def up [...args] {
 }
 
 def win [...cmd] {
-  let cmd = (cmd | str join ' ') 
+  let cmd = ($cmd | str join ' ') 
   if "WSLPATH" in $env {
     with-env { PATH: () } {
       run-external $cmd
