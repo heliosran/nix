@@ -129,6 +129,11 @@ $env.config = {
       ]
     }
   ]
+  hooks: {
+    pre_execution: [{
+      print $"(ansi title)(pwd)> (history | last | get command)(ansi st)"
+    }]
+  }
 }
 
 $env.ENV_CONVERSIONS = {
