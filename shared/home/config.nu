@@ -131,7 +131,7 @@ $env.config = {
   ]
   hooks: {
     pre_execution: [{
-      print $"(ansi title)(pwd)> (history | last | get command)(ansi st)"
+      print -n $"(ansi title)(pwd)> (history | last | get command)(ansi st)"
     }]
   }
 }
@@ -161,7 +161,7 @@ def up [...args] {
   nix flake update --commit-lock-file
   git push
 
-  sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --use-remote-sudo ($args)"
+  sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --log-format internal-json ($args) |& nom --json"
 }
 
 def win [cmd, ...args] { 
