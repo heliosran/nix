@@ -131,7 +131,7 @@ $env.config = {
   ]
   hooks: {
     pre_execution: [{
-      print -n $"(ansi title)(pwd)> (history | last | get command)(ansi st)"
+      print -n $"(ansi title)(pwd)> (commandline)(ansi st)"
     }]
   }
 }
