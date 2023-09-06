@@ -131,7 +131,13 @@ $env.config = {
   ]
   hooks: {
     pre_execution: [{
-      print -n $"(ansi title)(pwd)> (commandline)(ansi st)"
+      let title = $"(pwd)> (commandline)"
+
+      if "SSH_CLIENT" in $env {
+        title = $"(hostname):(pwd)> (commandline)"
+      }
+
+      print -n $"(ansi title)($title)(ansi st)"
     }]
   }
 }
