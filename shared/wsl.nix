@@ -1,7 +1,6 @@
 {
   config,
   inputs,
-  lib,
   pkgs,
   ...
 }: {
@@ -33,16 +32,4 @@
   networking.firewall.enable = false;
 
   time.timeZone = "Europe/Moscow";
-
-  # FIXME: hack for native systemd environment stuff
-  users.users = let
-    wrapper = pkgs.writeShellScriptBin "shell-wrapper" ''
-      . /etc/set-environment
-      exec ${pkgs.nushell}/bin/nu "$@"
-    '';
-    forceWrapper = lib.mkForce "${wrapper}/bin/shell-wrapper";
-  in {
-    k900.shell = forceWrapper;
-    root.shell = forceWrapper;
-  };
 }

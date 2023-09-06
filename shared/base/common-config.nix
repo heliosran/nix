@@ -1,7 +1,6 @@
 {
   inputs,
   pkgs,
-  lib,
   ...
 }: let
   keys = import ../../keys.nix;
@@ -59,16 +58,22 @@ in {
   users = {
     mutableUsers = false;
 
-    users = {
+    users = let
+      nu-wrapper = pkgs.writeShellScriptBin "nushell-wrapper" ''
+        . /etc/set-environment
+        exec ${pkgs.nushell}/bin/nu "$@"
+      '';
+      shell = "${nu-wrapper}/bin/nushell-wrapper";
+    in {
       root = {
-        shell = lib.mkOverride 999 pkgs.zsh;
+        inherit shell;
         openssh.authorizedKeys.keys = [keys.k900];
       };
       k900 = {
         isNormalUser = true;
         hashedPassword = "$y$j9T$vLsh8tc6J1/NNTt8qKE2N/$1CVRI/qDhSNXeAz.tUO/W0UF4jmgmS5V81ZDhgw/Xo4";
         extraGroups = ["wheel"];
-        shell = pkgs.zsh;
+        inherit shell;
         openssh.authorizedKeys.keys = [keys.k900];
         description = "Ilya K";
       };
