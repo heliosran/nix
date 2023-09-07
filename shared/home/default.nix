@@ -10,11 +10,6 @@
 
   home = {
     stateVersion = "22.11";
-    sessionPath = [
-      "$HOME/.local/bin"
-      "$HOME/.cargo/bin"
-      "$HOME/.yarn/bin"
-    ];
     sessionVariables = {
       RIPGREP_CONFIG_PATH = let
         ripgreprc = pkgs.writeTextFile {
