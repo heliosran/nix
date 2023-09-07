@@ -10,19 +10,7 @@
 
   home = {
     stateVersion = "22.11";
-    sessionVariables = {
-      RIPGREP_CONFIG_PATH = let
-        ripgreprc = pkgs.writeTextFile {
-          name = "ripgreprc";
-          text = ''
-            --smart-case
-            --pretty
-          '';
-        };
-      in "${ripgreprc}";
-
-      NIX_PATH = "nixpkgs=flake:nixpkgs";
-    };
+    sessionVariables.NIX_PATH = "nixpkgs=flake:nixpkgs";
 
     # shut up prezto
     file.".zlogout".text = lib.mkForce "";
@@ -33,7 +21,6 @@
 
       # misc utils
       eza
-      ripgrep
       fd
       jq
       ldns # drill
@@ -284,6 +271,11 @@
     man.enable = lib.mkDefault false;
 
     git.enable = true;
+
+    ripgrep = {
+      enable = true;
+      arguments = ["--smart-case" "--pretty"];
+    };
   };
 
   manual.manpages.enable = false;
