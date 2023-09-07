@@ -197,6 +197,7 @@
 
     Service = {
       Type = "simple";
+      RuntimeDirectory = "rbw";
       ExecStart = "${pkgs.rbw}/bin/rbw-agent --no-daemonize";
     };
 
