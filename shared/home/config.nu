@@ -1,3 +1,5 @@
+source ~/.config/nushell/nix-your-shell.nu
+
 def "history fzf" [] {
   commandline (
     history
