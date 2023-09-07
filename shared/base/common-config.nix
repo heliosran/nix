@@ -61,6 +61,8 @@ in {
     users = let
       nu-wrapper = pkgs.writeShellScriptBin "nushell-wrapper" ''
         . /etc/set-environment
+        hmenv=~/.nix-profile/etc/profile.d/hm-session-vars.sh
+        [ -f "$hmenv" ] && . "$hmenv"
         exec ${pkgs.nushell}/bin/nu "$@"
       '';
       shell = "${nu-wrapper}/bin/nushell-wrapper";
