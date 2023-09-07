@@ -51,6 +51,9 @@
 
       (pkgs.callPackage ../../hacks/openconnect.nix {})
     ];
+
+    # FIXME: hack to make RBW not try to spawn its agent
+    sessionVariables.RBW_AGENT = "true";
   };
 
   programs = {
@@ -187,5 +190,16 @@
       enableZshIntegration = true;
       enableNushellIntegration = true;
     };
+  };
+
+  systemd.user.services.rbw-agent = {
+    Unit.Description = "rbw agent";
+
+    Service = {
+      Type = "simple";
+      ExecStart = "${pkgs.rbw}/bin/rbw-agent --no-daemonize";
+    };
+
+    Install.WantedBy = ["default.target"];
   };
 }
