@@ -81,6 +81,7 @@
     pkgs.steam-rom-manager
     pkgs.nvtop-amd
     pkgs.heroic
+    pkgs.lutris
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
