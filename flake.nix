@@ -237,7 +237,7 @@
     };
 
     linux-rockchip-collabora = {
-      url = "gitlab:hardware-enablement%2Frockchip-3588/linux/rk3588-test?host=gitlab.collabora.com";
+      url = "gitlab:hardware-enablement%2Frockchip-3588/linux/rk3588?host=gitlab.collabora.com";
       flake = false;
     };
 
