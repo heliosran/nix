@@ -94,6 +94,7 @@
         };
       });
     })
+    pkgs.wine-staging
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
