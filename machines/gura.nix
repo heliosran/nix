@@ -81,7 +81,19 @@
     pkgs.steam-rom-manager
     pkgs.nvtop-amd
     pkgs.heroic
-    pkgs.lutris
+
+    # FIXME: building from master for EA App support
+    (pkgs.lutris.override {
+      lutris-unwrapped = pkgs.lutris-unwrapped.overrideAttrs (_: {
+        version = "0.5.13+";
+        src = pkgs.fetchFromGitHub {
+          owner = "lutris";
+          repo = "lutris";
+          rev = "af9ceaa31a3ca705cd48cb57fc9aad3247daef82";
+          hash = "sha256-5HwoMcbRt47VWEg0YUE4fot1vHx3UwvX4fAKvEN4dsQ=";
+        };
+      });
+    })
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
