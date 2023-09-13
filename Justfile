@@ -12,8 +12,8 @@ diff TARGET:
 wat OPTION HOST="$(hostname)":
     @nix eval ".#nixosConfigurations.{{HOST}}.config.{{OPTION}}"
 
-push:
-    @nom build ".#allMachines" --verbose -j12 --show-trace -L --out-link .deploy-gc/all-machines --keep-going
+push +ARGS="":
+    @nom build ".#allMachines" --verbose -j12 --show-trace -L --out-link .deploy-gc/all-machines --keep-going {{ARGS}}
     @cachix push 0uptime .deploy-gc/all-machines
 
 sd TARGET:
