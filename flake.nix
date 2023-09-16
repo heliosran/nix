@@ -261,6 +261,8 @@
           jovian = [
             # decky
             (jpr 111 "sha256:1n2jpk4jl720npi14nyyrhmym4g9s54xxvzz7nafl30zf3v4whwr")
+            # bumps
+            (jpr 164 "sha256:07k6gph5nj9x39slqn18gf708qd4rghiba7krvdb15sazcxgdp0w")
           ];
         };
     }; rec {
