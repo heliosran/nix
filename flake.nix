@@ -261,7 +261,7 @@
         with f; {
           nixpkgs = [
             # heroic update
-            (npr 255537 "sha256:1dk54s404a0vv9fl557yyh01hsdlar5jz7b60r2pl9p99zapi51m")
+            (npr 255537 "sha256:0k1wrinfd34bwxas17bf89jm77xjdrwpkq4hc2534zc58b1yqh6c")
           ];
           jovian = [
             # decky
