@@ -263,12 +263,6 @@
             # heroic update
             (npr 255537 "sha256:0k1wrinfd34bwxas17bf89jm77xjdrwpkq4hc2534zc58b1yqh6c")
           ];
-          jovian = [
-            # decky
-            (jpr 111 "sha256:1n2jpk4jl720npi14nyyrhmym4g9s54xxvzz7nafl30zf3v4whwr")
-            # bumps
-            (jpr 164 "sha256:07k6gph5nj9x39slqn18gf708qd4rghiba7krvdb15sazcxgdp0w")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
