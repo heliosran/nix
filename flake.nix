@@ -262,6 +262,8 @@
           nixpkgs = [
             # heroic update
             (npr 255537 "sha256:0k1wrinfd34bwxas17bf89jm77xjdrwpkq4hc2534zc58b1yqh6c")
+            # vulkan-helper fix
+            (npr 255708 "sha256:05d9608l4i8fgn3dx3v0i0ingiviyhxra7nkzs3djkk09ll3wz63")
           ];
         };
     }; rec {
