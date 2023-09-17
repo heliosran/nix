@@ -205,7 +205,8 @@
     nix-output-monitor = {
       url = "github:maralorn/nix-output-monitor";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
+        # FIXME: pinned to haskell-update upstream
+        # nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         pre-commit-hooks.follows = "pre-commit-hooks";
       };
