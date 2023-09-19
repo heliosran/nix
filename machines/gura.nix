@@ -82,16 +82,10 @@
     pkgs.nvtop-amd
     pkgs.heroic
 
-    # FIXME: building from master for EA App support
     (pkgs.lutris.override {
       lutris-unwrapped = pkgs.lutris-unwrapped.overrideAttrs (_: {
         version = "0.5.13+";
-        src = pkgs.fetchFromGitHub {
-          owner = "lutris";
-          repo = "lutris";
-          rev = "69112c3799765109bbefb8231785a2ee62ef4ef2";
-          hash = "sha256-S1Tn4SDVhkGFMNRyt54pxigH4poLfzlTs9ca66EMXTc=";
-        };
+        src = inputs.lutris;
       });
     })
     pkgs.wine-staging

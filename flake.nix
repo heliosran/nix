@@ -251,6 +251,12 @@
         fenix.follows = "fenix";
       };
     };
+
+    # FIXME: building from master for EA App support
+    lutris = {
+      url = "github:lutris/lutris";
+      flake = false;
+    };
   };
 
   outputs = inputs:

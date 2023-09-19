@@ -392,6 +392,22 @@
         "type": "gitlab"
       }
     },
+    "lutris": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1695073887,
+        "narHash": "sha256-S1Tn4SDVhkGFMNRyt54pxigH4poLfzlTs9ca66EMXTc=",
+        "owner": "lutris",
+        "repo": "lutris",
+        "rev": "69112c3799765109bbefb8231785a2ee62ef4ef2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lutris",
+        "repo": "lutris",
+        "type": "github"
+      }
+    },
     "minecraft-servers": {
       "inputs": {
         "nixpkgs": [
@@ -772,6 +788,7 @@
         "jovian": "jovian",
         "jq-zsh-plugin": "jq-zsh-plugin",
         "linux-rockchip-collabora": "linux-rockchip-collabora",
+        "lutris": "lutris",
         "minecraft-servers": "minecraft-servers",
         "mmdoc": "mmdoc",
         "nix-index-database": "nix-index-database",
