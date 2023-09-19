@@ -25,10 +25,9 @@
       gnumake
       just
 
-      (lib.hiPrio nixpkgs-review) # FIXME: collides with nix-zsh-completions
+      nixpkgs-review
       nix-update
-      # FIXME: doesn't build
-      # inputs.nixpkgs-update.packages.${pkgs.system}.default
+      inputs.nixpkgs-update.packages.${pkgs.system}.default
       nix-top
       nix-diff
       inputs.nix-output-monitor.packages.${pkgs.system}.default
