@@ -188,20 +188,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # FIXME: hack to pin nixpkgs-update->mmdoc->nixpkgs
-    mmdoc = {
-      url = "github:ryantm/mmdoc";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nixpkgs-update = {
-      url = "github:ryantm/nixpkgs-update";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        mmdoc.follows = "mmdoc";
-      };
-    };
-
     nix-output-monitor = {
       url = "github:maralorn/nix-output-monitor";
       inputs = {

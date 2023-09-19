@@ -27,7 +27,6 @@
 
       nixpkgs-review
       nix-update
-      inputs.nixpkgs-update.packages.${pkgs.system}.default
       nix-top
       nix-diff
       inputs.nix-output-monitor.packages.${pkgs.system}.default
