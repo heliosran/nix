@@ -251,6 +251,10 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            # linux-firmware
+            (npr 256121 "sha256:09dzf4rfmyhxh6730v8y2s84z6wn4rb7d8zpx3shf8pwpsz09723")
+          ];
           jovian = [
             # bumps
             (jpr 165 "sha256:0dq804mnhchh2nwwpxinkpdslaf9hwhgpq2zmcflsafb6f1lnvvi")
