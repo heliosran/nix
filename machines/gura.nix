@@ -89,8 +89,8 @@
         src = pkgs.fetchFromGitHub {
           owner = "lutris";
           repo = "lutris";
-          rev = "af9ceaa31a3ca705cd48cb57fc9aad3247daef82";
-          hash = "sha256-5HwoMcbRt47VWEg0YUE4fot1vHx3UwvX4fAKvEN4dsQ=";
+          rev = "69112c3799765109bbefb8231785a2ee62ef4ef2";
+          hash = "sha256-S1Tn4SDVhkGFMNRyt54pxigH4poLfzlTs9ca66EMXTc=";
         };
       });
     })
