@@ -83,19 +83,19 @@
         };
 
         "yui" = {
-          hostname = "yui.home";
+          hostname = "yui";
           user = "root";
           forwardAgent = true;
         };
 
         "qb" = {
-          hostname = "qb.home";
+          hostname = "qb";
           user = "root";
           forwardAgent = true;
         };
 
         "gura" = {
-          hostname = "gura.home";
+          hostname = "gura";
           user = "k900";
           forwardAgent = true;
         };

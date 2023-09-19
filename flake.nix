@@ -346,7 +346,7 @@
 
       deploy.nodes = with inputs.deploy-rs.lib; {
         gura = {
-          hostname = "gura.home";
+          hostname = "gura";
           sshUser = "root";
           fastConnection = true;
           profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.gura;
@@ -359,14 +359,14 @@
         };
 
         yui = {
-          hostname = "yui.home";
+          hostname = "yui";
           sshUser = "root";
           fastConnection = true;
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
         };
 
         qb = {
-          hostname = "qb.home";
+          hostname = "qb";
           sshUser = "root";
           fastConnection = true;
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.qb;

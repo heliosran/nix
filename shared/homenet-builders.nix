@@ -2,7 +2,7 @@
   nix.buildMachines = [
     {
       protocol = "ssh-ng";
-      hostName = "qb.home";
+      hostName = "qb";
       system = "aarch64-linux";
       maxJobs = 4;
       speedFactor = 3;
