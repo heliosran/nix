@@ -40,8 +40,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # FIXME: pinned to a version before segfaults
     firefox = {
-      url = "github:colemickens/flake-firefox-nightly";
+      url = "github:colemickens/flake-firefox-nightly/18f11950ffece38de6ec6e8640fa5835092fe7da";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         cachix.follows = "nixpkgs";
@@ -254,11 +255,6 @@
           nixpkgs = [
             # linux-firmware
             (npr 256121 "sha256:09dzf4rfmyhxh6730v8y2s84z6wn4rb7d8zpx3shf8pwpsz09723")
-          ];
-          jovian = [
-            # bumps
-            (jpr 165 "sha256:0dq804mnhchh2nwwpxinkpdslaf9hwhgpq2zmcflsafb6f1lnvvi")
-            (jpr 166 "sha256:1105k09gy5kcg7n9gby53srgchkn5l2h1p2gj4ammsczzrsh3g6f")
           ];
         };
     }; rec {
