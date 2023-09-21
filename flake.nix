@@ -6,7 +6,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
     flake-compat = {
-      url = "github:edolstra/flake-compat";
+      url = "github:nix-community/flake-compat";
       flake = false;
     };
 
@@ -25,6 +25,12 @@
       };
     };
 
+    # FIXME: hack to pin firefox->lib-aggregate->flake-utils
+    lib-aggregate = {
+      url = "github:nix-community/lib-aggregate";
+      inputs.flake-utils.follows = "flake-utils";
+    };
+
     crane = {
       url = "github:ipetkov/crane";
       inputs = {
@@ -40,13 +46,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # FIXME: pinned to a version before segfaults
     firefox = {
-      url = "github:colemickens/flake-firefox-nightly/18f11950ffece38de6ec6e8640fa5835092fe7da";
+      url = "github:nix-community/flake-firefox-nightly";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         cachix.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
+        lib-aggregate.follows = "lib-aggregate";
       };
     };
 
