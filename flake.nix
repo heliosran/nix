@@ -261,6 +261,8 @@
           nixpkgs = [
             # linux-firmware
             (npr 256121 "sha256:09dzf4rfmyhxh6730v8y2s84z6wn4rb7d8zpx3shf8pwpsz09723")
+            # plasma wrapper stuff
+            (npr 254071 "sha256:134kl7laqj3jsa1cbh4xx5yf81wa7xzrc1kh7vwsz6flqc6pjn9z")
           ];
         };
     }; rec {
