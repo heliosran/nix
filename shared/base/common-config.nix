@@ -4,6 +4,23 @@
   ...
 }: let
   keys = import ../../keys.nix;
+
+  nushell-wrapped =
+    (pkgs.writeShellApplication {
+      name = "nu";
+      runtimeInputs = [pkgs.nushell];
+
+      text = ''
+        set +u
+        . /etc/set-environment
+        hmenv=~/.nix-profile/etc/profile.d/hm-session-vars.sh
+        [ -f "$hmenv" ] && . "$hmenv"
+        exec ${pkgs.nushell}/bin/nu "$@"
+      '';
+
+      checkPhase = "";
+    })
+    // {shellPath = "/bin/nu";};
 in {
   imports = [
     inputs.agenix.nixosModules.age
@@ -55,36 +72,29 @@ in {
     nix-ld.package = inputs.nix-ld-rs.packages.${pkgs.system}.nix-ld-rs;
   };
 
+  environment = {
+    variables.NIXPKGS_ALLOW_UNFREE = "1";
+    pathsToLink = ["/share/zsh"];
+    shells = [nushell-wrapped];
+  };
+
   users = {
     mutableUsers = false;
 
-    users = let
-      nu-wrapper = pkgs.writeShellScriptBin "nushell-wrapper" ''
-        . /etc/set-environment
-        hmenv=~/.nix-profile/etc/profile.d/hm-session-vars.sh
-        [ -f "$hmenv" ] && . "$hmenv"
-        exec ${pkgs.nushell}/bin/nu "$@"
-      '';
-      shell = "${nu-wrapper}/bin/nushell-wrapper";
-    in {
+    users = {
       root = {
-        inherit shell;
+        shell = nushell-wrapped;
         openssh.authorizedKeys.keys = [keys.k900];
       };
       k900 = {
         isNormalUser = true;
         hashedPassword = "$y$j9T$vLsh8tc6J1/NNTt8qKE2N/$1CVRI/qDhSNXeAz.tUO/W0UF4jmgmS5V81ZDhgw/Xo4";
         extraGroups = ["wheel"];
-        inherit shell;
+        shell = nushell-wrapped;
         openssh.authorizedKeys.keys = [keys.k900];
         description = "Ilya K";
       };
     };
-  };
-
-  environment = {
-    variables.NIXPKGS_ALLOW_UNFREE = "1";
-    pathsToLink = ["/share/zsh"];
   };
 
   system.activationScripts.diff.text = ''
