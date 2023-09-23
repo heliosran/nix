@@ -260,13 +260,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # plasma wrapper stuff
-            (npr 254071 "sha256:134kl7laqj3jsa1cbh4xx5yf81wa7xzrc1kh7vwsz6flqc6pjn9z")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
