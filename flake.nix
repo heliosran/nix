@@ -262,6 +262,10 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            # kdegraphics-thumbnailers PDF fix
+            (npr 257112 "sha256:0lcf7hwzbjbgqd88wcdwlb9sim2rvmqvk270alq9djh0a1gf9hg9")
+          ];
           jovian = [
             # refactor
             (jpr 167 "sha256:0fsvdndsr8q6anh7mh3jdim3vbgqbzfqfgiriabi7fh885c3ylhp")
