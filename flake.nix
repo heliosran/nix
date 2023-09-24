@@ -264,7 +264,7 @@
         with f; {
           jovian = [
             # refactor
-            (jpr 167 "sha256:1j2j4v4jc9m22p5irwbfjw9zcslmg1sda5m8x6kacd392v9zkxnd")
+            (jpr 167 "sha256:0fsvdndsr8q6anh7mh3jdim3vbgqbzfqfgiriabi7fh885c3ylhp")
           ];
         };
     }; rec {
