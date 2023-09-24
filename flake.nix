@@ -46,8 +46,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # FIXME: unpin
     firefox = {
-      url = "github:nix-community/flake-firefox-nightly";
+      url = "github:K900/flake-firefox-nightly";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         cachix.follows = "nixpkgs";
