@@ -419,11 +419,11 @@
     "lutris": {
       "flake": false,
       "locked": {
-        "lastModified": 1695275961,
-        "narHash": "sha256-6k/y1rTLbbHkabGDaYfj3C+f1Tn38RilOawldge505g=",
+        "lastModified": 1695701310,
+        "narHash": "sha256-HHyhw0HiXK8NopY2codH+/BMdI87txSfcagf87hkNeA=",
         "owner": "lutris",
         "repo": "lutris",
-        "rev": "761c8d7b572dd80a802e3c1132b0b5caad934e53",
+        "rev": "e98f19f5e0364d681db02bd0197325a427c40088",
         "type": "github"
       },
       "original": {
@@ -699,11 +699,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1687629384,
-        "narHash": "sha256-p0m0AXL2s1RhymW7BXfcR6oYfZhYDNmnSiuTQoyP/2o=",
+        "lastModified": 1695643200,
+        "narHash": "sha256-49SPrO9fWeIoSXS5pFFFhcC4kyfQik5B2J+GSuMopjE=",
         "owner": "symphorien",
         "repo": "nixseparatedebuginfod",
-        "rev": "08d4f56a656c38eb414aeedecd9f02cb57ffb2a8",
+        "rev": "318ada174f6e6510a50abb69b7765a28c8009b1a",
         "type": "github"
       },
       "original": {
@@ -858,11 +858,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1695607919,
-        "narHash": "sha256-PU6yIbHXdm3W8bBlhO6aL+VIjK5UQCRnOvCqa1lYQ6M=",
+        "lastModified": 1695694299,
+        "narHash": "sha256-0CucEiOZzOVHwmGDJKNXLj7aDYOqbRtqChp9nbGrh18=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "014e0035c262e5506f904829e6b925ee3cfdb55e",
+        "rev": "c89a55d2d91cf55234466934b25deeffa365188a",
         "type": "github"
       },
       "original": {
