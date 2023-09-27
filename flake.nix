@@ -261,17 +261,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # kdegraphics-thumbnailers PDF fix
-            (npr 257112 "sha256:0lcf7hwzbjbgqd88wcdwlb9sim2rvmqvk270alq9djh0a1gf9hg9")
-          ];
-          jovian = [
-            # refactor
-            (jpr 167 "sha256:0hsb8g7crgdzrrc7bpskymm0lmnw96ar7p292js91hamlz14hj3w")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
