@@ -266,10 +266,6 @@
             # lemmy-ui build fix
             (npr 257769 "sha256:0z7fgriisrqpm3bm9xwfnnvfm5dxi12dww3ivm65pa6wvf85zfar")
           ];
-          jovian = [
-            # jupiter-hw-support update
-            (jpr 169 "sha256:043738kiz5zql22qvq0qrwb7h8pxvnpp61ap09rxf9spka2h8rax")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
