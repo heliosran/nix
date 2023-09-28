@@ -264,7 +264,7 @@
         with f; {
           jovian = [
             # jupiter-hw-support update
-            (jpr 169 "sha256:1cqw5b460d6mychnm4idsqj5jmi25aqhxywzv4aqc690fa4ipgpq")
+            (jpr 169 "sha256:043738kiz5zql22qvq0qrwb7h8pxvnpp61ap09rxf9spka2h8rax")
           ];
         };
     }; rec {
