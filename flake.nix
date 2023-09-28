@@ -46,9 +46,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # FIXME: unpin
     firefox = {
-      url = "github:K900/flake-firefox-nightly";
+      url = "github:nix-community/flake-firefox-nightly";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         cachix.follows = "nixpkgs";
@@ -263,9 +262,9 @@
       inherit inputs;
       patches = f:
         with f; {
-          nixpkgs = [
-            # yuzu update
-            (npr 257620 "sha256:0k3k7q98ms3v8yprgwyl0ykv42675llyx4252vyfqcr8lk3irbmp")
+          jovian = [
+            # jupiter-hw-support update
+            (jpr 169 "sha256:1cqw5b460d6mychnm4idsqj5jmi25aqhxywzv4aqc690fa4ipgpq")
           ];
         };
     }; rec {
