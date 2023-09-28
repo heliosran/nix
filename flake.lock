@@ -63,11 +63,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1695876976,
-        "narHash": "sha256-94gCUywbh8i+T1ubyp5X9CaNvTglXdmO2wb8JEH/7UM=",
+        "lastModified": 1695887569,
+        "narHash": "sha256-AuCE5BpqS6h+ZErOgm46AOIAaPI95QxdY6JuiPqvwCg=",
         "ref": "refs/heads/master",
-        "rev": "002ddf1c2add75588388b2f78ba5d6011ae78c1d",
-        "revCount": 1661,
+        "rev": "20eddd808d21754cc5b7ab617c284650e76f7553",
+        "revCount": 1662,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -588,11 +588,11 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1695541019,
-        "narHash": "sha256-rs++zfk41K9ArWkDAlmBDlGlKO8qeRIRzdjo+9SmNFI=",
+        "lastModified": 1695886986,
+        "narHash": "sha256-O512Is9BcPlKO/DYwBXvW6d4enXjZqNw2XLRxuxTqrI=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "61283b30d11f27d5b76439d43f20d0c0c8ff5296",
+        "rev": "89ec952fd2a481461a86ad581fde2e730e5a951d",
         "type": "github"
       },
       "original": {
