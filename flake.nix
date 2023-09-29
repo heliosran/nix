@@ -260,13 +260,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # lemmy-ui build fix
-            (npr 257769 "sha256:0z7fgriisrqpm3bm9xwfnnvfm5dxi12dww3ivm65pa6wvf85zfar")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
