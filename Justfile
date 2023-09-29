@@ -18,3 +18,6 @@ push +ARGS="":
 
 sd TARGET:
     @nom build ".#nixosConfigurations.{{TARGET}}.config.system.build.sdImage" --verbose -j12 --show-trace -L
+
+iso:
+    @nom build ".#nixosConfigurations.__iso.config.system.build.isoImage" --verbose -j12 --show-trace -L

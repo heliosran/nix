@@ -322,6 +322,12 @@
           hostname = "qb";
           system = "aarch64-linux";
         };
+
+        # fake machine to build a generic ISO image
+        __iso = mkSystem {
+          hostname = "iso";
+          system = "x86_64-linux";
+        };
       };
 
       allMachines = let
