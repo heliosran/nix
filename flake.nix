@@ -260,6 +260,13 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
+      patches = f:
+        with f; {
+          nixpkgs = [
+            # cleaner Plasma shutdowns
+            (npr 258158 "sha256:0jfds8v9yjy14047wx90vm8kiw77i7fnb2md5gyvvy7ip2fk235k")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
