@@ -209,6 +209,7 @@
 
   programs = {
     dconf.enable = true;
+    kdeconnect.enable = true;
 
     steam = {
       enable = true;

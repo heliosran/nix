@@ -124,8 +124,5 @@
     };
   };
 
-  services = {
-    kdeconnect.enable = true;
-    syncthing.enable = true;
-  };
+  services.syncthing.enable = true;
 }
