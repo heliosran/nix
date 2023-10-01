@@ -1,13 +1,5 @@
-{
-  inputs,
-  lib,
-  pkgs,
-  ...
-}: {
+{inputs, ...}: {
   nix = {
-    # FIXME: https://github.com/NixOS/nix/issues/9052
-    package = lib.mkForce pkgs.nixVersions.nix_2_17;
-
     # pin all the nixpkgs to the version in the flake
     registry = {
       self.flake = inputs.self;
