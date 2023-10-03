@@ -263,8 +263,8 @@
       patches = f:
         with f; {
           nixpkgs = [
-            # cleaner Plasma shutdowns
-            (npr 258158 "sha256:0jfds8v9yjy14047wx90vm8kiw77i7fnb2md5gyvvy7ip2fk235k")
+            # SDDM + Weston
+            (npr 242009 "sha256:08rs2f8pw259a1cwkiczxh48bqvfxpyx06r0yhylbmlckps8bp39")
           ];
         };
     }; rec {
