@@ -264,7 +264,7 @@
         with f; {
           nixpkgs = [
             # SDDM + Weston
-            (npr 242009 "sha256:08rs2f8pw259a1cwkiczxh48bqvfxpyx06r0yhylbmlckps8bp39")
+            (npr 242009 "sha256:0gykf9k4n1cyyabw885yilq3z1wa3x8qa5v0n8vh2s0fxq9ijqfq")
           ];
         };
     }; rec {
