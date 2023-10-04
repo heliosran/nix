@@ -260,13 +260,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # SDDM + Weston
-            (npr 242009 "sha256:0gykf9k4n1cyyabw885yilq3z1wa3x8qa5v0n8vh2s0fxq9ijqfq")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
