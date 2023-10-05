@@ -1,4 +1,5 @@
 {
+  inputs,
   modulesPath,
   pkgs,
   ...
@@ -15,6 +16,8 @@
       zfs = prev.zfs.overrideAttrs (_: {
         meta.platforms = [];
       });
+
+      firefox = inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin;
     })
   ];
 }
