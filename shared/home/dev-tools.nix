@@ -182,12 +182,6 @@
     };
 
     man.enable = true;
-
-    carapace = {
-      enable = true;
-      enableZshIntegration = true;
-      enableNushellIntegration = true;
-    };
   };
 
   systemd.user.services.rbw-agent = {

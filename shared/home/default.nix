@@ -261,6 +261,7 @@
       initExtra = builtins.readFile ./zshrc;
     };
 
+    fish.enable = true; # only for nushell completions really
     nushell = {
       enable = true;
       configFile.source = ./config.nu;
