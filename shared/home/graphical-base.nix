@@ -50,6 +50,9 @@
         "application/pdf" = "org.kde.okular.desktop";
         "application/xml" = "code.desktop";
         "application/x-yaml" = "code.desktop";
+        "x-scheme-handler/http" = "firefox-nightly.desktop";
+        "x-scheme-handler/https" = "firefox-nightly.desktop";
+        "x-scheme-handler/mailto" = "firefox-nightly.desktop";
       };
     };
     userDirs = {
