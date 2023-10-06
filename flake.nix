@@ -260,6 +260,12 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
+      patches = f:
+        with f; {
+          jovian = [
+            (jpr 174 "sha256:0sw4ccp35ncbfnrb0pwykax589r42ygdwlzr1liigbdsjs0z0mhs")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
