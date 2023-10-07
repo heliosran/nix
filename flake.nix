@@ -262,8 +262,9 @@
       inherit inputs;
       patches = f:
         with f; {
-          jovian = [
-            (jpr 174 "sha256:0sw4ccp35ncbfnrb0pwykax589r42ygdwlzr1liigbdsjs0z0mhs")
+          nixpkgs = [
+            # yuzu update
+            (npr 259571 "sha256:19bqirn3kq8z2vyi422wd69aj1fygnv450z9frxzmddh7iklhdpy")
           ];
         };
     }; rec {
