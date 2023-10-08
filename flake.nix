@@ -265,6 +265,8 @@
           nixpkgs = [
             # wine-staging build fix
             (npr 259726 "sha256:078g5mkchnwppiqi6j6afq3gm4cxpccr0x28xdl54y7skg4fq64w")
+            # ktailctl
+            (npr 259815 "sha256:0fppdm16n6yh5l0cvbc7ry3rhvcda7rz9khfb20jdr9n5b64bxws")
           ];
         };
     }; rec {

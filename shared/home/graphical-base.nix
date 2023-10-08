@@ -21,7 +21,7 @@
       rbw
       pinentry
 
-      trayscale
+      ktailctl
 
       syncthingtray
 
