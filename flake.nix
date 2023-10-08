@@ -266,7 +266,11 @@
             # wine-staging build fix
             (npr 259726 "sha256:078g5mkchnwppiqi6j6afq3gm4cxpccr0x28xdl54y7skg4fq64w")
             # ktailctl
-            (npr 259815 "sha256:0fppdm16n6yh5l0cvbc7ry3rhvcda7rz9khfb20jdr9n5b64bxws")
+            (npr 259815 "sha256:1qmnv11l4f8y17qgs4g054a5p1vbbr7h096fxllq2b8iyh686chg")
+          ];
+          jovian = [
+            # gamescope bump
+            (jpr 175 "sha256:0b8map1d63qyg0fp832hw7mpxy7n0y35hx4j4jjaq330ij9frda1")
           ];
         };
     }; rec {
