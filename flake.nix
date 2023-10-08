@@ -260,6 +260,13 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
+      patches = f:
+        with f; {
+          nixpkgs = [
+            # wine-staging build fix
+            (npr 259726 "sha256:078g5mkchnwppiqi6j6afq3gm4cxpccr0x28xdl54y7skg4fq64w")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
