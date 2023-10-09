@@ -263,8 +263,6 @@
       patches = f:
         with f; {
           nixpkgs = [
-            # wine-staging build fix
-            (npr 259726 "sha256:078g5mkchnwppiqi6j6afq3gm4cxpccr0x28xdl54y7skg4fq64w")
             # ktailctl
             (npr 259815 "sha256:1qmnv11l4f8y17qgs4g054a5p1vbbr7h096fxllq2b8iyh686chg")
           ];
