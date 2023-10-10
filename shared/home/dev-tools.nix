@@ -46,8 +46,6 @@
       minikube
 
       tio
-
-      (pkgs.callPackage ../../hacks/openconnect.nix {})
     ];
 
     # FIXME: hack to make RBW not try to spawn its agent

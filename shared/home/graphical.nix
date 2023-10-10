@@ -14,8 +14,6 @@
 
       qbittorrent
       yt-dlp
-
-      (pkgs.callPackage ../../hacks/modrinth-app.nix {})
     ];
   };
 

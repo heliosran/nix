@@ -309,9 +309,6 @@
         yuki = mkSystem {hostname = "yuki";};
         yuki-wsl = mkWslSystem {hostname = "yuki";};
 
-        # Work laptop
-        misaka = mkSystem {hostname = "misaka";};
-
         # Steam Deck
         gura = mkSystem {hostname = "gura";};
 

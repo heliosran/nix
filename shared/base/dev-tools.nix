@@ -56,9 +56,6 @@
   };
 
   environment = {
-    # FIXME: makes yubikeys work with openconnect, upstream into nixpkgs?
-    etc."gnutls/pkcs11.conf".text = "load=${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so";
-
     variables = {
       # always use rootful podman
       CONTAINER_HOST = "unix:///run/podman/podman.sock";
