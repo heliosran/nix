@@ -419,11 +419,11 @@
     "lutris": {
       "flake": false,
       "locked": {
-        "lastModified": 1696912810,
-        "narHash": "sha256-iaDVmHHoG2My46dkV/g1CA2HpMoTlEwYyNuKRLxw0tU=",
+        "lastModified": 1696963287,
+        "narHash": "sha256-UTP/2efIGM8eSvleeF0Cs+ThgP15p+QLjPADJXMHtQw=",
         "owner": "lutris",
         "repo": "lutris",
-        "rev": "870a1ce0120da8f58fd695a7b08bfd3916770932",
+        "rev": "8de92e7b0fa4bd23dd2de7799a8016198c89f8a9",
         "type": "github"
       },
       "original": {
@@ -588,11 +588,11 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1696614066,
-        "narHash": "sha256-nAyYhO7TCr1tikacP37O9FnGr2USOsVBD3IgvndUYjM=",
+        "lastModified": 1696951896,
+        "narHash": "sha256-QTXye5EpcANIG82qlcIR6UbDcWYRsO34JdfIOALOKyk=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "bb2db418b616fea536b1be7f6ee72fb45c11afe0",
+        "rev": "6ea13c2df412306793311f8b8c58f5cd9127fb55",
         "type": "github"
       },
       "original": {
