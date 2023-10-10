@@ -419,11 +419,11 @@
     "lutris": {
       "flake": false,
       "locked": {
-        "lastModified": 1696963287,
-        "narHash": "sha256-UTP/2efIGM8eSvleeF0Cs+ThgP15p+QLjPADJXMHtQw=",
+        "lastModified": 1696972316,
+        "narHash": "sha256-ZyCZy14FwQ/1o8+kNRoaR/dtAeNdzMx0LKh5iow46Yc=",
         "owner": "lutris",
         "repo": "lutris",
-        "rev": "8de92e7b0fa4bd23dd2de7799a8016198c89f8a9",
+        "rev": "8f31e2f0d1bf1d8b77b04e178070c3491dc6699c",
         "type": "github"
       },
       "original": {
@@ -675,11 +675,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1696874314,
-        "narHash": "sha256-Tdq3pVF1We5rX5sI6IsyFmh0pHQmpS6GQBdaBdH0FkY=",
+        "lastModified": 1696962420,
+        "narHash": "sha256-F82r0XbLyfNRn2NJUz+hJRcoOpMBkfUQ+4KIlS5/zQA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "38aa96fc39c9719994f08100f791c27d31ee7892",
+        "rev": "69926af81f20e4d4f71d16f18a1802776fc734e3",
         "type": "github"
       },
       "original": {
