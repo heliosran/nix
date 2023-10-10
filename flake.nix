@@ -262,10 +262,6 @@
       inherit inputs;
       patches = f:
         with f; {
-          nixpkgs = [
-            # ktailctl
-            (npr 259815 "sha256:1qmnv11l4f8y17qgs4g054a5p1vbbr7h096fxllq2b8iyh686chg")
-          ];
           jovian = [
             # gamescope bump
             (jpr 175 "sha256:0b8map1d63qyg0fp832hw7mpxy7n0y35hx4j4jjaq330ij9frda1")
