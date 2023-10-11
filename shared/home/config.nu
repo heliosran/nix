@@ -219,9 +219,12 @@ alias winget = win winget.exe
 
 $env.EDITOR = 'micro'
 
-if ("~/.config/rbw/config.json" | path exists) {
+try {
+  if ("~/.config/rbw/config.json" | path exists) {
+    systemctl --user start rbw-agent
     rbw unlock
     if not (ssh-add -l | str contains "stdin") {
-        rbw get 'SSH key' | ssh-add -
+      rbw get 'SSH key' | ssh-add -
     }
+  }
 }
