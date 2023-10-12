@@ -262,6 +262,10 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            # kde gear 23.08.2
+            (npr 260682 "sha256:01gfcxsgv6w96n9adfq5gybh89yg0gfmmc4irbhc0fdbsff5xxfy")
+          ];
           jovian = [
             # gamescope bump
             (jpr 175 "sha256:0b8map1d63qyg0fp832hw7mpxy7n0y35hx4j4jjaq330ij9frda1")
