@@ -265,6 +265,8 @@
           nixpkgs = [
             # kde gear 23.08.2
             (npr 260682 "sha256:01gfcxsgv6w96n9adfq5gybh89yg0gfmmc4irbhc0fdbsff5xxfy")
+            # wireplumber 0.4.15
+            (npr 260839 "sha256:00jp3bwm97bgd1vbnpjqj48q03sv7pvmn7pxcz8431hks20zs9ny")
           ];
           jovian = [
             # gamescope bump
