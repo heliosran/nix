@@ -267,6 +267,8 @@
             (npr 260682 "sha256:01gfcxsgv6w96n9adfq5gybh89yg0gfmmc4irbhc0fdbsff5xxfy")
             # wireplumber 0.4.15
             (npr 260839 "sha256:00jp3bwm97bgd1vbnpjqj48q03sv7pvmn7pxcz8431hks20zs9ny")
+            # xkb eval fix
+            (npr 260779 "sha256:0j7mlzjbawaj4i51wzz9affhggm9k92jhdl33rgx3gbba9x9yws4")
           ];
           jovian = [
             # gamescope bump
