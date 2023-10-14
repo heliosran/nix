@@ -96,6 +96,8 @@
         # ThinQ integration
         ps.pycountry
         ps.xmltodict
+        # Samsung WAM integeration
+        ps.pywam
       ];
     };
 
