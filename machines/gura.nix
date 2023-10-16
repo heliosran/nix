@@ -79,6 +79,7 @@
     pkgs.steamdeck-firmware
 
     pkgs.yuzu-ea
+    pkgs.ryujinx
     pkgs.steam-rom-manager
     pkgs.nvtop-amd
     pkgs.heroic
