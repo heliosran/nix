@@ -194,11 +194,11 @@ def up [...args] {
   sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --log-format internal-json ($args) |& nom --json"
 }
 
-def win [cmd, ...args] { 
+extern-wrapped win (cmd, ...rest) { 
   if "WSLPATH" in $env {
     $env.PATH = ($env.PATH | append $env.WSLPATH)
   }
-  run-external $cmd $args
+  run-external $cmd $rest
 }
 
 def bump [] {
