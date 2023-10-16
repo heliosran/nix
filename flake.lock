@@ -419,11 +419,11 @@
     "lutris": {
       "flake": false,
       "locked": {
-        "lastModified": 1697056142,
-        "narHash": "sha256-xOOeqGNmyEITESsVTS6yKLCBVYnSGT2UH74BhyHnSg8=",
+        "lastModified": 1697448964,
+        "narHash": "sha256-ag3Xhxn8TSxxGbbj7bvEaKqVdOCKWQ75/hKx61TDD/Y=",
         "owner": "lutris",
         "repo": "lutris",
-        "rev": "401c24743d24b55af16aadcdf230de457b94ee7b",
+        "rev": "e943304e37b76dbcebafc7bcb5543349cdb95b68",
         "type": "github"
       },
       "original": {
