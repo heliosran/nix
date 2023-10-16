@@ -201,10 +201,11 @@ def up [...args] {
 }
 
 extern-wrapped win (cmd, ...rest) {
+  let input = $in
   if "WSLPATH" in $env {
     $env.PATH = ($env.PATH | append $env.WSLPATH)
   }
-  run-external --redirect-stdout --redirect-stderr $cmd $rest
+  $input | run-external --redirect-stdout --redirect-stderr $cmd $rest
 }
 
 def bump [] {
