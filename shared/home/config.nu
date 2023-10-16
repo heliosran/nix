@@ -198,7 +198,7 @@ extern-wrapped win (cmd, ...rest) {
   if "WSLPATH" in $env {
     $env.PATH = ($env.PATH | append $env.WSLPATH)
   }
-  run-external $cmd $rest
+  run-external --redirect-stdout --redirect-stderr $cmd $rest
 }
 
 def bump [] {
