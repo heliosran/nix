@@ -265,8 +265,6 @@
           nixpkgs = [
             # wireplumber 0.4.15
             (npr 260839 "sha256:00jp3bwm97bgd1vbnpjqj48q03sv7pvmn7pxcz8431hks20zs9ny")
-            # pywam
-            (npr 261087 "sha256:0casg9j9kfkarfq1c8zfp85ynddw41r10k6spnsfscllw6x29gr1")
           ];
           jovian = [
             # gamescope bump
