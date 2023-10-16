@@ -1,4 +1,10 @@
-source ~/.config/nushell/nix-your-shell.nu
+extern-wrapped nix-shell (...args) {
+  nix-your-shell nu nix-shell -- $args
+}
+
+extern-wrapped nix (...args) {
+  nix-your-shell nu nix -- $args
+}
 
 # https://www.nushell.sh/cookbook/external_completers.html#fish-completer
 let external_completer = {|spans|
@@ -194,7 +200,7 @@ def up [...args] {
   sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --log-format internal-json ($args) |& nom --json"
 }
 
-extern-wrapped win (cmd, ...rest) { 
+extern-wrapped win (cmd, ...rest) {
   if "WSLPATH" in $env {
     $env.PATH = ($env.PATH | append $env.WSLPATH)
   }

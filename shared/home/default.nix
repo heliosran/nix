@@ -12,15 +12,8 @@
     stateVersion = "22.11";
     sessionVariables.NIX_PATH = "nixpkgs=flake:nixpkgs";
 
-    file = {
-      # shut up prezto
-      ".zlogout".text = lib.mkForce "";
-
-      # enable nix-your-shell
-      "${config.xdg.configHome}/nushell/nix-your-shell.nu".source = pkgs.runCommand "nix-your-shell.nu" {} ''
-        ${pkgs.nix-your-shell}/bin/nix-your-shell nu >> $out
-      '';
-    };
+    # shut up prezto
+    file.".zlogout".text = lib.mkForce "";
 
     packages = with pkgs; [
       # used by micro
@@ -34,6 +27,8 @@
       nix-tree
       rsync
       erdtree
+
+      nix-your-shell
     ];
   };
 
