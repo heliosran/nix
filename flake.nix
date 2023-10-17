@@ -262,10 +262,6 @@
       inherit inputs;
       patches = f:
         with f; {
-          nixpkgs = [
-            # wireplumber 0.4.15
-            (npr 260839 "sha256:00jp3bwm97bgd1vbnpjqj48q03sv7pvmn7pxcz8431hks20zs9ny")
-          ];
           jovian = [
             # gamescope bump
             (jpr 175 "sha256:0b8map1d63qyg0fp832hw7mpxy7n0y35hx4j4jjaq330ij9frda1")
