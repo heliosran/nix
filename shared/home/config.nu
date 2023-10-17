@@ -226,6 +226,10 @@ alias winget = win winget.exe
 
 $env.EDITOR = 'micro'
 
+if not (which gh | is-empty) {
+  $env.NIX_CONFIG = $"access-tokens = github.com=(gh auth token)"
+}
+
 try {
   if ("~/.config/rbw/config.json" | path exists) {
     systemctl --user start rbw-agent
