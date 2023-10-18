@@ -401,11 +401,11 @@
       "flake": false,
       "locked": {
         "host": "gitlab.collabora.com",
-        "lastModified": 1695129746,
-        "narHash": "sha256-B85162plbt92p51f/M82y2zOg3/TqrBWqgw80ksJVGc=",
+        "lastModified": 1697631342,
+        "narHash": "sha256-M5VzrxvWeHdslZN3UF+PpyWwtGBEslUGfoasDM825aI=",
         "owner": "hardware-enablement%2Frockchip-3588",
         "repo": "linux",
-        "rev": "f04271158aee35d270748301c5077231a75bc589",
+        "rev": "e741965b8e65b3c0a68873001e1b83990270db7a",
         "type": "gitlab"
       },
       "original": {
