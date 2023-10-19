@@ -242,7 +242,7 @@
         with f; {
           jovian = [
             # gamescope bump
-            (jpr 175 "sha256:0b8map1d63qyg0fp832hw7mpxy7n0y35hx4j4jjaq330ij9frda1")
+            (jpr 175 "sha256:05hajdsvavmvv7n866j8jhk0p16cd15ncqp3sjichbliykxayakg")
           ];
         };
     }; rec {
