@@ -240,6 +240,12 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            # pipewires
+            (npr 259366 "sha256:147x3iqgiq0199sar0754kgxn1wa8m7ryx0h7pnxlq65nrmkpvwy")
+            (npr 260874 "sha256:1qbk37vmg740mc0ilda3w2hi6a5g2a53am8zn0g5wyz27s7k28xl")
+            (npr 262148 "sha256:0i2ndhm09chxdl7xvj0b7clfh5y1h8cqd14n93789m78cnrlayzb")
+          ];
           jovian = [
             # gamescope bump
             (jpr 175 "sha256:05hajdsvavmvv7n866j8jhk0p16cd15ncqp3sjichbliykxayakg")
