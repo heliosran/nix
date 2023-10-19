@@ -81,15 +81,11 @@
     pkgs.yuzu-ea
     pkgs.ryujinx
     pkgs.steam-rom-manager
-    pkgs.nvtop-amd
-    pkgs.heroic
 
-    (pkgs.lutris.override {
-      lutris-unwrapped = pkgs.lutris-unwrapped.overrideAttrs (_: {
-        version = "0.5.13+";
-        src = inputs.lutris;
-      });
-    })
+    pkgs.nvtop-amd
+
+    pkgs.heroic
+    pkgs.lutris
     pkgs.wine-staging
   ];
 

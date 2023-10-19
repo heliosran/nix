@@ -16,15 +16,6 @@
       inputs.flake-utils.follows = "flake-utils";
     };
 
-    # FIXME: hack to pin conduit->crane->flake-compat
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
-      };
-    };
-
     # FIXME: hack to pin firefox->lib-aggregate->flake-utils
     lib-aggregate = {
       url = "github:nix-community/lib-aggregate";
@@ -33,12 +24,7 @@
 
     crane = {
       url = "github:ipetkov/crane";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
-        flake-compat.follows = "flake-compat";
-        rust-overlay.follows = "rust-overlay";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     fenix = {
@@ -76,7 +62,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         flake-compat.follows = "flake-compat";
-        rust-overlay.follows = "rust-overlay";
       };
     };
 
@@ -198,8 +183,7 @@
     nix-output-monitor = {
       url = "github:maralorn/nix-output-monitor";
       inputs = {
-        # FIXME: pinned to haskell-update upstream
-        # nixpkgs.follows = "nixpkgs";
+        nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         pre-commit-hooks.follows = "pre-commit-hooks";
       };
@@ -247,12 +231,6 @@
         crane.follows = "crane";
         fenix.follows = "fenix";
       };
-    };
-
-    # FIXME: building from master for EA App support
-    lutris = {
-      url = "github:lutris/lutris";
-      flake = false;
     };
   };
 
