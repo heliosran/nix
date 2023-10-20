@@ -43,7 +43,6 @@ $env.config = {
       completer: $external_completer
     }
   }
-  cd: { abbreviations: true }
   show_banner: false
   color_config: {
     separator: "#abb2bf"
