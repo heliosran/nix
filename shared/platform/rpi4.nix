@@ -37,6 +37,7 @@
       }
       {
         name = "rpi4-uart4-overlay";
+        # see: https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/broadcom/bcm2711.dtsi
         dtsText = ''
           // SPDX-License-Identifier: GPL-2.0
           /dts-v1/;
@@ -47,27 +48,16 @@
               target = <&uart4>;
               __overlay__ {
                 pinctrl-names = "default";
-                pinctrl-0 = <&uart4_gpio8>;
+                pinctrl-0 = <&uart4_gpio8 &uart4_ctsrts_gpio10>;
                 status = "okay";
               };
-            };
-
-            fragment@1 {
-              target = <&uart4_gpio8>;
-              __dormant__ {
-                brcm,pins = <8 9 10 11>;
-                brcm,pull = <0 2 2 0>;
-              };
-            };
-
-            __overrides__ {
-              ctsrts = <0>,"=1";
             };
           };
         '';
       }
       {
         name = "rpi4-dwc2-overlay";
+        # see: https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/broadcom/bcm283x-rpi-usb-otg.dtsi
         dtsText = ''
           // SPDX-License-Identifier: GPL-2.0
           /dts-v1/;
@@ -76,16 +66,12 @@
             compatible = "brcm,bcm2711";
             fragment@0 {
               target = <&usb>;
-              #address-cells = <0x01>;
-              #size-cells = <0x01>;
               __overlay__ {
-                compatible = "brcm,bcm2835-usb";
                 dr_mode = "otg";
-                g-np-tx-fifo-size = <0x20>;
-                g-rx-fifo-size = <0x22e>;
-                g-tx-fifo-size = <0x200 0x200 0x200 0x200 0x200 0x100 0x100>;
+                g-rx-fifo-size = <256>;
+                g-np-tx-fifo-size = <32>;
+                g-tx-fifo-size = <256 256 512 512 512 768 768>;
                 status = "okay";
-                phandle = <0x01>;
               };
             };
           };
