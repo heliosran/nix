@@ -240,6 +240,10 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            # nushell bump
+            (npr 261685 "sha256:0zbwmyvb8r0vnk2fd8gynkpmzrp9mdwj0grlf7zznfqd5lj9hkm4")
+          ];
           jovian = [
             # gamescope bump
             (jpr 175 "sha256:05hajdsvavmvv7n866j8jhk0p16cd15ncqp3sjichbliykxayakg")
