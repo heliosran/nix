@@ -41,7 +41,7 @@ in {
     xserver.dpi = 120;
 
     # for udev rules
-    udev.packages = [pkgs.via pkgs.qmk-udev-rules];
+    udev.packages = [pkgs.vial pkgs.qmk-udev-rules];
   };
 
   fileSystems =
@@ -67,7 +67,7 @@ in {
       "i" = "games3";
     };
 
-  environment.systemPackages = [pkgs.via pkgs.prusa-slicer];
+  environment.systemPackages = [pkgs.vial pkgs.prusa-slicer];
   programs.corectrl = {
     enable = true;
     gpuOverclock = {
