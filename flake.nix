@@ -243,6 +243,8 @@
           nixpkgs = [
             # nushell bump
             (npr 261685 "sha256:0zbwmyvb8r0vnk2fd8gynkpmzrp9mdwj0grlf7zznfqd5lj9hkm4")
+            # lutris bump
+            (npr 262281 "sha256:0zmqpa6yhlsa4bbaib53g00r4wbbnsza86b37pa9m50n3wajd6ln")
           ];
           jovian = [
             # gamescope bump
