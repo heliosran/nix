@@ -245,8 +245,6 @@
             (npr 261685 "sha256:0zbwmyvb8r0vnk2fd8gynkpmzrp9mdwj0grlf7zznfqd5lj9hkm4")
             # lutris bump
             (npr 262281 "sha256:0zmqpa6yhlsa4bbaib53g00r4wbbnsza86b37pa9m50n3wajd6ln")
-            # yuzu bump
-            (npr 262352 "sha256:0laf5wlm5bshb3k8nc1r5k81g96xgp5s27bk221xrihim3w5h3h1")
           ];
           jovian = [
             # gamescope bump
