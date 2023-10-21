@@ -5,13 +5,7 @@
 }: {
   imports = [
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
-  ];
-
-  # kill ZFS
-  nixpkgs.overlays = [
-    (_: super: {
-      zfs = super.zfs // {meta.platforms = [];};
-    })
+    ../../utils/no-zfs.nix
   ];
 
   hardware = {
