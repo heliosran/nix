@@ -245,6 +245,8 @@
             (npr 262281 "sha256:0zmqpa6yhlsa4bbaib53g00r4wbbnsza86b37pa9m50n3wajd6ln")
             # moonraker fix
             (npr 262705 "sha256:1af137yl53i56sxky4l377qp83hi966i904ksl6adl4sx114wbw4")
+            # cadvisor bump/fix
+            (npr 262714 "sha256:0bdgnd1wsw9kfz2ids76v4mv4pb7nna70m6hw84mlazwjxv6d3ba")
           ];
           jovian = [
             # gamescope bump
