@@ -16,7 +16,7 @@
 
       wget # vscode server
 
-      python310
+      python3
       poetry
       pre-commit
 
