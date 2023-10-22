@@ -251,8 +251,6 @@
           jovian = [
             # gamescope bump
             (jpr 175 "sha256:05hajdsvavmvv7n866j8jhk0p16cd15ncqp3sjichbliykxayakg")
-            # sound fix
-            (jpr 187 "sha256:06ih5xk69w17gyy696w7hx6dldc9ik5yb7vlhldb42pcv6k6pvmw")
           ];
         };
     }; rec {
