@@ -34,11 +34,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1697960739,
-        "narHash": "sha256-tBHvUeKbJKARwIuqD5Wnjas26aOVwCp+aGgPE9Q2AuE=",
+        "lastModified": 1697961960,
+        "narHash": "sha256-dnX0MqEYWXRnU75AvWQ26BdGUyl6d5ALpkxLNpwTpn0=",
         "owner": "K900",
         "repo": "bootis",
-        "rev": "ec225212f8b2334d8dca84c5b56eae297bbd9d75",
+        "rev": "d8c9dc420fc7b6abd71c037d00b21cb96985faed",
         "type": "gitlab"
       },
       "original": {
