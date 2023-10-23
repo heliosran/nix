@@ -247,6 +247,8 @@
             (npr 262705 "sha256:1af137yl53i56sxky4l377qp83hi966i904ksl6adl4sx114wbw4")
             # cadvisor bump/fix
             (npr 262714 "sha256:0bdgnd1wsw9kfz2ids76v4mv4pb7nna70m6hw84mlazwjxv6d3ba")
+            # tempo fix
+            (npr 262879 "sha256:08yb04ivn8bfny8aclrqfs9jihwfyqnimzv31f8w5dchnpypyv9w")
           ];
           jovian = [
             # gamescope bump
