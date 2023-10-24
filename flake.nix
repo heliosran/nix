@@ -250,10 +250,6 @@
             # tempo fix
             (npr 262879 "sha256:08yb04ivn8bfny8aclrqfs9jihwfyqnimzv31f8w5dchnpypyv9w")
           ];
-          jovian = [
-            # gamescope bump
-            (jpr 175 "sha256:05hajdsvavmvv7n866j8jhk0p16cd15ncqp3sjichbliykxayakg")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
