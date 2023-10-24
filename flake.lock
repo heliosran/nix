@@ -683,15 +683,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1693210164,
-        "narHash": "sha256-k1zB7g+VCNemhalASRiOvPjoQywQn+sCtKx7gQxGJnc=",
-        "owner": "K900",
+        "lastModified": 1698143733,
+        "narHash": "sha256-MX4c30bFwoaxBJBaXNQ3UvRU6Z7V4osMIvPUpV8+iv8=",
+        "owner": "sciyoshi",
         "repo": "poetry2nix",
-        "rev": "675e101afeb751077816e3bb11f5a43fa9563479",
+        "rev": "77a255f7ae95b850da236cfc8afa1f24b0b24b59",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
+        "owner": "sciyoshi",
         "ref": "new-bootstrap-fixes",
         "repo": "poetry2nix",
         "type": "github"

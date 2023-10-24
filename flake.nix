@@ -123,7 +123,7 @@
 
     poetry2nix = {
       # FIXME: unpin
-      url = "github:K900/poetry2nix/new-bootstrap-fixes";
+      url = "github:sciyoshi/poetry2nix/new-bootstrap-fixes";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
