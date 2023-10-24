@@ -211,11 +211,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1698112265,
-        "narHash": "sha256-1WuWps1SMY9/XklvS4B3gU8QDlxCToC6+mgrYeNe8g0=",
+        "lastModified": 1698153724,
+        "narHash": "sha256-CZcqRNViNGeXH95nytyQ/z7pmdjPzTqwTL1YPWwziec=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "afdf59c475754de37708124078ef172d9722e595",
+        "rev": "44be02eb15d8f45d1407ceef27f05619e13fe980",
         "type": "github"
       },
       "original": {
@@ -338,11 +338,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1697994897,
-        "narHash": "sha256-FX6ZJ0EbOd10xAEGZ0G66UiSmvZ0kfdC4eMwfY8lGNU=",
+        "lastModified": 1698155445,
+        "narHash": "sha256-/xG4EAt0eZgPInsPPBd04VKkvGsKw0x+/5F8dVqRi7s=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "2660ce9e062c9c8622d0ca7616f8359e2ad289fe",
+        "rev": "da9c7f0237cbc029f722df08499da04934ae50e5",
         "type": "github"
       },
       "original": {
@@ -683,11 +683,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1698143733,
-        "narHash": "sha256-MX4c30bFwoaxBJBaXNQ3UvRU6Z7V4osMIvPUpV8+iv8=",
+        "lastModified": 1698151636,
+        "narHash": "sha256-x8JdBeqqexznlONoXqGGPS5x+9WvpGuw/leZLpzkRrs=",
         "owner": "sciyoshi",
         "repo": "poetry2nix",
-        "rev": "77a255f7ae95b850da236cfc8afa1f24b0b24b59",
+        "rev": "705cf90cd331dcea56fa74ca834d284a0cce158a",
         "type": "github"
       },
       "original": {
