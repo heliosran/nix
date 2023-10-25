@@ -251,6 +251,8 @@
             (npr 262879 "sha256:08yb04ivn8bfny8aclrqfs9jihwfyqnimzv31f8w5dchnpypyv9w")
             # plasma 5.27.9
             (npr 263291 "sha256:01zrqvsd5s4sb1zps6wl0ra15pyl2mq5blksikpkip1clgjj9qr3")
+            # poetry fix
+            (npr 263139 "sha256:0c49y6j0cs40l2aw8r5m8scr2qhpwq01y3v0wnd3ps8fib7xfvn2")
           ];
         };
     }; rec {
