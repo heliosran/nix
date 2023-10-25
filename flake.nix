@@ -249,6 +249,8 @@
             (npr 262714 "sha256:0bdgnd1wsw9kfz2ids76v4mv4pb7nna70m6hw84mlazwjxv6d3ba")
             # tempo fix
             (npr 262879 "sha256:08yb04ivn8bfny8aclrqfs9jihwfyqnimzv31f8w5dchnpypyv9w")
+            # plasma 5.27.9
+            (npr 263291 "sha256:01zrqvsd5s4sb1zps6wl0ra15pyl2mq5blksikpkip1clgjj9qr3")
           ];
         };
     }; rec {
