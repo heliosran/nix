@@ -683,16 +683,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1698258673,
+        "lastModified": 1698273246,
         "narHash": "sha256-gwlz94Vth1eMXP7AraLJ4gKh9WA6J6k92KfD9AKlkT0=",
-        "owner": "sciyoshi",
+        "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "93c345ce8e869677d96f10b3203e4ae7ecef4123",
+        "rev": "e40ed935f10eeb2fb454f11ff204b821fe351d9f",
         "type": "github"
       },
       "original": {
-        "owner": "sciyoshi",
-        "ref": "new-bootstrap-fixes",
+        "owner": "nix-community",
         "repo": "poetry2nix",
         "type": "github"
       }

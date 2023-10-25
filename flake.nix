@@ -122,8 +122,7 @@
     };
 
     poetry2nix = {
-      # FIXME: unpin
-      url = "github:sciyoshi/poetry2nix/new-bootstrap-fixes";
+      url = "github:nix-community/poetry2nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
