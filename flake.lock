@@ -589,11 +589,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1698050700,
-        "narHash": "sha256-qsillHryzTB1RKtIFV4gyhtjpuh8hvlihcJJ8ksZDaM=",
+        "lastModified": 1698222534,
+        "narHash": "sha256-iF9C7C7eT8LVVWx5IOZ/8KKJT8AIw9A5aBA6vqS18l8=",
         "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "fe027b673a19650d7e7a6da9325efde134d37383",
+        "rev": "a058cff4b09b3a398d8caa379b4dc96cfedd98c9",
         "type": "github"
       },
       "original": {
@@ -683,11 +683,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1698182521,
-        "narHash": "sha256-qPa4tKUTpOVTucpmeMHsHiHKR/3lPAHWmYKJ3ojMswk=",
+        "lastModified": 1698224658,
+        "narHash": "sha256-ZaBTew9ROKZlymZbSIlQJtwootXQw1YEBCHZo3ZLqUE=",
         "owner": "sciyoshi",
         "repo": "poetry2nix",
-        "rev": "8610d83b31b27ac9e4747d0dc98b824ab0c4ff1f",
+        "rev": "eae09d1fb360fde785c10d4ead984d3d52d60825",
         "type": "github"
       },
       "original": {
@@ -712,11 +712,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1697746376,
-        "narHash": "sha256-gu77VkgdfaHgNCVufeb6WP9oqFLjwK4jHcoPZmBVF3E=",
+        "lastModified": 1698227354,
+        "narHash": "sha256-Fi5H9jbaQLmLw9qBi/mkR33CoFjNbobo5xWdX4tKz1Q=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "8cc349bfd082da8782b989cad2158c9ad5bd70fd",
+        "rev": "bd38df3d508dfcdff52cd243d297f218ed2257bf",
         "type": "github"
       },
       "original": {
