@@ -242,16 +242,6 @@
           nixpkgs = [
             # lutris bump
             (npr 262281 "sha256:0zmqpa6yhlsa4bbaib53g00r4wbbnsza86b37pa9m50n3wajd6ln")
-            # moonraker fix
-            (npr 262705 "sha256:1af137yl53i56sxky4l377qp83hi966i904ksl6adl4sx114wbw4")
-            # cadvisor bump/fix
-            (npr 262714 "sha256:0bdgnd1wsw9kfz2ids76v4mv4pb7nna70m6hw84mlazwjxv6d3ba")
-            # tempo fix
-            (npr 262879 "sha256:08yb04ivn8bfny8aclrqfs9jihwfyqnimzv31f8w5dchnpypyv9w")
-            # plasma 5.27.9
-            (npr 263291 "sha256:01zrqvsd5s4sb1zps6wl0ra15pyl2mq5blksikpkip1clgjj9qr3")
-            # poetry fix
-            (npr 263139 "sha256:0c49y6j0cs40l2aw8r5m8scr2qhpwq01y3v0wnd3ps8fib7xfvn2")
           ];
         };
     }; rec {
