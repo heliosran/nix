@@ -123,4 +123,8 @@ in {
 
   # enable nftables based firewall
   networking.nftables.enable = true;
+
+  # enable sudo-rs instead of C sudo
+  security.sudo.enable = false;
+  security.sudo-rs.enable = true;
 }
