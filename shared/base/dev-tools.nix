@@ -67,7 +67,7 @@
   };
 
   # allow podman without sudo for minikube
-  security.sudo.extraConfig = ''
+  security.sudo-rs.extraConfig = ''
     %podman ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/podman
   '';
 
