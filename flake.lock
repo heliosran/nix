@@ -685,11 +685,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1698324369,
-        "narHash": "sha256-rftG/00dnS+HHun11lDFtL33NNcGUE3XznYI78gU7dY=",
+        "lastModified": 1698359072,
+        "narHash": "sha256-SEg3WsiFBxd7D/dHwlqYiDku41+GnIUT7CBbH+uJxxA=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "8f2c483f9a40db26011f6668559574a4b86ed499",
+        "rev": "2d34ce91d03ed67eb25535cf1662347ae71a13b0",
         "type": "github"
       },
       "original": {
