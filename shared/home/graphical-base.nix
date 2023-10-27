@@ -47,6 +47,7 @@
         "text/plain" = "code.desktop";
         "text/x-csv" = "code.desktop";
         "text/x-log" = "code.desktop";
+        "text/html" = "firefox-nightly.desktop";
         "application/pdf" = "org.kde.okular.desktop";
         "application/xml" = "code.desktop";
         "application/x-yaml" = "code.desktop";
