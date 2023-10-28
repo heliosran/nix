@@ -338,11 +338,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1698438847,
-        "narHash": "sha256-QguDrNEu5pRxzh4l1dRsbi5wPiSqRPdY1vYY5qHuaR4=",
+        "lastModified": 1698485410,
+        "narHash": "sha256-+O5Acu2n4XQnT4M25W/oH5MLqXy4pFBFhBzKBFOF7Ik=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "cfddf9e15b756c6cb454baca8cf06312023f2db9",
+        "rev": "fd7753956149d4e8b19a810eed445d1a52aecd30",
         "type": "github"
       },
       "original": {
@@ -685,11 +685,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1698406298,
-        "narHash": "sha256-i0OxmFECHNOXnpjmEK/BSVYgimYpeKC1BXtyBc/Kqag=",
+        "lastModified": 1698493786,
+        "narHash": "sha256-3oW6vbABFU3Jtz9+T+IGha/d6tXyKbWu9VjT5ZFbLHY=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "365879d4056282b5834a539067fd264f89a6b868",
+        "rev": "d0aaa9687322a99877de281e831f31cf306ac5f5",
         "type": "github"
       },
       "original": {
