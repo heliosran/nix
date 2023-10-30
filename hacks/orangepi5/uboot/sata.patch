@@ -32,14 +32,3 @@ index 61a9a11c3b..05028012ce 100644
  
  		sata-port@0 {
  			reg = <0>;
-diff --git a/configs/orangepi-5-rk3588s_defconfig b/configs/orangepi-5-rk3588s_defconfig
-index feb45a5385..075ee511f4 100644
---- a/configs/orangepi-5-rk3588s_defconfig
-+++ b/configs/orangepi-5-rk3588s_defconfig
-@@ -100,3 +100,6 @@ CONFIG_USB_OHCI_GENERIC=y
- CONFIG_USB_DWC3=y
- CONFIG_USB_DWC3_GENERIC=y
- CONFIG_ERRNO_STR=y
-+CONFIG_ROCKCHIP_SPI_IMAGE=y
-+CONFIG_SATA=y
-+CONFIG_CMD_SATA=y

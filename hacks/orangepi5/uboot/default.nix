@@ -30,7 +30,13 @@
     ROCKCHIP_TPL = "${rkbin}/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2736MHz_v1.12.bin";
     BL31 = "${rkbin}/bin/rk35/rk3588_bl31_v1.40.elf";
 
-    filesToInstall = ["u-boot.itb" "idbloader.img" "u-boot-rockchip.bin" "u-boot-rockchip-spi.bin"];
+    filesToInstall = [".config" "u-boot.itb" "idbloader.img" "u-boot-rockchip.bin" "u-boot-rockchip-spi.bin"];
+
+    extraConfig = ''
+      CONFIG_ROCKCHIP_SPI_IMAGE=y
+      CONFIG_SATA=y
+      CONFIG_CMD_SATA=y
+    '';
   };
 in
   uboot.overrideAttrs (_: {
