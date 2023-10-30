@@ -242,6 +242,8 @@
           nixpkgs = [
             # lutris bump
             (npr 262281 "sha256:0zmqpa6yhlsa4bbaib53g00r4wbbnsza86b37pa9m50n3wajd6ln")
+            # kernel 6.6
+            (npr 264313 "sha256:0hw0k0jy0m9jhssvqrgw5lrn32jpdmix3908223kwcab21cwxln9")
           ];
         };
     }; rec {
