@@ -5,8 +5,8 @@
   ...
 }:
 buildLinux {
-  version = "6.6.0-rc1";
-  modDirVersion = "6.6.0-rc1";
+  version = "6.6.0";
+  modDirVersion = "6.6.0";
 
   inherit src;
   kernelPatches = [
