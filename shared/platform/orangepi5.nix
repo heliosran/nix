@@ -5,14 +5,13 @@
   pkgsHost,
   inputs,
   ...
-}: {
+}: let
+  crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
+in {
   boot = {
-    kernelPackages = let
-      crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
-    in
-      crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5/kernel-collabora {
-        src = inputs.linux-rockchip-collabora;
-      });
+    kernelPackages = crossPkgs.linuxPackagesFor (crossPkgs.callPackage ../../hacks/orangepi5/kernel-collabora {
+      src = inputs.linux-rockchip-collabora;
+    });
 
     loader = {
       grub.enable = false;
@@ -22,6 +21,8 @@
     initrd.kernelModules = ["ahci_dwc" "rockchip_cpufreq"];
     consoleLogLevel = 7;
   };
+
+  system.build.uboot = crossPkgs.callPackage ../../hacks/orangepi5/uboot {};
 
   hardware = {
     deviceTree = {
