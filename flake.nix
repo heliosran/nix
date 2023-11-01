@@ -237,13 +237,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # tempo 2.3.0
-            (npr 264408 "sha256:0q8jzrnrbwbp47qdp2zfvmp86spwm1k0lrm58x0n15n5rca4y4jd")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
