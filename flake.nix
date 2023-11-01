@@ -240,14 +240,8 @@
       patches = f:
         with f; {
           nixpkgs = [
-            # lutris bump
-            (npr 262281 "sha256:0zmqpa6yhlsa4bbaib53g00r4wbbnsza86b37pa9m50n3wajd6ln")
-            # kernel 6.6
-            (npr 264313 "sha256:0hw0k0jy0m9jhssvqrgw5lrn32jpdmix3908223kwcab21cwxln9")
             # tempo 2.3.0
             (npr 264408 "sha256:0q8jzrnrbwbp47qdp2zfvmp86spwm1k0lrm58x0n15n5rca4y4jd")
-            # linux-firmware bump
-            (npr 264420 "sha256:0d3hl7h8cfhyacxl2kixvcp2lrca8am546q1vmg53ayhc9ll9gnv")
           ];
         };
     }; rec {
