@@ -29,6 +29,7 @@
       nix-update
       nix-top
       nix-diff
+      nix-init
       inputs.nix-output-monitor.packages.${pkgs.system}.default
       alejandra
       cachix
