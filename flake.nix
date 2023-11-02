@@ -217,7 +217,7 @@
       type = "gitlab";
       owner = "hardware-enablement%2Frockchip-3588";
       repo = "linux";
-      ref = "rk3588-test";
+      ref = "rk3588-v6.6";
       host = "gitlab.collabora.com";
       flake = false;
     };
