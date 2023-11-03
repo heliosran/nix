@@ -22,7 +22,7 @@
     if (fetchedPatches.${name} or []) != []
     then let
       patchedSrc = pkgsForPatching.applyPatches {
-        name = "${name}-patched";
+        name = "source";
         src = value;
         patches = fetchedPatches.${name};
       };
