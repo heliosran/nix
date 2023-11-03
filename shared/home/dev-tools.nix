@@ -17,13 +17,8 @@
       wget # vscode server
 
       python3
-      poetry
-      pre-commit
 
       nil
-
-      gnumake
-      just
 
       nixpkgs-review
       nix-update
@@ -31,10 +26,6 @@
       nix-diff
       nix-init
       inputs.nix-output-monitor.packages.${pkgs.system}.default
-      alejandra
-      cachix
-
-      tealdeer
 
       glab
       git-revise
