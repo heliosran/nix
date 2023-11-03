@@ -33,7 +33,8 @@ in {
     tmp = {
       useTmpfs = true;
       # make sure we can fit builds
-      tmpfsSize = "80%";
+      # this is fine because at least some of it will live in zram
+      tmpfsSize = "100%";
     };
 
     initrd.systemd = {
