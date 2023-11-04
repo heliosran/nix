@@ -237,13 +237,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # Plasma/NM 1.44 fix
-            (npr 265055 "sha256:02zbhfn5nx8aqn68anil1nrvmy0hgbf5jm68mr9x7pjg4q60g46k")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
