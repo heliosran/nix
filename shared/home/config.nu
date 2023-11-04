@@ -157,8 +157,29 @@ $env.config = {
         }
       ]
     }
+    {
+      name: up_fuzzy_history
+      modifier: none
+      keycode: up
+      mode: [emacs, vi_normal, vi_insert]
+      event: [
+        {
+          send: ExecuteHostCommand
+          cmd: "history fzf"
+        }
+      ]
+    }
   ]
   hooks: {
+    pre_prompt: [{
+      let title = if "SSH_CLIENT" in $env {
+        $"(whoami)@(hostname):(pwd)>"
+      } else {
+        $"(pwd)>"
+      }
+
+      print -n $"(ansi title)($title)(ansi st)"
+    }]
     pre_execution: [{
       let title = if "SSH_CLIENT" in $env {
         $"(whoami)@(hostname):(pwd)> (commandline)"
@@ -168,6 +189,17 @@ $env.config = {
 
       print -n $"(ansi title)($title)(ansi st)"
     }]
+
+    command_not_found: {|cmd|
+      let pkgs = (nix-locate $"bin/($cmd)" --top-level --minimal)
+      if ($pkgs | is-empty) {
+        return null
+      }
+      (
+        $"(ansi $env.config.color_config.shape_external)($cmd)(ansi reset) " +
+        $"may be found in the following packages:\n($pkgs)"
+      )
+    }
   }
 }
 
