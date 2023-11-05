@@ -242,8 +242,14 @@
           nixpkgs = [
             # VSCode update
             (npr 265487 "sha256:18ac5mrk8xz4002pp0s2vilvj5rk1xm6qgkqdydx5xbxiixfn55v")
+            # Yuzu update
+            (npr 265702 "sha256:1y47zmf3if6rw005afdil9xnnr3awd2rl2bzp5fsh6jhyf0kayh3")
             # Heroic update
             (npr 265555 "sha256:158bb97zm0daghk10cqpj6vn5hvlg5fcvvxp81gla6g1zbwlk92i")
+            # Heroic fixup
+            (npr 262184 "sha256:1b8fqf6phskh255dw5ms2njhjw1q1sfqdyklmygqy65rmdlmand0")
+            # more Heroic fixes
+            ./hacks/heroic-fixes.diff
           ];
         };
     }; rec {
