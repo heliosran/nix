@@ -128,8 +128,10 @@ in {
   networking.nftables.enable = true;
 
   # enable sudo-rs instead of C sudo
-  security.sudo.enable = false;
-  security.sudo-rs.enable = true;
+  security = {
+    sudo.enable = false;
+    sudo-rs.enable = true;
+  };
 
   # Keep track of versions better
   system = {
