@@ -41,10 +41,7 @@
   patchedNixpkgsBySystem = pkgsForPatching.lib.attrsets.genAttrs targetSystems (system:
     patchedNixpkgs {
       inherit system;
-      config = {
-        allowUnfree = true;
-        allowInsecurePredicate = p: p.pname == "electron";
-      };
+      config.allowUnfree = true;
     });
   patchedNixpkgsHost = patchedNixpkgsBySystem.${hostSystem};
 
