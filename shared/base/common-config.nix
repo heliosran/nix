@@ -1,6 +1,8 @@
 {
   inputs,
+  lib,
   pkgs,
+  rawInputs,
   ...
 }: let
   keys = import ../../keys.nix;
@@ -128,4 +130,15 @@ in {
   # enable sudo-rs instead of C sudo
   security.sudo.enable = false;
   security.sudo-rs.enable = true;
+
+  # Keep track of versions better
+  system = {
+    nixos = let
+      meta = rawInputs.nixpkgs;
+    in {
+      versionSuffix = ".${lib.substring 0 8 (meta.lastModifiedDate or meta.nixpkgs.lastModified or "19700101")}.${meta.shortRev or "dirty"}";
+      revision = meta.rev or "dirty";
+    };
+    configurationRevision = inputs.self.rev or "dirty";
+  };
 }

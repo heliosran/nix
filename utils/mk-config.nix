@@ -47,6 +47,7 @@
 
   specialArgs = {
     inputs = patchedInputs;
+    rawInputs = inputs;
     pkgsHost = patchedNixpkgsHost;
   };
 
