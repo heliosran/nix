@@ -112,11 +112,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1699030822,
-        "narHash": "sha256-a25bCHvTPJfAvK3qLoi5uI2pvwnOYhMQLRpJYNEt55o=",
+        "lastModified": 1699210671,
+        "narHash": "sha256-3u98bOU7kj6q4OsUW1/EptuDsVw7qTVKjYEJer91Qfs=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "2c89c36bffac32d8267e719f73b0d06e313ede30",
+        "rev": "8420065426b180ee883cd54f2e0fe6da2868f66b",
         "type": "github"
       },
       "original": {
@@ -659,11 +659,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1696161600,
-        "narHash": "sha256-J/Xet8H6vI7iGdL1CdD/gdVRJmD7l7gTxEjpdu6g6HE=",
+        "lastModified": 1699185600,
+        "narHash": "sha256-jxU+5plCvsOJYEdLQTi7sKOOAnndin2sslYOF0Ys66g=",
         "owner": "symphorien",
         "repo": "nixseparatedebuginfod",
-        "rev": "466110a37e11a33a3551b44d9da5e323a8924cfa",
+        "rev": "232591f5274501b76dbcd83076a57760237fcd64",
         "type": "github"
       },
       "original": {
@@ -865,11 +865,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1699123291,
-        "narHash": "sha256-oCApzdp0wySHdBzbscAZUby/WO6JislNeZP9kGsitAE=",
+        "lastModified": 1699209797,
+        "narHash": "sha256-f2lEqeodkJ+TILZ3La70kkXG4AOe+aMiEr6ShqATMsE=",
         "owner": "the-argus",
         "repo": "spicetify-nix",
-        "rev": "bea51ea26b85eef98ec988bd15ca4a57700fc346",
+        "rev": "a28f1041b05496e06740baf47a9e8f5665d63dcb",
         "type": "github"
       },
       "original": {
