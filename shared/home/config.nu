@@ -191,7 +191,7 @@ $env.config = {
     }]
 
     command_not_found: {|cmd|
-      let pkgs = (nix-locate $"bin/($cmd)" --top-level --minimal)
+      let pkgs = (nix-locate $"/bin/($cmd)" --whole-name --at-root --top-level --minimal)
       if ($pkgs | is-empty) {
         return null
       }
