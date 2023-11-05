@@ -112,11 +112,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1699210671,
-        "narHash": "sha256-3u98bOU7kj6q4OsUW1/EptuDsVw7qTVKjYEJer91Qfs=",
+        "lastModified": 1699216483,
+        "narHash": "sha256-DEMSTVQ+jGLGxoJDOCYDcRjxBv+kEr3mNj/WMbhiIIM=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "8420065426b180ee883cd54f2e0fe6da2868f66b",
+        "rev": "f1c2fe6716995277115be1fef5f6fe478911f702",
         "type": "github"
       },
       "original": {
