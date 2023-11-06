@@ -245,11 +245,9 @@
             # Yuzu update
             (npr 265702 "sha256:1y47zmf3if6rw005afdil9xnnr3awd2rl2bzp5fsh6jhyf0kayh3")
             # Heroic update
-            (npr 265555 "sha256:158bb97zm0daghk10cqpj6vn5hvlg5fcvvxp81gla6g1zbwlk92i")
+            (npr 265555 "sha256:0cpgv657fnwbp8hzp6la898cyvyx7rrvxwxzr2rcvrpwdz9abysi")
             # Heroic fixup
             (npr 262184 "sha256:1b8fqf6phskh255dw5ms2njhjw1q1sfqdyklmygqy65rmdlmand0")
-            # more Heroic fixes
-            ./hacks/heroic-fixes.diff
           ];
         };
     }; rec {
