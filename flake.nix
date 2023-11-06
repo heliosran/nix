@@ -248,6 +248,8 @@
             (npr 265555 "sha256:0cpgv657fnwbp8hzp6la898cyvyx7rrvxwxzr2rcvrpwdz9abysi")
             # Heroic fixup
             (npr 262184 "sha256:1b8fqf6phskh255dw5ms2njhjw1q1sfqdyklmygqy65rmdlmand0")
+            # Vaultwarden update
+            (npr 265818 "sha256:1gdacsyxqj9g5lg7k3ss7cw77gndc49hfkmz716hnkd29axvm9w7")
           ];
         };
     }; rec {
