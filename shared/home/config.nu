@@ -26,10 +26,10 @@ def "history fzf" [] {
   commandline (
     history
       | each { |it| $it.command }
-      | uniq
       | reverse
+      | uniq
       | str join (char -i 0)
-      | fzf --read0 --layout=reverse --height=40% -q (commandline)
+      | fzf --read0 --layout=reverse --height=40% --no-sort -q (commandline)
       | decode utf-8
       | str trim
   )
