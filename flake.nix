@@ -240,14 +240,8 @@
       patches = f:
         with f; {
           nixpkgs = [
-            # VSCode update
-            (npr 265487 "sha256:18ac5mrk8xz4002pp0s2vilvj5rk1xm6qgkqdydx5xbxiixfn55v")
-            # Yuzu update
-            (npr 265702 "sha256:1y47zmf3if6rw005afdil9xnnr3awd2rl2bzp5fsh6jhyf0kayh3")
             # Heroic update
             (npr 265555 "sha256:0cpgv657fnwbp8hzp6la898cyvyx7rrvxwxzr2rcvrpwdz9abysi")
-            # Heroic fixup
-            (npr 262184 "sha256:1b8fqf6phskh255dw5ms2njhjw1q1sfqdyklmygqy65rmdlmand0")
             # Vaultwarden update
             (npr 265818 "sha256:1gdacsyxqj9g5lg7k3ss7cw77gndc49hfkmz716hnkd29axvm9w7")
           ];
