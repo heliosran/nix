@@ -15,7 +15,8 @@
 
       skanpage
 
-      vscode
+      # FIXME: workaround https://github.com/microsoft/vscode/issues/184124
+      (vscode.override {commandLineArgs = "--ozone-platform=x11";})
       yakuake
 
       rbw
