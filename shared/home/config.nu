@@ -191,11 +191,16 @@ $env.config = {
     }]
 
     command_not_found: {|cmd|
+      if (which nix-locate | is-empty) {
+        return null
+      }
+
       let pkgs = (nix-locate $"/bin/($cmd)" --whole-name --at-root --top-level --minimal)
       if ($pkgs | is-empty) {
         return null
       }
-      (
+
+      return (
         $"(ansi $env.config.color_config.shape_external)($cmd)(ansi reset) " +
         $"may be found in the following packages:\n($pkgs)"
       )
