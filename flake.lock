@@ -338,11 +338,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1699473410,
-        "narHash": "sha256-koAIHNwbwJmrVEDaqHWwioLdARjhBQ5IR+q7zQZt6ok=",
+        "lastModified": 1699640432,
+        "narHash": "sha256-rtbVo3je40wDuIbDYrMQcS7gJ/2nXPm2CnhiuxZV4Lo=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "964c5c36033fb4761cd6676c76bee6fadf06a75d",
+        "rev": "2d0766a4e6d9374279e5321a3b8f042e6b09ab0b",
         "type": "github"
       },
       "original": {
