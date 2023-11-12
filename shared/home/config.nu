@@ -162,12 +162,17 @@ $env.config = {
       modifier: none
       keycode: up
       mode: [emacs, vi_normal, vi_insert]
-      event: [
-        {
-          send: ExecuteHostCommand
-          cmd: "history fzf"
-        }
-      ]
+      event: {
+         until: [
+          {
+            send: MenuUp
+          },
+          {
+            send: ExecuteHostCommand
+            cmd: "history fzf"
+          }
+         ]
+      }
     }
   ]
   hooks: {
