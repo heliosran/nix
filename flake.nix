@@ -237,15 +237,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # syncthingtray update
-            (npr 266359 "sha256:0d4qhj7d57in1pdznmba4nr72sc33mlaq0hrfby9v1yvj8la0m0s")
-            # linux-firmware update
-            (npr 266869 "sha256:1sjrlsvsirphk9imvz9b3ds8ka2fzxp3hd07c70ba307vvs8fix7")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
