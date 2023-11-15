@@ -354,11 +354,11 @@
     "jq-zsh-plugin": {
       "flake": false,
       "locked": {
-        "lastModified": 1699631525,
-        "narHash": "sha256-IubSCEaBoXvyw3N3ARbfwPSU3hbW2xchHqzEjSjs5rY=",
+        "lastModified": 1700063942,
+        "narHash": "sha256-0jOKvN8TZyfs7P8jlVO/YzoRMI9RflE1UIeP71zEQo4=",
         "owner": "reegnz",
         "repo": "jq-zsh-plugin",
-        "rev": "7f644309d877a1178c00e2bc74833616ef545b8d",
+        "rev": "c536049fb2e4dc3811188b5c41e84ecb24f4c844",
         "type": "github"
       },
       "original": {
@@ -712,11 +712,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1699271226,
-        "narHash": "sha256-8Jt1KW3xTjolD6c6OjJm9USx/jmL+VVmbooADCkdDfU=",
+        "lastModified": 1700064067,
+        "narHash": "sha256-1ZWNDzhu8UlVCK7+DUN9dVQfiHX1bv6OQP9VxstY/gs=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "ea758da1a6dcde6dc36db348ed690d09b9864128",
+        "rev": "e558068cba67b23b4fbc5537173dbb43748a17e8",
         "type": "github"
       },
       "original": {
