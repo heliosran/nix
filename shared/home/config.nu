@@ -1,8 +1,8 @@
-extern-wrapped nix-shell (...args) {
+def --wrapped nix-shell (...args) {
   nix-your-shell nu nix-shell -- $args
 }
 
-extern-wrapped nix (...args) {
+def --wrapped nix (...args) {
   nix-your-shell nu nix -- $args
 }
 
@@ -241,7 +241,7 @@ def up [...args] {
   sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --log-format internal-json ($args) |& nom --json"
 }
 
-extern-wrapped win (cmd, ...rest) {
+def --wrapped win (cmd, ...rest) {
   let input = $in
   if "WSLPATH" in $env {
     $env.PATH = ($env.PATH | append $env.WSLPATH)
