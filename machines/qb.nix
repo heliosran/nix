@@ -64,7 +64,11 @@
     };
   };
 
-  hardware.enableRedistributableFirmware = true;
+  hardware = {
+    enableRedistributableFirmware = true;
+    opengl.enable = true;
+  };
+
   powerManagement.cpuFreqGovernor = "schedutil";
 
   services.scd4x-exporter = {
