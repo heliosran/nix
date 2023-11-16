@@ -354,11 +354,11 @@
     "jq-zsh-plugin": {
       "flake": false,
       "locked": {
-        "lastModified": 1700063942,
-        "narHash": "sha256-0jOKvN8TZyfs7P8jlVO/YzoRMI9RflE1UIeP71zEQo4=",
+        "lastModified": 1700124834,
+        "narHash": "sha256-gyVK1u5FgzN9zqkR/H3mGe8qlIY1By2S9PsmSgtH87U=",
         "owner": "reegnz",
         "repo": "jq-zsh-plugin",
-        "rev": "c536049fb2e4dc3811188b5c41e84ecb24f4c844",
+        "rev": "a5b404a8de5c0ef426f9bb4acbb31778862e2b18",
         "type": "github"
       },
       "original": {
