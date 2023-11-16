@@ -1,5 +1,5 @@
 diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
-index 8f399c431..1431536a2 100644
+index 8f399c431..a54c34250 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
 @@ -6,6 +6,7 @@
@@ -18,7 +18,7 @@ index 8f399c431..1431536a2 100644
  		regulator-min-microvolt = <1800000>;
  		regulator-max-microvolt = <1800000>;
  		startup-delay-us = <50000>;
-@@ -102,34 +104,42 @@ &combphy2_psu {
+@@ -102,34 +104,47 @@ &combphy2_psu {
  
  &cpu_b0 {
  	cpu-supply = <&vdd_cpu_big0_s0>;
@@ -58,10 +58,15 @@ index 8f399c431..1431536a2 100644
  &cpu_l3 {
  	cpu-supply = <&vdd_cpu_lit_s0>;
 +	mem-supply = <&vdd_cpu_lit_mem_s0>;
++};
++
++&display_subsystem {
++	clocks = <&hdptxphy_hdmi_clk0>;
++	clock-names = "hdmi0_phy_pll";
  };
  
  &gmac1 {
-@@ -151,7 +161,7 @@ &i2c0 {
+@@ -151,7 +166,7 @@ &i2c0 {
  	pinctrl-0 = <&i2c0m2_xfer>;
  	status = "okay";
  
@@ -70,7 +75,7 @@ index 8f399c431..1431536a2 100644
  		compatible = "rockchip,rk8602";
  		reg = <0x42>;
  		fcs,suspend-voltage-selector = <1>;
-@@ -168,7 +178,7 @@ regulator-state-mem {
+@@ -168,7 +183,7 @@ regulator-state-mem {
  		};
  	};
  
@@ -79,7 +84,7 @@ index 8f399c431..1431536a2 100644
  		compatible = "rockchip,rk8603", "rockchip,rk8602";
  		reg = <0x43>;
  		fcs,suspend-voltage-selector = <1>;
-@@ -189,7 +199,7 @@ regulator-state-mem {
+@@ -189,7 +204,7 @@ regulator-state-mem {
  &i2c2 {
  	status = "okay";
  
@@ -88,7 +93,7 @@ index 8f399c431..1431536a2 100644
  		compatible = "rockchip,rk8602";
  		reg = <0x42>;
  		fcs,suspend-voltage-selector = <1>;
-@@ -223,6 +233,42 @@ hym8563: rtc@51 {
+@@ -223,6 +238,42 @@ hym8563: rtc@51 {
  		interrupts = <RK_PB0 IRQ_TYPE_LEVEL_LOW>;
  		wakeup-source;
  	};
@@ -131,7 +136,7 @@ index 8f399c431..1431536a2 100644
  };
  
  &mdio1 {
-@@ -350,7 +396,7 @@ rk806_dvs3_null: dvs3-null-pins {
+@@ -350,7 +401,7 @@ rk806_dvs3_null: dvs3-null-pins {
  		};
  
  		regulators {
@@ -140,7 +145,7 @@ index 8f399c431..1431536a2 100644
  				regulator-name = "vdd_gpu_s0";
  				regulator-boot-on;
  				regulator-min-microvolt = <550000>;
-@@ -363,7 +409,7 @@ regulator-state-mem {
+@@ -363,7 +414,7 @@ regulator-state-mem {
  				};
  			};
  
@@ -149,7 +154,7 @@ index 8f399c431..1431536a2 100644
  				regulator-name = "vdd_cpu_lit_s0";
  				regulator-always-on;
  				regulator-boot-on;
-@@ -390,7 +436,7 @@ regulator-state-mem {
+@@ -390,7 +441,7 @@ regulator-state-mem {
  				};
  			};
  
@@ -158,7 +163,7 @@ index 8f399c431..1431536a2 100644
  				regulator-name = "vdd_vdenc_s0";
  				regulator-always-on;
  				regulator-boot-on;
-@@ -660,3 +706,31 @@ &usb_host1_ehci {
+@@ -660,3 +711,55 @@ &usb_host1_ehci {
  &usb_host1_ohci {
  	status = "okay";
  };
@@ -189,4 +194,28 @@ index 8f399c431..1431536a2 100644
 +
 +&i2c1 {
 +	pinctrl-0 = <&i2c1m2_xfer>;
++};
++
++&hdmi0 {
++	status = "okay";
++};
++
++&hdmi0_in_vp0 {
++	status = "okay";
++};
++
++&hdptxphy_hdmi0 {
++	status = "okay";
++};
++
++&hdptxphy_hdmi_clk0 {
++	status = "okay";
++};
++
++&vop_mmu {
++	status = "okay";
++};
++
++&vop {
++	status = "okay";
 +};
