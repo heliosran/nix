@@ -249,10 +249,6 @@
             # FIXME: also remove override when removing this
             (npr 268033 "sha256:1ajdvdvnl7y0imh0qp4wp5hxv5rdsdhwa1459sfmdbv7fx0wlxwj")
           ];
-          jovian = [
-            # pnpm fix
-            (jpr 218 "sha256:1yy3wyzkja4xazpz1q9r38zi0a5rscd0h4wwqahgbx30vfl6vasz")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
