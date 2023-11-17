@@ -17,7 +17,7 @@
         in
           pkgs.wrapFirefox (nightly.unwrapped.overrideAttrs (_: {
             patchelfFlags = [];
-            inherit (firefox-bin) nativeBuildInputs;
+            inherit (firefox-bin.unwrapped) nativeBuildInputs;
           })) {}
       )
 
