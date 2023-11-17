@@ -11,7 +11,15 @@
 
   home = {
     packages = with pkgs; [
-      inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
+      (
+        let
+          nightly = inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin;
+        in
+          pkgs.wrapFirefox (nightly.unwrapped.overrideAttrs (_: {
+            patchelfFlags = [];
+            inherit (firefox-bin) nativeBuildInputs;
+          })) {}
+      )
 
       skanpage
 
