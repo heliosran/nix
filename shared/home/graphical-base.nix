@@ -11,16 +11,6 @@
 
   home = {
     packages = with pkgs; [
-      (
-        let
-          nightly = inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin;
-        in
-          pkgs.wrapFirefox (nightly.unwrapped.overrideAttrs (_: {
-            patchelfFlags = [];
-            inherit (firefox-bin.unwrapped) nativeBuildInputs;
-          })) {}
-      )
-
       skanpage
 
       # FIXME: workaround https://github.com/microsoft/vscode/issues/184124
