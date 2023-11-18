@@ -11,6 +11,8 @@
 
   home = {
     packages = with pkgs; [
+      inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
+
       skanpage
 
       # FIXME: workaround https://github.com/microsoft/vscode/issues/184124
