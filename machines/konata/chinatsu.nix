@@ -17,7 +17,7 @@
       ensureUsers = [
         {
           name = "chinatsu";
-          ensurePermissions."DATABASE chinatsu" = "ALL PRIVILEGES";
+          ensureDBOwnership = true;
         }
       ];
     };
