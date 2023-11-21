@@ -240,13 +240,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # python 2 fix
-            (npr 268027 "sha256:0wlpz85668dcxfrrgmj3xshwwwpi419n1ywxjsv2nzwk3sx7c3cg")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
