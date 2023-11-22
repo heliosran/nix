@@ -240,6 +240,13 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
+      patches = f:
+        with f; {
+          jovian = [
+            # portals
+            (jpr 228 "sha256:1x182r38jbciar3y0wki30rxh2fnfpjhzkcz4n1by51zhi5ap6nj")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
