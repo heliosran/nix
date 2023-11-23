@@ -242,6 +242,10 @@
       inherit inputs;
       patches = f:
         with f; {
+          nixpkgs = [
+            # wireplumber update
+            (npr 269384 "sha256:0v322fhz5gc3x8wwsavxc5zlhax3lvry6jvx5javn7lm6bcy8824")
+          ];
           jovian = [
             # portals
             (jpr 228 "sha256:1x182r38jbciar3y0wki30rxh2fnfpjhzkcz4n1by51zhi5ap6nj")
