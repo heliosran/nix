@@ -341,11 +341,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1700809851,
-        "narHash": "sha256-/TkZyUowBQflVQWXXd9sVkf4mwbeoKbwGazqrV7YsHA=",
+        "lastModified": 1700940473,
+        "narHash": "sha256-/G4G3A3lapPDSzaZw4MKlMAVNXdQtyHTXzOyB8AbIW4=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "650ec6e90eb6dbb17c18e575099d77cd7f525c0b",
+        "rev": "ab1bdc6a387c7a614f53fe78a77f51e3f234820e",
         "type": "github"
       },
       "original": {
@@ -381,11 +381,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1700917079,
-        "narHash": "sha256-ao1avSKI1B+GxqnviKA954Y7cG5sNWjWgyIgB68lEVo=",
+        "lastModified": 1700942720,
+        "narHash": "sha256-WeqfJEJwB/lbNHnwlIu7CYUYmmDWp1t6K6cfRiKteg8=",
         "owner": "K900",
         "repo": "kde2nix",
-        "rev": "d142dba973544e79dc19f60075487d2f8851f97d",
+        "rev": "dc9b454e2ca73c319b456d88e8aa0957afc38322",
         "type": "gitlab"
       },
       "original": {
@@ -755,11 +755,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1700064067,
-        "narHash": "sha256-1ZWNDzhu8UlVCK7+DUN9dVQfiHX1bv6OQP9VxstY/gs=",
+        "lastModified": 1700922917,
+        "narHash": "sha256-ej2fch/T584b5K9sk1UhmZF7W6wEfDHuoUYpFN8dtvM=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "e558068cba67b23b4fbc5537173dbb43748a17e8",
+        "rev": "e5ee5c5f3844550c01d2131096c7271cec5e9b78",
         "type": "github"
       },
       "original": {
