@@ -381,11 +381,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1700899536,
-        "narHash": "sha256-Na1Hzpd6iPc6bAiHX5wYXqNxLIamSCyfx9+PL1x6VyM=",
+        "lastModified": 1700902822,
+        "narHash": "sha256-qwCidWxjkMJeqtcF5bJj8sZ2PMwsjds+ehk3+2LBtBc=",
         "owner": "K900",
         "repo": "kde2nix",
-        "rev": "3c96129ff588234a11a70e995a74f2566f944ae6",
+        "rev": "fb58fb1090fcc9a7ff7a2b0f3f0ce9011e057e3a",
         "type": "gitlab"
       },
       "original": {
