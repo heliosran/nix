@@ -370,6 +370,30 @@
         "type": "github"
       }
     },
+    "kde2nix": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": "nixpkgs",
+        "pre-commit-hooks": [
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1700899536,
+        "narHash": "sha256-Na1Hzpd6iPc6bAiHX5wYXqNxLIamSCyfx9+PL1x6VyM=",
+        "owner": "K900",
+        "repo": "kde2nix",
+        "rev": "3c96129ff588234a11a70e995a74f2566f944ae6",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "K900",
+        "repo": "kde2nix",
+        "type": "gitlab"
+      }
+    },
     "lib-aggregate": {
       "inputs": {
         "flake-utils": [
@@ -606,16 +630,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1700867874,
-        "narHash": "sha256-0Dk63BLiG9rmfBf8LxFpz8KgpUkepehVzhhVDgfxWSo=",
-        "owner": "NixOS",
+        "lastModified": 1700866930,
+        "narHash": "sha256-tsw8Q7lWzpBr9o8/9dFb9nsmy3hCDUKQS0d/wI0cI+8=",
+        "owner": "K900",
         "repo": "nixpkgs",
-        "rev": "1b99d72c8b7468def0c633635c469bf828db33a0",
+        "rev": "89c9d8ab4da5fb6e19fe86db3ac056746cac45cd",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable-small",
+        "owner": "K900",
+        "ref": "qt6ening",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -647,6 +671,22 @@
       "original": {
         "owner": "NixOS",
         "ref": "nixos-23.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1700867874,
+        "narHash": "sha256-0Dk63BLiG9rmfBf8LxFpz8KgpUkepehVzhhVDgfxWSo=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1b99d72c8b7468def0c633635c469bf828db33a0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable-small",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -745,6 +785,7 @@
         "home-manager": "home-manager",
         "jovian": "jovian",
         "jq-zsh-plugin": "jq-zsh-plugin",
+        "kde2nix": "kde2nix",
         "lib-aggregate": "lib-aggregate",
         "linux-rockchip-collabora": "linux-rockchip-collabora",
         "minecraft-servers": "minecraft-servers",
@@ -753,7 +794,7 @@
         "nix-output-monitor": "nix-output-monitor",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "nixseparatedebuginfod": "nixseparatedebuginfod",
         "poetry2nix": "poetry2nix",
         "pre-commit-hooks": "pre-commit-hooks",

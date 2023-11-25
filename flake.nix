@@ -234,6 +234,16 @@
         fenix.follows = "fenix";
       };
     };
+
+    kde2nix = {
+      url = "gitlab:K900/kde2nix";
+      inputs = {
+        # FIXME
+        # nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+        pre-commit-hooks.follows = "pre-commit-hooks";
+      };
+    };
   };
 
   outputs = inputs:
@@ -350,6 +360,13 @@
           sshUser = "root";
           fastConnection = true;
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.qb;
+        };
+
+        akane = {
+          hostname = "akane-l";
+          sshUser = "root";
+          fastConnection = true;
+          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.akane;
         };
       };
     };

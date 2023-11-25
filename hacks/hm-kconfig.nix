@@ -65,6 +65,8 @@
   writeConfig = attrs: pkgs.writeScript "kconfig-setup" (configToScript attrs);
 in {
   options.plasma = {
+    enable = lib.mkEnableOption "Plasma declarative config";
+
     kconfig = lib.mkOption {
       type = lib.types.attrs;
       default = {};
@@ -77,7 +79,7 @@ in {
   };
 
   config = lib.mkMerge [
-    (lib.mkIf (cfg.kconfig != {}) {
+    (lib.mkIf (cfg.enable && cfg.kconfig != {}) {
       home.activation.kconfig-setup = "$DRY_RUN_CMD ${writeConfig cfg.kconfig}";
     })
     (lib.mkIf (cfg.wallpaper != null) {
