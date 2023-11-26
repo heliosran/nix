@@ -184,11 +184,11 @@
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1700893250,
-        "narHash": "sha256-Dj+UarvFkqQyykEgPYLIB9U4Tyc4bsTkRgIZWmnZQwc=",
+        "lastModified": 1700979662,
+        "narHash": "sha256-AlS2tefQT6fBxWGKKkQNXh1HAyzlwBQ8P6AUMmI1mxw=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "4ef52d5432c4b1aff96c7c62349e63a1b04c934e",
+        "rev": "6f824c3d294716db51fbf8d555af8b9514cdbec4",
         "type": "github"
       },
       "original": {
@@ -381,17 +381,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1700942720,
-        "narHash": "sha256-WeqfJEJwB/lbNHnwlIu7CYUYmmDWp1t6K6cfRiKteg8=",
-        "owner": "K900",
+        "lastModified": 1700982228,
+        "narHash": "sha256-eRxjPj8+pzpFcQ4C6mmY1cLwb0jzileOAuwtGX7PYuI=",
+        "owner": "nix-community",
         "repo": "kde2nix",
-        "rev": "dc9b454e2ca73c319b456d88e8aa0957afc38322",
-        "type": "gitlab"
+        "rev": "09117020544982c40aa3ff81d0680ccf47f23172",
+        "type": "github"
       },
       "original": {
-        "owner": "K900",
+        "owner": "nix-community",
         "repo": "kde2nix",
-        "type": "gitlab"
+        "type": "github"
       }
     },
     "lib-aggregate": {
@@ -809,11 +809,11 @@
     "rust-analyzer-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1700846068,
-        "narHash": "sha256-Pei4FtSmhZkkP5PUHMFToPbhLV5TpiZOOclJGBTH3gE=",
+        "lastModified": 1700937652,
+        "narHash": "sha256-sHczfsDUYH1CXPqNztnWH0gFo7xU0AuqQD96qSVC2HI=",
         "owner": "rust-lang",
         "repo": "rust-analyzer",
-        "rev": "34cffbf1d75fb6b5cb6bc68a9854b20dc74f135d",
+        "rev": "79ec2c584b990a533f7fde685a51d45d2a896103",
         "type": "github"
       },
       "original": {
