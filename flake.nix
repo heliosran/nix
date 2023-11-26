@@ -236,7 +236,7 @@
     };
 
     kde2nix = {
-      url = "gitlab:K900/kde2nix";
+      url = "github:nix-community/kde2nix";
       inputs = {
         # FIXME
         # nixpkgs.follows = "nixpkgs";
