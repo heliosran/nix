@@ -381,11 +381,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1700992848,
-        "narHash": "sha256-jqJh48e4a+x24pdeKyfY+A90NncvPyExhS3/5N/Zmh4=",
+        "lastModified": 1701075683,
+        "narHash": "sha256-QwMbaRAEhi2mNRcBGlDTHfXnsBX9GTHZTBviJ3A8bfQ=",
         "owner": "nix-community",
         "repo": "kde2nix",
-        "rev": "e6950fd65a6b1321e7a47121b01f67d185d52c28",
+        "rev": "cecc5b09c38abcf6a8dd866dbd5f97fe4703aacc",
         "type": "github"
       },
       "original": {
@@ -630,11 +630,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1700866930,
-        "narHash": "sha256-tsw8Q7lWzpBr9o8/9dFb9nsmy3hCDUKQS0d/wI0cI+8=",
+        "lastModified": 1701072869,
+        "narHash": "sha256-mzzIlAHOG3alH/U0vYip6LbEc/Kkqs9qyoL7p5HcKWo=",
         "owner": "K900",
         "repo": "nixpkgs",
-        "rev": "89c9d8ab4da5fb6e19fe86db3ac056746cac45cd",
+        "rev": "f7d289006fce9a14bb98a2f545bed6eb7d40e3f5",
         "type": "github"
       },
       "original": {
