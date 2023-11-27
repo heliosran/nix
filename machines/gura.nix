@@ -17,7 +17,7 @@
       enable = true;
       autoStart = true;
       user = "k900";
-      desktopSession = "plasmawayland";
+      desktopSession = "plasma";
     };
     decky-loader.enable = true;
     devices.steamdeck = {
