@@ -1,7 +1,6 @@
 {
   pkgs,
   inputs,
-  lib,
   ...
 }: let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
@@ -10,7 +9,6 @@ in {
   imports = [
     ../shared/desktop.nix
     nh.asus-zephyrus-ga402
-    inputs.kde2nix.nixosModules.plasma6
   ];
 
   boot = {
@@ -44,17 +42,8 @@ in {
 
   services = {
     asusd.enable = true;
-
-    xserver = {
-      dpi = 120;
-      desktopManager = {
-        plasma5.enable = lib.mkForce false;
-        plasma6.enable = true;
-      };
-      displayManager.defaultSession = lib.mkForce "plasma";
-    };
+    xserver.dpi = 120;
   };
-  home-manager.users.k900.plasma.enable = false;
 
   fileSystems =
     {

@@ -14,6 +14,8 @@
 
     inputs.bootis.nixosModules.default
     inputs.bootis.nixosModules.theme-regular
+
+    inputs.kde2nix.nixosModules.plasma6
   ];
 
   boot = {
@@ -89,14 +91,14 @@
   services = {
     xserver = {
       enable = true;
-      desktopManager.plasma5.enable = true;
+      desktopManager.plasma6.enable = true;
 
       displayManager = {
         sddm = {
           enable = true;
           wayland.enable = true;
         };
-        defaultSession = "plasmawayland";
+        defaultSession = "plasma";
         autoLogin = {
           enable = true;
           user = "k900";
@@ -182,28 +184,11 @@
     sessionVariables.NIXOS_OZONE_WL = "1";
 
     systemPackages = with pkgs; [
-      arc-kde-theme
-      arc-theme
-
-      # HACK: unpin in next release
-      (plasma5Packages.kzones.overrideAttrs (_: {
-        src = pkgs.fetchFromGitHub {
-          owner = "gerritdevriese";
-          repo = "kzones";
-          rev = "3354fb29e61a7e298264f1529d06fe133ddb7eea";
-          hash = "sha256-VODgR8tI3I9Swj1PbFAzgt0d6txS01NdC9Ksx5LLokM=";
-        };
-      }))
-
-      papirus-icon-theme
-
       maliit-framework
       maliit-keyboard
     ];
 
-    plasma5.excludePackages = with pkgs.plasma5Packages; [
-      oxygen
-      plasma-browser-integration
+    plasma5.excludePackages = with inputs.kde2nix.packages.${pkgs.system}; [
       elisa
       khelpcenter
     ];

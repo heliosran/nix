@@ -1,11 +1,15 @@
 # Terrible hacks to make the org.freedesktop.secrets bus name activate KWallet until sorted upstream
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   systemd.user.services."dbus-org.freedesktop.secrets.kwallet" = {
     description = "Allow KWallet to be D-Bus activated for the generic org.freedesktop.secrets API";
 
     serviceConfig = {
       Type = "dbus";
-      ExecStart = "${pkgs.plasma5Packages.kwallet}/bin/kwalletd5";
+      ExecStart = "${inputs.kde2nix.packages.${pkgs.system}.kwallet}/bin/kwalletd6";
       BusName = "org.freedesktop.secrets";
     };
 

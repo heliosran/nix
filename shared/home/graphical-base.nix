@@ -75,26 +75,27 @@
   plasma = {
     kconfig = {
       kdeglobals = {
-        General.ColorScheme = "ArcDark";
-        Icons.Theme = "Papirus-Dark";
+        General.ColorScheme = "BreezeDark";
+        Icons.Theme = "breeze-dark";
         KDE.widgetStyle = "Breeze";
+        KDE.LookAndFeelPackage = "org.kde.breezedark.desktop";
       };
-      plasmarc.Theme.name = "Arc-Dark";
+      plasmarc.Theme.name = "default";
       kscreenlockerrc.Greeter = {
-        Theme = "com.github.varlesh.arc-dark";
+        Theme = "org.kde.breezedark.desktop";
         Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
       };
       ksplashrc.KSplash = {
         Engine = "KSplashQML";
-        Theme = "com.github.varlesh.arc-dark";
+        Theme = "org.kde.breezedark.desktop";
       };
       kwinrc."org.kde.kdecoration2" = {
-        library = "org.kde.kwin.aurorae";
-        theme = "__aurorae__svg__Arc-Dark";
+        library = "org.kde.breeze";
+        theme = "Breeze";
       };
       kcminputrc.Mouse.cursorTheme = "Breeze_Snow";
       # don't mess with GTK settings
-      kded5rc."Module-gtkconfig".autoload = false;
+      kded6rc."Module-gtkconfig".autoload = false;
     };
     wallpaper = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
   };
@@ -102,16 +103,16 @@
   gtk = {
     enable = true;
     theme = {
-      package = pkgs.plasma5Packages.breeze-gtk;
-      name = "Breeze";
+      package = inputs.kde2nix.packages.${pkgs.system}.breeze-gtk;
+      name = "Breeze-Dark";
     };
     cursorTheme = {
-      package = pkgs.plasma5Packages.breeze-icons;
-      name = "Breeze_Snow";
+      package = inputs.kde2nix.packages.${pkgs.system}.breeze-icons;
+      name = "breeze-dark";
     };
     iconTheme = {
-      package = pkgs.papirus-icon-theme;
-      name = "Papirus-Dark";
+      package = inputs.kde2nix.packages.${pkgs.system}.breeze-icons;
+      name = "breeze-dark";
     };
     gtk2 = {
       configLocation = "${config.xdg.configHome}/gtk-2.0/gtkrc";
