@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }: let
   cfg = config.plasma;
@@ -57,7 +58,7 @@
 
   configToScript = attrs: let
     args = configToArgs attrs;
-    argToCommand = arg: "${pkgs.plasma5Packages.kconfig}/bin/kwriteconfig5 ${arg}";
+    argToCommand = arg: "${inputs.kde2nix.packages.${pkgs.system}.kconfig}/bin/kwriteconfig6 ${arg}";
     commands = builtins.map argToCommand args;
   in
     lib.strings.concatStringsSep "\n" commands;
@@ -92,7 +93,7 @@ in {
 
         Service = {
           Type = "oneshot";
-          ExecStart = "${pkgs.plasma5Packages.plasma-workspace}/bin/plasma-apply-wallpaperimage ${lib.escapeShellArg cfg.wallpaper}";
+          ExecStart = "${inputs.kde2nix.packages.${pkgs.system}.plasma-workspace}/bin/plasma-apply-wallpaperimage ${lib.escapeShellArg cfg.wallpaper}";
         };
 
         Install.WantedBy = ["plasma-workspace.target"];
