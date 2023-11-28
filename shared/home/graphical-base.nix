@@ -93,7 +93,7 @@
         library = "org.kde.breeze";
         theme = "Breeze";
       };
-      kcminputrc.Mouse.cursorTheme = "Breeze_Snow";
+      kcminputrc.Mouse.cursorTheme = "Breeze_Light";
       # don't mess with GTK settings
       kded6rc."Module-gtkconfig".autoload = false;
     };
@@ -107,8 +107,8 @@
       name = "Breeze-Dark";
     };
     cursorTheme = {
-      package = inputs.kde2nix.packages.${pkgs.system}.breeze-icons;
-      name = "breeze-dark";
+      package = inputs.kde2nix.packages.${pkgs.system}.breeze;
+      name = "Breeze_Light";
     };
     iconTheme = {
       package = inputs.kde2nix.packages.${pkgs.system}.breeze-icons;
