@@ -184,15 +184,16 @@
     sessionVariables.NIXOS_OZONE_WL = "1";
 
     systemPackages = with pkgs; [
+      qt6.qtwayland
       maliit-framework
       (maliit-keyboard.overrideAttrs (_: {
         qtWrapperArgs = ["--unset QML2_IMPORT_PATH"];
       }))
     ];
 
-    plasma6.excludePackages = [
-      "elisa"
-      "khelpcenter"
+    plasma5.excludePackages = with inputs.kde2nix.packages.${pkgs.system}; [
+      elisa
+      khelpcenter
     ];
   };
 
