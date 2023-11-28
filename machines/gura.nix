@@ -87,6 +87,8 @@
     pkgs.heroic
     pkgs.lutris
     pkgs.wine-staging
+
+    inputs.kde2nix.packages.${pkgs.system}.krdp
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
