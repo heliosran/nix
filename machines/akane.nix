@@ -16,12 +16,6 @@ in {
     kernelModules = ["kvm-amd"];
 
     initrd.availableKernelModules = ["nvme" "xhci_pci" "usbhid" "usb_storage" "sd_mod" "sdhci_pci"];
-    kernelParams = [
-      "amd_pstate=active"
-      # FIXME: workaround VP9 decoding being glitchy with IOMMU on, _somehow_
-      # see https://gitlab.freedesktop.org/mesa/mesa/-/issues/8044#note_2046327
-      "amd_iommu=off"
-    ];
 
     loader.bootis = {
       extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
@@ -35,6 +29,20 @@ in {
 
   hardware = {
     enableRedistributableFirmware = true;
+
+    # FIXME: experimental VCN firmware with VP9 decode fix
+    firmware = let
+      fw = pkgs.fetchurl {
+        url = "https://gitlab.freedesktop.org/mesa/mesa/uploads/24ea6debb6fc3b6cee04b9b8640fc171/yellow_carp_vcn.bin";
+        hash = "sha256-eat0nFFjzSQrOe1q9Tk/Hfv5vtIkzUjQ52SvYtDFqpE=";
+      };
+      fw_installed = pkgs.runCommand "amdgpu-fw" {} ''
+        mkdir -p $out/lib/firmware/amdgpu
+        cp ${fw} $out/lib/firmware/amdgpu/yellow_carp_vcn.bin
+      '';
+    in [
+      (pkgs.lib.hiPrio fw_installed)
+    ];
 
     # disable amd vendor driver to save some space
     amdgpu.amdvlk = false;
