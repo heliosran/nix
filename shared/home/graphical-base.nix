@@ -17,7 +17,7 @@
 
       # FIXME: workaround https://github.com/microsoft/vscode/issues/184124
       (vscode.override {commandLineArgs = "--ozone-platform=x11";})
-      yakuake
+      inputs.kde2nix.packages.${pkgs.system}.yakuake
 
       rbw
       pinentry
