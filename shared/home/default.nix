@@ -23,7 +23,7 @@
       eza
       fd
       jq
-      ldns # drill
+      doggo
       nix-tree
       rsync
       erdtree
