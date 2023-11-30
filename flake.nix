@@ -253,7 +253,7 @@
       patches = f:
         with f; {
           jovian = [
-            (jpr 235 "sha256:1gvixa7fmra9z5qk2bwsmgqj8hymsbhva5qdx0msj28dv605q37y")
+            (jpr 235 "sha256:1m2bkcp088jhbr0x7vzp11iy2rr56sk98qq960888wwyxys8l9ir")
           ];
         };
     }; rec {
