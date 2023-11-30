@@ -13,7 +13,7 @@
     packages = with pkgs; [
       inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
 
-      skanpage
+      inputs.kde2nix.packages.${pkgs.system}.skanpage
 
       # FIXME: workaround https://github.com/microsoft/vscode/issues/184124
       (vscode.override {commandLineArgs = "--ozone-platform=x11";})
