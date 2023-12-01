@@ -24,7 +24,7 @@
 
       ktailctl
 
-      syncthingtray
+      inputs.kde2nix.packages.${pkgs.system}.syncthingtray
 
       piper
     ];
