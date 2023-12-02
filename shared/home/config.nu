@@ -35,6 +35,10 @@ def "history fzf" [] {
   )
 }
 
+def "=" [name: string] {
+  (which $name).path | path expand
+}
+
 $env.config = {
   completions: {
     algorithm: "fuzzy"
