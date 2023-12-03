@@ -256,10 +256,6 @@
             # yuzu update
             (npr 271683 "sha256:195xwffqhdalxj7kcjkc2vla9cs58xaf5y275c4638jgkvnha77h")
           ];
-          jovian = [
-            # bumps
-            (jpr 240 "sha256:15l5p4b5hz56y7dk9sqb0ii5zbbysd9w0allsl50lfcjly44izql")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
