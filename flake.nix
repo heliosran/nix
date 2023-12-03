@@ -250,13 +250,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # yuzu update
-            (npr 271683 "sha256:195xwffqhdalxj7kcjkc2vla9cs58xaf5y275c4638jgkvnha77h")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
