@@ -145,7 +145,17 @@
     flatpak.enable = true;
   };
 
-  security.polkit.enable = true;
+  security = {
+    polkit.enable = true;
+    pam.loginLimits = [
+      {
+        domain = "@users";
+        item = "rtprio";
+        type = "hard";
+        value = 95;
+      }
+    ];
+  };
 
   console.useXkbConfig = true;
 
