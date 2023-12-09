@@ -88,6 +88,16 @@
     pkgs.lutris
     pkgs.wine-staging
 
+    (pkgs.kodi.withPackages (ps:
+      with ps; [
+        joystick
+
+        jellyfin
+
+        youtube
+        inputstream-adaptive
+      ]))
+
     inputs.kde2nix.packages.${pkgs.system}.krdp
   ];
 
