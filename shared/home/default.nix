@@ -24,6 +24,7 @@
       fd
       jq
       doggo
+      trippy
       nix-tree
       rsync
       erdtree
