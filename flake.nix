@@ -261,6 +261,8 @@
             (npr 273564 "sha256:04g54fm8z7nsi1yajxj8042v9jrj1lkp380g6m5ndsjgs98vv6vj")
             # pict-rs
             (npr 273616 "sha256:0ivs3k06jzp1s3pblrv16nfajxxliz4pis1hz2qm4cchrqdgfs7y")
+            # iwd
+            (npr 273644 "sha256:0q78kg5irvdrj5hcswwsjd8624ca75pi1izqkdh4yaxv8z3839pc")
           ];
         };
     }; rec {
