@@ -3,6 +3,7 @@
   patches ? _: {},
   hostSystem ? builtins.currentSystem,
   targetSystems ? ["x86_64-linux" "aarch64-linux"],
+  config ? {},
 }: let
   patchFetchers = rec {
     pr = repo: id: hash:
@@ -64,7 +65,7 @@
     pkgs = patchedNixpkgsBySystem.${system};
   in
     import "${patchedInputs.nixpkgs}/nixos/lib/eval-config.nix" {
-      inherit system;
+      inherit config system specialArgs;
       modules =
         [
           {
@@ -74,7 +75,6 @@
         ]
         ++ machineSpecificModules
         ++ extraModules;
-      inherit specialArgs;
     };
   mkWslSystem = {hostname}:
     mkSystem {

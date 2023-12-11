@@ -250,6 +250,8 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
+      # HACK: for home-assistant
+      config.permittedInsecurePackages = ["openssl-1.1.1w"];
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
