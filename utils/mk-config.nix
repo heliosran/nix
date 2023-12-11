@@ -42,7 +42,7 @@
   patchedNixpkgsBySystem = pkgsForPatching.lib.attrsets.genAttrs targetSystems (system:
     patchedNixpkgs {
       inherit system;
-      config.allowUnfree = true;
+      config = config // {allowUnfree = true;};
     });
   patchedNixpkgsHost = patchedNixpkgsBySystem.${hostSystem};
 
@@ -65,7 +65,7 @@
     pkgs = patchedNixpkgsBySystem.${system};
   in
     import "${patchedInputs.nixpkgs}/nixos/lib/eval-config.nix" {
-      inherit config system specialArgs;
+      inherit system specialArgs;
       modules =
         [
           {
