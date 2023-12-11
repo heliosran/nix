@@ -1,12 +1,8 @@
 {
   lib,
-  pkgs,
-  pkgsHost,
   modulesPath,
   ...
-}: let
-  crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
-in {
+}: {
   imports = [
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
     ../../utils/no-zfs.nix
@@ -79,18 +75,8 @@ in {
   };
 
   boot = {
-    kernelPackages = crossPkgs.linuxPackages_latest;
     kernelModules = ["g_serial"];
     kernelParams = lib.mkForce ["console=ttyS1,115200"];
-    kernelPatches = [
-      {
-        patch = pkgs.fetchpatch {
-          url = "https://github.com/torvalds/linux/commit/4a7e92551618f3737b305f62451353ee05662f57.patch";
-          hash = "sha256-pjC31GwUd7qvJnVG9/vH4S36rAfqk9aA7GJkOiRzDlA=";
-          revert = true;
-        };
-      }
-    ];
     loader = {
       grub.enable = false;
       generic-extlinux-compatible.enable = true;
