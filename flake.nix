@@ -263,6 +263,8 @@
             (npr 273616 "sha256:0ivs3k06jzp1s3pblrv16nfajxxliz4pis1hz2qm4cchrqdgfs7y")
             # iwd
             (npr 273644 "sha256:0q78kg5irvdrj5hcswwsjd8624ca75pi1izqkdh4yaxv8z3839pc")
+            # asusctl
+            (npr 273808 "sha256:1r8n6lyk7k72rdzngshqrgmk4ibafyr1bcrdchvzsjm8qdmpyzfv")
           ];
         };
     }; rec {
