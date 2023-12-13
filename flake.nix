@@ -255,14 +255,6 @@
       patches = f:
         with f; {
           nixpkgs = [
-            # linux-firmware
-            (npr 273582 "sha256:0kfpiaphbj0zxva5c7w0qxi8sa9ywisg3m13jn9lghrx8vjwcc23")
-            # corectrl
-            (npr 273564 "sha256:04g54fm8z7nsi1yajxj8042v9jrj1lkp380g6m5ndsjgs98vv6vj")
-            # pict-rs
-            (npr 273616 "sha256:0ivs3k06jzp1s3pblrv16nfajxxliz4pis1hz2qm4cchrqdgfs7y")
-            # iwd
-            (npr 273644 "sha256:0q78kg5irvdrj5hcswwsjd8624ca75pi1izqkdh4yaxv8z3839pc")
             # asusctl
             (npr 273808 "sha256:0sv5b2m6v32lkfiqjwzwziqvv73ahsz9prr4mjd54z2ms5vhrvsc")
           ];
