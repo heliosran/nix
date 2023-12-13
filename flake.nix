@@ -258,6 +258,9 @@
             # asusctl
             (npr 273808 "sha256:0sv5b2m6v32lkfiqjwzwziqvv73ahsz9prr4mjd54z2ms5vhrvsc")
           ];
+          jovian = [
+            (jpr 249 "sha256:0lc0qbyrc6fpzfyzf8g1qjiw3qdbmqm067lsrzaqq2mlk0g1nfd5")
+          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
