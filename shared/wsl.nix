@@ -31,5 +31,11 @@
 
   networking.firewall.enable = false;
 
+  # very shitty OOM killer, to make up for WSL not having PSI
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryHigh = "90%";
+    MemoryMax = "95%";
+  };
+
   time.timeZone = "Europe/Moscow";
 }
