@@ -252,6 +252,14 @@
       inherit inputs;
       # HACK: for home-assistant
       config.permittedInsecurePackages = ["openssl-1.1.1w"];
+
+      patches = f:
+        with f; {
+          jovian = [
+            # Decky prerelease
+            (jpr 250 "sha256:04cnhplf7p2s16596x7xkqnnfxl8w2pcw25m52kv4cqcgpzyhhc0")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
