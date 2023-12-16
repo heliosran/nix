@@ -255,6 +255,10 @@
 
       patches = f:
         with f; {
+          nixpkgs = [
+            # fhsenv fixes
+            (npr 274651 "sha256:0qv9rgv8k01p6qjr90g8rlwpxkzymchg8lkxy89rydcnnfx4ij6s")
+          ];
           jovian = [
             # Decky prerelease
             (jpr 250 "sha256:04cnhplf7p2s16596x7xkqnnfxl8w2pcw25m52kv4cqcgpzyhhc0")
