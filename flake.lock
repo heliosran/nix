@@ -11,11 +11,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1703086954,
-        "narHash": "sha256-zoYY0tb/e7PwlKt/WqYg6KVtRzsRvINugfFXljbsdTY=",
+        "lastModified": 1703088186,
+        "narHash": "sha256-o8L0fFZl7gC6NMVnCnIH7PsIZgHpGWtJky74yo8N310=",
         "owner": "ryantm",
         "repo": "agenix",
-        "rev": "6cb7cd66c2bf0b7cca55025281399af6bb0d1f86",
+        "rev": "93cec0ce6ed1061bf0973c5fef76b2d8e76d4810",
         "type": "github"
       },
       "original": {
@@ -163,11 +163,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1702460489,
-        "narHash": "sha256-H6s6oVLvx7PCjUcvfkB89Bb+kbaiJxTAgWfMjiQTjA0=",
+        "lastModified": 1703087360,
+        "narHash": "sha256-0VUbWBW8VyiDRuimMuLsEO4elGuUw/nc2WDeuO1eN1M=",
         "owner": "serokell",
         "repo": "deploy-rs",
-        "rev": "915327515f5fd1b7719c06e2f1eb304ee0bdd803",
+        "rev": "b709d63debafce9f5645a5ba550c9e0983b3d1f7",
         "type": "github"
       },
       "original": {
