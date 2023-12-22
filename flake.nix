@@ -257,7 +257,7 @@
         with f; {
           nixpkgs = [
             # plymouth bump
-            (npr 276035 "sha256:1w3jk85gfcf6r0rm76qy4x9n004mm9mf4zk4lrh433hy183na776")
+            (npr 276035 "sha256:1vdc66xwl4n7749zi83qcs1s7gq9zpssga2cqjbic14jqmp30pvy")
           ];
         };
     }; rec {
