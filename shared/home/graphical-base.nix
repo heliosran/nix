@@ -105,7 +105,7 @@
     enable = true;
     theme = {
       package = inputs.kde2nix.packages.${pkgs.system}.breeze-gtk;
-      name = "Breeze";
+      name = "Breeze-Dark";
     };
     cursorTheme = {
       package = inputs.kde2nix.packages.${pkgs.system}.breeze;
