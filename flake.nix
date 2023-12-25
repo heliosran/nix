@@ -252,14 +252,6 @@
       inherit inputs;
       # HACK: for home-assistant
       config.permittedInsecurePackages = ["openssl-1.1.1w"];
-
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # HA fix
-            (npr 276649 "sha256:06cfgj7zdxk4q8jnipfg5f9pc4zfqdqvlvncj8alf4zbg1hqjhqs")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
