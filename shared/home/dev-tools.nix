@@ -170,8 +170,6 @@
     gh = {
       enable = true;
       gitCredentialHelper.enable = true;
-      # FIXME: hack to make gh stop screaming about migrations
-      settings.version = 1;
     };
 
     man.enable = true;
