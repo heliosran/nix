@@ -256,7 +256,10 @@
       patches = f:
         with f; {
           nixpkgs = [
+            # yuzu bump
             (npr 277526 "sha256:1p59ikfbyj72z6xwpbfkic6lx9p7rcw90f769345w772fyavzqf5")
+            # plymouth bump
+            (npr 277695 "sha256:09n4cslwirly24xw0dw9qvj6swcxzyaraiwzbf611cggzvzixflx")
           ];
         };
     }; rec {
