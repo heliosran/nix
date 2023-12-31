@@ -121,7 +121,7 @@ in {
   # oomd
   systemd.oomd = {
     enableRootSlice = true;
-    enableUserServices = true;
+    enableUserSlices = true;
   };
 
   # enable nftables based firewall
