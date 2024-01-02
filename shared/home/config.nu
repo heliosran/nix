@@ -270,7 +270,12 @@ def --wrapped code (...args) {
   if not (which code-insiders | is-empty) {
     code-insiders $args
   } else {
-    win code args
+    # FIXME: replace with `win code ...$args` in 0.89.0
+    let input = $in
+    if "WSLPATH" in $env {
+      $env.PATH = ($env.PATH | append $env.WSLPATH)
+    }
+    $input | run-external --redirect-stdout --redirect-stderr code $args  
   }
 }
 
