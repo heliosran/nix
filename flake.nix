@@ -225,11 +225,13 @@
     };
 
     linux-rockchip-collabora = {
-      type = "gitlab";
-      owner = "hardware-enablement%2Frockchip-3588";
-      repo = "linux";
-      ref = "rk3588";
-      host = "gitlab.collabora.com";
+      # type = "gitlab";
+      # owner = "hardware-enablement%2Frockchip-3588";
+      # repo = "linux";
+      # ref = "rk3588-test";
+      # host = "gitlab.collabora.com";
+      # FIXME: unfork
+      url = "github:K900/linux/rk3588-test";
       flake = false;
     };
 

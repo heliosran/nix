@@ -419,20 +419,18 @@
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
-        "host": "gitlab.collabora.com",
-        "lastModified": 1699872151,
-        "narHash": "sha256-CSFlEPhauu9bE/LQl4tMlhbB4R7a/vXObpb8CGNFp0I=",
-        "owner": "hardware-enablement%2Frockchip-3588",
+        "lastModified": 1704230493,
+        "narHash": "sha256-VicL4LD7QaJIYU/jUbqfHW3pp0+lm3B+iVQlDbEXH1o=",
+        "owner": "K900",
         "repo": "linux",
-        "rev": "f41b3e9a9d7f22bef0735b4fe0007321ce6b6d6b",
-        "type": "gitlab"
+        "rev": "606ee951cf89ebd6f251a4cd29c35cd035f8867d",
+        "type": "github"
       },
       "original": {
-        "host": "gitlab.collabora.com",
-        "owner": "hardware-enablement%2Frockchip-3588",
-        "ref": "rk3588",
+        "owner": "K900",
+        "ref": "rk3588-test",
         "repo": "linux",
-        "type": "gitlab"
+        "type": "github"
       }
     },
     "minecraft-servers": {
