@@ -4,12 +4,14 @@
   buildUBoot,
   stdenv,
 }: let
+  version = "2024.01-rc5";
+
   ubootSrc = fetchFromGitLab {
     domain = "source.denx.de";
     owner = "u-boot";
     repo = "u-boot";
-    rev = "d9650a48234058c645d1a07951c3d2cf129427e6";
-    hash = "sha256-w3EAIKLMlIb6GPPvL98qnyvhaDtUlcmyHkDFh4az+I0=";
+    rev = "v${version}";
+    hash = "sha256-QlwgvnSaXh39z9AM7HNF731lRiUkPbN3oQyioQNTYFA=";
   };
 
   rkbin = fetchFromGitHub {
@@ -20,7 +22,7 @@
   };
 
   uboot = buildUBoot {
-    version = "2024.01-rc1";
+    inherit version;
     src = ubootSrc;
     patches = [./sata.patch];
 
