@@ -215,11 +215,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1704160709,
-        "narHash": "sha256-tht7BcYCv/2Ztx/WT2Ri+ImUUtcKTN8MihVvaWde26k=",
+        "lastModified": 1704198278,
+        "narHash": "sha256-Fd49W4Fwyyc9e+GMUKskcft8W/KEwilAa1w3XCKhSYM=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "b2d3ddbb3996e76fa40b89383326434b4c9cec48",
+        "rev": "baa258750d740978cbdec0f07a338445cf1bb7da",
         "type": "github"
       },
       "original": {
@@ -802,6 +802,7 @@
         "rust-cross-windows": "rust-cross-windows",
         "scd4x-exporter": "scd4x-exporter",
         "spicetify-nix": "spicetify-nix",
+        "vscode": "vscode",
         "winhibit": "winhibit",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
@@ -962,6 +963,29 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "vscode": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1703119893,
+        "narHash": "sha256-o8RDwi3g/yWNEebl9ZG5IrLtKVkH0shHZSqUZtC0WPA=",
+        "owner": "iosmanthus",
+        "repo": "code-insiders-flake",
+        "rev": "9acbc336b2dc4bf0897c72b73662163eb222a8a0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "iosmanthus",
+        "repo": "code-insiders-flake",
         "type": "github"
       }
     },
