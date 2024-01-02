@@ -23,7 +23,10 @@
     };
   };
 
-  systemd.services.nix-daemon.environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
+  systemd.services.nix-daemon.environment = {
+    inherit (config.environment.variables) SSH_AUTH_SOCK;
+    TMPDIR = "/var/tmp";
+  };
 
   virtualisation.podman = {
     enable = true;
