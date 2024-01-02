@@ -266,8 +266,14 @@ def bump [] {
   if (".git" | path exists) { git ci -m "chore: bump" }
 }
 
-alias code = win code
-alias winget = win winget.exe
+if not (which code-insiders | is-empty) {
+  alias code = code-insiders
+}
+
+if "WSLPATH" in $env {
+  alias code = win code
+  alias winget = win winget.exe
+}
 
 $env.EDITOR = 'micro'
 
