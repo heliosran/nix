@@ -42,6 +42,14 @@
       };
     };
 
+    vscode = {
+      url = "github:iosmanthus/code-insiders-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

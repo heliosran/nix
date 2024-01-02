@@ -13,10 +13,9 @@
     packages = with pkgs; [
       inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
 
-      inputs.kde2nix.packages.${pkgs.system}.skanpage
+      inputs.vscode.packages.${pkgs.system}.vscode-insider
 
-      # FIXME: workaround https://github.com/microsoft/vscode/issues/184124
-      (vscode.override {commandLineArgs = "--ozone-platform=x11";})
+      inputs.kde2nix.packages.${pkgs.system}.skanpage
       inputs.kde2nix.packages.${pkgs.system}.yakuake
 
       rbw
@@ -44,15 +43,15 @@
     mimeApps = {
       enable = true;
       defaultApplications = {
-        "text/markdown" = "code.desktop";
-        "text/plain" = "code.desktop";
-        "text/x-csv" = "code.desktop";
-        "text/x-log" = "code.desktop";
-        "text/x-patch" = "code.desktop";
+        "text/markdown" = "code-insiders.desktop";
+        "text/plain" = "code-insiders.desktop";
+        "text/x-csv" = "code-insiders.desktop";
+        "text/x-log" = "code-insiders.desktop";
+        "text/x-patch" = "code-insiders.desktop";
         "text/html" = "firefox-nightly.desktop";
         "application/pdf" = "org.kde.okular.desktop";
-        "application/xml" = "code.desktop";
-        "application/x-yaml" = "code.desktop";
+        "application/xml" = "code-insiders.desktop";
+        "application/x-yaml" = "code-insiders.desktop";
         "x-scheme-handler/http" = "firefox-nightly.desktop";
         "x-scheme-handler/https" = "firefox-nightly.desktop";
         "x-scheme-handler/mailto" = "firefox-nightly.desktop";
