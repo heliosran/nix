@@ -420,17 +420,17 @@
       "flake": false,
       "locked": {
         "host": "gitlab.collabora.com",
-        "lastModified": 1699872151,
-        "narHash": "sha256-CSFlEPhauu9bE/LQl4tMlhbB4R7a/vXObpb8CGNFp0I=",
+        "lastModified": 1704185037,
+        "narHash": "sha256-Gk/qNgmScz+B3+mNg18kouwFj4tzBjpN5UQfnatFKro=",
         "owner": "hardware-enablement%2Frockchip-3588",
         "repo": "linux",
-        "rev": "f41b3e9a9d7f22bef0735b4fe0007321ce6b6d6b",
+        "rev": "64d3ba48c515404573d78afd8950afd55f308d93",
         "type": "gitlab"
       },
       "original": {
         "host": "gitlab.collabora.com",
         "owner": "hardware-enablement%2Frockchip-3588",
-        "ref": "rk3588",
+        "ref": "rk3588-test",
         "repo": "linux",
         "type": "gitlab"
       }
