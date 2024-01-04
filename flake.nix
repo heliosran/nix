@@ -263,11 +263,13 @@
       # HACK: for home-assistant
       config.permittedInsecurePackages = ["openssl-1.1.1w"];
 
-      # patches = f:
-      #   with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches = f:
+        with f; {
+          nixpkgs = [
+            # noto build fix
+            (npr 278547 "sha256:1qg8jza53laj3bm61pg452qaxwpqd96qvvcq7cs74z48c5mhjcg0")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
