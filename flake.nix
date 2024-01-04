@@ -263,11 +263,13 @@
       # HACK: for home-assistant
       config.permittedInsecurePackages = ["openssl-1.1.1w"];
 
-      # patches = f:
-      #   with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches = f:
+        with f; {
+          nixpkgs = [
+            # Wireplumber 0.5 beta
+            (npr 278760 "sha256:0ji580w8pz2x0wb0dxjlrnq5i48v616rrfrjy6agnr9aiv146mrx")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
