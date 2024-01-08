@@ -231,7 +231,7 @@ $env.ENV_CONVERSIONS = {
 # all very WIP
 alias ll = ls -la
 
-def up [...args] {
+def --wrapped up (...args) {
   let realFlake = ("/etc/nixos/flake.nix" | path expand | path dirname)
   cd $realFlake
 
