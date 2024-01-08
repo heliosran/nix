@@ -267,6 +267,8 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
+            # kernel 6.7
+            (npr 279531 "sha256:0x32n5ygzwdjwx75ggwx1xl05xh8ql5csmx1k6j6q7mrsjkf886d")
           ];
         };
     }; rec {
