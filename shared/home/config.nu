@@ -242,7 +242,7 @@ def up [...args] {
   nix flake update --commit-lock-file
   git push
 
-  sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --log-format internal-json ($args) |& nom --json"
+  sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --accept-flake-config --log-format internal-json ($args) |& nom --json"
 }
 
 def --wrapped win (cmd, ...rest) {
