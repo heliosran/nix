@@ -73,14 +73,6 @@
       };
     };
 
-    nixseparatedebuginfod = {
-      url = "github:symphorien/nixseparatedebuginfod";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
-      };
-    };
-
     jovian = {
       url = "github:Jovian-Experiments/Jovian-NixOS";
       flake = false;

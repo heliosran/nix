@@ -1,12 +1,9 @@
 {
   config,
-  inputs,
   options,
   pkgs,
   ...
 }: {
-  imports = [inputs.nixseparatedebuginfod.nixosModules.default];
-
   services = {
     nixseparatedebuginfod.enable = true;
     pcscd.enable = true;

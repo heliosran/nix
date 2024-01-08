@@ -677,29 +677,6 @@
         "type": "github"
       }
     },
-    "nixseparatedebuginfod": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1703073600,
-        "narHash": "sha256-XSEHNoc3h21foVeR28KgfiBTRHyUh+GJ52LMD2xFHfA=",
-        "owner": "symphorien",
-        "repo": "nixseparatedebuginfod",
-        "rev": "c64424332b6198ed1411917232a2b0e3794dd09b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "symphorien",
-        "repo": "nixseparatedebuginfod",
-        "type": "github"
-      }
-    },
     "poetry2nix": {
       "inputs": {
         "flake-utils": [
@@ -781,7 +758,6 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
-        "nixseparatedebuginfod": "nixseparatedebuginfod",
         "poetry2nix": "poetry2nix",
         "pre-commit-hooks": "pre-commit-hooks",
         "rust-cross-windows": "rust-cross-windows",
