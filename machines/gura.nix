@@ -86,6 +86,7 @@
 
     pkgs.heroic
     pkgs.lutris
+    pkgs.protontricks
     pkgs.wine-staging
 
     (pkgs.kodi.withPackages (ps:
