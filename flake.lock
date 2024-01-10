@@ -164,11 +164,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1703087360,
-        "narHash": "sha256-0VUbWBW8VyiDRuimMuLsEO4elGuUw/nc2WDeuO1eN1M=",
+        "lastModified": 1704875591,
+        "narHash": "sha256-eWRLbqRcrILgztU/m/k7CYLzETKNbv0OsT2GjkaNm8A=",
         "owner": "serokell",
         "repo": "deploy-rs",
-        "rev": "b709d63debafce9f5645a5ba550c9e0983b3d1f7",
+        "rev": "1776009f1f3fb2b5d236b84d9815f2edee463a9b",
         "type": "github"
       },
       "original": {
@@ -384,11 +384,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1704818811,
-        "narHash": "sha256-z7ZgZdMdPUyCGyZO7Zex0RWBped+70jNbf6xzCNOqfQ=",
+        "lastModified": 1704876469,
+        "narHash": "sha256-SK73EnNe0CsLi1qV1uzgPu8Gst1eBdXv/u+FdFaY5nU=",
         "owner": "nix-community",
         "repo": "kde2nix",
-        "rev": "d5dca94fd29d67a8b4b3bc0c131ef6489146bd82",
+        "rev": "84924b7af7f1e92a11f0b6a002bec54ceb50e4e1",
         "type": "github"
       },
       "original": {
