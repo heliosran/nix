@@ -55,6 +55,14 @@
         "x-scheme-handler/http" = "firefox-nightly.desktop";
         "x-scheme-handler/https" = "firefox-nightly.desktop";
         "x-scheme-handler/mailto" = "firefox-nightly.desktop";
+        "image/avif" = "org.kde.gwenview.desktop";
+        "image/bmp" = "org.kde.gwenview.desktop";
+        "image/heif" = "org.kde.gwenview.desktop";
+        "image/jpeg" = "org.kde.gwenview.desktop";
+        "image/png" = "org.kde.gwenview.desktop";
+        "image/webp" = "org.kde.gwenview.desktop";
+        "image/x-icns" = "org.kde.gwenview.desktop";
+        "inode/directory" = "org.kde.dolphin.desktop";
       };
     };
     userDirs = {
