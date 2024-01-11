@@ -272,8 +272,6 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
-            # protontricks update
-            (npr 279749 "sha256:1y161vlqnqx69zpdm8a4drjz1w1i7jzrgv4ys85qwm1ab564vd91")
           ];
         };
     }; rec {
