@@ -15,6 +15,9 @@ in {
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = ["kvm-amd"];
 
+    # FIXME: workaround, remove after kernel update?
+    kernelParams = ["pcie_aspm.policy=performance"];
+
     initrd.availableKernelModules = ["nvme" "xhci_pci" "usbhid" "usb_storage" "sd_mod" "sdhci_pci"];
 
     loader.bootis = {
