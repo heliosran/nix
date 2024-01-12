@@ -272,8 +272,6 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
-            # Gamescope refactor
-            (npr 280465 "sha256:1x8rwz5k2i8vpdy88kgk385fdgpcyr7qqv91216d9ifvmd7wr492")
           ];
           jovian = [
             # Gamescope refactor
