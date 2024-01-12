@@ -22,62 +22,7 @@ in {
     consoleLogLevel = 7;
   };
 
-  system.build.uboot = crossPkgs.callPackage ../../hacks/orangepi5/uboot {};
-
-  hardware = {
-    deviceTree = {
-      name = "rockchip/rk3588s-orangepi-5.dtb";
-      overlays = [
-        {
-          name = "orangepi5-sata-overlay";
-          dtsText = ''
-            // Orange Pi 5 Pcie M.2 to sata
-            /dts-v1/;
-            /plugin/;
-
-            / {
-              compatible = "xunlong,orangepi-5";
-
-              fragment@0 {
-                target = <&sata0>;
-
-                __overlay__ {
-                  status = "okay";
-                };
-              };
-
-              fragment@1 {
-                target = <&pcie2x1l2>;
-
-                __overlay__ {
-                  status = "disabled";
-                };
-              };
-            };
-          '';
-        }
-        {
-          name = "orangepi5-i2c-overlay";
-          dtsText = ''
-            /dts-v1/;
-            /plugin/;
-
-            / {
-              compatible = "xunlong,orangepi-5";
-
-              fragment@0 {
-                target = <&i2c1>;
-
-                __overlay__ {
-                  status = "okay";
-                };
-              };
-            };
-          '';
-        }
-      ];
-    };
-  };
+  hardware.deviceTree.name = "rockchip/rk3588s-orangepi-5.dtb";
 
   fileSystems = {
     "/" = {
@@ -87,9 +32,12 @@ in {
     };
   };
 
-  system.build.sdImage = import "${inputs.nixpkgs}/nixos/lib/make-disk-image.nix" {
-    name = "orangepi5-sd-image";
-    copyChannel = false;
-    inherit config lib pkgs;
+  system.build = {
+    sdImage = import "${inputs.nixpkgs}/nixos/lib/make-disk-image.nix" {
+      name = "orangepi5-sd-image";
+      copyChannel = false;
+      inherit config lib pkgs;
+    };
+    uboot = crossPkgs.callPackage ../../hacks/orangepi5/uboot {};
   };
 }
