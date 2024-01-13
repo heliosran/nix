@@ -275,7 +275,7 @@
           ];
           jovian = [
             # Gamescope refactor
-            (jpr 265 "sha256:0kd7jrw556vcwm4hlb3pdjxx7zb58hxhwc0kp3mxc8ql838czbxi")
+            (jpr 265 "sha256:05zwin1ficbhsvcl45igpslw6wk5vv328g602havnwqblj2riv2n")
           ];
         };
     }; rec {
