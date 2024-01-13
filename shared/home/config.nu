@@ -1,9 +1,9 @@
 def --wrapped nix-shell (...args) {
-  nix-your-shell nu nix-shell -- $args
+  nix-your-shell nu nix-shell -- ...$args
 }
 
 def --wrapped nix (...args) {
-  nix-your-shell nu nix -- $args
+  nix-your-shell nu nix -- ...$args
 }
 
 # https://www.nushell.sh/cookbook/external_completers.html#fish-completer
@@ -250,7 +250,7 @@ def --wrapped win (cmd, ...rest) {
   if "WSLPATH" in $env {
     $env.PATH = ($env.PATH | append $env.WSLPATH)
   }
-  $input | run-external --redirect-stdout --redirect-stderr $cmd $rest
+  $input | run-external --redirect-stdout --redirect-stderr $cmd ...$rest
 }
 
 def bump [] {
@@ -268,7 +268,7 @@ def bump [] {
 
 def --wrapped code (...args) {
   if not (which code-insiders | is-empty) {
-    code-insiders $args
+    code-insiders ...$args
   } else {
     win code ...$args  
   }
