@@ -10,7 +10,6 @@
   nushell-wrapped =
     (pkgs.writeShellApplication {
       name = "nu";
-      runtimeInputs = [pkgs.nushell];
 
       text = ''
         set +u

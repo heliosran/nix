@@ -180,6 +180,7 @@
         nix_shell = {
           format = "❄️ ";
           style = darkgray;
+          heuristic = true;
         };
 
         username = {
