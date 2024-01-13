@@ -87,7 +87,7 @@
     pkgs.heroic
     pkgs.lutris
     pkgs.protontricks
-    pkgs.wine-staging
+    pkgs.wineWowPackages.stagingFull
 
     (pkgs.kodi.withPackages (ps:
       with ps; [
