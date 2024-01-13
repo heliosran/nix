@@ -181,6 +181,7 @@
     Service = {
       Type = "simple";
       RuntimeDirectory = "rbw";
+      ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/.local/share/rbw/";
       ExecStart = "${pkgs.rbw}/bin/rbw-agent --no-daemonize";
     };
 
