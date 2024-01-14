@@ -238,7 +238,7 @@
     };
 
     kde2nix = {
-      url = "github:nix-community/kde2nix/staging";
+      url = "github:nix-community/kde2nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
