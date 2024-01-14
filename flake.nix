@@ -273,10 +273,6 @@
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
           ];
-          jovian = [
-            # Gamescope refactor
-            (jpr 265 "sha256:05zwin1ficbhsvcl45igpslw6wk5vv328g602havnwqblj2riv2n")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
