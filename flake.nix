@@ -228,7 +228,7 @@
     };
 
     conduit = {
-      url = "gitlab:famedly/conduit";
+      url = "github:girlbossceo/conduwuit";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";

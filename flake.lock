@@ -96,17 +96,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1703432212,
-        "narHash": "sha256-v/wpbH/xuh9SJjLeCQIDiCeEbyui2WuWvIjOIH+lx80=",
-        "owner": "famedly",
-        "repo": "conduit",
-        "rev": "ca6219723b0d562d86a69824720215f8a1851836",
-        "type": "gitlab"
+        "lastModified": 1705283756,
+        "narHash": "sha256-hE3BpCHqFXTpLCzOWDaKeI5jIawvrrZEvSLn9z688Bk=",
+        "owner": "girlbossceo",
+        "repo": "conduwuit",
+        "rev": "2074e36aa490889fe1e0381159bf150ae8823676",
+        "type": "github"
       },
       "original": {
-        "owner": "famedly",
-        "repo": "conduit",
-        "type": "gitlab"
+        "owner": "girlbossceo",
+        "repo": "conduwuit",
+        "type": "github"
       }
     },
     "crane": {
