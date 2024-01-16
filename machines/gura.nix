@@ -99,7 +99,7 @@
         inputstream-adaptive
       ]))
 
-    inputs.kde2nix.packages.${pkgs.system}.krdp
+    pkgs.kdePackages.krdp
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";

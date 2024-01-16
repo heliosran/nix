@@ -212,7 +212,7 @@
       }))
     ];
 
-    plasma6.excludePackages = with inputs.kde2nix.packages.${pkgs.system}; [
+    plasma6.excludePackages = with pkgs.kdePackages; [
       elisa
       khelpcenter
     ];

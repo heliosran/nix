@@ -15,15 +15,15 @@
 
       inputs.vscode.packages.${pkgs.system}.vscode-insider
 
-      inputs.kde2nix.packages.${pkgs.system}.skanpage
-      inputs.kde2nix.packages.${pkgs.system}.yakuake
+      kdePackages.skanpage
+      kdePackages.yakuake
 
       rbw
       pinentry
 
       ktailctl
 
-      inputs.kde2nix.packages.${pkgs.system}.syncthingtray
+      kdePackages.syncthingtray
 
       piper
     ];
@@ -111,15 +111,15 @@
   gtk = {
     enable = true;
     theme = {
-      package = inputs.kde2nix.packages.${pkgs.system}.breeze-gtk;
+      package = pkgs.kdePackages.breeze-gtk;
       name = "Breeze-Dark";
     };
     cursorTheme = {
-      package = inputs.kde2nix.packages.${pkgs.system}.breeze;
+      package = pkgs.kdePackages.breeze;
       name = "Breeze_Light";
     };
     iconTheme = {
-      package = inputs.kde2nix.packages.${pkgs.system}.breeze-icons;
+      package = pkgs.kdePackages.breeze-icons;
       name = "breeze-dark";
     };
     gtk2 = {
