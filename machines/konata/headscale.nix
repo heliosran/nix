@@ -47,6 +47,16 @@
               type = "A";
               value = "100.64.0.4";
             }
+            {
+              name = "jellyfin.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.4";
+            }
+            {
+              name = "qbt.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.4";
+            }
           ];
         };
 

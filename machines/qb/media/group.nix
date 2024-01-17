@@ -1,0 +1,3 @@
+{
+  users.groups.media = {};
+}

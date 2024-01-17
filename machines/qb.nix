@@ -34,6 +34,11 @@
     ./qb/hass/flashmq
     ./qb/succ-proxy.nix
 
+    ./qb/media/group.nix
+    ./qb/media/jellyfin.nix
+    ./qb/media/ksmbd.nix
+    ./qb/media/qbittorrent.nix
+
     ./qb/urlwatch/config.nix
   ];
 
