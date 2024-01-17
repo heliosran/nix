@@ -1,11 +1,4 @@
 {pkgs, ...}: {
-  users.users.ksmbd = {
-    description = "ksmbd utility user";
-    isSystemUser = true;
-    group = "media";
-    home = "/media";
-  };
-
   environment.systemPackages = [pkgs.ksmbd-tools];
   systemd.packages = [pkgs.ksmbd-tools];
 
@@ -17,7 +10,7 @@
       writeable = yes
       inherit owner = yes
       guest ok = yes
-      force user = ksmbd
+      force user = media
       force group = media
     '';
 

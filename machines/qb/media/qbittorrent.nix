@@ -1,12 +1,4 @@
 {pkgs, ...}: {
-  users.users.qbittorrent = {
-    description = "qBittorrent (headless) Service User";
-    isSystemUser = true;
-    createHome = true;
-    group = "media";
-    home = "/var/lib/qbittorrent";
-  };
-
   systemd.services.qbittorrent = {
     description = "qBittorrent (headless)";
     wantedBy = ["multi-user.target"];
@@ -14,7 +6,7 @@
 
     serviceConfig = {
       ExecStart = "${pkgs.qbittorrent-nox}/bin/qbittorrent-nox";
-      User = "qbittorrent";
+      User = "media";
       Restart = "on-failure";
     };
   };
