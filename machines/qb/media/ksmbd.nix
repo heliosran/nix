@@ -1,6 +1,9 @@
 {pkgs, ...}: {
   environment.systemPackages = [pkgs.ksmbd-tools];
-  systemd.packages = [pkgs.ksmbd-tools];
+  systemd = {
+    packages = [pkgs.ksmbd-tools];
+    services.ksmbd.wantedBy = ["multi-user.target"];
+  };
 
   environment.etc = {
     "ksmbd/ksmbd.conf".text = ''
