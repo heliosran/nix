@@ -273,10 +273,6 @@
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
           ];
-          jovian = [
-            # hwsupport bump
-            (jpr 268 "sha256:11q7hf3gcm86cz9j5qib06mci0avzzqmjrbcw0la887576cnpyq4")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
