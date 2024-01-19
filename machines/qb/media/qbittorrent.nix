@@ -30,4 +30,9 @@
       };
     };
   };
+
+  networking.firewall = {
+    allowedTCPPorts = [50873];
+    allowedUDPPorts = [50873];
+  };
 }
