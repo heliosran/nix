@@ -35,6 +35,7 @@
     ./qb/succ-proxy.nix
 
     ./qb/media/group.nix
+    ./qb/media/i2p.nix
     ./qb/media/jellyfin.nix
     ./qb/media/ksmbd.nix
     ./qb/media/qbittorrent.nix
