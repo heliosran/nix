@@ -118,9 +118,13 @@ in {
   documentation.nixos.enable = false;
 
   # oomd
-  systemd.oomd = {
-    enableRootSlice = true;
-    enableUserSlices = true;
+  systemd = {
+    oomd = {
+      enableRootSlice = true;
+      enableUserSlices = true;
+    };
+    # always reserve some memory for sshd just in case
+    services.sshd.serviceConfig.MemoryMin = "100M";
   };
 
   # enable nftables based firewall
