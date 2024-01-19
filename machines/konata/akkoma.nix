@@ -129,4 +129,7 @@
       };
     };
   };
+
+  # Has some weird memory leak, prevent it from killing the machine.
+  systemd.services.akkoma.serviceConfig.MemoryMax = "1G";
 }
