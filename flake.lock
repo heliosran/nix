@@ -421,11 +421,11 @@
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
-        "lastModified": 1705507277,
-        "narHash": "sha256-tRHASiSkeeOyYjXH9GNuCuQfHALn+fvEp5YQ5OyXqCI=",
+        "lastModified": 1705678350,
+        "narHash": "sha256-S6pVpHPB1gipxF1Y19jsk9M+OTQsAm09fKnd3elIrfg=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "917426c4ac4d0b86368cfa42314280edf2d094a8",
+        "rev": "827cafdd8ac61cfde22c1464a910d5c7722d4f36",
         "type": "github"
       },
       "original": {
