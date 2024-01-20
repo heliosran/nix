@@ -4,6 +4,7 @@
     proto = {
       http.enable = true;
       sam.enable = true;
+      socksProxy.enable = true;
     };
   };
 }
