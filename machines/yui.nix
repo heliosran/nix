@@ -54,4 +54,6 @@
     packages = [pkgs.terminus_font];
     earlySetup = true;
   };
+
+  services.journald.console = "/dev/tty1";
 }
