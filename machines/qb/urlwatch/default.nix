@@ -51,6 +51,7 @@ in {
         description = "Watch URLs for changes";
         wantedBy = ["multi-user.target"];
         after = ["network-online.target"];
+        wants = ["network-online.target"];
         serviceConfig = {
           Type = "oneshot";
           ExecStart = "${pkgs.urlwatch}/bin/urlwatch --urls=${jobsFile} --config=${
