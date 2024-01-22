@@ -384,11 +384,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1705739123,
-        "narHash": "sha256-j9ZgSih8MIkm07ctB84Olrlp945Tx0xxJuaFsrTYNHE=",
+        "lastModified": 1705910523,
+        "narHash": "sha256-i7RyE/qV9VC0aYIp7GSm9YZb+ZKkrwhbwNGGhQfonrg=",
         "owner": "nix-community",
         "repo": "kde2nix",
-        "rev": "3a4ab493a8f39080688f9738a98f93e9f089c704",
+        "rev": "d6ddbe5a460e93cf4db3daf7e6e9f16e5eb7faf1",
         "type": "github"
       },
       "original": {
