@@ -272,8 +272,6 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
-            # kdsoap fix
-            (npr 282823 "sha256:1wij8gz1r30znfszyr8k59fnhnc584gbbz4z7rkbg63mz80gyzac")
           ];
           jovian = [
             # Decky prerelease
