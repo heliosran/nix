@@ -49,7 +49,6 @@ in {
   };
 
   services = {
-    asusd.enable = true;
     xserver.dpi = 120;
 
     # don't probe hwmon on dGPU as that causes it to wake up
