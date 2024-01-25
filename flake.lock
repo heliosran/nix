@@ -215,11 +215,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1706144392,
-        "narHash": "sha256-Wf6EvIfKE4pIWkMiAd+rOIWvxfrdYqr2LBMa4jkB0Us=",
+        "lastModified": 1706185594,
+        "narHash": "sha256-vuXdwpdLeHg22cbjE+/zIFGzknSX1m8U8Ck4qnHBzqo=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "a7e687b927e13348c1d62fa3bb7b1fbc663addd7",
+        "rev": "8005ad704f88b6caf65988bffd336bf1e8a03589",
         "type": "github"
       },
       "original": {
@@ -421,11 +421,11 @@
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
-        "lastModified": 1706036921,
-        "narHash": "sha256-jbropNduV/eeVHqZ9RPjwOYOzOm8d4Ya4Tm0zaEdlx0=",
+        "lastModified": 1706193409,
+        "narHash": "sha256-Pp7ksiOjHVdIuShlJ/iFwHRD37M/04HOoaDJnqs4VL8=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "aca70e0c526376b1bdadaa0bf54f4d92087d89ae",
+        "rev": "7477d90635961ce07962ea54b76bbe4fb202d9ac",
         "type": "github"
       },
       "original": {
@@ -433,6 +433,24 @@
         "ref": "rk3588-test",
         "repo": "linux",
         "type": "github"
+      }
+    },
+    "mesa-panthor": {
+      "flake": false,
+      "locked": {
+        "host": "gitlab.freedesktop.org",
+        "lastModified": 1570443891,
+        "narHash": "sha256-lOhai1zxseaIPnmhcZ306onLsrgLdrFVyR1f6Q0N89c=",
+        "owner": "bbrezillon",
+        "repo": "mesa",
+        "rev": "8d0830de05e5d6212a6a0e1b26ea52b0748b0264",
+        "type": "gitlab"
+      },
+      "original": {
+        "host": "gitlab.freedesktop.org",
+        "owner": "bbrezillon",
+        "repo": "mesa",
+        "type": "gitlab"
       }
     },
     "minecraft-servers": {
@@ -750,6 +768,7 @@
         "kde2nix": "kde2nix",
         "lib-aggregate": "lib-aggregate",
         "linux-rockchip-collabora": "linux-rockchip-collabora",
+        "mesa-panthor": "mesa-panthor",
         "minecraft-servers": "minecraft-servers",
         "nix-index-database": "nix-index-database",
         "nix-ld-rs": "nix-ld-rs",
