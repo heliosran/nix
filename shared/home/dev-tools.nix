@@ -26,6 +26,7 @@
       nix-diff
       nix-init
       inputs.nix-output-monitor.packages.${pkgs.system}.default
+      nix-tree
 
       glab
       git-revise

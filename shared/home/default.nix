@@ -25,9 +25,7 @@
       jq
       doggo
       trippy
-      nix-tree
       rsync
-      erdtree
 
       nix-your-shell
     ];
