@@ -352,7 +352,8 @@
           inherit name;
           path = value.config.system.build.toplevel;
         };
-        links = pkgs.lib.mapAttrsToList toLink nixosConfigurations;
+        realConfigurations = pkgs.lib.filterAttrs (k: _: k != "__iso") nixosConfigurations;
+        links = pkgs.lib.mapAttrsToList toLink realConfigurations;
       in
         pkgs.linkFarm "all-machines" (links
           ++ [
