@@ -48,6 +48,13 @@ in {
         version = "24.0.0";
         src = inputs.mesa-panthor;
         patches = builtins.filter (p: !(lib.strings.hasInfix "000" p)) old.patches;
+
+        # Mesa checks libgbm version to match the driver. So, lie.
+        postPatch =
+          old.postPatch
+          + ''
+            echo "${pkgs.mesa.version}" > VERSION
+          '';
       }))
       .drivers;
   };
