@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
     flake-compat = {
@@ -272,6 +272,8 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
+            # -next fixes
+            (npr 283738 "sha256:0hmi1jfd2lba24k3zrckrvp45xim5hfynmc9afnlv7x06v130krr")
           ];
           jovian = [
             # Decky prerelease
