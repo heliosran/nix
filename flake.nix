@@ -226,6 +226,7 @@
       host = "gitlab.freedesktop.org";
       owner = "bbrezillon";
       repo = "mesa";
+      ref = "panfrost-v10";
       flake = false;
     };
 

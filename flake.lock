@@ -439,16 +439,17 @@
       "flake": false,
       "locked": {
         "host": "gitlab.freedesktop.org",
-        "lastModified": 1570443891,
-        "narHash": "sha256-lOhai1zxseaIPnmhcZ306onLsrgLdrFVyR1f6Q0N89c=",
+        "lastModified": 1706029878,
+        "narHash": "sha256-X/AvUEegdEDui4hnVgsQ3rH9P3whWHuEkcUjHpioUM0=",
         "owner": "bbrezillon",
         "repo": "mesa",
-        "rev": "8d0830de05e5d6212a6a0e1b26ea52b0748b0264",
+        "rev": "31e5872bcf1284f8114f57f9547b4dbabc2eb33f",
         "type": "gitlab"
       },
       "original": {
         "host": "gitlab.freedesktop.org",
         "owner": "bbrezillon",
+        "ref": "panfrost-v10",
         "repo": "mesa",
         "type": "gitlab"
       }

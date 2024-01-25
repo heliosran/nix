@@ -44,8 +44,10 @@ in {
       )
     ];
     opengl.package =
-      (pkgs.mesa.overrideAttrs (_: {
+      (pkgs.mesa.overrideAttrs (old: {
+        version = "24.0.0";
         src = inputs.mesa-panthor;
+        patches = builtins.filter (p: !(lib.strings.hasInfix "000" p)) old.patches;
       }))
       .drivers;
   };
