@@ -25,7 +25,7 @@
       nix-top
       nix-diff
       nix-init
-      inputs.nix-output-monitor.packages.${pkgs.system}.default
+      nix-output-monitor
       nix-tree
 
       glab

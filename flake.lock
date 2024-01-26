@@ -597,32 +597,6 @@
         "type": "github"
       }
     },
-    "nix-output-monitor": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "pre-commit-hooks": [
-          "pre-commit-hooks"
-        ]
-      },
-      "locked": {
-        "lastModified": 1706226009,
-        "narHash": "sha256-gE1eEpdeEaIvUUuR4Fhq0stUScTAPFv4Euyu6OsxUKQ=",
-        "owner": "maralorn",
-        "repo": "nix-output-monitor",
-        "rev": "39f8530ae40f76e92c6bf8318e7be2fe3651b9a9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "maralorn",
-        "repo": "nix-output-monitor",
-        "type": "github"
-      }
-    },
     "nixos-hardware": {
       "locked": {
         "lastModified": 1706182238,
@@ -789,7 +763,6 @@
         "minecraft-servers": "minecraft-servers",
         "nix-index-database": "nix-index-database",
         "nix-ld-rs": "nix-ld-rs",
-        "nix-output-monitor": "nix-output-monitor",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
