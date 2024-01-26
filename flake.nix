@@ -355,6 +355,10 @@
               name = "shell";
               path = devShells.x86_64-linux.default.inputDerivation;
             }
+            {
+              name = "deploy-rs-aa64";
+              path = inputs.deploy-rs.packages.aarch64-linux.deploy-rs;
+            }
           ]);
 
       deploy.nodes = with inputs.deploy-rs.lib; {
