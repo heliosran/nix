@@ -91,7 +91,7 @@
       plasmarc.Theme.name = "default";
       kscreenlockerrc.Greeter = {
         Theme = "org.kde.breezedark.desktop";
-        Wallpaper."org.kde.image".General.Image = "${pkgs.arc-kde-theme}/share/wallpapers/Arc-Mountains";
+        Wallpaper."org.kde.image".General.Image = "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/Path/";
       };
       ksplashrc.KSplash = {
         Engine = "KSplashQML";
@@ -105,7 +105,7 @@
       # don't mess with GTK settings
       kded6rc."Module-gtkconfig".autoload = false;
     };
-    wallpaper = "${pkgs.arc-kde-theme}/share/wallpapers/Arc";
+    wallpaper = "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/Path";
   };
 
   gtk = {
