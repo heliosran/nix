@@ -1,25 +1,33 @@
 {pkgs, ...}: {
-  services.nginx = {
-    enable = true;
-    package = pkgs.nginxMainline;
+  services = {
+    nginx = {
+      enable = true;
+      package = pkgs.nginxMainline;
 
-    recommendedOptimisation = true;
-    recommendedTlsSettings = true;
-    recommendedGzipSettings = true;
-    recommendedBrotliSettings = true;
-    recommendedProxySettings = true;
+      recommendedOptimisation = true;
+      recommendedTlsSettings = true;
+      recommendedGzipSettings = true;
+      recommendedBrotliSettings = true;
+      recommendedZstdSettings = true;
+      recommendedProxySettings = true;
 
-    statusPage = true;
+      proxyResolveWhileRunning = true;
+      resolver.addresses = ["127.0.0.53"];
 
-    # give Nginx access to our certs
-    group = "acme";
+      statusPage = true;
 
-    appendConfig = ''
-      worker_processes auto;
-    '';
-    eventsConfig = ''
-      worker_connections 2048;
-    '';
+      # give Nginx access to our certs
+      group = "acme";
+
+      appendConfig = ''
+        worker_processes auto;
+      '';
+      eventsConfig = ''
+        worker_connections 2048;
+      '';
+    };
+
+    resolved.enable = true;
   };
 
   networking.firewall = {

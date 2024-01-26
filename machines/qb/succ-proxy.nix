@@ -9,9 +9,4 @@
       proxyWebsockets = true;
     };
   };
-
-  systemd.services.nginx = {
-    after = ["network-online.target"];
-    wants = ["network-online.target"];
-  };
 }
