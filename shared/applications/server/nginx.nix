@@ -8,7 +8,8 @@
       recommendedTlsSettings = true;
       recommendedGzipSettings = true;
       recommendedBrotliSettings = true;
-      recommendedZstdSettings = true;
+      # Intentionally disabled because it causes an nginx rebuild
+      # recommendedZstdSettings = true;
       recommendedProxySettings = true;
 
       proxyResolveWhileRunning = true;
