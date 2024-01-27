@@ -207,13 +207,12 @@
 
     systemPackages = with pkgs; [
       maliit-framework
-      (maliit-keyboard.overrideAttrs (_: {
-        qtWrapperArgs = ["--unset QML2_IMPORT_PATH"];
-      }))
+      maliit-keyboard
     ];
 
     plasma6.excludePackages = with pkgs.kdePackages; [
       elisa
+      kate
       khelpcenter
     ];
   };
