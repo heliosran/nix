@@ -266,6 +266,8 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
+            # yuzu updates
+            (npr 283822 "sha256:0h2ifaxiy5dksnw00k40k1yi8iqdjv2ky7wh79g55g5x9hcidafw")
           ];
           jovian = [
             # Decky prerelease
