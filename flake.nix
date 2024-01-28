@@ -267,7 +267,7 @@
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
             # yuzu updates
-            (npr 283822 "sha256:1hyrl30ysiig5x10zqic5m6dwd95l1lzy861dln24aq675iy9fpl")
+            (npr 283822 "sha256:1fqx45s7r8533rda6w1cc2vw3phc9zz7n94h2q74rfxv2rqvs1ri")
             # grafana fix
             (npr 284505 "sha256:1rkl14v5gqrc3akr5mwibdd0v8r6fvrls83174x4vaq2sg713l2s")
             # firmware fix
@@ -275,7 +275,7 @@
           ];
           jovian = [
             # Decky prerelease
-            (jpr 273 "sha256:02qzb91m3qax7g657g8ypf5k8ndngg6zak318h05id2zdrvmhn06")
+            (jpr 273 "sha256:0r29h1hmb4g4zd4dybn9x9cql42jmarzkkai22n056rr6ac6nfc9")
           ];
         };
     }; rec {
