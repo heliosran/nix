@@ -5,7 +5,7 @@
     kTLS = true;
 
     locations."/" = {
-      proxyPass = "http://succ.home/";
+      proxyPass = "http://succ.home";
       proxyWebsockets = true;
     };
   };
