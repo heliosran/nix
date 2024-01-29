@@ -266,14 +266,6 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
-            # yuzu updates
-            (npr 283822 "sha256:1fqx45s7r8533rda6w1cc2vw3phc9zz7n94h2q74rfxv2rqvs1ri")
-            # grafana fix
-            (npr 284505 "sha256:1rkl14v5gqrc3akr5mwibdd0v8r6fvrls83174x4vaq2sg713l2s")
-            # firmware fix
-            (npr 284487 "sha256:00b968d9w4ln99kmswvmnhywlx5yc76yz47vj26y9hinqdxs4ypg")
-            # lemmy fix
-            (npr 284562 "sha256:1bx375wsapvyfdj39akf0gy27rh0arf556dfqfgg4w95kyhiyc5f")
           ];
           jovian = [
             # Decky prerelease
