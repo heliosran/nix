@@ -267,10 +267,6 @@
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
           ];
-          jovian = [
-            # Decky prerelease
-            (jpr 273 "sha256:0r29h1hmb4g4zd4dybn9x9cql42jmarzkkai22n056rr6ac6nfc9")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
