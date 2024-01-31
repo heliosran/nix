@@ -115,8 +115,10 @@
 
       wacom.enable = true;
 
-      layout = "us,ru";
-      xkbOptions = "grp:caps_toggle,grp_led:scroll";
+      xkb = {
+        options = "grp:caps_toggle,grp_led:scroll";
+        layout = "us,ru";
+      };
     };
 
     pipewire = {
