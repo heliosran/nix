@@ -880,7 +880,6 @@
         "rust-cross-windows": "rust-cross-windows",
         "scd4x-exporter": "scd4x-exporter",
         "spicetify-nix": "spicetify-nix",
-        "vscode": "vscode",
         "winhibit": "winhibit",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
@@ -1041,29 +1040,6 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "vscode": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1706748717,
-        "narHash": "sha256-WbFzHYas8PAh4qMkU9xC40dguFFQS5xpHMQkzPXlv48=",
-        "owner": "iosmanthus",
-        "repo": "code-insiders-flake",
-        "rev": "8957a4e598dafb7b3512f133aa1e5434c845977e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "iosmanthus",
-        "repo": "code-insiders-flake",
         "type": "github"
       }
     },

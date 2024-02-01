@@ -42,14 +42,6 @@
       };
     };
 
-    vscode = {
-      url = "github:iosmanthus/code-insiders-flake";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
-      };
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -266,6 +258,8 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
+            # vscode update
+            (npr 285572 "sha256:1s477nmk2p1gs3qg51hh3ag7cn8ikwvm8avkngfahwcrp1z5vdbi")
           ];
         };
     }; rec {
