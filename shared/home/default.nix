@@ -20,6 +20,7 @@
       editorconfig-core-c
 
       # misc utils
+      erdtree
       eza
       fd
       jq
