@@ -266,6 +266,8 @@
             (jpr 276 "sha256:1g83rmagbhpv0fbzp2aafq33fr6gp0x5f03spnk6ih3afj0j0i3m")
             # Bluetooth stuff
             (jpr 277 "sha256:1d214q4vz36zihgqv69lspfm6610galnk12dc7bpvi13527xx6ya")
+            # Decky update
+            (jpr 278 "sha256:1mskj1j4aq98mljsapj3acq8qczccwz3f4i7fnkxb1vaqv7xzyvl")
           ];
         };
     }; rec {
