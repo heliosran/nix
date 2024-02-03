@@ -263,7 +263,7 @@
           ];
           jovian = [
             # mesa override
-            (jpr 276 "sha256:12950a3yhkv031m4k4paw5qk4d00kifn12s8kir03iswws62lj45")
+            (jpr 276 "sha256:1g83rmagbhpv0fbzp2aafq33fr6gp0x5f03spnk6ih3afj0j0i3m")
             # Bluetooth stuff
             (jpr 277 "sha256:1d214q4vz36zihgqv69lspfm6610galnk12dc7bpvi13527xx6ya")
           ];
