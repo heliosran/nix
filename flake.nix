@@ -260,8 +260,6 @@
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
             # vscode update
             (npr 285572 "sha256:1s477nmk2p1gs3qg51hh3ag7cn8ikwvm8avkngfahwcrp1z5vdbi")
-            # yuzu updates
-            (npr 286100 "sha256:1d7na797d6dhddl35jrihvh1jdnim0bmq5vap3hy41372cg8psk3")
           ];
           jovian = [
             # mesa override
