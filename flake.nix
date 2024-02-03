@@ -262,8 +262,6 @@
             (npr 285572 "sha256:1s477nmk2p1gs3qg51hh3ag7cn8ikwvm8avkngfahwcrp1z5vdbi")
           ];
           jovian = [
-            # mesa override
-            (jpr 276 "sha256:1g83rmagbhpv0fbzp2aafq33fr6gp0x5f03spnk6ih3afj0j0i3m")
             # Bluetooth stuff
             (jpr 277 "sha256:1d214q4vz36zihgqv69lspfm6610galnk12dc7bpvi13527xx6ya")
             # Decky update
