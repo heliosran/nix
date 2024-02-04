@@ -78,7 +78,17 @@
   environment.systemPackages = [
     pkgs.steamdeck-firmware
 
-    pkgs.yuzu-ea
+    (pkgs.yuzu-ea.overrideAttrs (old: {
+      patches =
+        old.patches
+        or []
+        ++ [
+          (pkgs.fetchpatch {
+            url = "https://github.com/yuzu-emu/yuzu/commit/5eb5c967502e9d59e946af2aaea051426761e7a0.patch";
+            hash = "sha256-qRGcK17CGHsTgMU6X8xrjPfkjfvqhVWlqkg0zmbokt0=";
+          })
+        ];
+    }))
     pkgs.ryujinx
     pkgs.steam-rom-manager
 
