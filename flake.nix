@@ -222,15 +222,6 @@
         fenix.follows = "fenix";
       };
     };
-
-    kde2nix = {
-      url = "github:nix-community/kde2nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
-        pre-commit-hooks.follows = "pre-commit-hooks";
-      };
-    };
   };
 
   nixConfig = {
@@ -260,6 +251,8 @@
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
             # yuzu updates
             (npr 286100 "sha256:19x4sj0r2q2nkyyrz47grv6ij4wk21hijp37mpacmqpasra4syin")
+            # Plasma 6
+            (npr 286522 "sha256:0fgi35yxlzrlr05dl9iip96akxnivz1y9nzmw5ymmql14w30r412")
           ];
         };
     }; rec {

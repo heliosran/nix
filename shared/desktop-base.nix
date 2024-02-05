@@ -14,8 +14,6 @@
 
     inputs.bootis.nixosModules.default
     inputs.bootis.nixosModules.theme-regular
-
-    inputs.kde2nix.nixosModules.plasma6
   ];
 
   boot = {

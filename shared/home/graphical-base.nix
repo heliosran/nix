@@ -23,7 +23,7 @@
 
       ktailctl
 
-      kdePackages.syncthingtray
+      (kdePackages.callPackage ../../hacks/syncthingtray.nix {})
 
       piper
     ];
