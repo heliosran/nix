@@ -32,7 +32,6 @@
 
     ./qb/hass/hass.nix
     ./qb/hass/flashmq
-    ./qb/succ-proxy.nix
 
     ./qb/media/group.nix
     ./qb/media/i2p.nix
@@ -40,6 +39,9 @@
     ./qb/media/ksmbd.nix
     ./qb/media/qbittorrent.nix
     ./qb/media/yggdrasil.nix
+
+    ./qb/paperless.nix
+    ./qb/succ-proxy.nix
 
     ./qb/urlwatch/config.nix
   ];
