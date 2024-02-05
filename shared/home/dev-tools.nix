@@ -31,14 +31,6 @@
       glab
       git-revise
       git-absorb
-
-      docker
-      docker-compose
-      kubectl
-      kubernetes-helm
-      minikube
-
-      tio
     ];
 
     # FIXME: hack to make RBW not try to spawn its agent
