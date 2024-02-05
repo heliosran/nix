@@ -261,13 +261,7 @@
             # vscode update
             (npr 285572 "sha256:1s477nmk2p1gs3qg51hh3ag7cn8ikwvm8avkngfahwcrp1z5vdbi")
             # yuzu updates
-            (npr 286100 "sha256:1d7na797d6dhddl35jrihvh1jdnim0bmq5vap3hy41372cg8psk3")
-          ];
-          jovian = [
-            # Bluetooth stuff
-            (jpr 277 "sha256:1d214q4vz36zihgqv69lspfm6610galnk12dc7bpvi13527xx6ya")
-            # Decky update
-            (jpr 278 "sha256:1mskj1j4aq98mljsapj3acq8qczccwz3f4i7fnkxb1vaqv7xzyvl")
+            (npr 286100 "sha256:07fjdis2pvmrw1s4h8a2nmvb9ykrlbsnvplvbpwbkfxxsr0smf47")
           ];
         };
     }; rec {
