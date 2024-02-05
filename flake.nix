@@ -252,7 +252,7 @@
             # yuzu updates
             (npr 286100 "sha256:19x4sj0r2q2nkyyrz47grv6ij4wk21hijp37mpacmqpasra4syin")
             # Plasma 6
-            (npr 286522 "sha256:0fgi35yxlzrlr05dl9iip96akxnivz1y9nzmw5ymmql14w30r412")
+            (npr 286522 "sha256:14v7nrp2zavadaymishwppa8qj52nbwx1mk4k05ba2xpksjsnrhv")
           ];
         };
     }; rec {
