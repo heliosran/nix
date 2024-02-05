@@ -19,7 +19,10 @@
       user = "k900";
       desktopSession = "plasma";
     };
-    decky-loader.enable = true;
+    decky-loader = {
+      enable = true;
+      package = pkgs.decky-loader-prerelease;
+    };
     devices.steamdeck = {
       enable = true;
       autoUpdate = true;
