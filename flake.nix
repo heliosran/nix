@@ -249,10 +249,8 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
-            # yuzu updates
-            (npr 286100 "sha256:19x4sj0r2q2nkyyrz47grv6ij4wk21hijp37mpacmqpasra4syin")
             # Plasma 6
-            (npr 286522 "sha256:14v7nrp2zavadaymishwppa8qj52nbwx1mk4k05ba2xpksjsnrhv")
+            (npr 286522 "sha256:0a6m5hj5q1cksf1b6rmyy09ab941vqa199wqrcd5nw4xb54rd0sj")
           ];
         };
     }; rec {
