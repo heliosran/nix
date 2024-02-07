@@ -250,7 +250,7 @@
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
             # Plasma 6
-            (npr 286522 "sha256:1jwccpy33zsw0d5j0cp77a4yyxgd4iad51vfqqgfa9mj84ncdi4r")
+            (npr 286522 "sha256:0ljzca7kbvpfps7z6pl36xnb7hnqv886c51hbcmqjw8054jjq4yg")
           ];
         };
     }; rec {
