@@ -29,6 +29,7 @@ in {
         };
       }
     ];
+    kernelModules = ["sprdbt_tty" "sprdwl_ng"];
 
     loader = {
       grub.enable = false;
