@@ -107,7 +107,7 @@
       enable = true;
       hostName = "fluidd.ts.0upti.me";
       nginx = {
-        serverAliases = ["yui.home"];
+        serverAliases = ["morgana.home"];
         forceSSL = true;
         useACMEHost = "main";
       };

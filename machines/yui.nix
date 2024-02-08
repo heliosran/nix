@@ -10,8 +10,6 @@
     ../shared/applications/monitoring/nginx_exporter.nix
 
     ../shared/applications/tailscale.nix
-
-    ./yui/3dp
   ];
 
   networking = {

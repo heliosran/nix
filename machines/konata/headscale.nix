@@ -30,12 +30,12 @@
             {
               name = "fluidd.ts.0upti.me";
               type = "A";
-              value = "100.64.0.11";
+              value = "100.64.0.3";
             }
             {
               name = "go2rtc.ts.0upti.me";
               type = "A";
-              value = "100.64.0.11";
+              value = "100.64.0.3";
             }
             {
               name = "succ.ts.0upti.me";
