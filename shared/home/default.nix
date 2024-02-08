@@ -30,6 +30,13 @@
 
       nix-your-shell
     ];
+
+    # FIXME: hack to reload dbus activated things
+    activation.reloadDbus = lib.hm.dag.entryAfter ["reloadSystemd"] ''
+      if [[ -v DBUS_SESSION_BUS_ADDRESS ]]; then
+        run ${pkgs.systemd}/bin/busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig
+      fi
+    '';
   };
 
   programs = {
