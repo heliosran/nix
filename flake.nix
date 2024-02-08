@@ -315,6 +315,12 @@
           system = "aarch64-linux";
         };
 
+        # Orange Pi 3B SBC
+        morgana = mkSystem {
+          hostname = "morgana";
+          system = "aarch64-linux";
+        };
+
         # fake machine to build a generic ISO image
         __iso = mkSystem {
           hostname = "iso";
@@ -368,6 +374,13 @@
           sshUser = "root";
           fastConnection = true;
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.qb;
+        };
+
+        morgana = {
+          hostname = "morgana";
+          sshUser = "root";
+          fastConnection = true;
+          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.morgana;
         };
 
         akane = {

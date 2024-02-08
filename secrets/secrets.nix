@@ -2,7 +2,7 @@ let
   keys = import ../keys.nix;
 in
   with keys; {
-    "dns.age".publicKeys = [k900 konata yui qb];
+    "dns.age".publicKeys = [k900 konata morgana yui qb];
 
     "chinatsu.age".publicKeys = [k900 konata];
     "shadowsocks.age".publicKeys = [k900 konata];

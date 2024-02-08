@@ -75,9 +75,15 @@
           forwardAgent = true;
         };
 
+        "morgana" = {
+          hostname = "morgana";
+          user = "root";
+          forwardAgent = true;
+        };
+
         "gura" = {
           hostname = "gura";
-          user = "k900";
+          user = "root";
           forwardAgent = true;
         };
       };
