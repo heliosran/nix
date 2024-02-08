@@ -4,17 +4,20 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "ndproxy";
-  version = "0.2.3";
+  version = "0.4.1";
 
   src = fetchFromGitHub {
     owner = "6-6-6";
     repo = "ndproxy";
     rev = "v${version}";
-    hash = "sha256-JxT1UcxsbHxYKB30z4xD5fpfOgAW339AahWMGAPbx/o=";
+    hash = "sha256-AZIeDArqkFRS2u0ej2G+EmdaHefoWQVd69B8zJK6mn8=";
   };
 
-  cargoPatches = [./add-cargo-lock.patch];
-  cargoHash = "sha256-mDYzHKqVnah95U0+GzGrIM//auDNpQAyP+U8w9QVdKk=";
+  cargoLock.lockFile = ./Cargo.lock;
+
+  postPatch = ''
+    cp ${./Cargo.lock} Cargo.lock
+  '';
 
   postInstall = ''
     substituteInPlace systemd/ndproxy.service --replace "/usr/bin/ndproxy" "$out/bin/ndproxy"
