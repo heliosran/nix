@@ -1,6 +1,6 @@
 default: update deploy
 
-deploy +TARGETS=".#konata .#yui .#qb":
+deploy +TARGETS=".#konata .#morgana .#qb":
     @deploy --targets {{TARGETS}} --skip-checks -- --verbose -j12 --show-trace -L
 
 update:
