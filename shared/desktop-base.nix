@@ -145,6 +145,9 @@
     flatpak.enable = true;
   };
 
+  # FIXME: remove after staging merge
+  xdg.portal.xdgOpenUsePortal = true;
+
   security = {
     polkit.enable = true;
     pam.loginLimits = [
