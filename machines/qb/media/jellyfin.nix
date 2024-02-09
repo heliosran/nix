@@ -33,4 +33,6 @@
       };
     };
   };
+
+  networking.firewall.allowedUDPPorts = [1900 7359];
 }
