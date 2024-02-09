@@ -87,7 +87,7 @@ in {
         dir_pin = "!PB3";
         enable_pin = "!PA15";
         microsteps = 16;
-        rotation_distance = 22.76500;
+        rotation_distance = lib.mkDefault 22.76500;
         gear_ratio = "50:17";
         nozzle_diameter = 0.4;
         filament_diameter = 1.75;
