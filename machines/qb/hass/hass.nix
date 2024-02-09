@@ -44,7 +44,14 @@
           ];
         };
 
-        default_config = {};
+        # selected bits of default config
+        backup = {};
+        config = {};
+        history = {};
+        homeassistant_alerts = {};
+        mobile_app = {};
+        my = {};
+        sun = {};
 
         frontend.themes = "!include_dir_merge_named themes";
 
