@@ -4,6 +4,8 @@
       enable = true;
       user = "media";
       group = "media";
+      # Jellyfin can't advertise a reverse proxy on DLNA. Ew.
+      openFirewall = true;
     };
 
     nginx = {
@@ -23,16 +25,7 @@
             proxyWebsockets = true;
           };
         };
-
-        "qb.home" = {
-          locations."/" = {
-            proxyPass = "http://jellyfin";
-            proxyWebsockets = true;
-          };
-        };
       };
     };
   };
-
-  networking.firewall.allowedUDPPorts = [1900 7359];
 }
