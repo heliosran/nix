@@ -100,11 +100,6 @@ in {
 
       "heater_fan extruder_fan".pin = "PB1";
 
-      "controller_fan controller_fan" = {
-        pin = "PA14";
-        stepper = "stepper_x,stepper_y,stepper_z,stepper_z1";
-      };
-
       bed_mesh = {
         mesh_min = "15, 15";
         mesh_max = "230, 230";
