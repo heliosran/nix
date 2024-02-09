@@ -20,6 +20,7 @@
           pid_ki = 1.362;
           pid_kd = 152.269;
           rotation_distance = 22.455;
+          pressure_advance = 0.45;
         };
 
         heater_bed = {
