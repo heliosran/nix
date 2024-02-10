@@ -242,7 +242,13 @@ def --wrapped up (...args) {
   nix flake update --commit-lock-file
   git push
 
-  sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --accept-flake-config --log-format internal-json ($args) |& nom --json"
+  # FIXME: remove auto-allocate-uids when Nix is fixed
+  sudo sh -c $"nixos-rebuild switch
+    --flake ($realFlake)
+    --accept-flake-config
+    --log-format internal-json
+    --option auto-allocate-uids false
+    ($args) |& nom --json"
 }
 
 def --wrapped win (cmd, ...rest) {
