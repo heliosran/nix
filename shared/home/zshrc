@@ -15,11 +15,9 @@ function up() {
         local flake=$(_resolve_flake /etc/nixos)
         (cd "$flake"; _update_flake)
 
-        # FIXME: remove auto-allocate-uids when Nix is fixed
         sudo sh -c "nixos-rebuild switch \
             --flake "$flake" \
             --log-format internal-json \
-            --option auto-allocate-uids false \
             $@ |& nom --json"
     }
 

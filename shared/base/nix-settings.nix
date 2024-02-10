@@ -11,16 +11,7 @@
       show-trace = true;
       keep-going = true;
 
-      experimental-features = [
-        "auto-allocate-uids"
-        "cgroups"
-        "flakes"
-        "nix-command"
-        "no-url-literals"
-        "repl-flake"
-      ];
-      auto-allocate-uids = true;
-      use-cgroups = true;
+      experimental-features = ["nix-command" "flakes"];
 
       builders-use-substitutes = true;
       log-lines = 9999;
