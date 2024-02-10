@@ -252,10 +252,6 @@
             # Plasma 6
             (npr 286522 "sha256:0dhlpjap5nkq4h8365m1c5f2rw6zxk2rm9jnb7v70h9f465j2rjd")
           ];
-          jovian = [
-            # BIOS update
-            (jpr 283 "sha256:0x7xqxy2hjmvlnpc50hd6hdsc2rvw66lrp1fchgg4nfh3px4rn4r")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
