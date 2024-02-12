@@ -137,11 +137,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1707706615,
-        "narHash": "sha256-SmmrkZykkoH78T/kRAcyQCogOESYaU77PXyWIGbnvfg=",
+        "lastModified": 1707740602,
+        "narHash": "sha256-8VDfXtRCdn8Wtcfvi9mSraXgQF02VrWNf/+M5uXQv+M=",
         "owner": "girlbossceo",
         "repo": "conduwuit",
-        "rev": "16d384271be06fbe4ef116afdf1197eb3f58323a",
+        "rev": "c98c71eb7c70dcf098177792262307169f7debe7",
         "type": "github"
       },
       "original": {
