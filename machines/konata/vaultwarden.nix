@@ -35,21 +35,13 @@
       ];
     };
     nginx = {
-      upstreams = {
-        vaultwarden = {
-          servers."127.0.0.1:8881" = {};
-          extraConfig = "keepalive 16;";
-        };
+      upstreams.vaultwarden = {
+        servers."127.0.0.1:8881" = {};
+        extraConfig = "keepalive 16;";
       };
-      virtualHosts."bw.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
-        kTLS = true;
-
-        locations."/" = {
-          proxyPass = "http://vaultwarden";
-          proxyWebsockets = true;
-        };
+      virtualHosts."bw.0upti.me".locations."/" = {
+        proxyPass = "http://vaultwarden";
+        proxyWebsockets = true;
       };
     };
   };

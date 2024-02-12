@@ -20,9 +20,6 @@
       };
 
       virtualHosts."api.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
-
         locations."/".proxyPass = "http://api";
 
         extraConfig = ''

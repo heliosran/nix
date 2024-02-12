@@ -22,13 +22,7 @@
       };
 
       virtualHosts = {
-        "matrix.0upti.me" = {
-          forceSSL = true;
-          useACMEHost = "main";
-          kTLS = true;
-
-          locations."/".proxyPass = "http://conduit";
-        };
+        "matrix.0upti.me".locations."/".proxyPass = "http://conduit";
 
         "0upti.me".locations = {
           "= /.well-known/matrix/server".extraConfig = ''

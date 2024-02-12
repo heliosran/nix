@@ -113,19 +113,13 @@
         extraConfig = "keepalive 16;";
       };
 
-      virtualHosts."toot.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
-        kTLS = true;
+      virtualHosts."toot.0upti.me".locations."/" = {
+        proxyPass = "http://akkoma";
+        proxyWebsockets = true;
 
-        locations."/" = {
-          proxyPass = "http://akkoma";
-          proxyWebsockets = true;
-
-          extraConfig = ''
-            client_max_body_size 16m;
-          '';
-        };
+        extraConfig = ''
+          client_max_body_size 16m;
+        '';
       };
     };
   };

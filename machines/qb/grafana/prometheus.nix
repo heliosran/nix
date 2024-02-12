@@ -12,15 +12,9 @@
         servers."127.0.0.1:9001" = {};
         extraConfig = "keepalive 4;";
       };
-      virtualHosts."prometheus.ts.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
-        kTLS = true;
-
-        locations."/" = {
-          proxyPass = "http://prometheus";
-          proxyWebsockets = true;
-        };
+      virtualHosts."prometheus.ts.0upti.me".locations."/" = {
+        proxyPass = "http://prometheus";
+        proxyWebsockets = true;
       };
     };
   };

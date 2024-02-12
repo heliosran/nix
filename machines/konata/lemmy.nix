@@ -8,11 +8,5 @@
 
       settings.hostname = "lemmy.0upti.me";
     };
-
-    nginx.virtualHosts."lemmy.0upti.me" = {
-      forceSSL = true;
-      useACMEHost = "main";
-      kTLS = true;
-    };
   };
 }

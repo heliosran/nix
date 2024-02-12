@@ -22,13 +22,7 @@ in {
     };
 
     # add redirect page to Nginx
-    nginx.virtualHosts."mumble.0upti.me" = {
-      forceSSL = true;
-      useACMEHost = "main";
-      kTLS = true;
-
-      locations."/".return = "301 mumble://0upti.me$request_uri";
-    };
+    nginx.virtualHosts."mumble.0upti.me".locations."/".return = "301 mumble://0upti.me$request_uri";
   };
 
   # allow Murmur to access our certs

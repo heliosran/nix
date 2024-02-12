@@ -15,17 +15,9 @@
         extraConfig = "keepalive 4;";
       };
 
-      virtualHosts = {
-        "paperless.ts.0upti.me" = {
-          forceSSL = true;
-          useACMEHost = "main";
-          kTLS = true;
-
-          locations."/" = {
-            proxyPass = "http://paperless";
-            proxyWebsockets = true;
-          };
-        };
+      virtualHosts."paperless.ts.0upti.me".locations."/" = {
+        proxyPass = "http://paperless";
+        proxyWebsockets = true;
       };
     };
   };

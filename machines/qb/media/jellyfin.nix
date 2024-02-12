@@ -14,17 +14,9 @@
         extraConfig = "keepalive 4;";
       };
 
-      virtualHosts = {
-        "jellyfin.ts.0upti.me" = {
-          forceSSL = true;
-          useACMEHost = "main";
-          kTLS = true;
-
-          locations."/" = {
-            proxyPass = "http://jellyfin";
-            proxyWebsockets = true;
-          };
-        };
+      virtualHosts."jellyfin.ts.0upti.me".locations."/" = {
+        proxyPass = "http://jellyfin";
+        proxyWebsockets = true;
       };
     };
   };

@@ -108,11 +108,6 @@
     fluidd = {
       enable = true;
       hostName = "fluidd.ts.0upti.me";
-      nginx = {
-        serverAliases = ["morgana.home"];
-        forceSSL = true;
-        useACMEHost = "main";
-      };
     };
 
     go2rtc = {
@@ -127,15 +122,9 @@
     nginx = {
       clientMaxBodySize = "500M";
 
-      virtualHosts."go2rtc.ts.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
-        kTLS = true;
-
-        locations."/" = {
-          proxyPass = "http://localhost:1984";
-          proxyWebsockets = true;
-        };
+      virtualHosts."go2rtc.ts.0upti.me".locations."/" = {
+        proxyPass = "http://localhost:1984";
+        proxyWebsockets = true;
       };
     };
   };

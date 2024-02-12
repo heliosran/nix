@@ -17,17 +17,9 @@
       extraConfig = "keepalive 4;";
     };
 
-    virtualHosts = {
-      "qbt.ts.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
-        kTLS = true;
-
-        locations."/" = {
-          proxyPass = "http://qbittorrent";
-          proxyWebsockets = true;
-        };
-      };
+    virtualHosts."qbt.ts.0upti.me".locations."/" = {
+      proxyPass = "http://qbittorrent";
+      proxyWebsockets = true;
     };
   };
 

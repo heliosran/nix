@@ -88,15 +88,9 @@
         extraConfig = "keepalive 16;";
       };
 
-      virtualHosts."ts.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
-        kTLS = true;
-
-        locations."/" = {
-          proxyPass = "http://headscale";
-          proxyWebsockets = true;
-        };
+      virtualHosts."ts.0upti.me".locations."/" = {
+        proxyPass = "http://headscale";
+        proxyWebsockets = true;
       };
     };
   };

@@ -4,10 +4,6 @@
   ...
 }: {
   services.nginx.virtualHosts."0upti.me" = {
-    forceSSL = true;
-    useACMEHost = "main";
-    kTLS = true;
-
     root = inputs.zero-uptime-ui.packages.${pkgs.system}.default;
 
     locations = {

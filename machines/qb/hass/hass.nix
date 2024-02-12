@@ -112,15 +112,9 @@
         extraConfig = "keepalive 4;";
       };
 
-      virtualHosts."hass.ts.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
-        kTLS = true;
-
-        locations."/" = {
-          proxyPass = "http://hass";
-          proxyWebsockets = true;
-        };
+      virtualHosts."hass.ts.0upti.me".locations."/" = {
+        proxyPass = "http://hass";
+        proxyWebsockets = true;
       };
     };
   };

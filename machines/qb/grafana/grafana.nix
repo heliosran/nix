@@ -131,15 +131,9 @@
         extraConfig = "keepalive 4;";
       };
 
-      virtualHosts."grafana.ts.0upti.me" = {
-        forceSSL = true;
-        useACMEHost = "main";
-        kTLS = true;
-
-        locations."/" = {
-          proxyPass = "http://grafana";
-          proxyWebsockets = true;
-        };
+      virtualHosts."grafana.ts.0upti.me".locations."/" = {
+        proxyPass = "http://grafana";
+        proxyWebsockets = true;
       };
     };
   };
