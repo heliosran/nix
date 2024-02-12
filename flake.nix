@@ -273,6 +273,8 @@
             (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
             # Plasma 6
             (npr 286522 "sha256:1r7iyj0iradhacw17b1cc1dbv70m2fg3rmbasapzhxkg4vwhw7sg")
+            # HA hash fix
+            (npr 288275 "sha256:0qna1y9yx8066ik1jfkqf5qza1ka298az5warnyr7bx6mz7y1c6k")
           ];
         };
     }; rec {
