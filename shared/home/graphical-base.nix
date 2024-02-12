@@ -22,8 +22,7 @@
       pinentry
 
       ktailctl
-
-      (kdePackages.callPackage ../../hacks/syncthingtray.nix {})
+      syncthingtray-qt6
 
       piper
     ];
