@@ -96,6 +96,11 @@
       };
 
       extraPackages = ps: [
+        # ESPHome integration
+        ps.aiodiscover
+        ps.scapy
+        # LG TV integration
+        ps.async-upnp-client
         # HACS
         ps.aiogithubapi
         # moonraker integration
