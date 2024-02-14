@@ -270,7 +270,7 @@
         with f; {
           nixpkgs = [
             # Wireplumber 0.5 beta
-            (npr 278760 "sha256:03662nkz4y5sq80ni2v58wwchag1zjizz9scw1rcc438rd1zwcf0")
+            (npr 278760 "sha256:15v9rcw63l3yhzxlnzk573k3yhpz5amnch90rcskjl38nwmr8adf")
             # Plasma 6
             (npr 286522 "sha256:04yx54234pfkf6dy2ika4kisdz9bqaf582piv28f6qmb63ddav9y")
           ];
