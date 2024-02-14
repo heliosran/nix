@@ -46,11 +46,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1705617092,
-        "narHash": "sha256-n9PK4O4X4S1JkwpkMuYm1wHZYJzRqif8g3RuVIPD+rY=",
+        "lastModified": 1707922053,
+        "narHash": "sha256-wSZjK+rOXn+UQiP1NbdNn5/UW6UcBxjvlqr2wh++MbM=",
         "owner": "zhaofengli",
         "repo": "attic",
-        "rev": "fbe252a5c21febbe920c025560cbd63b20e24f3b",
+        "rev": "6eabc3f02fae3683bffab483e614bebfcd476b21",
         "type": "github"
       },
       "original": {
@@ -137,11 +137,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1707740602,
-        "narHash": "sha256-8VDfXtRCdn8Wtcfvi9mSraXgQF02VrWNf/+M5uXQv+M=",
+        "lastModified": 1707922271,
+        "narHash": "sha256-8SBf2692XO66+JWE6XOJb8O2Xco/0CBlPlJcW92gz2Y=",
         "owner": "girlbossceo",
         "repo": "conduwuit",
-        "rev": "c98c71eb7c70dcf098177792262307169f7debe7",
+        "rev": "5b31cdf1b5c19b4bf85552f1b6a718bd6eda7418",
         "type": "github"
       },
       "original": {
@@ -256,11 +256,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1707913508,
-        "narHash": "sha256-xlCAFXYgqoa5KRsKuMw2KF9rsc+iinMkrK79ANGdzO4=",
+        "lastModified": 1707938083,
+        "narHash": "sha256-PqtaSYwFv3GZZB5MlLwtHP2YFWdMGqUL9Yeaxvns0pU=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "e481853dc09fc8b9ae699c19ec7cb84e9922256b",
+        "rev": "08cdfc0fad889a25d06206a75b1971c382fe1fa8",
         "type": "github"
       },
       "original": {
@@ -369,11 +369,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1707683400,
-        "narHash": "sha256-Zc+J3UO1Xpx+NL8UB6woPHyttEy9cXXtm+0uWwzuYDc=",
+        "lastModified": 1707919853,
+        "narHash": "sha256-qxmBGDzutuJ/tsX4gp+Mr7fjxOZBbeT9ixhS5o4iFOw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "21b078306a2ab68748abf72650db313d646cf2ca",
+        "rev": "043ba285c6dc20f36441d48525402bcb9743c498",
         "type": "github"
       },
       "original": {
