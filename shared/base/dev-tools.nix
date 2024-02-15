@@ -9,20 +9,29 @@
     pcscd.enable = true;
   };
 
-  # shared ssh-agent
-  systemd.services.ssh-agent = {
-    wantedBy = ["multi-user.target"];
-    environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
-    serviceConfig = {
-      ExecStartPre = "${pkgs.coreutils}/bin/rm -f $SSH_AUTH_SOCK";
-      ExecStart = "${pkgs.openssh}/bin/ssh-agent -D -a $SSH_AUTH_SOCK";
-      User = "k900";
-    };
-  };
+  systemd = {
+    services = {
+      # shared ssh-agent
+      ssh-agent = {
+        wantedBy = ["multi-user.target"];
+        environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
+        serviceConfig = {
+          ExecStartPre = "${pkgs.coreutils}/bin/rm -f $SSH_AUTH_SOCK";
+          ExecStart = "${pkgs.openssh}/bin/ssh-agent -D -a $SSH_AUTH_SOCK";
+          User = "k900";
+        };
+      };
 
-  systemd.services.nix-daemon.environment = {
-    inherit (config.environment.variables) SSH_AUTH_SOCK;
-    TMPDIR = "/var/tmp";
+      nix-daemon.environment = {
+        inherit (config.environment.variables) SSH_AUTH_SOCK;
+        TMPDIR = "/var/tmp/nix";
+      };
+    };
+
+    # Clean up /var/tmp/nix way more often
+    tmpfiles.rules = [
+      "d /var/tmp/nix 1777 root root 1d"
+    ];
   };
 
   virtualisation.podman = {
