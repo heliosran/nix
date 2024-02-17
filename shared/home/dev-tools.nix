@@ -136,18 +136,34 @@
       extraConfig = {
         color.ui = "auto";
         diff.algorithm = "histogram";
+        merge.conflictstyle = "zdiff3";
         credential.helper = "store";
         init.defaultBranch = "main";
 
         branch.autosetuprebase = "always";
         pull.rebase = "merges";
         rebase.autostash = true;
+        rebase.updateRefs = true;
+
+        fetch = {
+          prune = true;
+          prunetags = true;
+          recurseSubmodules = true;
+        };
+
+        commit.verbose = true;
+        rerere.enabled = true;
+
+        branch.sort = "-committerdate";
+        tag.sort = "-taggerdate";
+        log.date = "iso";
 
         push.default = "current";
 
         submodule.recurse = true;
-        fetch.recurseSubmodules = true;
         push.recurseSubmodules = false;
+        status.submoduleSummary = true;
+        diff.submodule = "log";
 
         url = {
           "ssh://aur@aur.archlinux.org/".insteadOf = "aur:";
