@@ -28,36 +28,7 @@ in {
     consoleLogLevel = 7;
   };
 
-  hardware = {
-    deviceTree.name = "rockchip/rk3588s-orangepi-5.dtb";
-    firmware = [
-      (
-        let
-          firmwareFile = pkgs.fetchurl {
-            url = "https://gitlab.com/rk3588_linux/linux/libmali/-/raw/linux-5.10/firmware/g610/mali_csffw.bin";
-            hash = "sha256-Jn+Vj35jBluM22whGVJvkvCGCyN2rUsAvMEhcn1sTtU=";
-          };
-        in
-          pkgs.runCommand "g610-firmware" {} ''
-            install -Dm444 ${firmwareFile} $out/lib/firmware/arm/mali/arch10.8/mali_csffw.bin
-          ''
-      )
-    ];
-    opengl.package =
-      (pkgs.mesa.overrideAttrs (old: {
-        version = "24.0.0";
-        src = inputs.mesa-panthor;
-        patches = builtins.filter (p: !(lib.strings.hasInfix "000" p)) old.patches;
-
-        # Mesa checks libgbm version to match the driver. So, lie.
-        postPatch =
-          old.postPatch
-          + ''
-            echo "${pkgs.mesa.version}" > VERSION
-          '';
-      }))
-      .drivers;
-  };
+  hardware.deviceTree.name = "rockchip/rk3588s-orangepi-5.dtb";
 
   fileSystems = {
     "/" = {
