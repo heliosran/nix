@@ -179,7 +179,6 @@
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
-      noto-fonts-emoji-blob-bin
       paratype-pt-sans
       paratype-pt-mono
       paratype-pt-serif
@@ -187,19 +186,6 @@
       twemoji-color-font
     ];
     enableDefaultPackages = false;
-
-    fontconfig.localConf = ''
-      <?xml version="1.0" encoding="UTF-8"?>
-      <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
-      <fontconfig>
-        <match>
-          <test name="family"><string>monospace</string></test>
-          <edit name="family" mode="append_last" binding="strong">
-            <string>Blobmoji</string>
-          </edit>
-        </match>
-      </fontconfig>
-    '';
   };
 
   environment = {
