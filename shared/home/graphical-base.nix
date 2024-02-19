@@ -31,7 +31,9 @@
   programs.mpv = {
     enable = true;
     defaultProfiles = ["gpu-hq"];
-    scripts = [pkgs.mpvScripts.uosc];
+    package = pkgs.wrapMpv (pkgs.mpv-unwrapped.override {ffmpeg = pkgs.ffmpeg-full;}) {
+      scripts = [pkgs.mpvScripts.uosc];
+    };
     config = {
       hwdec = "auto";
       ytdl-format = "bestvideo+bestaudio";
