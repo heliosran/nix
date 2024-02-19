@@ -272,7 +272,7 @@
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:15v9rcw63l3yhzxlnzk573k3yhpz5amnch90rcskjl38nwmr8adf")
             # Plasma 6
-            (npr 286522 "sha256:058hvjm0cw2448sjwsb3dgqms3ssh3jvnqg3vp8s0cmg7f7y7izi")
+            (npr 286522 "sha256:1ccllxs112jdpwp7dizaa4i8ch85z7qxcy5ph47si9ys78smj0ds")
             # nixos-rebuild cleanups
             (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
           ];
