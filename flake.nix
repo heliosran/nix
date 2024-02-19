@@ -275,6 +275,8 @@
             (npr 286522 "sha256:1ccllxs112jdpwp7dizaa4i8ch85z7qxcy5ph47si9ys78smj0ds")
             # nixos-rebuild cleanups
             (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
+            # mpv ffmpeg-full
+            (npr 289984 "sha256:0xckwy40n5fcz5a1hswbvr242ybvw29dnshxfqyxh62xvn0fvnyp")
           ];
         };
     }; rec {
