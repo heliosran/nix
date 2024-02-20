@@ -12,6 +12,7 @@
         server_name = "0upti.me";
         database_backend = "rocksdb";
         allow_registration = false;
+        url_preview_domain_contains_allowlist = ["*"];
       };
     };
 
