@@ -28,7 +28,27 @@ in {
     consoleLogLevel = 7;
   };
 
-  hardware.deviceTree.name = "rockchip/rk3588s-orangepi-5.dtb";
+  hardware = {
+    deviceTree.name = "rockchip/rk3588s-orangepi-5.dtb";
+
+    opengl.package = let
+      mesa = pkgs.callPackage ../../hacks/orangepi5/mesa {
+        galliumDrivers = ["panfrost"];
+        vulkanDrivers = ["panfrost"];
+        OpenGL = null;
+        Xplugin = null;
+        enableGalliumNine = false;
+        enableOSMesa = false;
+        enableVaapi = false;
+        enableVdpau = false;
+        enableXa = false;
+      };
+      mesa-panthor = mesa.overrideAttrs (_: {
+        src = inputs.mesa-panthor;
+      });
+    in
+      mesa-panthor.drivers;
+  };
 
   fileSystems = {
     "/" = {
