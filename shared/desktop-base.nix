@@ -59,12 +59,6 @@
     };
   };
 
-  zramSwap = {
-    enable = true;
-    swapDevices = 1;
-    algorithm = "zstd";
-  };
-
   networking = {
     networkmanager = {
       enable = true;
