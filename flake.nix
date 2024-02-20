@@ -277,6 +277,8 @@
             (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
             # mpv fix
             (npr 290009 "sha256:0y07r2v35w1lmc8w9mhgld1arw65iv01kpwwwibvj76i92a8bwm7")
+            # linux-firmware
+            (npr 290216 "sha256:08h8253wgv22x5pp2x36n97x740dpiwh28wnja9dp4a441vyafz6")
           ];
         };
     }; rec {
