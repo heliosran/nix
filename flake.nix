@@ -275,10 +275,6 @@
             (npr 286522 "sha256:0w5gqd89s6gq9lzllcpwffnbbpl08b8k0li6yvbgi8qwkd7nzqj6")
             # nixos-rebuild cleanups
             (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
-            # mpv fix
-            (npr 290009 "sha256:0y07r2v35w1lmc8w9mhgld1arw65iv01kpwwwibvj76i92a8bwm7")
-            # linux-firmware
-            (npr 290216 "sha256:08h8253wgv22x5pp2x36n97x740dpiwh28wnja9dp4a441vyafz6")
           ];
         };
     }; rec {
