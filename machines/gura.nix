@@ -102,8 +102,6 @@
         youtube
         inputstream-adaptive
       ]))
-
-    pkgs.kdePackages.krdp
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
