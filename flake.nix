@@ -41,7 +41,8 @@
     };
 
     crane = {
-      url = "github:ipetkov/crane";
+      # FIXME: unpin
+      url = "github:ipetkov/crane/2c653e4478476a52c6aa3ac0495e4dea7449ea0e";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
