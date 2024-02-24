@@ -282,5 +282,6 @@ try {
     if not (ssh-add -l | str contains "stdin") {
       rbw get 'SSH key' | ssh-add -
     }
+    $env.CACHIX_AUTH_TOKEN = (rbw get Cachix)
   }
 }
