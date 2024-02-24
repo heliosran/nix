@@ -11,15 +11,10 @@
 
   home = {
     packages = with pkgs; [
-      inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin
-
       vscode
 
       kdePackages.skanpage
       kdePackages.yakuake
-
-      rbw
-      pinentry
 
       ktailctl
       syncthingtray-qt6
@@ -28,13 +23,24 @@
     ];
   };
 
-  programs.mpv = {
-    enable = true;
-    defaultProfiles = ["gpu-hq"];
-    scripts = [pkgs.mpvScripts.uosc];
-    config = {
-      hwdec = "auto";
-      ytdl-format = "bestvideo+bestaudio";
+  programs = {
+    firefox = {
+      enable = true;
+      package = inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin;
+      nativeMessagingHosts = [
+        pkgs.fx-cast-bridge
+        pkgs.kdePackages.plasma-browser-integration
+      ];
+    };
+
+    mpv = {
+      enable = true;
+      defaultProfiles = ["gpu-hq"];
+      scripts = [pkgs.mpvScripts.uosc];
+      config = {
+        hwdec = "auto";
+        ytdl-format = "bestvideo+bestaudio";
+      };
     };
   };
 
