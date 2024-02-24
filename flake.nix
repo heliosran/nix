@@ -235,7 +235,8 @@
     };
 
     conduit = {
-      url = "github:girlbossceo/conduwuit";
+      # FIXME: unpin
+      url = "github:K900/conduwuit";
       inputs = {
         attic.follows = "attic";
         nixpkgs.follows = "nixpkgs";
