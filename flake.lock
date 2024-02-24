@@ -137,15 +137,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1708776474,
-        "narHash": "sha256-RuhIRc3xa52/UnYLnEfOS81/7i0lbZmURwlDmqKD9N8=",
-        "owner": "K900",
+        "lastModified": 1708430817,
+        "narHash": "sha256-+hjoH9G6GVSW4FOn5a4oWG/rYeKPMcZUPf1CxiBove0=",
+        "owner": "girlbossceo",
         "repo": "conduwuit",
-        "rev": "80f2d5db9f51098138ff28f92f232ae606e97b9d",
+        "rev": "0593dce8a66788c67e52ecb521c878ef2c53e0c4",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
+        "owner": "girlbossceo",
         "repo": "conduwuit",
         "type": "github"
       }
