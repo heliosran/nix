@@ -10,7 +10,8 @@ stdenv.mkDerivation {
     owner = "armbian";
     repo = "firmware";
     rev = "6b6f053f6089e08dd2a675cda1ec813de2e842e2";
-    hash = "sha256-mDfviA0aMCDesStRq0ei9oNtVCrisaIgTP3W2oMDxfI=";
+    hash = "sha256-LAHKmv5UmJJeDRDHf1RZaAhlqsprEGuwSNYGT2TeZ4g=";
+    sparseCheckout = ["uwe5622"];
   };
 
   buildCommand = ''
