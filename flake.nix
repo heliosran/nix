@@ -333,10 +333,10 @@
         konata = mkSystem {hostname = "konata";};
 
         # Raspberry Pi 4 SBC
-        yui = mkSystem {
-          hostname = "yui";
-          system = "aarch64-linux";
-        };
+        # yui = mkSystem {
+        #   hostname = "yui";
+        #   system = "aarch64-linux";
+        # };
 
         # Orange Pi 5 SBC
         qb = mkSystem {
@@ -391,12 +391,12 @@
           profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.konata;
         };
 
-        yui = {
-          hostname = "yui";
-          sshUser = "root";
-          fastConnection = true;
-          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
-        };
+        # yui = {
+        #   hostname = "yui";
+        #   sshUser = "root";
+        #   fastConnection = true;
+        #   profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
+        # };
 
         qb = {
           hostname = "qb";
