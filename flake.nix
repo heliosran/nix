@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     systems.url = "github:nix-systems/default";
 
@@ -276,8 +276,6 @@
             (npr 286522 "sha256:0sz1irpwph9p3dqcz497zbkng61qacraczknyshiv802nwdivrrx")
             # nixos-rebuild cleanups
             (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
-            # urlwatch fix
-            (npr 291219 "sha256:06s5jbavrk9m9bvx055ir6hg3iwyd1392z2m3xp8x5b5gf3nk62w")
           ];
           jovian = [
             # Mesa 24.0 patches
