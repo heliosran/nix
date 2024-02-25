@@ -279,7 +279,7 @@
           ];
           jovian = [
             # Mesa 24.0 patches
-            (jpr 291 "sha256:04hh3pk9ncin1rmvk20ghib2d5kw4czy5ljqyzbkbil4kpmvbkys")
+            (jpr 291 "sha256:0gjw11p8s1ja8c0yk9y559n5nq3jqdf097wh30k5m04jzr8vnj9s")
           ];
         };
     }; rec {
