@@ -271,15 +271,11 @@
         with f; {
           nixpkgs = [
             # Wireplumber 0.5 beta
-            (npr 278760 "sha256:15v9rcw63l3yhzxlnzk573k3yhpz5amnch90rcskjl38nwmr8adf")
+            (npr 278760 "sha256:1si1fs5dmcsiw2qz7i1w7kk3s0ris2396x4klpaxpa70m73ssh86")
             # Plasma 6
             (npr 286522 "sha256:0sz1irpwph9p3dqcz497zbkng61qacraczknyshiv802nwdivrrx")
             # nixos-rebuild cleanups
             (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
-          ];
-          jovian = [
-            # Mesa 24.0 patches
-            (jpr 291 "sha256:0gjw11p8s1ja8c0yk9y559n5nq3jqdf097wh30k5m04jzr8vnj9s")
           ];
         };
     }; rec {
