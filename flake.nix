@@ -276,12 +276,14 @@
             (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
             # Pipewire config rework
             (npr 282377 "sha256:18fxdxbrv7gjw2vnpsbbi31y0brh8kjiyyipz0ra0y71qksq5lsh")
+            # Pipewire config rework part 2
+            (npr 291513 "sha256:16ddx2n94kzqyy6cpfp6d1py9hc95vdbfdw87bzb4xixhkizh5vh")
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:1si1fs5dmcsiw2qz7i1w7kk3s0ris2396x4klpaxpa70m73ssh86")
           ];
           jovian = [
             # New PW config infra changes
-            (jpr 293 "sha256:1igjb5572c32m80z06xwsdp4xmd1pc7kccf36lnjgbs82bkvhhai")
+            (jpr 293 "sha256:0452d1cazrgnc5x9dllq2xgnas1j65jh4qqbapmpjvskhcsggysi")
           ];
         };
     }; rec {
