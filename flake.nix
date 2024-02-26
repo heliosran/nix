@@ -279,6 +279,10 @@
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:1si1fs5dmcsiw2qz7i1w7kk3s0ris2396x4klpaxpa70m73ssh86")
           ];
+          jovian = [
+            # New PW config infra changes
+            (jpr 293 "sha256:1igjb5572c32m80z06xwsdp4xmd1pc7kccf36lnjgbs82bkvhhai")
+          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
