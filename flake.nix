@@ -272,12 +272,6 @@
           nixpkgs = [
             # Plasma 6
             (npr 286522 "sha256:0xccnbypi7sd9xq1hcshaxaxandcgnv2axl99g99lxbqlrbcj6d6")
-            # nixos-rebuild cleanups
-            (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
-            # Pipewire config rework
-            (npr 282377 "sha256:18fxdxbrv7gjw2vnpsbbi31y0brh8kjiyyipz0ra0y71qksq5lsh")
-            # Pipewire config rework part 2
-            (npr 291513 "sha256:16ddx2n94kzqyy6cpfp6d1py9hc95vdbfdw87bzb4xixhkizh5vh")
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:1si1fs5dmcsiw2qz7i1w7kk3s0ris2396x4klpaxpa70m73ssh86")
           ];
