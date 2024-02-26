@@ -270,12 +270,14 @@
       patches = f:
         with f; {
           nixpkgs = [
-            # Wireplumber 0.5 beta
-            (npr 278760 "sha256:1si1fs5dmcsiw2qz7i1w7kk3s0ris2396x4klpaxpa70m73ssh86")
             # Plasma 6
             (npr 286522 "sha256:0sz1irpwph9p3dqcz497zbkng61qacraczknyshiv802nwdivrrx")
             # nixos-rebuild cleanups
             (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
+            # Pipewire config rework
+            (npr 282377 "sha256:18fxdxbrv7gjw2vnpsbbi31y0brh8kjiyyipz0ra0y71qksq5lsh")
+            # Wireplumber 0.5 beta
+            (npr 278760 "sha256:1si1fs5dmcsiw2qz7i1w7kk3s0ris2396x4klpaxpa70m73ssh86")
           ];
         };
     }; rec {
