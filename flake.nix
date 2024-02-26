@@ -271,7 +271,7 @@
         with f; {
           nixpkgs = [
             # Plasma 6
-            (npr 286522 "sha256:0sz1irpwph9p3dqcz497zbkng61qacraczknyshiv802nwdivrrx")
+            (npr 286522 "sha256:1c100qpxrk4d814d366a8m73aydrdrd8fmm6rf1qyrm0yp52wa51")
             # nixos-rebuild cleanups
             (npr 289680 "sha256:0anmxxhm99bka545hhbsrnsy0hjjdnxjarzcj22z666f68yj50hh")
             # Pipewire config rework
