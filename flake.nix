@@ -277,10 +277,6 @@
             # Yuzu
             (npr 291878 "sha256:16dcsz98i295y76a2yadd4d9a82bdxcjwjpqjsszx3q7ylcb2kxr")
           ];
-          jovian = [
-            # New PW config infra changes
-            (jpr 293 "sha256:0452d1cazrgnc5x9dllq2xgnas1j65jh4qqbapmpjvskhcsggysi")
-          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
