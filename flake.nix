@@ -269,7 +269,7 @@
         with f; {
           nixpkgs = [
             # Wireplumber 0.5 beta
-            (npr 278760 "sha256:1si1fs5dmcsiw2qz7i1w7kk3s0ris2396x4klpaxpa70m73ssh86")
+            (npr 278760 "sha256:1yh6sclc5mjfgrf0s2ynjjbkcz1kf25agl7z30rbzipfh71xknzc")
           ];
         };
     }; rec {
