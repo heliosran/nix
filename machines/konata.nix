@@ -34,6 +34,36 @@
     # ../utils/upgrade-postgres.nix
   ];
 
-  networking.nameservers = ["1.1.1.1" "1.0.0.1" "8.8.8.8"];
+  networking = {
+    nameservers = ["1.1.1.1" "1.0.0.1" "8.8.8.8"];
+    nftables.tables.grchc = {
+      family = "inet";
+      content = ''
+        set GRCHC {
+          type ipv4_addr
+          elements = {
+            185.224.228.0/24,
+            185.224.229.0/24,
+            185.224.230.0/24,
+            185.224.231.0/24,
+            195.209.120.0/24,
+            195.209.121.0/24,
+            195.209.122.0/24,
+            195.209.123.0/24,
+            212.192.156.0/24,
+            212.192.157.0/24,
+            212.192.158.0/24
+          }
+          flags interval
+        }
+
+        chain input {
+          type filter hook input priority 0
+          ip saddr @GRCHC counter drop
+        }
+      '';
+    };
+  };
+
   systemd.network.networks.hetzner.address = ["95.216.204.176/32" "2a01:4f9:c010:45c2::1/128"];
 }
