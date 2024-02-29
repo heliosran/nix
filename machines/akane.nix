@@ -30,11 +30,11 @@ in {
   hardware = {
     enableRedistributableFirmware = true;
 
-    # FIXME: experimental VCN firmware with VP9 decode fix
+    # FIXME: VCN firmware with VP9 decode fix
     firmware = let
       fw = pkgs.fetchurl {
-        url = "https://gitlab.freedesktop.org/mesa/mesa/uploads/24ea6debb6fc3b6cee04b9b8640fc171/yellow_carp_vcn.bin";
-        hash = "sha256-eat0nFFjzSQrOe1q9Tk/Hfv5vtIkzUjQ52SvYtDFqpE=";
+        url = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/977332782302476e1c863b09b840f463d0378807/amdgpu/yellow_carp_vcn.bin";
+        hash = "sha256-loZpa6W6dw23bgKHG4T1q21/b132IKIhrS2o/FHfkqc=";
       };
       fw_installed = pkgs.runCommand "amdgpu-fw" {} ''
         mkdir -p $out/lib/firmware/amdgpu
