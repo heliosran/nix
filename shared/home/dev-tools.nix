@@ -28,6 +28,7 @@
       nix-output-monitor
       nix-tree
 
+      gitoxide
       glab
       git-revise
       git-absorb
