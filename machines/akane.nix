@@ -15,6 +15,7 @@ in {
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = ["kvm-amd"];
 
+    # FIXME: remove when merged
     kernelPatches = [
       {
         name = "s0ix-fix-1";
