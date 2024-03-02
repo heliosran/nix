@@ -228,9 +228,9 @@
     mesa-panthor = {
       type = "gitlab";
       host = "gitlab.freedesktop.org";
-      owner = "bbrezillon";
+      owner = "mesa";
       repo = "mesa";
-      ref = "panfrost-v10";
+      ref = "63d2aa4eb645e32ea3d5aea453a45aa6a3412e15";
       flake = false;
     };
 
