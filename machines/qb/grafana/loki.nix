@@ -27,6 +27,16 @@
         };
       };
 
+      compactor = {
+        working_directory = "/var/lib/loki/compactor";
+        compaction_interval = "10m";
+        retention_enabled = true;
+        retention_delete_delay = "1s";
+        retention_delete_worker_count = 150;
+      };
+
+      limits_config.retention_period = "1w";
+
       schema_config = {
         configs = [
           {
