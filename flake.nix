@@ -272,6 +272,8 @@
             (npr 278760 "sha256:1yh6sclc5mjfgrf0s2ynjjbkcz1kf25agl7z30rbzipfh71xknzc")
             # New kernels
             (npr 292573 "sha256:0haq2x8ms8l00il8a5gwnzjncrz2xyvhqddxas0yvwcajfzj2s9i")
+            # ksycoca fix
+            (npr 292748 "sha256:1a50ayg7w5ncjwvz1xwzgq6r70j7sql1si37dbb71h1xj655b183")
           ];
         };
     }; rec {
