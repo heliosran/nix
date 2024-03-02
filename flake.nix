@@ -272,6 +272,8 @@
             (npr 278760 "sha256:1yh6sclc5mjfgrf0s2ynjjbkcz1kf25agl7z30rbzipfh71xknzc")
             # ksycoca fix
             (npr 292748 "sha256:1a50ayg7w5ncjwvz1xwzgq6r70j7sql1si37dbb71h1xj655b183")
+            # matter-server fix
+            (npr 292787 "sha256:1p153pvc73iv9b0rrsziip6d7mawac3m9b46g67qsj1wbmjxrqzv")
           ];
         };
     }; rec {
