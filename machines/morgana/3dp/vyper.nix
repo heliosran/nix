@@ -175,6 +175,18 @@ in {
         '';
       };
 
+      "idle_timeout" = {
+        gcode = macro ''
+          TURN_OFF_HEATERS # disable all heaters
+          M84 # disable all motors
+          M106 S0 # disable fan
+
+          M117 "Idle poweroff"
+          M112 # power off
+        '';
+        timeout = 300;
+      };
+
       # helper macros to prepare/end prints, set these up in your slicer
       "gcode_macro _START_PRINT" = {
         description = "(internal) Start a new print";
