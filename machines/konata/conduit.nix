@@ -26,6 +26,7 @@
         "matrix.0upti.me".locations."/" = {
           proxyPass = "http://conduit";
           extraConfig = ''
+            proxy_hide_header Access-Control-Allow-Origin;
             add_header Access-Control-Allow-Origin *;
           '';
         };
