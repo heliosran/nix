@@ -23,7 +23,12 @@
       };
 
       virtualHosts = {
-        "matrix.0upti.me".locations."/".proxyPass = "http://conduit";
+        "matrix.0upti.me".locations."/" = {
+          proxyPass = "http://conduit";
+          extraConfig = ''
+            add_header Access-Control-Allow-Origin *;
+          '';
+        };
 
         "0upti.me".locations = {
           "= /.well-known/matrix/server".extraConfig = ''
