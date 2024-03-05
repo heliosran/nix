@@ -221,7 +221,7 @@
     };
 
     linux-rockchip-collabora = {
-      url = "github:K900/linux/rk3588-test";
+      url = "github:K900/linux/rk3588-test-rc8";
       flake = false;
     };
 
