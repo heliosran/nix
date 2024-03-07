@@ -245,6 +245,11 @@
         fenix.follows = "fenix";
       };
     };
+
+    yuzu = {
+      url = "git+https://codeberg.org/K900/yuzu-flake.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   nixConfig = {

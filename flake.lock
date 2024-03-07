@@ -792,6 +792,7 @@
         "spicetify-nix": "spicetify-nix",
         "systems": "systems",
         "winhibit": "winhibit",
+        "yuzu": "yuzu",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
       }
@@ -949,6 +950,26 @@
         "owner": "K900",
         "repo": "winhibit",
         "type": "gitlab"
+      }
+    },
+    "yuzu": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1709794157,
+        "narHash": "sha256-3y/VE/a2vJ99Q0LLzJhospdnvNMwd11rtI7qnouCc3k=",
+        "ref": "refs/heads/main",
+        "rev": "0ec50008fe8099cc2348e6234d26458ca3cdceb3",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://codeberg.org/K900/yuzu-flake.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/K900/yuzu-flake.git"
       }
     },
     "zero-uptime-api": {

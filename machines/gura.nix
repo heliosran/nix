@@ -81,7 +81,7 @@
   environment.systemPackages = [
     pkgs.steamdeck-firmware
 
-    pkgs.yuzu-ea
+    inputs.yuzu.packages.${pkgs.system}.early-access
     pkgs.ryujinx
     pkgs.steam-rom-manager
 
