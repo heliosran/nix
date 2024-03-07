@@ -23,7 +23,7 @@ def --wrapped nix (...args) {
 # }
 
 def "history fzf" [] {
-  commandline (
+  commandline edit (
     history
       | each { |it| $it.command }
       | reverse
