@@ -148,7 +148,6 @@
 
         fetch = {
           prune = true;
-          prunetags = true;
           recurseSubmodules = true;
         };
 
