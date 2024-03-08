@@ -90,6 +90,20 @@
         # ESPHome integration
         ps.aiodiscover
         ps.scapy
+        (ps.buildPythonPackage rec {
+          pname = "aiodhcpwatcher";
+          version = "0.8.0";
+          pyproject = true;
+
+          src = ps.fetchPypi {
+            inherit pname version;
+            hash = "sha256-PwG2YzQXisy73Y04x0lgf8QMKW62sEN4TZAAXdDggEI=";
+          };
+
+          nativeBuildInputs = [ps.poetry-core];
+          propagatedBuildInputs = [ps.scapy];
+        })
+
         # LG TV integration
         ps.async-upnp-client
         # HACS
