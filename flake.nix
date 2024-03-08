@@ -275,8 +275,6 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:0rzmnq4cmm2wd540xbpsk0nkkqydwjvhdh2yg2qnaxj1x20spz38")
-            # Nix 2.16 fix
-            (npr 294055 "sha256:0gci5m4kkwz5rdjmbi4wi7knq8pan1f03npw4nnbnm6jnrax702a")
           ];
         };
     }; rec {
