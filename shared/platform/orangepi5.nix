@@ -14,7 +14,13 @@ in {
       modDirVersion = "6.8.0-rc7";
 
       src = inputs.linux-rockchip-collabora;
-      kernelPatches = [];
+      kernelPatches = [
+        {
+          name = "rockchip-sfc-to-builtin";
+          patch = null;
+          extraStructuredConfig.SPI_ROCKCHIP_SFC = lib.mkForce lib.kernel.yes;
+        }
+      ];
 
       extraMeta.branch = "6.8";
     });
