@@ -20,7 +20,7 @@
       desktopSession = "plasma";
     };
     decky-loader = {
-      enable = true;
+      # enable = true;
       package = pkgs.decky-loader-prerelease;
     };
     devices.steamdeck = {
