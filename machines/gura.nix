@@ -88,7 +88,6 @@
     pkgs.nvtop-amd
 
     pkgs.heroic
-    pkgs.itch
     pkgs.lutris
     pkgs.protontricks
     pkgs.wineWowPackages.stagingFull
