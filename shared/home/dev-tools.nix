@@ -45,7 +45,7 @@
         email = "me@0upti.me";
         base_url = "https://bw.0upti.me/";
         lock_timeout = 60 * 60 * 24;
-        pinentry = "tty";
+        pinentry = pkgs.pinentry-curses // {binaryPath = "bin/pinentry-tty";};
       };
     };
 
