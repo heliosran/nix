@@ -16,29 +16,29 @@ index a26367e9fb19..9777f8a2ed07 100644
  		set_bit(HCI_QUIRK_RAW_DEVICE, &hdev->quirks);
  
 diff --git a/drivers/net/wireless/Kconfig b/drivers/net/wireless/Kconfig
-index 7555af5195ec..98cefc298735 100644
+index c6599594dc99..dcc58210d063 100644
 --- a/drivers/net/wireless/Kconfig
 +++ b/drivers/net/wireless/Kconfig
-@@ -37,6 +37,7 @@ source "drivers/net/wireless/st/Kconfig"
+@@ -36,6 +36,7 @@ source "drivers/net/wireless/st/Kconfig"
  source "drivers/net/wireless/ti/Kconfig"
  source "drivers/net/wireless/zydas/Kconfig"
  source "drivers/net/wireless/quantenna/Kconfig"
 +source "drivers/net/wireless/uwe5622/Kconfig"
  
- source "drivers/net/wireless/legacy/Kconfig"
+ source "drivers/net/wireless/virtual/Kconfig"
  
 diff --git a/drivers/net/wireless/Makefile b/drivers/net/wireless/Makefile
-index 4d7374d567d1..7ffe8309ecd7 100644
+index e1c4141c6004..871c4b388ba6 100644
 --- a/drivers/net/wireless/Makefile
 +++ b/drivers/net/wireless/Makefile
-@@ -21,6 +21,7 @@ obj-$(CONFIG_WLAN_VENDOR_RSI) += rsi/
+@@ -20,6 +20,7 @@ obj-$(CONFIG_WLAN_VENDOR_RSI) += rsi/
  obj-$(CONFIG_WLAN_VENDOR_SILABS) += silabs/
  obj-$(CONFIG_WLAN_VENDOR_ST) += st/
  obj-$(CONFIG_WLAN_VENDOR_TI) += ti/
 +obj-$(CONFIG_SPARD_WLAN_SUPPORT) += uwe5622/
  obj-$(CONFIG_WLAN_VENDOR_ZYDAS) += zydas/
  
- obj-$(CONFIG_WLAN) += legacy/
+ obj-$(CONFIG_WLAN) += virtual/
 diff --git a/drivers/net/wireless/uwe5622/Kconfig b/drivers/net/wireless/uwe5622/Kconfig
 new file mode 100644
 index 000000000000..fe6c8d115c92
@@ -848,10 +848,10 @@ index 000000000000..3dcfb01d3698
 +#endif
 diff --git a/drivers/net/wireless/uwe5622/tty-sdio/tty.c b/drivers/net/wireless/uwe5622/tty-sdio/tty.c
 new file mode 100644
-index 000000000000..36fc7dd558d4
+index 000000000000..39bacbee6d4e
 --- /dev/null
 +++ b/drivers/net/wireless/uwe5622/tty-sdio/tty.c
-@@ -0,0 +1,851 @@
+@@ -0,0 +1,852 @@
 +/*
 + * Copyright (C) 2015 Spreadtrum Communications Inc.
 + *
@@ -880,6 +880,7 @@ index 000000000000..36fc7dd558d4
 +#include <linux/vmalloc.h>
 +#include <linux/atomic.h>
 +#ifdef CONFIG_OF
++#include <linux/of.h>
 +#include <linux/of_device.h>
 +#endif
 +#include <linux/compat.h>
@@ -167620,10 +167621,10 @@ index 000000000000..8000bfea3782
 +
 diff --git a/drivers/net/wireless/uwe5622/unisocwcn/sdio/sdiohal_main.c b/drivers/net/wireless/uwe5622/unisocwcn/sdio/sdiohal_main.c
 new file mode 100755
-index 000000000000..a10b7909e95d
+index 000000000000..d04568bc95c8
 --- /dev/null
 +++ b/drivers/net/wireless/uwe5622/unisocwcn/sdio/sdiohal_main.c
-@@ -0,0 +1,2313 @@
+@@ -0,0 +1,2314 @@
 +/*
 + * Copyright (C) 2017 Spreadtrum Communications Inc.
 + *
@@ -167648,6 +167649,7 @@ index 000000000000..a10b7909e95d
 +#include <linux/kthread.h>
 +#include <linux/module.h>
 +#include <linux/of_device.h>
++#include <linux/of_platform.h>
 +#include <linux/of_gpio.h>
 +#include <linux/pm_runtime.h>
 +#include <linux/mmc/card.h>
@@ -214905,10 +214907,10 @@ index bdee5d649cc6..6cf4be326da7 100644
  	 * closing the transport instead of when opening it.
  	 *
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index d85a7091a116..315e6af045dc 100644
+index 5716345a26df..3dfb36da2640 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -3922,7 +3922,7 @@ static int hci_setup_link_policy_sync(struct hci_dev *hdev)
+@@ -3859,7 +3859,7 @@ static int hci_setup_link_policy_sync(struct hci_dev *hdev)
  		link_policy |= HCI_LP_HOLD;
  	if (lmp_sniff_capable(hdev))
  		link_policy |= HCI_LP_SNIFF;
