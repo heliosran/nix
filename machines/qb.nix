@@ -39,6 +39,7 @@
     ./qb/media/jellyfin.nix
     ./qb/media/ksmbd.nix
     ./qb/media/qbittorrent.nix
+    ./qb/media/sickgear.nix
     ./qb/media/yggdrasil.nix
 
     ./qb/paperless.nix
