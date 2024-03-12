@@ -30,9 +30,6 @@ in
     ROCKCHIP_TPL = "${rkbin}/bin/rk35/rk3566_ddr_1056MHz_v1.18.bin";
     BL31 = "${rkbin}/bin/rk35/rk3568_bl31_v1.43.elf";
 
-    # FIXME: seems to not like nixpkgs dtc for some reason
-    extraMakeFlags = ["DTC=./scripts/dtc/dtc"];
-
     filesToInstall = [".config" "u-boot.itb" "idbloader.img" "u-boot-rockchip.bin" "u-boot-rockchip-spi.bin"];
 
     extraMeta.platforms = ["aarch64-linux"];

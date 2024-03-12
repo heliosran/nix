@@ -43,16 +43,12 @@ in
 
     defconfig = "orangepi-5-rk3588s_defconfig";
     extraConfig = ''
-      CONFIG_ROCKCHIP_SPI_IMAGE=y
       CONFIG_SATA=y
       CONFIG_CMD_SATA=y
     '';
 
     ROCKCHIP_TPL = "${rkbin}/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2736MHz_v1.12.bin";
     BL31 = "${tfa}/bl31.elf";
-
-    # FIXME: seems to not like nixpkgs dtc for some reason
-    extraMakeFlags = ["DTC=./scripts/dtc/dtc"];
 
     filesToInstall = [".config" "u-boot.itb" "idbloader.img" "u-boot-rockchip.bin" "u-boot-rockchip-spi.bin"];
 
