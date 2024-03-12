@@ -43,6 +43,7 @@ in
 
     defconfig = "orangepi-5-rk3588s_defconfig";
     extraConfig = ''
+      CONFIG_ROCKCHIP_SPI_IMAGE=y
       CONFIG_SATA=y
       CONFIG_CMD_SATA=y
     '';
