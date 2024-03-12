@@ -275,8 +275,6 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:0rzmnq4cmm2wd540xbpsk0nkkqydwjvhdh2yg2qnaxj1x20spz38")
-            # linux-firmware bump
-            (npr 295288 "sha256:1idkgifi29qz27ia48hq2x6z5yl2syga8bq5rkvhd8nvyz8vwjbm")
           ];
         };
     }; rec {
