@@ -29,21 +29,6 @@ in {
 
   hardware = {
     enableRedistributableFirmware = true;
-
-    # FIXME: VCN firmware with VP9 decode fix
-    firmware = let
-      fw = pkgs.fetchurl {
-        url = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/977332782302476e1c863b09b840f463d0378807/amdgpu/yellow_carp_vcn.bin";
-        hash = "sha256-loZpa6W6dw23bgKHG4T1q21/b132IKIhrS2o/FHfkqc=";
-      };
-      fw_installed = pkgs.runCommand "amdgpu-fw" {} ''
-        mkdir -p $out/lib/firmware/amdgpu
-        cp ${fw} $out/lib/firmware/amdgpu/yellow_carp_vcn.bin
-      '';
-    in [
-      (pkgs.lib.hiPrio fw_installed)
-    ];
-
     # disable amd vendor driver to save some space
     amdgpu.amdvlk = false;
   };
