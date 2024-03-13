@@ -13,7 +13,7 @@
 
   services.nginx = {
     upstreams.qbittorrent = {
-      servers."127.0.0.1:8080" = {};
+      servers."127.0.0.1:8082" = {};
       extraConfig = "keepalive 4;";
     };
 
