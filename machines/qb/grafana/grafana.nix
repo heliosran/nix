@@ -30,7 +30,8 @@
 
         dashboards.default_home_dashboard_path = "${./dashboards/home.json}";
 
-        feature_toggles.enable = "newPanelChromeUI topnav topNavCommandPalette";
+        feature_toggles.enable = "autoMigrateOldPanels newVizTooltips";
+        security.angular_support_enabled = false;
       };
 
       provision = {
