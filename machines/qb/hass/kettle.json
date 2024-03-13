@@ -1,0 +1,239 @@
+{
+    "switch": [
+        {
+            "unique_id": "polaris_kettle_switch",
+            "object_id": "polaris_kettle",
+            "name": null,
+            "icon": "mdi:kettle",
+            "device": {
+                "identifiers": [
+                    "polaris_86_f1e588819e63a63209881c99892af916"
+                ],
+                "manufacturer": "Polaris",
+                "model": "PWK 1725CGLD",
+                "name": "Polaris Kettle"
+            },
+            "availability": [
+                {
+                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "payload_available": "false",
+                    "payload_not_available": "true"
+                }
+            ],
+            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/mode",
+            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/mode",
+            "payload_on": "1",
+            "payload_off": "0",
+            "state_on": true,
+            "state_off": false,
+            "value_template": "{{ value | int | bool }}"
+        },
+        {
+            "unique_id": "polaris_kettle_sound",
+            "object_id": "polaris_kettle_sound",
+            "name": "Sounds",
+            "icon": "mdi:volume-high",
+            "entity_category": "config",
+            "device": {
+                "identifiers": [
+                    "polaris_86_f1e588819e63a63209881c99892af916"
+                ],
+                "manufacturer": "Polaris",
+                "model": "PWK 1725CGLD",
+                "name": "Polaris Kettle"
+            },
+            "availability": [
+                {
+                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "payload_available": "false",
+                    "payload_not_available": "true"
+                }
+            ],
+            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/sound",
+            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/sound",
+            "payload_on": "true",
+            "payload_off": "false"
+        },
+        {
+            "unique_id": "polaris_kettle_backlight",
+            "object_id": "polaris_kettle_backlight",
+            "name": "Temperature light",
+            "icon": "mdi:alarm-light",
+            "entity_category": "config",
+            "device": {
+                "identifiers": [
+                    "polaris_86_f1e588819e63a63209881c99892af916"
+                ],
+                "manufacturer": "Polaris",
+                "model": "PWK 1725CGLD",
+                "name": "Polaris Kettle"
+            },
+            "availability": [
+                {
+                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "payload_available": "false",
+                    "payload_not_available": "true"
+                }
+            ],
+            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/backlight",
+            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/backlight",
+            "payload_on": "true",
+            "payload_off": "false"
+        }
+    ],
+    "lock": [
+        {
+            "unique_id": "polaris_kettle_childlock",
+            "object_id": "polaris_kettle_childlock",
+            "name": "Child lock",
+            "entity_category": "config",
+            "device": {
+                "identifiers": [
+                    "polaris_86_f1e588819e63a63209881c99892af916"
+                ],
+                "manufacturer": "Polaris",
+                "model": "PWK 1725CGLD",
+                "name": "Polaris Kettle"
+            },
+            "availability": [
+                {
+                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "payload_available": "false",
+                    "payload_not_available": "true"
+                }
+            ],
+            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/child_lock",
+            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/child_lock",
+            "payload_lock": "true",
+            "payload_unlock": "false",
+            "state_locked": "true",
+            "state_unlocked": "false"
+        }
+    ],
+    "light": [
+        {
+            "unique_id": "polaris_kettle_light",
+            "object_id": "polaris_kettle_light",
+            "name": "Backlight",
+            "device": {
+                "identifiers": [
+                    "polaris_86_f1e588819e63a63209881c99892af916"
+                ],
+                "manufacturer": "Polaris",
+                "model": "PWK 1725CGLD",
+                "name": "Polaris Kettle"
+            },
+            "availability": [
+                {
+                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "payload_available": "false",
+                    "payload_not_available": "true"
+                }
+            ],
+            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/night",
+            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/night",
+            "rgb_state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/program_data/0",
+            "rgb_command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/program_data/0",
+            "rgb_value_template": "{{ value[0:2] | int(base=16) }}, {{ value[2:4] | int(base=16) }}, {{ value[4:6] | int(base=16) }}",
+            "rgb_command_template": "{{ '%02x%02x%02x' | format(red, green, blue) }}",
+            "payload_on": "true",
+            "payload_off": "false"
+        }
+    ],
+    "sensor": [
+        {
+            "unique_id": "polaris_kettle_rssi",
+            "object_id": "polaris_kettle_rssi",
+            "entity_category": "diagnostic",
+            "unit_of_measurement": "dBm",
+            "device_class": "signal_strength",
+            "state_class": "measurement",
+            "device": {
+                "identifiers": [
+                    "polaris_86_f1e588819e63a63209881c99892af916"
+                ],
+                "manufacturer": "Polaris",
+                "model": "PWK 1725CGLD",
+                "name": "Polaris Kettle"
+            },
+            "availability": [
+                {
+                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "payload_available": "false",
+                    "payload_not_available": "true"
+                }
+            ],
+            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/diag/rssi"
+        },
+        {
+            "unique_id": "polaris_kettle_temperature",
+            "object_id": "polaris_kettle_temperature",
+            "unit_of_measurement": "°C",
+            "suggested_display_precision": 0,
+            "device_class": "temperature",
+            "state_class": "measurement",
+            "device": {
+                "identifiers": [
+                    "polaris_86_f1e588819e63a63209881c99892af916"
+                ],
+                "manufacturer": "Polaris",
+                "model": "PWK 1725CGLD",
+                "name": "Polaris Kettle"
+            },
+            "availability": [
+                {
+                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "payload_available": "false",
+                    "payload_not_available": "true"
+                }
+            ],
+            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/sensor/temperature"
+        }
+    ],
+    "water_heater": [
+        {
+            "unique_id": "polaris_kettle_heater",
+            "object_id": "polaris_kettle",
+            "name": null,
+            "icon": "mdi:kettle",
+            "device": {
+                "identifiers": [
+                    "polaris_86_f1e588819e63a63209881c99892af916"
+                ],
+                "manufacturer": "Polaris",
+                "model": "PWK 1725CGLD",
+                "name": "Polaris Kettle"
+            },
+            "availability": [
+                {
+                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "payload_available": "false",
+                    "payload_not_available": "true"
+                }
+            ],
+            "current_temperature_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/sensor/temperature",
+            "max_temp": 100,
+            "min_temp": 30,
+            "optimistic": true,
+            "modes": [
+                "off",
+                "Boiling",
+                "Warming",
+                "Heating",
+                "IQ Boiling"
+            ],
+            "payload_on": "1",
+            "payload_off": "0",
+            "mode_state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/mode",
+            "mode_state_template": "{{ {\"0\": \"off\", \"1\": \"Boiling\", \"3\": \"Warming\", \"4\": \"Heating\", \"5\": \"IQ Boiling\"}[value] }}",
+            "mode_command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/mode",
+            "mode_command_template": "{{ {\"off\": \"0\", \"Boiling\": \"1\", \"Warming\": \"3\", \"Heating\": \"4\", \"IQ Boiling\": \"5\"}[value] }}",
+            "power_command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/mode",
+            "temperature_state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/temperature",
+            "temperature_command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/temperature",
+            "temperature_command_template": "{{ value | round }}",
+            "precision": 1,
+            "temperature_unit": "C"
+        }
+    ]
+}
