@@ -370,11 +370,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1710349883,
-        "narHash": "sha256-bjbdS2mC76xNJwt1d/uZa+JdHR8CCyYbF4Ey/NgOJus=",
+        "lastModified": 1710401383,
+        "narHash": "sha256-jskq7uDpKXrRoY4hDpNqykmSSKHUXYlo7ZFc/se7fus=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2f0db7d418e781354d8a3c50e611e3b1cd413087",
+        "rev": "1ab3cec3a1bbb065b2d52b913d1431366028d5b5",
         "type": "github"
       },
       "original": {
@@ -386,11 +386,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1710025765,
-        "narHash": "sha256-CnNH3E1xB/xfif+KotTfvSGLLqOZ0OvUcUrDsFMwN6Q=",
+        "lastModified": 1710404304,
+        "narHash": "sha256-tYsUAsZgt9TT7d+r1KRYHWyBRWedJ39SXNBVSCQVsGQ=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "2e8c168044e86ee1344c18bde5caeffe205292f2",
+        "rev": "ffa51458aec4d53aac85b6dee1ee2ec29f4e953f",
         "type": "github"
       },
       "original": {
@@ -439,11 +439,11 @@
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
-        "lastModified": 1710261790,
-        "narHash": "sha256-qXYext2BNOp96lfJ2w+i46Zvozs6v1v8UX+tBFwiKAM=",
+        "lastModified": 1710404936,
+        "narHash": "sha256-aFgR1t0QcSnHngeb9VC22dm7r32lgpqF0ueeX9V491U=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "95968498d3509b98c2d0627e784461af55856956",
+        "rev": "f30fd1ea5b67d475e348af1f18c883af37eb8ff0",
         "type": "github"
       },
       "original": {
