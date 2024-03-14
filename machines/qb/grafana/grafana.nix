@@ -1,4 +1,4 @@
-{
+{pkgs, ...}: {
   age.secrets.grafana_contact_points = {
     file = ../../../secrets/grafana_contact_points.age;
     owner = "grafana";
@@ -7,6 +7,9 @@
   services = {
     grafana = {
       enable = true;
+
+      # FIXME: remove this
+      package = pkgs.grafana.overrideAttrs (_: {doCheck = false;});
 
       settings = {
         server = {
