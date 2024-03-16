@@ -17,5 +17,6 @@ in
     "akkoma/default_signer.age".publicKeys = [k900 konata];
 
     "grafana_contact_points.age".publicKeys = [k900 qb];
+    "shadowsocks-client.age".publicKeys = [k900 qb];
     "urlwatch.age".publicKeys = [k900 qb];
   }

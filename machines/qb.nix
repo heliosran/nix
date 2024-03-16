@@ -43,6 +43,7 @@
     ./qb/media/prowlarr.nix
     ./qb/media/qbittorrent.nix
     ./qb/media/radarr.nix
+    ./qb/media/shadowsocks.nix
     ./qb/media/sonarr.nix
     ./qb/media/yggdrasil.nix
 
