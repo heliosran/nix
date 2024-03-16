@@ -57,7 +57,6 @@
 
     eza = {
       enable = true;
-      enableNushellIntegration = true;
       extraOptions = ["--classify" "--color-scale" "--git" "--group-directories-first"];
     };
 
