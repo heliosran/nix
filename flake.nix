@@ -275,6 +275,8 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:0rzmnq4cmm2wd540xbpsk0nkkqydwjvhdh2yg2qnaxj1x20spz38")
+            # Sonarr update
+            (npr 222640 "sha256:0p06nxmn8wmid21blw5322frf4am1jid0l103r90z0ng45d3gbr3")
           ];
         };
     }; rec {
