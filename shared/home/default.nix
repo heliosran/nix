@@ -21,7 +21,6 @@
 
       # misc utils
       erdtree
-      eza
       fd
       jq
       doggo
@@ -54,6 +53,12 @@
     bat = {
       enable = true;
       config.theme = "OneHalfDark";
+    };
+
+    eza = {
+      enable = true;
+      enableNushellIntegration = true;
+      extraOptions = ["--classify" "--color-scale" "--git" "--group-directories-first"];
     };
 
     htop = {
@@ -110,6 +115,8 @@
         };
       };
     };
+
+    zoxide.enable = true;
 
     starship = {
       enable = true;
@@ -251,8 +258,6 @@
       shellAliases = {
         ip = "ip --color=auto";
         ccat = "bat";
-        eza = "eza --classify --color-scale --git --group-directories-first";
-        ls = "eza";
       };
 
       localVariables = {
