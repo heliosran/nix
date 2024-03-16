@@ -6,10 +6,13 @@
       extraComponents = [
         "androidtv"
         "androidtv_remote"
+        "cast" # required by ... something?
+        "dhcp" # required by esphome
         "esphome"
         "met"
         "mobile_app"
         "mqtt"
+        "ssdp" # required by webostv
         "webostv"
       ];
 
@@ -57,32 +60,18 @@
       };
 
       extraPackages = ps: [
-        # ESPHome integration
-        ps.aiodiscover
-        ps.scapy
-        (ps.buildPythonPackage rec {
-          pname = "aiodhcpwatcher";
-          version = "0.8.0";
-          pyproject = true;
-
-          src = ps.fetchPypi {
-            inherit pname version;
-            hash = "sha256-PwG2YzQXisy73Y04x0lgf8QMKW62sEN4TZAAXdDggEI=";
-          };
-
-          nativeBuildInputs = [ps.poetry-core];
-          propagatedBuildInputs = [ps.scapy];
-        })
-
-        # LG TV integration
-        ps.async-upnp-client
         # HACS
         ps.aiogithubapi
+
         # moonraker integration
         ps.moonraker-api
+
         # ThinQ integration
         ps.pycountry
         ps.xmltodict
+
+        # Soundbar integration
+        ps.pysmartthings
       ];
     };
 
