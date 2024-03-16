@@ -275,12 +275,6 @@
           nixpkgs = [
             # Wireplumber 0.5 beta
             (npr 278760 "sha256:0rzmnq4cmm2wd540xbpsk0nkkqydwjvhdh2yg2qnaxj1x20spz38")
-            # Sonarr update
-            (npr 222640 "sha256:0p06nxmn8wmid21blw5322frf4am1jid0l103r90z0ng45d3gbr3")
-            # Grafana update
-            (npr 292997 "sha256:0ypgqdgbp9shs2d3sskdar5q1d6k4w49c2pckx1w89vwkfjrxpz1")
-            # kernel fix
-            (npr 296448 "sha256:0cpi8hrr45ycvkb951cd9vg00dx8g8vby1px10ciwz137zmajvli")
           ];
         };
     }; rec {
