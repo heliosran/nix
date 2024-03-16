@@ -1,9 +1,9 @@
 def --wrapped nix-shell (...args) {
-  nix-your-shell nu nix-shell -- ...$args
+  nix-your-shell nu --nom nix-shell -- ...$args
 }
 
 def --wrapped nix (...args) {
-  nix-your-shell nu nix -- ...$args
+  nix-your-shell nu --nom nix -- ...$args
 }
 
 # https://www.nushell.sh/cookbook/external_completers.html#fish-completer
