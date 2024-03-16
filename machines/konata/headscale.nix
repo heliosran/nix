@@ -63,7 +63,27 @@
               value = "100.64.0.4";
             }
             {
-              name = "sickgear.ts.0upti.me";
+              name = "prowlarr.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.4";
+            }
+            {
+              name = "sonarr.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.4";
+            }
+            {
+              name = "radarr.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.4";
+            }
+            {
+              name = "bazarr.ts.0upti.me";
+              type = "A";
+              value = "100.64.0.4";
+            }
+            {
+              name = "lidarr.ts.0upti.me";
               type = "A";
               value = "100.64.0.4";
             }

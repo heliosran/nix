@@ -34,12 +34,16 @@
     ./qb/hass/hass.nix
     ./qb/hass/flashmq
 
+    ./qb/media/bazarr.nix
     ./qb/media/group.nix
     ./qb/media/i2p.nix
     ./qb/media/jellyfin.nix
     ./qb/media/ksmbd.nix
+    ./qb/media/lidarr.nix
+    ./qb/media/prowlarr.nix
     ./qb/media/qbittorrent.nix
-    ./qb/media/sickgear.nix
+    ./qb/media/radarr.nix
+    ./qb/media/sonarr.nix
     ./qb/media/yggdrasil.nix
 
     ./qb/paperless.nix
