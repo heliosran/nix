@@ -277,6 +277,8 @@
             (npr 278760 "sha256:0rzmnq4cmm2wd540xbpsk0nkkqydwjvhdh2yg2qnaxj1x20spz38")
             # Sonarr update
             (npr 222640 "sha256:0p06nxmn8wmid21blw5322frf4am1jid0l103r90z0ng45d3gbr3")
+            # Grafana update
+            (npr 292997 "sha256:0ypgqdgbp9shs2d3sskdar5q1d6k4w49c2pckx1w89vwkfjrxpz1")
           ];
         };
     }; rec {
