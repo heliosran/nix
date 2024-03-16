@@ -1,8 +1,15 @@
 {pkgs, ...}: {
   environment.systemPackages = [pkgs.ksmbd-tools];
+
   systemd = {
     packages = [pkgs.ksmbd-tools];
     services.ksmbd.wantedBy = ["multi-user.target"];
+  };
+
+  # enable wsdd to be discoverable by Windows clients
+  services.samba-wsdd = {
+    enable = true;
+    openFirewall = true;
   };
 
   environment.etc = {
@@ -20,6 +27,14 @@
     # user guest, no password
     "ksmbd/ksmbdpwd.db".text = ''
       guest:MdbP4NFq6TG3PFnX4MCJwA==
+    '';
+
+    # enable mDNS to be discoverable by normal clients
+    "systemd/dnssd/smb.dnssd".text = ''
+      [Service]
+      Name=%H
+      Type=_smb._tcp
+      Port=445
     '';
   };
 

@@ -59,6 +59,7 @@
       enable = true;
       settings.General.Country = "RU";
     };
+    firewall.allowedUDPPorts = [5353]; # mDNS
   };
 
   systemd.network = {
@@ -70,12 +71,14 @@
         name = "en*";
         DHCP = "yes";
         domains = ["home"];
+        networkConfig.MulticastDNS = true;
       };
 
       wireless = {
         name = "wl*";
         DHCP = "yes";
         domains = ["home"];
+        networkConfig.MulticastDNS = true;
       };
     };
   };
