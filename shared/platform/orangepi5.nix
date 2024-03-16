@@ -10,18 +10,9 @@
 in {
   boot = {
     kernelPackages = crossPkgs.linuxPackagesFor (crossPkgs.buildLinux {
-      version = "6.8.0";
-      modDirVersion = "6.8.0";
-
+      version = "6.8.1";
+      modDirVersion = "6.8.1";
       src = inputs.linux-rockchip-collabora;
-      kernelPatches = [
-        {
-          name = "rockchip-sfc-to-builtin";
-          patch = null;
-          extraStructuredConfig.SPI_ROCKCHIP_SFC = lib.mkForce lib.kernel.yes;
-        }
-      ];
-
       extraMeta.branch = "6.8";
     });
 
