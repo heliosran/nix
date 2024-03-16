@@ -6,12 +6,10 @@
       extraComponents = [
         "androidtv"
         "androidtv_remote"
-        "cast"
         "esphome"
         "met"
         "mobile_app"
         "mqtt"
-        "smartthings"
         "webostv"
       ];
 
