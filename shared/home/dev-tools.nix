@@ -25,7 +25,6 @@
       nix-top
       nix-diff
       nix-init
-      nix-output-monitor
       nix-tree
 
       gitoxide
