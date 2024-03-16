@@ -279,6 +279,8 @@
             (npr 222640 "sha256:0p06nxmn8wmid21blw5322frf4am1jid0l103r90z0ng45d3gbr3")
             # Grafana update
             (npr 292997 "sha256:0ypgqdgbp9shs2d3sskdar5q1d6k4w49c2pckx1w89vwkfjrxpz1")
+            # kernel fix
+            (npr 296448 "sha256:0kj949j8ja5d6qq6hxrpxj70p97sdmka5fjwjg2xigyzrrhz73nz")
           ];
         };
     }; rec {
