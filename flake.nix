@@ -280,6 +280,9 @@
             # corectrl 1.4.0
             (npr 296941 "sha256:1kp89gjkz1bsl35qxp2ja3ci2jmfi92h1inz3iq3j4ghlk21nq88")
           ];
+          jovian = [
+            (jpr 310 "sha256:1k9d21ap0l4825hzgihnnvvn5qxfq5s78ph762abjbmxl43pnba9")
+          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
