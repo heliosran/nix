@@ -65,6 +65,7 @@ in {
       "g" = "games1";
       "h" = "games2";
       "i" = "games3";
+      "j" = "games4";
     };
 
   environment.systemPackages = [pkgs.vial pkgs.prusa-slicer];
