@@ -273,12 +273,8 @@
       patches = f:
         with f; {
           nixpkgs = [
-            # Wireplumber 0.5
-            (npr 278760 "sha256:1cw3fnpbmnbzppwl8nrx5iz6gwr6jn7wvyv5sy4b4jb5mai643hk")
             # kernel config changes
             (npr 296867 "sha256:0f30pgg6afq0gmf2jbcpd91m7wh9xshha9cv02s0h4p5f3b22ggx")
-            # corectrl 1.4.0
-            (npr 296941 "sha256:1kp89gjkz1bsl35qxp2ja3ci2jmfi92h1inz3iq3j4ghlk21nq88")
           ];
           jovian = [
             (jpr 310 "sha256:1k9d21ap0l4825hzgihnnvvn5qxfq5s78ph762abjbmxl43pnba9")
