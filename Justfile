@@ -21,3 +21,6 @@ sd TARGET:
 
 iso:
     @nom build ".#nixosConfigurations.__iso.config.system.build.isoImage" --verbose -j12 --show-trace -L
+
+provision:
+    sudo ln -s {{justfile_directory()}}/flake.nix /etc/nixos/flake.nix
