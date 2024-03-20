@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1710940736,
-        "narHash": "sha256-GXgkVmfeWRsupAFnoAsDRteNR2CpBckYbhyxqs/Adf4=",
+        "lastModified": 1710954791,
+        "narHash": "sha256-GAI9Ac8U+G/0p0xNsHawRDQwsw9f429q7AiEio9MmaU=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "d11000cc8aee5d4ba1c4b2accffc84aac82f4be7",
+        "rev": "d0eac74ece358d7e6725fcb824fdc8718db72857",
         "type": "github"
       },
       "original": {
@@ -959,11 +959,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1709794157,
-        "narHash": "sha256-3y/VE/a2vJ99Q0LLzJhospdnvNMwd11rtI7qnouCc3k=",
+        "lastModified": 1710945972,
+        "narHash": "sha256-8KQseeV8HTXzxl5ZjhNaErLSNkkbh7TWiTMfc3/8CAA=",
         "ref": "refs/heads/main",
-        "rev": "0ec50008fe8099cc2348e6234d26458ca3cdceb3",
-        "revCount": 2,
+        "rev": "2f6787644b6c4706e0454c9f06b99f354972b935",
+        "revCount": 4,
         "type": "git",
         "url": "https://codeberg.org/K900/yuzu-flake.git"
       },
