@@ -439,11 +439,11 @@
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
-        "lastModified": 1710598277,
-        "narHash": "sha256-UKlxJgH9ZevM3vnH8O4/H4JOmwGQIDjHTnxR4bD82qs=",
+        "lastModified": 1710915534,
+        "narHash": "sha256-UlKBcZ015FJeM0bdLgIuMoQtjmJgrnk5ouuxR2vZ8mA=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "7e4a628e0f9f6da6b55cd32c76e3f9b65631bca5",
+        "rev": "bd6a6b67e0bceff68306e86c53e5d558d34748f7",
         "type": "github"
       },
       "original": {
@@ -657,11 +657,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1710892928,
-        "narHash": "sha256-O5txDG7Q9YwcZ9r1MFfFMEem4Gy/DxXPHOfnvkr2quI=",
+        "lastModified": 1710914468,
+        "narHash": "sha256-dPxT1es9S09Bl+W9SIlMpphd3wDKsvOckCAxabjGrD4=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a474411771523ecb4092d05e6dfa1a47c4a85791",
+        "rev": "a961743f9522af2f84b96bb3e2008ffc1c7b6a47",
         "type": "github"
       },
       "original": {
