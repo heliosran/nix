@@ -37,12 +37,8 @@ in {
     amdgpu.amdvlk = false;
   };
 
-  services = {
-    xserver.dpi = 120;
-
-    # for udev rules
-    udev.packages = [pkgs.vial pkgs.qmk-udev-rules];
-  };
+  # udev rules for keyboard
+  services.udev.packages = [pkgs.vial pkgs.qmk-udev-rules];
 
   fileSystems =
     {

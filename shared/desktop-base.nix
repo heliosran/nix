@@ -81,9 +81,9 @@
   };
 
   services = {
+    desktopManager.plasma6.enable = true;
     xserver = {
       enable = true;
-      desktopManager.plasma6.enable = true;
 
       displayManager = {
         sddm = {
@@ -95,21 +95,6 @@
           enable = true;
           user = "k900";
         };
-      };
-
-      libinput = {
-        enable = true;
-        touchpad = {
-          naturalScrolling = true;
-          disableWhileTyping = true;
-        };
-      };
-
-      wacom.enable = true;
-
-      xkb = {
-        options = "grp:caps_toggle,grp_led:scroll";
-        layout = "us,ru";
       };
     };
 
