@@ -270,9 +270,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches = f:
-      #   with f; {
-      #   };
+      patches = f:
+        with f; {
+          nixpkgs = [
+            # uboot for orangepi5
+            (npr 292667 "sha256:1d1y4a2mqzr2mpzgb7smg3l1698h5h6hh12dvvr1nfz65p0bgh3s")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
