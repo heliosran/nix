@@ -7,7 +7,7 @@
             "icon": "mdi:kettle",
             "device": {
                 "identifiers": [
-                    "polaris_86_f1e588819e63a63209881c99892af916"
+                    "polaris_ac0bfbec086f"
                 ],
                 "manufacturer": "Polaris",
                 "model": "PWK 1725CGLD",
@@ -15,13 +15,13 @@
             },
             "availability": [
                 {
-                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "topic": "polaris/ac0bfbec086f/state/error/connection",
                     "payload_available": "false",
                     "payload_not_available": "true"
                 }
             ],
-            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/mode",
-            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/mode",
+            "state_topic": "polaris/ac0bfbec086f/state/mode",
+            "command_topic": "polaris/ac0bfbec086f/control/mode",
             "payload_on": "1",
             "payload_off": "0",
             "state_on": true,
@@ -36,7 +36,7 @@
             "entity_category": "config",
             "device": {
                 "identifiers": [
-                    "polaris_86_f1e588819e63a63209881c99892af916"
+                    "polaris_ac0bfbec086f"
                 ],
                 "manufacturer": "Polaris",
                 "model": "PWK 1725CGLD",
@@ -44,13 +44,13 @@
             },
             "availability": [
                 {
-                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "topic": "polaris/ac0bfbec086f/state/error/connection",
                     "payload_available": "false",
                     "payload_not_available": "true"
                 }
             ],
-            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/sound",
-            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/sound",
+            "state_topic": "polaris/ac0bfbec086f/state/sound",
+            "command_topic": "polaris/ac0bfbec086f/control/sound",
             "payload_on": "true",
             "payload_off": "false"
         },
@@ -62,7 +62,7 @@
             "entity_category": "config",
             "device": {
                 "identifiers": [
-                    "polaris_86_f1e588819e63a63209881c99892af916"
+                    "polaris_ac0bfbec086f"
                 ],
                 "manufacturer": "Polaris",
                 "model": "PWK 1725CGLD",
@@ -70,13 +70,13 @@
             },
             "availability": [
                 {
-                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "topic": "polaris/ac0bfbec086f/state/error/connection",
                     "payload_available": "false",
                     "payload_not_available": "true"
                 }
             ],
-            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/backlight",
-            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/backlight",
+            "state_topic": "polaris/ac0bfbec086f/state/backlight",
+            "command_topic": "polaris/ac0bfbec086f/control/backlight",
             "payload_on": "true",
             "payload_off": "false"
         }
@@ -89,7 +89,7 @@
             "entity_category": "config",
             "device": {
                 "identifiers": [
-                    "polaris_86_f1e588819e63a63209881c99892af916"
+                    "polaris_ac0bfbec086f"
                 ],
                 "manufacturer": "Polaris",
                 "model": "PWK 1725CGLD",
@@ -97,13 +97,13 @@
             },
             "availability": [
                 {
-                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "topic": "polaris/ac0bfbec086f/state/error/connection",
                     "payload_available": "false",
                     "payload_not_available": "true"
                 }
             ],
-            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/child_lock",
-            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/child_lock",
+            "state_topic": "polaris/ac0bfbec086f/state/child_lock",
+            "command_topic": "polaris/ac0bfbec086f/control/child_lock",
             "payload_lock": "true",
             "payload_unlock": "false",
             "state_locked": "true",
@@ -117,7 +117,7 @@
             "name": "Backlight",
             "device": {
                 "identifiers": [
-                    "polaris_86_f1e588819e63a63209881c99892af916"
+                    "polaris_ac0bfbec086f"
                 ],
                 "manufacturer": "Polaris",
                 "model": "PWK 1725CGLD",
@@ -125,15 +125,15 @@
             },
             "availability": [
                 {
-                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "topic": "polaris/ac0bfbec086f/state/error/connection",
                     "payload_available": "false",
                     "payload_not_available": "true"
                 }
             ],
-            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/night",
-            "command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/night",
-            "rgb_state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/program_data/0",
-            "rgb_command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/program_data/0",
+            "state_topic": "polaris/ac0bfbec086f/state/night",
+            "command_topic": "polaris/ac0bfbec086f/control/night",
+            "rgb_state_topic": "polaris/ac0bfbec086f/state/program_data/0",
+            "rgb_command_topic": "polaris/ac0bfbec086f/control/program_data/0",
             "rgb_value_template": "{{ value[0:2] | int(base=16) }}, {{ value[2:4] | int(base=16) }}, {{ value[4:6] | int(base=16) }}",
             "rgb_command_template": "{{ '%02x%02x%02x' | format(red, green, blue) }}",
             "payload_on": "true",
@@ -150,7 +150,7 @@
             "state_class": "measurement",
             "device": {
                 "identifiers": [
-                    "polaris_86_f1e588819e63a63209881c99892af916"
+                    "polaris_ac0bfbec086f"
                 ],
                 "manufacturer": "Polaris",
                 "model": "PWK 1725CGLD",
@@ -158,12 +158,12 @@
             },
             "availability": [
                 {
-                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "topic": "polaris/ac0bfbec086f/state/error/connection",
                     "payload_available": "false",
                     "payload_not_available": "true"
                 }
             ],
-            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/diag/rssi"
+            "state_topic": "polaris/ac0bfbec086f/state/diag/rssi"
         },
         {
             "unique_id": "polaris_kettle_temperature",
@@ -174,7 +174,7 @@
             "state_class": "measurement",
             "device": {
                 "identifiers": [
-                    "polaris_86_f1e588819e63a63209881c99892af916"
+                    "polaris_ac0bfbec086f"
                 ],
                 "manufacturer": "Polaris",
                 "model": "PWK 1725CGLD",
@@ -182,12 +182,12 @@
             },
             "availability": [
                 {
-                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "topic": "polaris/ac0bfbec086f/state/error/connection",
                     "payload_available": "false",
                     "payload_not_available": "true"
                 }
             ],
-            "state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/sensor/temperature"
+            "state_topic": "polaris/ac0bfbec086f/state/sensor/temperature"
         }
     ],
     "water_heater": [
@@ -198,7 +198,7 @@
             "icon": "mdi:kettle",
             "device": {
                 "identifiers": [
-                    "polaris_86_f1e588819e63a63209881c99892af916"
+                    "polaris_ac0bfbec086f"
                 ],
                 "manufacturer": "Polaris",
                 "model": "PWK 1725CGLD",
@@ -206,12 +206,12 @@
             },
             "availability": [
                 {
-                    "topic": "polaris/86/f1e588819e63a63209881c99892af916/state/error/connection",
+                    "topic": "polaris/ac0bfbec086f/state/error/connection",
                     "payload_available": "false",
                     "payload_not_available": "true"
                 }
             ],
-            "current_temperature_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/sensor/temperature",
+            "current_temperature_topic": "polaris/ac0bfbec086f/state/sensor/temperature",
             "max_temp": 100,
             "min_temp": 30,
             "optimistic": true,
@@ -224,13 +224,13 @@
             ],
             "payload_on": "1",
             "payload_off": "0",
-            "mode_state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/mode",
+            "mode_state_topic": "polaris/ac0bfbec086f/state/mode",
             "mode_state_template": "{{ {\"0\": \"off\", \"1\": \"Boil\", \"3\": \"Heat\", \"4\": \"Keep\", \"5\": \"IQ Boiling\"}[value] }}",
-            "mode_command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/mode",
+            "mode_command_topic": "polaris/ac0bfbec086f/control/mode",
             "mode_command_template": "{{ {\"off\": \"0\", \"Boil\": \"1\", \"Heat\": \"3\", \"Keep\": \"4\", \"IQ Boiling\": \"5\"}[value] }}",
-            "power_command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/mode",
-            "temperature_state_topic": "polaris/86/f1e588819e63a63209881c99892af916/state/temperature",
-            "temperature_command_topic": "polaris/86/f1e588819e63a63209881c99892af916/control/temperature",
+            "power_command_topic": "polaris/ac0bfbec086f/control/mode",
+            "temperature_state_topic": "polaris/ac0bfbec086f/state/temperature",
+            "temperature_command_topic": "polaris/ac0bfbec086f/control/temperature",
             "temperature_command_template": "{{ value | round }}",
             "precision": 1,
             "temperature_unit": "C"
