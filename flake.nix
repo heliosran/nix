@@ -275,6 +275,7 @@
           nixpkgs = [
             # uboot for orangepi5
             (npr 292667 "sha256:1d1y4a2mqzr2mpzgb7smg3l1698h5h6hh12dvvr1nfz65p0bgh3s")
+            (npr 297954 "sha256:16dnki2sn72fbnd3zl09w409v4iqbbjkjjh7mahcsk5m0g6h11kp")
           ];
         };
     }; rec {
