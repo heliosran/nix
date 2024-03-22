@@ -135,6 +135,7 @@
           "$line_break"
           "$python"
           "$nix_shell"
+          "$direnv"
           "$character"
         ];
 
@@ -191,9 +192,17 @@
         };
 
         nix_shell = {
-          format = "❄️ ";
+          format = "❄️";
           style = darkgray;
           heuristic = true;
+        };
+
+        direnv = {
+          format = "[($loaded/$allowed) ]($style)";
+          style = darkgray;
+          disabled = false;
+          loaded_msg = "";
+          allowed_msg = "";
         };
 
         username = {
