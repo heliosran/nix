@@ -125,17 +125,17 @@
       in {
         format = lib.concatStrings [
           "$username"
-          "$hostname"
+          "($hostname)"
           "$directory"
-          "$git_branch"
-          "$git_state"
-          "$git_status"
-          "$git_metrics"
-          "$cmd_duration"
+          "($git_branch )"
+          "($git_state )"
+          "($git_status )"
+          "($git_metrics )"
+          "($cmd_duration )"
           "$line_break"
-          "$python"
-          "$nix_shell"
-          "$direnv"
+          "($python )"
+          "($nix_shell )"
+          "($direnv )"
           "$character"
         ];
 
@@ -156,7 +156,7 @@
         };
 
         git_status = {
-          format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style) ";
+          format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted )](218)($ahead_behind$stashed)]($style)";
           style = "cyan";
           conflicted = "​";
           untracked = "​";
@@ -168,7 +168,7 @@
         };
 
         git_state = {
-          format = " \([$state( $progress_current/$progress_total)]($style)\) ";
+          format = "[$state( $progress_current/$progress_total)]($style)";
           style = "dimmed";
           rebase = "rebase";
           merge = "merge";
@@ -198,7 +198,7 @@
         };
 
         direnv = {
-          format = "[($loaded/$allowed) ]($style)";
+          format = "[($loaded/$allowed)]($style)";
           style = darkgray;
           disabled = false;
           loaded_msg = "";
@@ -212,7 +212,7 @@
         };
 
         hostname = {
-          format = "@[$hostname]($style) ";
+          format = "@[$hostname]($style)";
           style = darkgray;
         };
       };
