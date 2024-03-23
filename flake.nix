@@ -279,6 +279,12 @@
             # greetd fix
             (npr 298363 "sha256:1pwz06fgg6xf5lmyiyvzkjypz7ys7g9d1anski1k9xan05gwvmn7")
           ];
+          jovian = [
+            # backlight fix
+            (jpr 312 "sha256:0jr9pmfq0fisyjc1qb0bl1ivpmf5gc1yh7rdankm6rfj6lsb2a6j")
+            # wireplumber fix
+            (jpr 313 "sha256:1sn877wsg5hybx4bj8lyn4hqxfdx6c20k5ycwrq963zba7ilk37s")
+          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
