@@ -85,8 +85,6 @@
     pkgs.ryujinx
     pkgs.steam-rom-manager
 
-    pkgs.nvtop-amd
-
     pkgs.heroic
     pkgs.lutris
     pkgs.protontricks
