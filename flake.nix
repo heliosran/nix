@@ -276,6 +276,8 @@
             # kconfig tweaks attempt two
             (npr 298103 "sha256:1ff2b8iaci7r8vqpy3g93xhz02h7hs2hbgfyzlk53lh16931ly4l")
             (npr 298332 "sha256:05mn5r0zn2ifqzaj2c88xkp62dni8w6sjxy7k43plqqpxsgskj9g")
+            # greetd fix
+            (npr 298363 "sha256:1pwz06fgg6xf5lmyiyvzkjypz7ys7g9d1anski1k9xan05gwvmn7")
           ];
         };
     }; rec {
