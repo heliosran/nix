@@ -125,7 +125,7 @@
       in {
         format = lib.concatStrings [
           "$username"
-          "($hostname)"
+          "($hostname )"
           "$directory"
           "($git_branch )"
           "($git_state )"
