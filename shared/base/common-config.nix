@@ -152,5 +152,8 @@ in {
       revision = meta.rev or "dirty";
     };
     configurationRevision = inputs.self.rev or "dirty";
+
+    # DO NOT try this at home
+    stateVersion = lib.trivial.release;
   };
 }
