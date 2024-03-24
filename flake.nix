@@ -270,13 +270,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches = f:
-        with f; {
-          nixpkgs = [
-            # kconfig tweaks attempt two
-            (npr 298332 "sha256:05mn5r0zn2ifqzaj2c88xkp62dni8w6sjxy7k43plqqpxsgskj9g")
-          ];
-        };
+      # patches = f:
+      #   with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
