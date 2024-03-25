@@ -326,6 +326,21 @@
         "type": "github"
       }
     },
+    "flakey-profile": {
+      "locked": {
+        "lastModified": 1711325813,
+        "narHash": "sha256-ygJR5VikyCfK0CUJHboOKJVr6s9HQ1RXcvFEFnv+KIk=",
+        "owner": "lf-",
+        "repo": "flakey-profile",
+        "rev": "3b32c4a71f89b874fe0be2dc125eacb9c3473204",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lf-",
+        "repo": "flakey-profile",
+        "type": "github"
+      }
+    },
     "fzf-tab-completion": {
       "flake": false,
       "locked": {
@@ -451,6 +466,52 @@
         "ref": "rk3588-test",
         "repo": "linux",
         "type": "github"
+      }
+    },
+    "lix": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1711340256,
+        "narHash": "sha256-X8gs2hMCjExIMgadH+ksSOiRAHRcDzY8XpJB0oMR4n4=",
+        "ref": "refs/heads/main",
+        "rev": "66ccc93eeded1ab77281600bd41d6b0d8d8bf43a",
+        "revCount": 15218,
+        "type": "git",
+        "url": "ssh://git@git.lix.systems/lix-project/lix"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@git.lix.systems/lix-project/lix"
+      }
+    },
+    "lix-module": {
+      "inputs": {
+        "flake-compat": [
+          "flake-compat"
+        ],
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "flakey-profile": "flakey-profile",
+        "lix": [
+          "lix"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1711341134,
+        "narHash": "sha256-Z+LHqfevYXi6hyxGzMMHnfzsIR+iZMsda7DCoDxgzg4=",
+        "ref": "refs/heads/main",
+        "rev": "f8b5d0bc9caacdea9ef41ecf855ffd6c6c6e99ce",
+        "revCount": 26,
+        "type": "git",
+        "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       }
     },
     "mesa-panthor": {
@@ -778,6 +839,8 @@
         "jq-zsh-plugin": "jq-zsh-plugin",
         "lib-aggregate": "lib-aggregate",
         "linux-rockchip-collabora": "linux-rockchip-collabora",
+        "lix": "lix",
+        "lix-module": "lix-module",
         "mesa-panthor": "mesa-panthor",
         "minecraft-servers": "minecraft-servers",
         "nix-index-database": "nix-index-database",

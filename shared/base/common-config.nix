@@ -26,6 +26,7 @@ in {
   imports = [
     inputs.agenix.nixosModules.age
     inputs.home-manager.nixosModules.home-manager
+    inputs.lix-module.nixosModules.default
     ./nix-settings.nix
     ../../hacks/magic-gc.nix
   ];

@@ -250,6 +250,21 @@
       url = "git+https://codeberg.org/K900/yuzu-flake.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    lix = {
+      url = "git+ssh://git@git.lix.systems/lix-project/lix";
+      flake = false;
+    };
+
+    lix-module = {
+      url = "git+ssh://git@git.lix.systems/lix-project/nixos-module";
+      inputs = {
+        flake-compat.follows = "flake-compat";
+        flake-utils.follows = "flake-utils";
+        lix.follows = "lix";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
   };
 
   nixConfig = {
