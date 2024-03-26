@@ -471,11 +471,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1711413949,
-        "narHash": "sha256-xMrj2y7ofmpod5LEyK9zKef8Vmb3GEi+rf0jKsPIT0U=",
+        "lastModified": 1711439904,
+        "narHash": "sha256-MTrzytTqD696w5W6gnl3nJe55aWt2BnBKcMeUSx4/oQ=",
         "ref": "refs/heads/main",
-        "rev": "b8e71179759c86f09a23ea3a33d22e110b8b4828",
-        "revCount": 15229,
+        "rev": "a536438dab4681e6ae03fd1dbfdac2f2da91faaa",
+        "revCount": 15230,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
