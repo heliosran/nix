@@ -285,11 +285,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches = f:
-      #   with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches = f:
+        with f; {
+          nixpkgs = [
+            # ECM hook chopchop
+            (npr 299276 "sha256:1cs6sd3nc35ajl89dfbam32jsnb0pc3jnhkbsc6c69jydcrpj0ch")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
