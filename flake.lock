@@ -501,11 +501,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1711399509,
-        "narHash": "sha256-uSGd1oYatzLQ+vQ9HoROnx7FxboElVHkGQxy1vjXVUQ=",
+        "lastModified": 1711526827,
+        "narHash": "sha256-sFEdaTjIHu0yaPjx7Ijg+HWLQdYJO7JndbiyvZ/pQAo=",
         "ref": "refs/heads/main",
-        "rev": "5d2b325d3a01040c8b9f1ac09fc73d932548afd5",
-        "revCount": 28,
+        "rev": "5d64b01d020315106308bff05c5de9c9dcfd1b89",
+        "revCount": 30,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       },
