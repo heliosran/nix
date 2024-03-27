@@ -10,8 +10,8 @@
 in {
   boot = {
     kernelPackages = crossPkgs.linuxPackagesFor (crossPkgs.buildLinux {
-      version = "6.8.1";
-      modDirVersion = "6.8.1";
+      version = "6.8.2";
+      modDirVersion = "6.8.2";
       src = inputs.linux-rockchip-collabora;
       extraMeta.branch = "6.8";
     });
