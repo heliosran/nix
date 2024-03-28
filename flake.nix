@@ -290,8 +290,6 @@
           nixpkgs = [
             # ECM hook chopchop
             (npr 299276 "sha256:1cs6sd3nc35ajl89dfbam32jsnb0pc3jnhkbsc6c69jydcrpj0ch")
-            # new kernels
-            (npr 299418 "sha256:0xy0mkldaqw16gk2r0m8py5mn0bdc3q8h9jkdd74zwgzq0drbsav")
           ];
         };
     }; rec {
