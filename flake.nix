@@ -285,11 +285,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches = f:
-      #   with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches = f:
+        with f; {
+          nixpkgs = [
+            # Wireplumber 0.5.1
+            (npr 300284 "sha256:0vknb9an80lbbdd2br3yxkxc3rvy02rgf3wqdrzky53inh38y6ff")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
