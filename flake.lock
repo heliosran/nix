@@ -46,11 +46,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1707922053,
-        "narHash": "sha256-wSZjK+rOXn+UQiP1NbdNn5/UW6UcBxjvlqr2wh++MbM=",
+        "lastModified": 1711742460,
+        "narHash": "sha256-0O4v6e4a1toxXZ2gf5INhg4WPE5C5T+SVvsBt+45Mcc=",
         "owner": "zhaofengli",
         "repo": "attic",
-        "rev": "6eabc3f02fae3683bffab483e614bebfcd476b21",
+        "rev": "4dbdbee45728d8ce5788db6461aaaa89d98081f0",
         "type": "github"
       },
       "original": {
@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1711732657,
-        "narHash": "sha256-FcUMOD3sQAn4mxHvirb1fte7I/pxhZaDsNaS+K90w3E=",
+        "lastModified": 1711760031,
+        "narHash": "sha256-DGd945bL3nfG0GprE5YL2wMcWf2ok6iMIXLkWgYZyrw=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "3ea8c6e0d6c6e23fa395c578618cbf4b138a73fe",
+        "rev": "2fabfef4e729517a82d2a7227bca657d75911745",
         "type": "github"
       },
       "original": {
@@ -471,11 +471,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1711732153,
-        "narHash": "sha256-edBKGW9NIEGwjLQjWxdig9eVms7NG/oBilI+7JixrpU=",
+        "lastModified": 1711768973,
+        "narHash": "sha256-Iw+Bzreq1tDUCwm49iResKKCaM2LiCjcZ5DNdDww994=",
         "ref": "refs/heads/main",
-        "rev": "3754a2202b61aa59712baa3177a9bc18c2bb9e04",
-        "revCount": 15267,
+        "rev": "ca6121f39426b16947cb89e6bca80031b3c9e7e7",
+        "revCount": 15275,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -806,11 +806,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1711519547,
-        "narHash": "sha256-Q7YmSCUJmDl71fJv/zD9lrOCJ1/SE/okZ2DsrmRjzhY=",
+        "lastModified": 1711760932,
+        "narHash": "sha256-DqUTQ2iAAqSDwMhKBqvi24v0Oc7pD3LCK/0FCG//TdA=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "7d47a32e5cd1ea481fab33c516356ce27c8cef4a",
+        "rev": "c11e43aed6f17336c25cd120eac886b96c455731",
         "type": "github"
       },
       "original": {
