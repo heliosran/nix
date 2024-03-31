@@ -290,6 +290,8 @@
           nixpkgs = [
             # Wireplumber 0.5.1
             (npr 300284 "sha256:0vknb9an80lbbdd2br3yxkxc3rvy02rgf3wqdrzky53inh38y6ff")
+            # sycoca fix?
+            (npr 300436 "sha256:1whpx47mrqr38kam7cdwx6f75gyb4j2sigyapny8dg835ibr85k3")
           ];
         };
     }; rec {
