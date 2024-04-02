@@ -14,10 +14,16 @@
     };
   };
 
-  fileSystems."/" = {
-    device = "/dev/sda1";
-    fsType = "btrfs";
-    options = ["compress=zstd"];
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-partlabel/root";
+      fsType = "bcachefs";
+      options = ["compression=zstd"];
+    };
+    "/boot" = {
+      device = "/dev/disk/by-partlabel/boot";
+      fsType = "ext4";
+    };
   };
 
   networking = {
