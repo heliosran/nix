@@ -23608,6 +23608,7 @@
       "type": "row"
     }
   ],
+  "refresh": "auto",
   "revision": 1,
   "schemaVersion": 39,
   "tags": [
