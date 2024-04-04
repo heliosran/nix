@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1712168819,
-        "narHash": "sha256-JnSsD08NB9lwYzP9BATDX4gFeCEy32neq/chkttk4IA=",
+        "lastModified": 1712195577,
+        "narHash": "sha256-tm5V1vefvPi7jpGIegA5W5WwT2zBqzbgidS87C7u4MY=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "beab2481a6983ec66169002cfba5ed1786c5c5cf",
+        "rev": "d16b3c62cf6faa649980aea4e4bf12bfbaaf771a",
         "type": "github"
       },
       "original": {
@@ -471,11 +471,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1712102949,
-        "narHash": "sha256-W8Jbh4diMU/P+0qBr8QMvuez5hYwMHwPMmHZKVfYojw=",
+        "lastModified": 1712180067,
+        "narHash": "sha256-XU32CuKt0wXB8Ws5P3pZFMlYIMVx9om1GycYpITAwZ0=",
         "ref": "refs/heads/main",
-        "rev": "f4682b12f61ba03e0d0d9341103d1f1b27549d55",
-        "revCount": 15308,
+        "rev": "89c31953c58d8089c85ae7ab43a5c59bb0f9f69b",
+        "revCount": 15311,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -501,11 +501,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1712043666,
-        "narHash": "sha256-RaZYmhyIA6LSyFj3RnNyNs2ibK+MjUHOo7NVkxhfofE=",
+        "lastModified": 1712184485,
+        "narHash": "sha256-cvKWU2ZPMkPbFoGgAB9STIq75qNo6fm6gHo41x+wy28=",
         "ref": "refs/heads/main",
-        "rev": "a428fa24ae525387317f728dd4ff2fa22fcb15f5",
-        "revCount": 35,
+        "rev": "9515bc250a5153c5cea993990afe1c23f95d9674",
+        "revCount": 39,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       },
@@ -718,11 +718,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1712132741,
-        "narHash": "sha256-44ZLixE1FGUmz01/G/1ZMfJG8P+i8y2SkOVRia0xRkk=",
+        "lastModified": 1712178806,
+        "narHash": "sha256-gHlWooOsAkA4sr9fH8c+rgH9uHSiugD+t15KqGNdyto=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "7781caa09d74b971a059a0240a03c5dd68acf3e5",
+        "rev": "d9b45d7e7200adb65aae6c9b2fe01a6202f8882d",
         "type": "github"
       },
       "original": {
