@@ -13,6 +13,7 @@
         domain = "0upti.me";
         extraDomainNames = ["*.0upti.me" "*.ts.0upti.me" "*.vpn.0upti.me"];
         dnsProvider = "cloudflare";
+        dnsResolver = "1.1.1.1:53";
         credentialsFile = "/run/agenix/dns";
       };
     };
