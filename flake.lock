@@ -227,11 +227,11 @@
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1712298178,
-        "narHash": "sha256-590fpCPXYAkaAeBz/V91GX4/KGzPObdYtqsTWzT6AhI=",
+        "lastModified": 1712384501,
+        "narHash": "sha256-AZmYmEnc1ZkSlxUJVUtGh9VFAqWPr+xtNIiBqD2eKfc=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "569b5b5781395da08e7064e825953c548c26af76",
+        "rev": "99c6241db5ca5363c05c8f4acbdf3a4e8fc42844",
         "type": "github"
       },
       "original": {
@@ -471,11 +471,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1712365532,
-        "narHash": "sha256-R2fKG/Mz5HjdopxGDEU1zdJTOQSb/ZbPE73C6+f1m1Y=",
+        "lastModified": 1712381374,
+        "narHash": "sha256-pKAtIdvWVkJk55epQxpVV0F2jCJdZm5RXzhv4IBwGcA=",
         "ref": "refs/heads/main",
-        "rev": "cbc7136fdd0189060aacc3b87abd5bc97d6f72ad",
-        "revCount": 15331,
+        "rev": "0266df508e47da39c2daf6f5abcfbfdb6083c315",
+        "revCount": 15337,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -501,11 +501,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1712184485,
-        "narHash": "sha256-cvKWU2ZPMkPbFoGgAB9STIq75qNo6fm6gHo41x+wy28=",
+        "lastModified": 1712377825,
+        "narHash": "sha256-YLliaWMaatyf0qOrgd6XIDgMh8AsAV5dAUg27bjU9VU=",
         "ref": "refs/heads/main",
-        "rev": "9515bc250a5153c5cea993990afe1c23f95d9674",
-        "revCount": 39,
+        "rev": "93ce1e3f5defd0091a1da2b1964a89a748257ada",
+        "revCount": 41,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       },
