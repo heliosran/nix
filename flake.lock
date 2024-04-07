@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1712451866,
-        "narHash": "sha256-HLUGHeshAQmLYRFoRq2UWUFKZv28jaGYBVYyx25NAjo=",
+        "lastModified": 1712492615,
+        "narHash": "sha256-B/BWgc/Dczzff+KWgvagXUND5gwo5TmbrhTBdeKn5fM=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "590c290b1c9b7f20af04c504e73145d6360c7ca2",
+        "rev": "5120d9a0eafd35d58690fd88717ee811b753de44",
         "type": "github"
       },
       "original": {
@@ -438,11 +438,11 @@
         "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
-        "lastModified": 1711886936,
-        "narHash": "sha256-D2WENp9GuaCostvNcQ7vElekk0V5cuMdnFZ7NfRhVrQ=",
+        "lastModified": 1712491724,
+        "narHash": "sha256-E5EcBzf/zaR3hD8g1CDtqqwXXebSWtqOvoaR+LDjTME=",
         "owner": "nix-community",
         "repo": "lib-aggregate",
-        "rev": "9c06929b83e57c18d125f1105ba6a423f24083d2",
+        "rev": "2737d0204685c3274390229a09eb8f7eaa1a9e89",
         "type": "github"
       },
       "original": {
@@ -662,11 +662,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1711333167,
-        "narHash": "sha256-j0yUDFX7cyoM5r9afQ45tfu8wqUk0dRicOb79+K81JI=",
+        "lastModified": 1712498279,
+        "narHash": "sha256-j+q01YdTR42eqAI95+6DPyWDsBzYKxkRU4bJvXiLx24=",
         "owner": "nix-community",
         "repo": "nix-ld-rs",
-        "rev": "76999cac5abefc7862b19daeef0ef91d4270fb17",
+        "rev": "2c1c306f4e2c24eae438248b538a6d62c99984f8",
         "type": "github"
       },
       "original": {
@@ -734,11 +734,11 @@
     },
     "nixpkgs-lib": {
       "locked": {
-        "lastModified": 1711846064,
-        "narHash": "sha256-cqfX0QJNEnge3a77VnytM0Q6QZZ0DziFXt6tSCV8ZSc=",
+        "lastModified": 1712450863,
+        "narHash": "sha256-K6IkdtMtq9xktmYPj0uaYc8NsIqHuaAoRBaMgu9Fvrw=",
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "rev": "90b1a963ff84dc532db92f678296ff2499a60a87",
+        "rev": "3c62b6a12571c9a7f65ab037173ee153d539905f",
         "type": "github"
       },
       "original": {
@@ -1022,11 +1022,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1710945972,
-        "narHash": "sha256-8KQseeV8HTXzxl5ZjhNaErLSNkkbh7TWiTMfc3/8CAA=",
+        "lastModified": 1712517570,
+        "narHash": "sha256-woiSUJWpB4Mg7Cx/ozkruYXjowNgmQMIlahQ0r06LI8=",
         "ref": "refs/heads/main",
-        "rev": "2f6787644b6c4706e0454c9f06b99f354972b935",
-        "revCount": 4,
+        "rev": "846e3a1fd117316ed1d0531e95e7b79ff0bd3ea8",
+        "revCount": 5,
         "type": "git",
         "url": "https://codeberg.org/K900/yuzu-flake.git"
       },
