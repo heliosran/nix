@@ -1,4 +1,8 @@
-{lib, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   services = {
     home-assistant = {
       enable = true;
@@ -14,6 +18,13 @@
         "mqtt"
         "ssdp" # required by webostv
         "webostv"
+      ];
+
+      customComponents = with pkgs.home-assistant-custom-components; [
+        midea-air-appliances-lan
+        moonraker
+        smartthinq-sensors
+        yassi
       ];
 
       config = {
@@ -59,20 +70,8 @@
         mqtt = lib.importJSON ./kettle.json;
       };
 
-      extraPackages = ps: [
-        # HACS
-        ps.aiogithubapi
-
-        # moonraker integration
-        ps.moonraker-api
-
-        # ThinQ integration
-        ps.pycountry
-        ps.xmltodict
-
-        # Soundbar integration
-        ps.pysmartthings
-      ];
+      # For HACS
+      extraPackages = ps: [ps.aiogithubapi];
     };
 
     nginx = {

@@ -290,6 +290,8 @@
           nixpkgs = [
             # hass 2024.4 fix
             (npr 302191 "sha256:1wxj7k9gf0mcslvkyn831nda4hmjjs846j2i2pj2ifkd6b3s0s0q")
+            # hass components
+            (npr 302272 "sha256:0jr2yag1lalpnh4nifglakc3asf95j8dvjn7psxjd46z1ry66b31")
           ];
         };
     }; rec {
