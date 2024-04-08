@@ -257,7 +257,8 @@
     };
 
     lix-module = {
-      url = "git+ssh://git@git.lix.systems/lix-project/nixos-module";
+      # FIXME: unpin
+      url = "git+ssh://git@git.lix.systems/K900/nixos-module";
       inputs = {
         flake-compat.follows = "flake-compat";
         flake-utils.follows = "flake-utils";
