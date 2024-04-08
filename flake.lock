@@ -471,11 +471,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1712542243,
-        "narHash": "sha256-QC/ju9jdCVk3tnX/SnWjZ1d2mjseFtPYCIVCBtEnLf4=",
+        "lastModified": 1712558031,
+        "narHash": "sha256-ihtY0ZJqvUZmB/h+QsTGkOCVYYlR3wQ4qhMg/SZ7TyU=",
         "ref": "refs/heads/main",
-        "rev": "df4018eba839ddb162964ae53f518f29fe96d419",
-        "revCount": 15348,
+        "rev": "78b3ee9317d88307926526efb27bf56b3473264a",
+        "revCount": 15352,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -1022,11 +1022,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1712517570,
-        "narHash": "sha256-woiSUJWpB4Mg7Cx/ozkruYXjowNgmQMIlahQ0r06LI8=",
+        "lastModified": 1712559594,
+        "narHash": "sha256-mYkx5Dn92sqOABEPHCy03xJCF9lZLHvAr6lb44weqcI=",
         "ref": "refs/heads/main",
-        "rev": "846e3a1fd117316ed1d0531e95e7b79ff0bd3ea8",
-        "revCount": 5,
+        "rev": "873f020df8d90899c4a9e1f1db0f0bdc510d4198",
+        "revCount": 6,
         "type": "git",
         "url": "https://codeberg.org/K900/yuzu-flake.git"
       },
