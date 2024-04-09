@@ -41,7 +41,7 @@
     (_: super: {steam = super.steam-small;})
   ];
 
-  services.xserver.displayManager.sddm.enable = lib.mkForce false;
+  services.displayManager.sddm.enable = lib.mkForce false;
 
   boot.loader.bootis = {
     extraEntries."SteamOS" = {

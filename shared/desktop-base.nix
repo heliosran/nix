@@ -82,19 +82,16 @@
 
   services = {
     desktopManager.plasma6.enable = true;
-    xserver = {
-      enable = true;
 
-      displayManager = {
-        sddm = {
-          enable = true;
-          wayland.enable = true;
-        };
-        defaultSession = "plasma";
-        autoLogin = {
-          enable = true;
-          user = "k900";
-        };
+    displayManager = {
+      sddm = {
+        enable = true;
+        wayland.enable = true;
+      };
+      defaultSession = "plasma";
+      autoLogin = {
+        enable = true;
+        user = "k900";
       };
     };
 
