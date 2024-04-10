@@ -294,7 +294,7 @@
             # linux-firmware update
             (npr 303132 "sha256:0sx0b7pq06acv3s15mvcypz9bqllr8hj67nvnhqam88mzlsq1lyg")
             # kernel updates
-            (npr 303136 "sha256:0c9lm2x0237zm6fs56c5fli9pj20d3hwina51pzvh890942cxlb5")
+            (npr 303136 "sha256:0bxal0s8xadvfvi0pz1hkcci1aq8q53njmpakpczmp572d7kzpid")
           ];
           jovian = [
             (jpr 317 "sha256:0mz08zd0amvhcjrjz80rgl11ifq7jwik9b5klypip3dnd60cnp3r")
