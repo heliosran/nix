@@ -3,7 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
+    # FIXME: unpin
+    nixos-hardware.url = "github:NixOS/nixos-hardware/remove-libinput";
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
