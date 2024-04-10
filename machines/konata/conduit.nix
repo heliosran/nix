@@ -14,8 +14,8 @@
         allow_registration = false;
         url_preview_domain_contains_allowlist = ["*"];
         sentry = true;
+        sentry_traces_sample_rate = 0;
         sentry_send_server_name = true;
-        rocksdb_bottommost_compression = true;
       };
     };
 
