@@ -86,7 +86,6 @@
     pkgs.steam-rom-manager
 
     pkgs.heroic
-    pkgs.lutris
     pkgs.protontricks
     pkgs.wineWowPackages.stagingFull
 
