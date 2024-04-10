@@ -290,10 +290,10 @@
         with f; {
           nixpkgs = [
             # sddm no-X11
-            (npr 303114 "sha256:0gbp4yx1yaza29dfkdb90a2f1n9r8vj1iv39z4bdbhxvamagjaz0")
+            (npr 303114 "sha256:0z13dylpj0bxv1xyxjrj7wh1f3av7yib9lyi86az88773c57lrl7")
           ];
           jovian = [
-            (jpr 317 "sha256:07dg33lm2za1jhsv93yidbcwsr1w7ygidr699dng596j304yrbvk")
+            (jpr 317 "sha256:054sh53vb7ic2xl15wgv2g369q55bl0fgcmqhfaxnj4isg02nw3d")
           ];
         };
     }; rec {
