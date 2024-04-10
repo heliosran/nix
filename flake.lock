@@ -471,11 +471,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1712756447,
-        "narHash": "sha256-zHwIPLU1yXBF2op1eoQA1y9sYtt0nyxOa/atX2KtwTk=",
+        "lastModified": 1712763603,
+        "narHash": "sha256-jHLmzZqtDoUY58ly3kODdFMbbOGzjUOQEsPqIW/Uw9I=",
         "ref": "refs/heads/main",
-        "rev": "34b2d84df99c3b0b8e41c09d6c5a8ecd1c6da29a",
-        "revCount": 15381,
+        "rev": "5ecef3e133ecc33fb4ea96212c7649b43bd3edde",
+        "revCount": 15383,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -677,11 +677,11 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1712758943,
-        "narHash": "sha256-yysTZWirpMhhscq16Tih+OrMbpig5eoq1uaZqf+z/R4=",
+        "lastModified": 1712760404,
+        "narHash": "sha256-4zhaEW1nB+nGbCNMjOggWeY5nXs/H0Y71q0+h+jdxoU=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "79a20e2ac0dddeaf6a482a547181361f061f7955",
+        "rev": "e1c4bac14beb8c409d0534382cf967171706b9d9",
         "type": "github"
       },
       "original": {
