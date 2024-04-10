@@ -293,7 +293,7 @@
             (npr 303114 "sha256:0z13dylpj0bxv1xyxjrj7wh1f3av7yib9lyi86az88773c57lrl7")
           ];
           jovian = [
-            (jpr 317 "sha256:054sh53vb7ic2xl15wgv2g369q55bl0fgcmqhfaxnj4isg02nw3d")
+            (jpr 317 "sha256:0am0gcsnjnz0b5d5ljprd907gdhk7w6sqn6gkmr7kfp7zhfab60k")
           ];
         };
     }; rec {
