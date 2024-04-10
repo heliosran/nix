@@ -677,16 +677,15 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1712757924,
+        "lastModified": 1712758943,
         "narHash": "sha256-yysTZWirpMhhscq16Tih+OrMbpig5eoq1uaZqf+z/R4=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "fc20a2a10cf8813d468f187029020910e33ab830",
+        "rev": "79a20e2ac0dddeaf6a482a547181361f061f7955",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "remove-libinput",
         "repo": "nixos-hardware",
         "type": "github"
       }
