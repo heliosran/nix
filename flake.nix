@@ -289,6 +289,8 @@
       patches = f:
         with f; {
           nixpkgs = [
+            # sddm no-X11
+            (npr 303114 "sha256:0gbp4yx1yaza29dfkdb90a2f1n9r8vj1iv39z4bdbhxvamagjaz0")
           ];
           jovian = [
             (jpr 317 "sha256:07dg33lm2za1jhsv93yidbcwsr1w7ygidr699dng596j304yrbvk")
