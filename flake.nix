@@ -288,6 +288,10 @@
 
       patches = f:
         with f; {
+          nixpkgs = [
+            # sonarr update
+            (npr 301622 "sha256:15iamhcrihcd1r7qrsjz3s652z1hx4g4qq9lg3nkv6avb1m9f7di")
+          ];
           jovian = [
             (jpr 317 "sha256:0mz08zd0amvhcjrjz80rgl11ifq7jwik9b5klypip3dnd60cnp3r")
           ];
