@@ -288,14 +288,6 @@
 
       patches = f:
         with f; {
-          nixpkgs = [
-            # sddm no-X11
-            (npr 303114 "sha256:0z13dylpj0bxv1xyxjrj7wh1f3av7yib9lyi86az88773c57lrl7")
-            # linux-firmware update
-            (npr 303132 "sha256:0sx0b7pq06acv3s15mvcypz9bqllr8hj67nvnhqam88mzlsq1lyg")
-            # kernel updates
-            (npr 303136 "sha256:0bxal0s8xadvfvi0pz1hkcci1aq8q53njmpakpczmp572d7kzpid")
-          ];
           jovian = [
             (jpr 317 "sha256:0mz08zd0amvhcjrjz80rgl11ifq7jwik9b5klypip3dnd60cnp3r")
           ];
