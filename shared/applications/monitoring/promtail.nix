@@ -1,4 +1,5 @@
-{config, ...}: {
+{ config, ... }:
+{
   services.promtail = {
     enable = true;
     configuration = {
@@ -6,11 +7,7 @@
         http_listen_port = 9091;
         grpc_listen_port = 9096;
       };
-      clients = [
-        {
-          url = "http://qb:9090/api/prom/push";
-        }
-      ];
+      clients = [ { url = "http://qb:9090/api/prom/push"; } ];
       scrape_configs = [
         {
           job_name = "system";
@@ -23,7 +20,7 @@
           };
           relabel_configs = [
             {
-              source_labels = ["__journal__systemd_unit"];
+              source_labels = [ "__journal__systemd_unit" ];
               target_label = "unit";
             }
           ];
@@ -32,5 +29,5 @@
     };
   };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9091];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9091 ];
 }

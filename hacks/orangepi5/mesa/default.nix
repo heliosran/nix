@@ -31,8 +31,7 @@
   vulkan-loader,
   glslang,
   galliumDrivers ?
-    if stdenv.isLinux
-    then
+    if stdenv.isLinux then
       [
         "d3d12" # WSL emulated GPU (aka Dozen)
         "kmsro" # special "render only" driver for GPUs without a display controller
@@ -61,21 +60,24 @@
         "crocus" # Intel legacy, x86 only
         "i915" # Intel extra legacy, x86 only
       ]
-    else ["auto"],
+    else
+      [ "auto" ],
   vulkanDrivers ?
-    if stdenv.isLinux
-    then
+    if stdenv.isLinux then
       [
         "amd" # AMD (aka RADV)
         "microsoft-experimental" # WSL virtualized GPU (aka DZN/Dozen)
         "nouveau-experimental" # Nouveau (aka NVK)
         "swrast" # software renderer (aka Lavapipe)
       ]
-      ++ lib.optionals (stdenv.hostPlatform.isAarch -> lib.versionAtLeast stdenv.hostPlatform.parsed.cpu.version "6") [
-        # QEMU virtualized GPU (aka VirGL)
-        # Requires ATOMIC_INT_LOCK_FREE == 2.
-        "virtio"
-      ]
+      ++
+        lib.optionals
+          (stdenv.hostPlatform.isAarch -> lib.versionAtLeast stdenv.hostPlatform.parsed.cpu.version "6")
+          [
+            # QEMU virtualized GPU (aka VirGL)
+            # Requires ATOMIC_INT_LOCK_FREE == 2.
+            "virtio"
+          ]
       ++ lib.optionals stdenv.isAarch64 [
         "broadcom" # Broadcom VC5 (Raspberry Pi 4, aka V3D)
         "freedreno" # Qualcomm Adreno (all Qualcomm SoCs)
@@ -86,12 +88,18 @@
         "intel" # Intel (aka ANV), could work on non-x86 with PCIe cards, but doesn't build
         "intel_hasvk" # Intel Haswell/Broadwell, "legacy" Vulkan driver (https://www.phoronix.com/news/Intel-HasVK-Drop-Dead-Code)
       ]
-    else ["auto"],
-  eglPlatforms ? ["x11"] ++ lib.optionals stdenv.isLinux ["wayland"],
-  vulkanLayers ? lib.optionals (!stdenv.isDarwin) ["device-select" "overlay" "intel-nullhw"], # No Vulkan support on Darwin
+    else
+      [ "auto" ],
+  eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ],
+  vulkanLayers ? lib.optionals (!stdenv.isDarwin) [
+    "device-select"
+    "overlay"
+    "intel-nullhw"
+  ], # No Vulkan support on Darwin
   OpenGL,
   Xplugin,
-  withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind-light && !valgrind-light.meta.broken,
+  withValgrind ?
+    lib.meta.availableOn stdenv.hostPlatform valgrind-light && !valgrind-light.meta.broken,
   valgrind-light,
   withLibunwind ? lib.meta.availableOn stdenv.hostPlatform libunwind,
   enableGalliumNine ? stdenv.isLinux,
@@ -171,9 +179,7 @@ let
       inherit hash;
     };
 
-    patches = [
-      ./opencl.patch
-    ];
+    patches = [ ./opencl.patch ];
 
     postPatch = ''
       patchShebangs .
@@ -190,7 +196,11 @@ let
     '';
 
     outputs =
-      ["out" "dev" "drivers"]
+      [
+        "out"
+        "dev"
+        "drivers"
+      ]
       ++ lib.optional enableOSMesa "osmesa"
       ++ lib.optional stdenv.isLinux "driversdev"
       ++ lib.optional enableOpenCL "opencl"
@@ -265,19 +275,17 @@ let
         "-Dgallium-rusticl=true"
         "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
       ]
-      ++ lib.optionals (!withValgrind) [
-        "-Dvalgrind=disabled"
-      ]
-      ++ lib.optionals (!withLibunwind) [
-        "-Dlibunwind=disabled"
-      ]
-      ++ lib.optional enablePatentEncumberedCodecs
-      "-Dvideo-codecs=all"
-      ++ lib.optional (vulkanLayers != []) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
+      ++ lib.optionals (!withValgrind) [ "-Dvalgrind=disabled" ]
+      ++ lib.optionals (!withLibunwind) [ "-Dlibunwind=disabled" ]
+      ++ lib.optional enablePatentEncumberedCodecs "-Dvideo-codecs=all"
+      ++ lib.optional (
+        vulkanLayers != [ ]
+      ) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
 
     strictDeps = true;
 
-    buildInputs = with xorg;
+    buildInputs =
+      with xorg;
       [
         expat
         glslang
@@ -299,48 +307,64 @@ let
         openssl
         zstd
       ]
-      ++ lib.optionals withLibunwind [
-        libunwind
-      ]
+      ++ lib.optionals withLibunwind [ libunwind ]
       ++ [
         python3Packages.python # for shebang
       ]
-      ++ lib.optionals haveWayland [wayland wayland-protocols]
-      ++ lib.optionals stdenv.isLinux [libomxil-bellagio libva-minimal udev lm_sensors]
-      ++ lib.optionals enableOpenCL [llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator]
+      ++ lib.optionals haveWayland [
+        wayland
+        wayland-protocols
+      ]
+      ++ lib.optionals stdenv.isLinux [
+        libomxil-bellagio
+        libva-minimal
+        udev
+        lm_sensors
+      ]
+      ++ lib.optionals enableOpenCL [
+        llvmPackages.libclc
+        llvmPackages.clang
+        llvmPackages.clang-unwrapped
+        spirv-llvm-translator
+      ]
       ++ lib.optional withValgrind valgrind-light
       ++ lib.optional haveZink vulkan-loader
       ++ lib.optional haveDozen directx-headers;
 
-    depsBuildBuild = [pkg-config buildPackages.stdenv.cc];
+    depsBuildBuild = [
+      pkg-config
+      buildPackages.stdenv.cc
+    ];
 
-    nativeBuildInputs =
-      [
-        meson
-        pkg-config
-        ninja
-        intltool
-        bison
-        flex
-        file
-        python3Packages.python
-        python3Packages.mako
-        python3Packages.ply
-        jdupes
-        glslang
-        rustc
-        rust-bindgen
-        rustPlatform.bindgenHook
-      ]
-      ++ lib.optional haveWayland wayland-scanner;
+    nativeBuildInputs = [
+      meson
+      pkg-config
+      ninja
+      intltool
+      bison
+      flex
+      file
+      python3Packages.python
+      python3Packages.mako
+      python3Packages.ply
+      jdupes
+      glslang
+      rustc
+      rust-bindgen
+      rustPlatform.bindgenHook
+    ] ++ lib.optional haveWayland wayland-scanner;
 
-    propagatedBuildInputs = with xorg;
+    propagatedBuildInputs =
+      with xorg;
       [
         libXdamage
         libXxf86vm
       ]
       ++ lib.optional withLibdrm libdrm
-      ++ lib.optionals stdenv.isDarwin [OpenGL Xplugin];
+      ++ lib.optionals stdenv.isDarwin [
+        OpenGL
+        Xplugin
+      ];
 
     doCheck = false;
 
@@ -393,7 +417,7 @@ let
         mkdir -p $osmesa/lib
         mv -t $osmesa/lib/ $out/lib/libOSMesa*
       ''
-      + lib.optionalString (vulkanLayers != []) ''
+      + lib.optionalString (vulkanLayers != [ ]) ''
         mv -t $drivers/lib $out/lib/libVkLayer*
         for js in $drivers/share/vulkan/{im,ex}plicit_layer.d/*.json; do
           substituteInPlace "$js" --replace '"libVkLayer_' '"'"$drivers/lib/libVkLayer_"
@@ -444,20 +468,19 @@ let
       ''}
     '';
 
-    env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin ["-fno-common"]
+    env.NIX_CFLAGS_COMPILE = toString (
+      lib.optionals stdenv.isDarwin [ "-fno-common" ]
       ++ lib.optionals enableOpenCL [
         "-UPIPE_SEARCH_DIR"
         "-DPIPE_SEARCH_DIR=\"${placeholder "opencl"}/lib/gallium-pipe\""
-      ]);
+      ]
+    );
 
     passthru = {
       inherit (libglvnd) driverLink;
       inherit llvmPackages;
 
-      libdrm =
-        if withLibdrm
-        then libdrm
-        else null;
+      libdrm = if withLibdrm then libdrm else null;
 
       tests = lib.optionalAttrs stdenv.isLinux {
         devDoesNotDependOnLLVM = stdenv.mkDerivation {
@@ -465,7 +488,10 @@ let
           buildCommand = ''
             echo ${self.dev} >>$out
           '';
-          disallowedRequisites = [llvmPackages.llvm self.drivers];
+          disallowedRequisites = [
+            llvmPackages.llvm
+            self.drivers
+          ];
         };
       };
     };
@@ -485,8 +511,11 @@ let
       changelog = "https://www.mesa3d.org/relnotes/${version}.html";
       license = licenses.mit; # X11 variant, in most files
       platforms = platforms.mesaPlatforms;
-      maintainers = with maintainers; [primeos vcunat]; # Help is welcome :)
+      maintainers = with maintainers; [
+        primeos
+        vcunat
+      ]; # Help is welcome :)
     };
   };
 in
-  self
+self

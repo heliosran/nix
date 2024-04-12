@@ -1,10 +1,9 @@
-{ubootOrangePi5}:
+{ ubootOrangePi5 }:
 ubootOrangePi5.overrideAttrs (old: {
-  patches = old.patches or [] ++ [./sata.patch];
+  patches = old.patches or [ ] ++ [ ./sata.patch ];
 
   extraConfig =
-    old.extraConfig
-    or ""
+    old.extraConfig or ""
     + ''
       CONFIG_SATA=y
       CONFIG_CMD_SATA=y

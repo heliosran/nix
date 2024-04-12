@@ -1,5 +1,5 @@
 {
-  imports = [./default.nix];
+  imports = [ ./default.nix ];
 
   age.secrets.urlwatch.file = ../../../secrets/urlwatch.age;
 
@@ -14,23 +14,17 @@
         name = "kernel.org";
         url = "https://kernel.org/";
         filter = [
-          {
-            css = "#releases td:nth-child(2)";
-          }
+          { css = "#releases td:nth-child(2)"; }
           "html2text"
           "strip"
-          {
-            grepi = "next";
-          }
+          { grepi = "next"; }
         ];
       }
       {
         name = "linux-firmware";
         url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/refs/";
         filter = [
-          {
-            css = "table.list td:nth-child(1)";
-          }
+          { css = "table.list td:nth-child(1)"; }
           "html2text"
           "strip"
         ];
@@ -39,9 +33,7 @@
         name = "steamdeck";
         url = "https://steamdeck-images.steamos.cloud/steamdeck/";
         filter = [
-          {
-            css = "td.link";
-          }
+          { css = "td.link"; }
           "html2text"
           "strip"
         ];

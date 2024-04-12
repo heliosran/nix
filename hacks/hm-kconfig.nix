@@ -3,73 +3,83 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   cfg = config.plasma;
 
-  setValue = v: let
-    setValueArgs = ty: vs: "--type ${ty} ${lib.escapeShellArg vs}";
-  in
-    if builtins.isBool v
-    then
-      setValueArgs "bool" (
-        if v
-        then "true"
-        else "false"
-      )
-    else setValueArgs "str" (builtins.toString v);
+  setValue =
+    v:
+    let
+      setValueArgs = ty: vs: "--type ${ty} ${lib.escapeShellArg vs}";
+    in
+    if builtins.isBool v then
+      setValueArgs "bool" (if v then "true" else "false")
+    else
+      setValueArgs "str" (builtins.toString v);
 
-  pathToArgs = path: let
-    groupArg = item: "--group ${lib.escapeShellArg item}";
-    groupArgs = builtins.map groupArg path;
-  in
+  pathToArgs =
+    path:
+    let
+      groupArg = item: "--group ${lib.escapeShellArg item}";
+      groupArgs = builtins.map groupArg path;
+    in
     groupArgs;
 
-  entryToArgs = {
-    path,
-    value,
-  }: let
-    file = builtins.head path;
-    subpath = builtins.tail path;
-    groups = lib.lists.init subpath;
-    name = lib.lists.last subpath;
+  entryToArgs =
+    { path, value }:
+    let
+      file = builtins.head path;
+      subpath = builtins.tail path;
+      groups = lib.lists.init subpath;
+      name = lib.lists.last subpath;
 
-    fileArg = "--file ${lib.escapeShellArg file}";
-    pathArgs = pathToArgs groups;
-    keyArg = "--key ${lib.escapeShellArg name}";
-    valueArg = setValue value;
-    allArgs = pathArgs ++ [fileArg keyArg valueArg];
-  in
+      fileArg = "--file ${lib.escapeShellArg file}";
+      pathArgs = pathToArgs groups;
+      keyArg = "--key ${lib.escapeShellArg name}";
+      valueArg = setValue value;
+      allArgs = pathArgs ++ [
+        fileArg
+        keyArg
+        valueArg
+      ];
+    in
     lib.strings.concatStringsSep " " allArgs;
 
-  flattenAttrs = attrs: pathSoFar:
-    lib.lists.flatten (lib.attrsets.mapAttrsToList (
+  flattenAttrs =
+    attrs: pathSoFar:
+    lib.lists.flatten (
+      lib.attrsets.mapAttrsToList (
         name: value:
-          if builtins.isAttrs value
-          then flattenAttrs value (pathSoFar ++ [name])
-          else {
-            path = pathSoFar ++ [name];
+        if builtins.isAttrs value then
+          flattenAttrs value (pathSoFar ++ [ name ])
+        else
+          {
+            path = pathSoFar ++ [ name ];
             inherit value;
           }
-      )
-      attrs);
+      ) attrs
+    );
 
-  configToArgs = attrs: builtins.map entryToArgs (flattenAttrs attrs []);
+  configToArgs = attrs: builtins.map entryToArgs (flattenAttrs attrs [ ]);
 
-  configToScript = attrs: let
-    args = configToArgs attrs;
-    argToCommand = arg: "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 ${arg}";
-    commands = builtins.map argToCommand args;
-  in
+  configToScript =
+    attrs:
+    let
+      args = configToArgs attrs;
+      argToCommand = arg: "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 ${arg}";
+      commands = builtins.map argToCommand args;
+    in
     lib.strings.concatStringsSep "\n" commands;
 
   writeConfig = attrs: pkgs.writeScript "kconfig-setup" (configToScript attrs);
-in {
+in
+{
   options.plasma = {
     enable = lib.mkEnableOption "Plasma declarative config";
 
     kconfig = lib.mkOption {
       type = lib.types.attrs;
-      default = {};
+      default = { };
     };
 
     wallpaper = lib.mkOption {
@@ -79,15 +89,15 @@ in {
   };
 
   config = lib.mkMerge [
-    (lib.mkIf (cfg.enable && cfg.kconfig != {}) {
+    (lib.mkIf (cfg.enable && cfg.kconfig != { }) {
       home.activation.kconfig-setup = "$DRY_RUN_CMD ${writeConfig cfg.kconfig}";
     })
     (lib.mkIf (cfg.wallpaper != null) {
       systemd.user.services.hm-setup-plasma-wallpaper = {
         Unit = {
           Description = "Set up Plasma wallpaper from home-manager config";
-          After = ["plasma-plasmashell.service"];
-          Requires = ["plasma-plasmashell.service"];
+          After = [ "plasma-plasmashell.service" ];
+          Requires = [ "plasma-plasmashell.service" ];
         };
 
         Service = {
@@ -95,7 +105,7 @@ in {
           ExecStart = "${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-wallpaperimage ${lib.escapeShellArg cfg.wallpaper}";
         };
 
-        Install.WantedBy = ["plasma-workspace.target"];
+        Install.WantedBy = [ "plasma-workspace.target" ];
       };
     })
   ];

@@ -1,6 +1,6 @@
 {
   users = {
-    groups.media = {};
+    groups.media = { };
     users.media = {
       description = "media utility user";
       isSystemUser = true;

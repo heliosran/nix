@@ -11,7 +11,7 @@
 
     nginx = {
       upstreams.paperless = {
-        servers."127.0.0.1:28981" = {};
+        servers."127.0.0.1:28981" = { };
         extraConfig = "keepalive 4;";
       };
 

@@ -1,8 +1,9 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   systemd.services.qbittorrent = {
     description = "qBittorrent (headless)";
-    wantedBy = ["multi-user.target"];
-    after = ["network.target"];
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
 
     serviceConfig = {
       ExecStart = "${pkgs.qbittorrent-nox}/bin/qbittorrent-nox";
@@ -13,7 +14,7 @@
 
   services.nginx = {
     upstreams.qbittorrent = {
-      servers."127.0.0.1:8082" = {};
+      servers."127.0.0.1:8082" = { };
       extraConfig = "keepalive 4;";
     };
 
@@ -24,7 +25,7 @@
   };
 
   networking.firewall = {
-    allowedTCPPorts = [50873];
-    allowedUDPPorts = [50873];
+    allowedTCPPorts = [ 50873 ];
+    allowedUDPPorts = [ 50873 ];
   };
 }

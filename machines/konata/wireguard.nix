@@ -1,14 +1,16 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   ipv4 = "10.10.0.1";
   ipv6 = "fdb0:6e09:474b::1";
-  ndproxy = pkgs.callPackage ../../hacks/ndproxy {};
-in {
+  ndproxy = pkgs.callPackage ../../hacks/ndproxy { };
+in
+{
   networking = {
     nat = {
       enable = true;
       enableIPv6 = true;
-      internalIPs = ["${ipv4}/16"];
-      internalIPv6s = ["${ipv6}/48"];
+      internalIPs = [ "${ipv4}/16" ];
+      internalIPv6s = [ "${ipv6}/48" ];
       forwardPorts = [
         {
           destination = "127.0.0.1:51820";
@@ -19,10 +21,10 @@ in {
     };
 
     firewall = {
-      allowedUDPPorts = [51820];
+      allowedUDPPorts = [ 51820 ];
       interfaces.wg0 = {
-        allowedTCPPorts = [53];
-        allowedUDPPorts = [53];
+        allowedTCPPorts = [ 53 ];
+        allowedUDPPorts = [ 53 ];
       };
     };
   };
@@ -40,7 +42,11 @@ in {
     };
     networks.wg0 = {
       name = "wg0";
-      address = ["${ipv4}/16" "${ipv6}/48" "2a01:4f9:c010:45c2::1/64"];
+      address = [
+        "${ipv4}/16"
+        "${ipv6}/48"
+        "2a01:4f9:c010:45c2::1/64"
+      ];
     };
   };
 
@@ -56,7 +62,7 @@ in {
 
       settings = {
         # proxy to local resolved
-        server = ["127.0.0.53"];
+        server = [ "127.0.0.53" ];
         interface = "wg0";
         bind-interfaces = true;
         cache-size = 5000;
@@ -95,17 +101,17 @@ in {
   };
 
   systemd = {
-    packages = [ndproxy];
-    services.ndproxy.wantedBy = ["multi-user.target"];
+    packages = [ ndproxy ];
+    services.ndproxy.wantedBy = [ "multi-user.target" ];
   };
 
   environment = {
-    systemPackages = [pkgs.wireguard-tools];
-    etc."ndproxy.toml".source = (pkgs.formats.toml {}).generate "ndproxy.toml" {
+    systemPackages = [ pkgs.wireguard-tools ];
+    etc."ndproxy.toml".source = (pkgs.formats.toml { }).generate "ndproxy.toml" {
       ndp."ndp.wireguard" = {
         type = "static";
         proxied_prefix = "2a01:4f9:c010:45c2::/64";
-        proxied_ifaces = ["enp1s0"];
+        proxied_ifaces = [ "enp1s0" ];
       };
     };
   };

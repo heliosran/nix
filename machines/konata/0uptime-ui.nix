@@ -1,8 +1,5 @@
+{ inputs, pkgs, ... }:
 {
-  inputs,
-  pkgs,
-  ...
-}: {
   services.nginx.virtualHosts."0upti.me" = {
     root = inputs.zero-uptime-ui.packages.${pkgs.system}.default;
 

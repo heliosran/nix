@@ -1,5 +1,6 @@
 # Terrible hacks to make the org.freedesktop.secrets bus name activate KWallet until sorted upstream
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   systemd.user.services."dbus-org.freedesktop.secrets.kwallet" = {
     description = "Allow KWallet to be D-Bus activated for the generic org.freedesktop.secrets API";
 
@@ -16,16 +17,14 @@
   };
 
   services.dbus.packages = [
-    (
-      pkgs.writeTextFile {
-        name = "org.freedesktop.secrets.kwallet.service";
-        destination = "/share/dbus-1/services/org.freedesktop.secrets.service";
-        text = ''
-          [D-BUS Service]
-          Name=org.freedesktop.secrets
-          SystemdService=dbus-org.freedesktop.secrets.service
-        '';
-      }
-    )
+    (pkgs.writeTextFile {
+      name = "org.freedesktop.secrets.kwallet.service";
+      destination = "/share/dbus-1/services/org.freedesktop.secrets.service";
+      text = ''
+        [D-BUS Service]
+        Name=org.freedesktop.secrets
+        SystemdService=dbus-org.freedesktop.secrets.service
+      '';
+    })
   ];
 }

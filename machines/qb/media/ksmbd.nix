@@ -1,9 +1,10 @@
-{pkgs, ...}: {
-  environment.systemPackages = [pkgs.ksmbd-tools];
+{ pkgs, ... }:
+{
+  environment.systemPackages = [ pkgs.ksmbd-tools ];
 
   systemd = {
-    packages = [pkgs.ksmbd-tools];
-    services.ksmbd.wantedBy = ["multi-user.target"];
+    packages = [ pkgs.ksmbd-tools ];
+    services.ksmbd.wantedBy = [ "multi-user.target" ];
   };
 
   # enable wsdd to be discoverable by Windows clients
@@ -38,5 +39,5 @@
     '';
   };
 
-  networking.firewall.allowedTCPPorts = [445];
+  networking.firewall.allowedTCPPorts = [ 445 ];
 }

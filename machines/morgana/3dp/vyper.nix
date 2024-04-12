@@ -1,8 +1,9 @@
-{lib, ...}:
+{ lib, ... }:
 # helper hack to not write long macros as a list-of-strings
 let
   macro = lib.strings.splitString "\n";
-in {
+in
+{
   # Generic settings for Anycubic Vyper on RPi, mostly lifted from
   # - https://github.com/cryd-s/Vyper_extended/blob/main/printer.cfg
   # - https://github.com/Klipper3d/klipper/blob/master/config/printer-anycubic-vyper-2021.cfg
@@ -87,7 +88,7 @@ in {
         dir_pin = "!PB3";
         enable_pin = "!PA15";
         microsteps = 16;
-        rotation_distance = lib.mkDefault 22.76500;
+        rotation_distance = lib.mkDefault 22.765;
         gear_ratio = "50:17";
         nozzle_diameter = 0.4;
         filament_diameter = 1.75;
@@ -119,7 +120,7 @@ in {
 
       probe = {
         pin = "!PB12";
-        activate_gcode = ["_PROBE_RESET"];
+        activate_gcode = [ "_PROBE_RESET" ];
       };
 
       "output_pin LED".pin = "PA13";
@@ -127,7 +128,7 @@ in {
       "output_pin BEEP" = {
         pin = "PB15";
         pwm = true;
-        cycle_time = 0.01;
+        cycle_time = 1.0e-2;
       };
 
       # "filament_switch_sensor runout" = {
@@ -160,8 +161,8 @@ in {
         pid_Kd = 1;
       };
 
-      pause_resume = {};
-      display_status = {};
+      pause_resume = { };
+      display_status = { };
 
       # Some macros. G-Code reference: https://www.klipper3d.org/G-Codes.html
       # helper macro to reset the probe pin

@@ -3,7 +3,8 @@
   inputs,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ../../hacks/hm-kconfig.nix
     inputs.spicetify-nix.homeManagerModules.default
@@ -35,8 +36,8 @@
 
     mpv = {
       enable = true;
-      defaultProfiles = ["gpu-hq"];
-      scripts = [pkgs.mpvScripts.uosc];
+      defaultProfiles = [ "gpu-hq" ];
+      scripts = [ pkgs.mpvScripts.uosc ];
       config = {
         hwdec = "auto";
         ytdl-format = "bestvideo+bestaudio";

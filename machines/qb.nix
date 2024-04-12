@@ -1,4 +1,5 @@
-{inputs, ...}: {
+{ inputs, ... }:
+{
   imports = [
     ../shared/platform/orangepi5.nix
     ../shared/server.nix
@@ -59,7 +60,7 @@
       enable = true;
       settings.General.Country = "RU";
     };
-    firewall.allowedUDPPorts = [5353]; # mDNS
+    firewall.allowedUDPPorts = [ 5353 ]; # mDNS
   };
 
   systemd.network = {
@@ -70,14 +71,14 @@
       wired = {
         name = "en*";
         DHCP = "yes";
-        domains = ["home"];
+        domains = [ "home" ];
         networkConfig.MulticastDNS = true;
       };
 
       wireless = {
         name = "wl*";
         DHCP = "yes";
-        domains = ["home"];
+        domains = [ "home" ];
         networkConfig.MulticastDNS = true;
       };
     };

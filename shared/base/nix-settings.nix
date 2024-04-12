@@ -1,4 +1,5 @@
-{inputs, ...}: {
+{ inputs, ... }:
+{
   nix = {
     # pin all the nixpkgs to the version in the flake
     registry = {
@@ -7,11 +8,14 @@
     };
 
     settings = {
-      trusted-users = ["k900"];
+      trusted-users = [ "k900" ];
       show-trace = true;
       keep-going = true;
 
-      experimental-features = ["nix-command" "flakes"];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
 
       builders-use-substitutes = true;
       log-lines = 9999;

@@ -24,7 +24,7 @@
         UseDefaultInterface = true;
       };
     };
-    firewall.allowedUDPPorts = [5353]; # mDNS
+    firewall.allowedUDPPorts = [ 5353 ]; # mDNS
   };
 
   systemd.network = {
@@ -35,14 +35,14 @@
       wired = {
         name = "en*";
         DHCP = "yes";
-        domains = ["home"];
+        domains = [ "home" ];
         networkConfig.MulticastDNS = true;
       };
 
       wireless = {
         name = "wl*";
         DHCP = "yes";
-        domains = ["home"];
+        domains = [ "home" ];
         networkConfig.MulticastDNS = true;
       };
     };

@@ -1,22 +1,68 @@
 let
   keys = import ../keys.nix;
 in
-  with keys; {
-    "dns.age".publicKeys = [k900 konata morgana yui qb];
+with keys;
+{
+  "dns.age".publicKeys = [
+    k900
+    konata
+    morgana
+    yui
+    qb
+  ];
 
-    "chinatsu.age".publicKeys = [k900 konata];
-    "shadowsocks.age".publicKeys = [k900 konata];
-    "vaultwarden.age".publicKeys = [k900 konata];
-    "wireguard.age".publicKeys = [k900 konata];
+  "chinatsu.age".publicKeys = [
+    k900
+    konata
+  ];
+  "shadowsocks.age".publicKeys = [
+    k900
+    konata
+  ];
+  "vaultwarden.age".publicKeys = [
+    k900
+    konata
+  ];
+  "wireguard.age".publicKeys = [
+    k900
+    konata
+  ];
 
-    "akkoma/secret_key_base.age".publicKeys = [k900 konata];
-    "akkoma/signing_salt.age".publicKeys = [k900 konata];
-    "akkoma/live_view_signing_salt.age".publicKeys = [k900 konata];
-    "akkoma/vapid_private_key.age".publicKeys = [k900 konata];
-    "akkoma/vapid_public_key.age".publicKeys = [k900 konata];
-    "akkoma/default_signer.age".publicKeys = [k900 konata];
+  "akkoma/secret_key_base.age".publicKeys = [
+    k900
+    konata
+  ];
+  "akkoma/signing_salt.age".publicKeys = [
+    k900
+    konata
+  ];
+  "akkoma/live_view_signing_salt.age".publicKeys = [
+    k900
+    konata
+  ];
+  "akkoma/vapid_private_key.age".publicKeys = [
+    k900
+    konata
+  ];
+  "akkoma/vapid_public_key.age".publicKeys = [
+    k900
+    konata
+  ];
+  "akkoma/default_signer.age".publicKeys = [
+    k900
+    konata
+  ];
 
-    "grafana_contact_points.age".publicKeys = [k900 qb];
-    "shadowsocks-client.age".publicKeys = [k900 qb];
-    "urlwatch.age".publicKeys = [k900 qb];
-  }
+  "grafana_contact_points.age".publicKeys = [
+    k900
+    qb
+  ];
+  "shadowsocks-client.age".publicKeys = [
+    k900
+    qb
+  ];
+  "urlwatch.age".publicKeys = [
+    k900
+    qb
+  ];
+}

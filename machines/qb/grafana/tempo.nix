@@ -17,5 +17,5 @@
     };
   };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [4318];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 4318 ];
 }

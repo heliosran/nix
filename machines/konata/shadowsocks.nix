@@ -7,7 +7,7 @@
   };
 
   networking.firewall = {
-    allowedTCPPorts = [8388];
-    allowedUDPPorts = [8388];
+    allowedTCPPorts = [ 8388 ];
+    allowedUDPPorts = [ 8388 ];
   };
 }

@@ -10,7 +10,7 @@
 
     nginx = {
       upstreams.jellyfin = {
-        servers."127.0.0.1:8096" = {};
+        servers."127.0.0.1:8096" = { };
         extraConfig = "keepalive 4;";
       };
 

@@ -1,8 +1,5 @@
+{ lib, modulesPath, ... }:
 {
-  lib,
-  modulesPath,
-  ...
-}: {
   imports = [
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
     ../../utils/no-zfs.nix
@@ -75,8 +72,8 @@
   };
 
   boot = {
-    kernelModules = ["g_serial"];
-    kernelParams = lib.mkForce ["console=ttyS1,115200"];
+    kernelModules = [ "g_serial" ];
+    kernelParams = lib.mkForce [ "console=ttyS1,115200" ];
     loader = {
       grub.enable = false;
       generic-extlinux-compatible.enable = true;
@@ -84,7 +81,7 @@
   };
 
   systemd.services."serial-getty@ttyGS0" = {
-    wantedBy = ["getty.target"];
+    wantedBy = [ "getty.target" ];
     serviceConfig.Restart = "always";
   };
 

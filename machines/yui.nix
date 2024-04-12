@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   imports = [
     ../shared/platform/rpi4.nix
     ../shared/server.nix
@@ -29,13 +30,13 @@
         wired = {
           name = "end0";
           DHCP = "yes";
-          domains = ["home"];
+          domains = [ "home" ];
         };
 
         wireless = {
           name = "wlan0";
           DHCP = "yes";
-          domains = ["home"];
+          domains = [ "home" ];
         };
       };
     };
@@ -44,12 +45,15 @@
     watchdog.runtimeTime = "15s";
   };
 
-  environment.systemPackages = with pkgs; [iw iotop];
+  environment.systemPackages = with pkgs; [
+    iw
+    iotop
+  ];
 
   # make console font readable on 27" 1440p
   console = {
     font = "ter-i32b";
-    packages = [pkgs.terminus_font];
+    packages = [ pkgs.terminus_font ];
     earlySetup = true;
   };
 

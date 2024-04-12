@@ -1,11 +1,6 @@
+{ inputs, pkgs, ... }:
 {
-  inputs,
-  pkgs,
-  ...
-}: {
-  imports = [
-    ./graphical-base.nix
-  ];
+  imports = [ ./graphical-base.nix ];
 
   home = {
     packages = with pkgs; [
@@ -17,22 +12,24 @@
     ];
   };
 
-  programs.spicetify = let
-    spicePkgs = inputs.spicetify-nix.packages.${pkgs.system}.default;
-  in {
-    enable = true;
-    theme = spicePkgs.themes.Ziro;
+  programs.spicetify =
+    let
+      spicePkgs = inputs.spicetify-nix.packages.${pkgs.system}.default;
+    in
+    {
+      enable = true;
+      theme = spicePkgs.themes.Ziro;
 
-    enabledCustomApps = with spicePkgs.apps; [
-      lyrics-plus
-      new-releases
-    ];
+      enabledCustomApps = with spicePkgs.apps; [
+        lyrics-plus
+        new-releases
+      ];
 
-    enabledExtensions = with spicePkgs.extensions; [
-      adblock
-      fullAppDisplayMod
-      goToSong
-      history
-    ];
-  };
+      enabledExtensions = with spicePkgs.extensions; [
+        adblock
+        fullAppDisplayMod
+        goToSong
+        history
+      ];
+    };
 }

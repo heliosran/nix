@@ -26,7 +26,7 @@
     };
 
     postgresql = {
-      ensureDatabases = ["vaultwarden"];
+      ensureDatabases = [ "vaultwarden" ];
       ensureUsers = [
         {
           name = "vaultwarden";
@@ -36,7 +36,7 @@
     };
     nginx = {
       upstreams.vaultwarden = {
-        servers."127.0.0.1:8881" = {};
+        servers."127.0.0.1:8881" = { };
         extraConfig = "keepalive 16;";
       };
       virtualHosts."bw.0upti.me".locations."/" = {
@@ -47,5 +47,5 @@
   };
 
   # make sure we don't crash because postgres isn't ready
-  systemd.services.vaultwarden.after = ["postgresql.service"];
+  systemd.services.vaultwarden.after = [ "postgresql.service" ];
 }

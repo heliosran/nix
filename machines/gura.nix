@@ -4,13 +4,14 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ../shared/desktop-base.nix
     "${inputs.jovian}/modules"
   ];
 
-  boot.extraModulePackages = [config.boot.kernelPackages.rtw88];
+  boot.extraModulePackages = [ config.boot.kernelPackages.rtw88 ];
 
   jovian = {
     steam = {
@@ -33,13 +34,11 @@
   # used by Decky PowerTools
   programs.nix-ld = {
     enable = true;
-    libraries = [pkgs.pciutils];
+    libraries = [ pkgs.pciutils ];
   };
 
   # force steam-small for jovian stuff
-  nixpkgs.overlays = [
-    (_: super: {steam = super.steam-small;})
-  ];
+  nixpkgs.overlays = [ (_: super: { steam = super.steam-small; }) ];
 
   services.displayManager.sddm.enable = lib.mkForce false;
 
@@ -63,7 +62,7 @@
     "/" = {
       device = "/dev/disk/by-label/nixos";
       fsType = "btrfs";
-      options = ["compress=zstd"];
+      options = [ "compress=zstd" ];
     };
 
     "/boot" = {
@@ -74,7 +73,7 @@
     "/mnt/games" = {
       device = "/dev/disk/by-label/games";
       fsType = "btrfs";
-      options = ["compress=zstd"];
+      options = [ "compress=zstd" ];
     };
   };
 
@@ -89,15 +88,16 @@
     pkgs.protontricks
     pkgs.wineWowPackages.stagingFull
 
-    (pkgs.kodi.withPackages (ps:
-      with ps; [
+    (pkgs.kodi.withPackages (
+      ps: with ps; [
         joystick
 
         jellyfin
 
         youtube
         inputstream-adaptive
-      ]))
+      ]
+    ))
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";

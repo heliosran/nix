@@ -1,11 +1,9 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: let
+{ pkgs, inputs, ... }:
+let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
   nh = inputs.nixos-hardware.nixosModules;
-in {
+in
+{
   imports = [
     ../shared/desktop.nix
     ../shared/homenet-builders.nix
@@ -16,9 +14,16 @@ in {
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
-    initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
-    kernelModules = ["kvm-amd"];
-    kernelParams = ["amd_pstate=active"];
+    initrd.availableKernelModules = [
+      "nvme"
+      "xhci_pci"
+      "ahci"
+      "usbhid"
+      "usb_storage"
+      "sd_mod"
+    ];
+    kernelModules = [ "kvm-amd" ];
+    kernelParams = [ "amd_pstate=active" ];
 
     loader.bootis = {
       extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
@@ -38,14 +43,17 @@ in {
   };
 
   # udev rules for keyboard
-  services.udev.packages = [pkgs.vial pkgs.qmk-udev-rules];
+  services.udev.packages = [
+    pkgs.vial
+    pkgs.qmk-udev-rules
+  ];
 
   fileSystems =
     {
       "/" = {
         device = "/dev/disk/by-label/nixos_root";
         fsType = "btrfs";
-        options = ["compress=zstd"];
+        options = [ "compress=zstd" ];
       };
 
       "/boot" = {
@@ -64,7 +72,10 @@ in {
       "j" = "games4";
     };
 
-  environment.systemPackages = [pkgs.vial pkgs.prusa-slicer];
+  environment.systemPackages = [
+    pkgs.vial
+    pkgs.prusa-slicer
+  ];
   programs.corectrl = {
     enable = true;
     gpuOverclock = {

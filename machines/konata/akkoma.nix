@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   age.secrets = {
     akkoma_secret_key_base = {
       file = ../../secrets/akkoma/secret_key_base.age;
@@ -109,7 +110,7 @@
 
     nginx = {
       upstreams.akkoma = {
-        servers."127.0.0.1:4000" = {};
+        servers."127.0.0.1:4000" = { };
         extraConfig = "keepalive 16;";
       };
 

@@ -1,9 +1,6 @@
+{ lib, pkgs, ... }:
 {
-  lib,
-  pkgs,
-  ...
-}: {
-  imports = [./vyper.nix];
+  imports = [ ./vyper.nix ];
 
   services = {
     klipper = {
@@ -66,13 +63,11 @@
       enable = true;
       allowSystemControl = true;
       settings = {
-        octoprint_compat = {};
-        history = {};
+        octoprint_compat = { };
+        history = { };
         authorization = {
           force_logins = true;
-          cors_domains = [
-            "*.home"
-          ];
+          cors_domains = [ "*.home" ];
           trusted_clients = [
             "0.0.0.0/0"
             "::/0"
@@ -115,7 +110,7 @@
       settings = {
         streams.printer = "ffmpeg:device?video=0&input_format=h264";
         ffmpeg.bin = "${lib.getBin pkgs.ffmpeg_6-full}/bin/ffmpeg";
-        webrtc.candidates = ["100.64.0.11:8555"];
+        webrtc.candidates = [ "100.64.0.11:8555" ];
       };
     };
 
@@ -131,8 +126,8 @@
 
   # allow webrtc
   networking.firewall = {
-    allowedTCPPorts = [8555];
-    allowedUDPPorts = [8555];
+    allowedTCPPorts = [ 8555 ];
+    allowedUDPPorts = [ 8555 ];
   };
 
   # mostly unnecessary but sure

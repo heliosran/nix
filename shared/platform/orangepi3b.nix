@@ -5,9 +5,11 @@
   pkgsHost,
   inputs,
   ...
-}: let
+}:
+let
   crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
-in {
+in
+{
   boot = {
     kernelPackages = crossPkgs.linuxPackages_latest;
     kernelPatches = [
@@ -29,7 +31,10 @@ in {
         };
       }
     ];
-    kernelModules = ["sprdbt_tty" "sprdwl_ng"];
+    kernelModules = [
+      "sprdbt_tty"
+      "sprdwl_ng"
+    ];
 
     loader = {
       grub.enable = false;
@@ -42,15 +47,13 @@ in {
 
   hardware = {
     deviceTree.name = "rockchip/rk3566-orangepi-3b.dtb";
-    firmware = [
-      (pkgs.callPackage ../../hacks/orangepi3b/uwe5622-firmware.nix {})
-    ];
+    firmware = [ (pkgs.callPackage ../../hacks/orangepi3b/uwe5622-firmware.nix { }) ];
   };
 
   fileSystems."/" = {
     device = "/dev/disk/by-label/nixos";
     fsType = "ext4";
-    options = ["noatime"];
+    options = [ "noatime" ];
   };
 
   system.build = {
@@ -59,6 +62,6 @@ in {
       copyChannel = false;
       inherit config lib pkgs;
     };
-    uboot = crossPkgs.callPackage ../../hacks/orangepi3b/uboot {};
+    uboot = crossPkgs.callPackage ../../hacks/orangepi3b/uboot { };
   };
 }

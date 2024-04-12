@@ -7,7 +7,7 @@
 
     nginx = {
       upstreams.sonarr = {
-        servers."127.0.0.1:8989" = {};
+        servers."127.0.0.1:8989" = { };
         extraConfig = "keepalive 4;";
       };
 

@@ -4,7 +4,8 @@
   pkgs,
   rawInputs,
   ...
-}: let
+}:
+let
   keys = import ../../keys.nix;
 
   nushell-wrapped =
@@ -21,8 +22,11 @@
 
       checkPhase = "";
     })
-    // {shellPath = "/bin/nu";};
-in {
+    // {
+      shellPath = "/bin/nu";
+    };
+in
+{
   imports = [
     inputs.agenix.nixosModules.age
     inputs.home-manager.nixosModules.home-manager
@@ -70,7 +74,7 @@ in {
   };
 
   nix = {
-    nixPath = ["nixpkgs=flake:nixpkgs"];
+    nixPath = [ "nixpkgs=flake:nixpkgs" ];
 
     distributedBuilds = true;
     daemonCPUSchedPolicy = "batch";
@@ -79,13 +83,13 @@ in {
   programs = {
     zsh.enable = true;
     nix-ld.package = inputs.nix-ld-rs.packages.${pkgs.system}.nix-ld-rs;
-    ssh.knownHosts = lib.mapAttrs (_: v: {publicKey = v;}) (import ../../keys.nix);
+    ssh.knownHosts = lib.mapAttrs (_: v: { publicKey = v; }) (import ../../keys.nix);
   };
 
   environment = {
     variables.NIXPKGS_ALLOW_UNFREE = "1";
-    pathsToLink = ["/share/zsh"];
-    shells = [nushell-wrapped];
+    pathsToLink = [ "/share/zsh" ];
+    shells = [ nushell-wrapped ];
   };
 
   users = {
@@ -94,14 +98,14 @@ in {
     users = {
       root = {
         shell = nushell-wrapped;
-        openssh.authorizedKeys.keys = [keys.k900];
+        openssh.authorizedKeys.keys = [ keys.k900 ];
       };
       k900 = {
         isNormalUser = true;
         hashedPassword = "$y$j9T$vLsh8tc6J1/NNTt8qKE2N/$1CVRI/qDhSNXeAz.tUO/W0UF4jmgmS5V81ZDhgw/Xo4";
-        extraGroups = ["wheel"];
+        extraGroups = [ "wheel" ];
         shell = nushell-wrapped;
-        openssh.authorizedKeys.keys = [keys.k900];
+        openssh.authorizedKeys.keys = [ keys.k900 ];
         description = "Ilya K";
       };
     };
@@ -117,9 +121,11 @@ in {
 
   home-manager = {
     useGlobalPkgs = true;
-    users.k900.imports = [../home];
-    users.root.imports = [../home];
-    extraSpecialArgs = {inherit inputs;};
+    users.k900.imports = [ ../home ];
+    users.root.imports = [ ../home ];
+    extraSpecialArgs = {
+      inherit inputs;
+    };
   };
 
   # build takes forever
@@ -146,12 +152,16 @@ in {
 
   # Keep track of versions better
   system = {
-    nixos = let
-      meta = rawInputs.nixpkgs;
-    in {
-      versionSuffix = ".${lib.substring 0 8 (meta.lastModifiedDate or meta.nixpkgs.lastModified or "19700101")}.${meta.shortRev or "dirty"}";
-      revision = meta.rev or "dirty";
-    };
+    nixos =
+      let
+        meta = rawInputs.nixpkgs;
+      in
+      {
+        versionSuffix = ".${
+          lib.substring 0 8 (meta.lastModifiedDate or meta.nixpkgs.lastModified or "19700101")
+        }.${meta.shortRev or "dirty"}";
+        revision = meta.rev or "dirty";
+      };
     configurationRevision = inputs.self.rev or "dirty";
 
     # DO NOT try this at home

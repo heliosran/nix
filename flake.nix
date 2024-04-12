@@ -281,13 +281,14 @@
     ];
   };
 
-  outputs = inputs:
+  outputs =
+    inputs:
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches = f:
-        with f; {
+      patches =
+        f: with f; {
           nixpkgs = [
             # sonarr update
             (npr 301622 "sha256:15iamhcrihcd1r7qrsjz3s652z1hx4g4qq9lg3nkv6avb1m9f7di")
@@ -311,7 +312,10 @@
         pre-commit-check = inputs.pre-commit-hooks.lib.x86_64-linux.run {
           src = ./.;
           hooks = {
-            alejandra.enable = true;
+            nixfmt = {
+              enable = true;
+              package = pkgs.nixfmt-rfc-style;
+            };
             deadnix.enable = true;
             statix.enable = true;
           };
@@ -326,22 +330,22 @@
 
       nixosConfigurations = {
         # Home desktop
-        sayaka = mkSystem {hostname = "sayaka";};
-        sayaka-wsl = mkWslSystem {hostname = "sayaka";};
+        sayaka = mkSystem { hostname = "sayaka"; };
+        sayaka-wsl = mkWslSystem { hostname = "sayaka"; };
 
         # Personal laptop (new)
-        akane = mkSystem {hostname = "akane";};
-        akane-wsl = mkWslSystem {hostname = "akane";};
+        akane = mkSystem { hostname = "akane"; };
+        akane-wsl = mkWslSystem { hostname = "akane"; };
 
         # Personal laptop (old)
-        yuki = mkSystem {hostname = "yuki";};
-        yuki-wsl = mkWslSystem {hostname = "yuki";};
+        yuki = mkSystem { hostname = "yuki"; };
+        yuki-wsl = mkWslSystem { hostname = "yuki"; };
 
         # Steam Deck
-        gura = mkSystem {hostname = "gura";};
+        gura = mkSystem { hostname = "gura"; };
 
         # 0upti.me server
-        konata = mkSystem {hostname = "konata";};
+        konata = mkSystem { hostname = "konata"; };
 
         # Raspberry Pi 4 SBC
         # yui = mkSystem {
@@ -368,15 +372,17 @@
         };
       };
 
-      allMachines = let
-        toLink = name: value: {
-          inherit name;
-          path = value.config.system.build.toplevel;
-        };
-        realConfigurations = pkgs.lib.filterAttrs (k: _: k != "__iso") nixosConfigurations;
-        links = pkgs.lib.mapAttrsToList toLink realConfigurations;
-      in
-        pkgs.linkFarm "all-machines" (links
+      allMachines =
+        let
+          toLink = name: value: {
+            inherit name;
+            path = value.config.system.build.toplevel;
+          };
+          realConfigurations = pkgs.lib.filterAttrs (k: _: k != "__iso") nixosConfigurations;
+          links = pkgs.lib.mapAttrsToList toLink realConfigurations;
+        in
+        pkgs.linkFarm "all-machines" (
+          links
           ++ [
             {
               name = "shell";
@@ -386,7 +392,8 @@
               name = "deploy-rs-aa64";
               path = inputs.deploy-rs.packages.aarch64-linux.deploy-rs;
             }
-          ]);
+          ]
+        );
 
       deploy.nodes = with inputs.deploy-rs.lib; {
         gura = {

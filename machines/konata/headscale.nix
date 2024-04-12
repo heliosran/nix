@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   services = {
     headscale = {
       enable = true;
@@ -90,7 +91,10 @@
           ];
         };
 
-        ip_prefixes = ["100.64.0.0/10" "fd7a:115c:a1e0::/48"];
+        ip_prefixes = [
+          "100.64.0.0/10"
+          "fd7a:115c:a1e0::/48"
+        ];
         metrics_listen_addr = "0.0.0.0:9092";
       };
     };
@@ -98,7 +102,7 @@
     tailscale.enable = true;
 
     postgresql = {
-      ensureDatabases = ["headscale"];
+      ensureDatabases = [ "headscale" ];
       ensureUsers = [
         {
           name = "headscale";
@@ -109,7 +113,7 @@
 
     nginx = {
       upstreams.headscale = {
-        servers."127.0.0.1:8085" = {};
+        servers."127.0.0.1:8085" = { };
         extraConfig = "keepalive 16;";
       };
 
@@ -120,7 +124,7 @@
     };
   };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9092];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9092 ];
 
-  environment.systemPackages = [pkgs.headscale];
+  environment.systemPackages = [ pkgs.headscale ];
 }

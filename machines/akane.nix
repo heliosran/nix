@@ -1,11 +1,9 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: let
+{ pkgs, inputs, ... }:
+let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
   nh = inputs.nixos-hardware.nixosModules;
-in {
+in
+{
   imports = [
     ../shared/desktop.nix
     nh.asus-zephyrus-ga402
@@ -13,9 +11,16 @@ in {
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelModules = ["kvm-amd"];
+    kernelModules = [ "kvm-amd" ];
 
-    initrd.availableKernelModules = ["nvme" "xhci_pci" "usbhid" "usb_storage" "sd_mod" "sdhci_pci"];
+    initrd.availableKernelModules = [
+      "nvme"
+      "xhci_pci"
+      "usbhid"
+      "usb_storage"
+      "sd_mod"
+      "sdhci_pci"
+    ];
 
     loader.bootis = {
       extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
@@ -38,7 +43,7 @@ in {
     # FIXME: investigate
     asusd.enable = false;
     # don't probe hwmon on dGPU as that causes it to wake up
-    prometheus.exporters.node.extraFlags = ["--collector.hwmon.chip-exclude=03:00_0"];
+    prometheus.exporters.node.extraFlags = [ "--collector.hwmon.chip-exclude=03:00_0" ];
   };
 
   fileSystems =
@@ -46,7 +51,7 @@ in {
       "/" = {
         device = "/dev/disk/by-label/nixos_root";
         fsType = "bcachefs";
-        options = ["compression=zstd"];
+        options = [ "compression=zstd" ];
       };
 
       "/boot" = {

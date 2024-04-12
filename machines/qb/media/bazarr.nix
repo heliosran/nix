@@ -7,7 +7,7 @@
 
     nginx = {
       upstreams.bazarr = {
-        servers."127.0.0.1:6767" = {};
+        servers."127.0.0.1:6767" = { };
         extraConfig = "keepalive 4;";
       };
 

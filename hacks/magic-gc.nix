@@ -1,8 +1,5 @@
-{
-  config,
-  pkgs,
-  ...
-}: let
+{ config, pkgs, ... }:
+let
   magic-gc = pkgs.writeShellScriptBin "gc" ''
     # automagically GC all the known profiles
     set -eu
@@ -34,17 +31,18 @@
     log "Running GC..."
     nix-store --gc
   '';
-in {
-  environment.systemPackages = [magic-gc];
+in
+{
+  environment.systemPackages = [ magic-gc ];
 
   systemd = {
     services.magic-gc = {
-      path = [config.nix.package];
+      path = [ config.nix.package ];
       unitConfig.Description = "Magic GC";
       serviceConfig.ExecStart = "${magic-gc}/bin/gc 1d";
     };
     timers.magic-gc = {
-      wantedBy = ["timers.target"];
+      wantedBy = [ "timers.target" ];
 
       timerConfig = {
         OnCalendar = "*-*-* 06:00:00";

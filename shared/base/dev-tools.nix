@@ -3,7 +3,8 @@
   options,
   pkgs,
   ...
-}: {
+}:
+{
   services = {
     nixseparatedebuginfod.enable = true;
     pcscd.enable = true;
@@ -13,7 +14,7 @@
     services = {
       # shared ssh-agent
       ssh-agent = {
-        wantedBy = ["multi-user.target"];
+        wantedBy = [ "multi-user.target" ];
         environment.SSH_AUTH_SOCK = config.environment.variables.SSH_AUTH_SOCK;
         serviceConfig = {
           ExecStartPre = "${pkgs.coreutils}/bin/rm -f $SSH_AUTH_SOCK";
@@ -29,9 +30,7 @@
     };
 
     # Clean up /var/tmp/nix way more often
-    tmpfiles.rules = [
-      "d /var/tmp/nix 1777 root root 1d"
-    ];
+    tmpfiles.rules = [ "d /var/tmp/nix 1777 root root 1d" ];
   };
 
   virtualisation.podman = {
@@ -47,16 +46,14 @@
       enable = true;
 
       # for Slint language server
-      libraries =
-        options.programs.nix-ld.libraries.default
-        ++ [
-          pkgs.fontconfig
-          pkgs.xorg.libX11
-          pkgs.xorg.libXcursor
-          pkgs.xorg.libXrandr
-          pkgs.xorg.libXi
-          pkgs.libglvnd
-        ];
+      libraries = options.programs.nix-ld.libraries.default ++ [
+        pkgs.fontconfig
+        pkgs.xorg.libX11
+        pkgs.xorg.libXcursor
+        pkgs.xorg.libXrandr
+        pkgs.xorg.libXi
+        pkgs.libglvnd
+      ];
     };
     wireshark = {
       enable = true;
@@ -80,7 +77,11 @@
     %podman ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/podman
   '';
 
-  home-manager.users.k900.imports = [../home/dev-tools.nix];
+  home-manager.users.k900.imports = [ ../home/dev-tools.nix ];
 
-  users.users.k900.extraGroups = ["adbusers" "podman" "wireshark"];
+  users.users.k900.extraGroups = [
+    "adbusers"
+    "podman"
+    "wireshark"
+  ];
 }

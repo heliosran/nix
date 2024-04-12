@@ -1,10 +1,8 @@
-{
-  config,
-  lib,
-  ...
-}: let
+{ config, lib, ... }:
+let
   certsDirectory = config.security.acme.certs.main.directory;
-in {
+in
+{
   services = {
     murmur = {
       enable = true;
@@ -27,12 +25,12 @@ in {
 
   # allow Murmur to access our certs
   systemd.services.murmur = {
-    after = ["acme-main.service"];
+    after = [ "acme-main.service" ];
     serviceConfig.Group = lib.mkForce "acme";
   };
 
   networking.firewall = {
-    allowedTCPPorts = [64738];
-    allowedUDPPorts = [64738];
+    allowedTCPPorts = [ 64738 ];
+    allowedUDPPorts = [ 64738 ];
   };
 }

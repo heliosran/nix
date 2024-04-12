@@ -1,7 +1,4 @@
-{
-  rustPlatform,
-  fetchFromGitHub,
-}:
+{ rustPlatform, fetchFromGitHub }:
 rustPlatform.buildRustPackage rec {
   pname = "ndproxy";
   version = "0.4.1";

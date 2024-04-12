@@ -9,7 +9,7 @@
 
     nginx = {
       upstreams.prometheus = {
-        servers."127.0.0.1:9001" = {};
+        servers."127.0.0.1:9001" = { };
         extraConfig = "keepalive 4;";
       };
       virtualHosts."prometheus.ts.0upti.me".locations."/" = {

@@ -1,8 +1,5 @@
+{ lib, pkgs, ... }:
 {
-  lib,
-  pkgs,
-  ...
-}: {
   services = {
     home-assistant = {
       enable = true;
@@ -50,20 +47,18 @@
               ];
               allow_bypass_login = true;
             }
-            {
-              type = "homeassistant";
-            }
+            { type = "homeassistant"; }
           ];
         };
 
         # selected bits of default config
-        backup = {};
-        config = {};
-        history = {};
-        homeassistant_alerts = {};
-        mobile_app = {};
-        my = {};
-        sun = {};
+        backup = { };
+        config = { };
+        history = { };
+        homeassistant_alerts = { };
+        mobile_app = { };
+        my = { };
+        sun = { };
 
         frontend.themes = "!include_dir_merge_named themes";
 
@@ -71,12 +66,12 @@
       };
 
       # For HACS
-      extraPackages = ps: [ps.aiogithubapi];
+      extraPackages = ps: [ ps.aiogithubapi ];
     };
 
     nginx = {
       upstreams.hass = {
-        servers."127.0.0.1:8123" = {};
+        servers."127.0.0.1:8123" = { };
         extraConfig = "keepalive 4;";
       };
 

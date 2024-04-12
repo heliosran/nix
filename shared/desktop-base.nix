@@ -3,7 +3,8 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ./base/common-config.nix
 
@@ -19,22 +20,31 @@
   boot = {
     plymouth.enable = true;
     consoleLogLevel = 3;
-    kernelParams = ["quiet"];
+    kernelParams = [ "quiet" ];
 
     loader.bootis = {
       enable = true;
 
       # FIXME: WHY IS IT DOING THIS FFS
-      drivers = ["hfs"];
+      drivers = [ "hfs" ];
 
       extraEntryConfig.graphics = "on";
 
       extraConfig = {
         resolution = "max";
-        use_graphics_for = ["linux" "windows"];
+        use_graphics_for = [
+          "linux"
+          "windows"
+        ];
 
-        showtools = ["memtest" "firmware"];
-        scanfor = ["manual" "external"];
+        showtools = [
+          "memtest"
+          "firmware"
+        ];
+        scanfor = [
+          "manual"
+          "external"
+        ];
       };
 
       refind.theme.regular = {
@@ -55,14 +65,14 @@
 
     sane = {
       enable = true;
-      extraBackends = [pkgs.sane-airscan];
+      extraBackends = [ pkgs.sane-airscan ];
     };
   };
 
   networking = {
     networkmanager = {
       enable = true;
-      plugins = lib.mkForce [];
+      plugins = lib.mkForce [ ];
       wifi.backend = "iwd";
       connectionConfig."connection.mdns" = 2; # enabled
     };
@@ -189,7 +199,7 @@
     };
   };
 
-  home-manager.users.k900.imports = [./home/graphical-base.nix];
+  home-manager.users.k900.imports = [ ./home/graphical-base.nix ];
 
   time.timeZone = "Europe/Moscow";
 }

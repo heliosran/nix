@@ -1,10 +1,10 @@
 {
-  imports = [./base/common-config.nix];
+  imports = [ ./base/common-config.nix ];
 
   time.timeZone = "UTC";
 
   # save some space on servers
-  environment.defaultPackages = [];
+  environment.defaultPackages = [ ];
   # system.disableInstallerTools = true;
   documentation.enable = false;
 

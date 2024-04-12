@@ -1,11 +1,6 @@
+{ inputs, pkgs, ... }:
 {
-  inputs,
-  pkgs,
-  ...
-}: {
-  imports = [
-    inputs.nix-index-database.hmModules.nix-index
-  ];
+  imports = [ inputs.nix-index-database.hmModules.nix-index ];
 
   home = {
     packages = with pkgs; [
@@ -201,6 +196,6 @@
       ExecStart = "${pkgs.rbw}/bin/rbw-agent --no-daemonize";
     };
 
-    Install.WantedBy = ["default.target"];
+    Install.WantedBy = [ "default.target" ];
   };
 }

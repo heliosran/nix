@@ -5,5 +5,5 @@
     sslVerify = false;
   };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9004];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9004 ];
 }

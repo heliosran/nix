@@ -3,7 +3,7 @@
   nixpkgs.overlays = [
     (_: prev: {
       zfs = prev.zfs.overrideAttrs (_: {
-        meta.platforms = [];
+        meta.platforms = [ ];
       });
     })
   ];

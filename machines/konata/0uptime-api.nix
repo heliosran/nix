@@ -1,5 +1,6 @@
-{inputs, ...}: {
-  imports = [inputs.zero-uptime-api.nixosModules.default];
+{ inputs, ... }:
+{
+  imports = [ inputs.zero-uptime-api.nixosModules.default ];
 
   services = {
     zero-uptime-api = {
@@ -15,7 +16,7 @@
 
     nginx = {
       upstreams.api = {
-        servers."127.0.0.1:8000" = {};
+        servers."127.0.0.1:8000" = { };
         extraConfig = "keepalive 16;";
       };
 
@@ -30,5 +31,5 @@
     };
   };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9005];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9005 ];
 }

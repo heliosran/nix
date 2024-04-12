@@ -4,9 +4,10 @@
   pkgs,
   inputs,
   ...
-}: {
+}:
+{
   # intentionally duplicated
-  imports = [../base/nix-settings.nix];
+  imports = [ ../base/nix-settings.nix ];
 
   home = {
     stateVersion = "22.11";
@@ -32,7 +33,7 @@
     ];
 
     # FIXME: hack to reload dbus activated things
-    activation.reloadDbus = lib.hm.dag.entryAfter ["reloadSystemd"] ''
+    activation.reloadDbus = lib.hm.dag.entryAfter [ "reloadSystemd" ] ''
       if [[ -v DBUS_SESSION_BUS_ADDRESS ]]; then
         run ${pkgs.systemd}/bin/busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig
       fi
@@ -58,7 +59,12 @@
 
     eza = {
       enable = true;
-      extraOptions = ["--classify" "--color-scale" "--git" "--group-directories-first"];
+      extraOptions = [
+        "--classify"
+        "--color-scale"
+        "--git"
+        "--group-directories-first"
+      ];
     };
 
     htop = {
@@ -75,11 +81,9 @@
           header_layout = "two_67_33";
           color_scheme = 6;
         }
-        // (with config.lib.htop;
-          leftMeters [
-            (bar "AllCPUs4")
-          ])
-        // (with config.lib.htop;
+        // (with config.lib.htop; leftMeters [ (bar "AllCPUs4") ])
+        // (
+          with config.lib.htop;
           rightMeters [
             (bar "Memory")
             (bar "Swap")
@@ -88,7 +92,8 @@
             (text "Systemd")
             (text "Tasks")
             (text "LoadAverage")
-          ]);
+          ]
+        );
     };
 
     zellij = {
@@ -100,18 +105,66 @@
       settings = {
         theme = "one-half-dark";
         themes.one-half-dark = {
-          bg = [40 44 52];
-          gray = [40 44 52];
-          red = [227 63 76];
-          green = [152 195 121];
-          yellow = [229 192 123];
-          blue = [97 175 239];
-          magenta = [198 120 221];
-          orange = [216 133 76];
-          fg = [220 223 228];
-          cyan = [86 182 194];
-          black = [27 29 35];
-          white = [233 225 254];
+          bg = [
+            40
+            44
+            52
+          ];
+          gray = [
+            40
+            44
+            52
+          ];
+          red = [
+            227
+            63
+            76
+          ];
+          green = [
+            152
+            195
+            121
+          ];
+          yellow = [
+            229
+            192
+            123
+          ];
+          blue = [
+            97
+            175
+            239
+          ];
+          magenta = [
+            198
+            120
+            221
+          ];
+          orange = [
+            216
+            133
+            76
+          ];
+          fg = [
+            220
+            223
+            228
+          ];
+          cyan = [
+            86
+            182
+            194
+          ];
+          black = [
+            27
+            29
+            35
+          ];
+          white = [
+            233
+            225
+            254
+          ];
         };
       };
     };
@@ -120,102 +173,104 @@
 
     starship = {
       enable = true;
-      settings = let
-        darkgray = "242";
-      in {
-        format = lib.concatStrings [
-          "$username"
-          "($hostname )"
-          "$directory"
-          "($git_branch )"
-          "($git_state )"
-          "($git_status )"
-          "($git_metrics )"
-          "($cmd_duration )"
-          "$line_break"
-          "($python )"
-          "($nix_shell )"
-          "($direnv )"
-          "$character"
-        ];
+      settings =
+        let
+          darkgray = "242";
+        in
+        {
+          format = lib.concatStrings [
+            "$username"
+            "($hostname )"
+            "$directory"
+            "($git_branch )"
+            "($git_state )"
+            "($git_status )"
+            "($git_metrics )"
+            "($cmd_duration )"
+            "$line_break"
+            "($python )"
+            "($nix_shell )"
+            "($direnv )"
+            "$character"
+          ];
 
-        directory = {
-          style = "blue";
-          read_only = " !";
+          directory = {
+            style = "blue";
+            read_only = " !";
+          };
+
+          character = {
+            success_symbol = "[❯](purple)";
+            error_symbol = "[❯](red)";
+            vicmd_symbol = "[❮](green)";
+          };
+
+          git_branch = {
+            format = "[$branch]($style)";
+            style = darkgray;
+          };
+
+          git_status = {
+            format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted )](218)($ahead_behind$stashed)]($style)";
+            style = "cyan";
+            conflicted = "​";
+            untracked = "​";
+            modified = "​";
+            staged = "​";
+            renamed = "​";
+            deleted = "​";
+            stashed = "≡";
+          };
+
+          git_state = {
+            format = "[$state( $progress_current/$progress_total)]($style)";
+            style = "dimmed";
+            rebase = "rebase";
+            merge = "merge";
+            revert = "revert";
+            cherry_pick = "pick";
+            bisect = "bisect";
+            am = "am";
+            am_or_rebase = "am/rebase";
+          };
+
+          git_metrics.disabled = false;
+
+          cmd_duration = {
+            format = "[$duration]($style)";
+            style = "yellow";
+          };
+
+          python = {
+            format = "[$virtualenv]($style)";
+            style = darkgray;
+          };
+
+          nix_shell = {
+            format = "❄️";
+            style = darkgray;
+            heuristic = true;
+          };
+
+          direnv = {
+            format = "[($loaded/$allowed)]($style)";
+            style = darkgray;
+            disabled = false;
+            loaded_msg = "";
+            allowed_msg = "";
+          };
+
+          username = {
+            format = "[$user]($style)";
+            style_root = "yellow italic";
+            style_user = darkgray;
+          };
+
+          hostname = {
+            format = "@[$hostname]($style)";
+            style = darkgray;
+          };
         };
-
-        character = {
-          success_symbol = "[❯](purple)";
-          error_symbol = "[❯](red)";
-          vicmd_symbol = "[❮](green)";
-        };
-
-        git_branch = {
-          format = "[$branch]($style)";
-          style = darkgray;
-        };
-
-        git_status = {
-          format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted )](218)($ahead_behind$stashed)]($style)";
-          style = "cyan";
-          conflicted = "​";
-          untracked = "​";
-          modified = "​";
-          staged = "​";
-          renamed = "​";
-          deleted = "​";
-          stashed = "≡";
-        };
-
-        git_state = {
-          format = "[$state( $progress_current/$progress_total)]($style)";
-          style = "dimmed";
-          rebase = "rebase";
-          merge = "merge";
-          revert = "revert";
-          cherry_pick = "pick";
-          bisect = "bisect";
-          am = "am";
-          am_or_rebase = "am/rebase";
-        };
-
-        git_metrics.disabled = false;
-
-        cmd_duration = {
-          format = "[$duration]($style)";
-          style = "yellow";
-        };
-
-        python = {
-          format = "[$virtualenv]($style)";
-          style = darkgray;
-        };
-
-        nix_shell = {
-          format = "❄️";
-          style = darkgray;
-          heuristic = true;
-        };
-
-        direnv = {
-          format = "[($loaded/$allowed)]($style)";
-          style = darkgray;
-          disabled = false;
-          loaded_msg = "";
-          allowed_msg = "";
-        };
-
-        username = {
-          format = "[$user]($style)";
-          style_root = "yellow italic";
-          style_user = darkgray;
-        };
-
-        hostname = {
-          format = "@[$hostname]($style)";
-          style = darkgray;
-        };
-      };
     };
 
     zsh = {
@@ -300,7 +355,10 @@
 
     ripgrep = {
       enable = true;
-      arguments = ["--smart-case" "--pretty"];
+      arguments = [
+        "--smart-case"
+        "--pretty"
+      ];
     };
   };
 

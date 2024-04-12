@@ -3,14 +3,16 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   cfg = config.services.urlwatch;
-  yaml = pkgs.formats.yaml {};
+  yaml = pkgs.formats.yaml { };
 
   settingsFile = yaml.generate "urlwatch-settings.yaml" cfg.settings;
   jobsConfig = builtins.concatStringsSep "\n---\n" (builtins.map builtins.toJSON cfg.jobs);
   jobsFile = pkgs.writeText "urlwatch-jobs.yaml" jobsConfig;
-in {
+in
+{
   options = {
     services.urlwatch = {
       enable = lib.mkEnableOption (lib.mdDoc "urlwatch URL monitoring service");
@@ -49,15 +51,13 @@ in {
     systemd = {
       services.urlwatch = {
         description = "Watch URLs for changes";
-        wantedBy = ["multi-user.target"];
-        after = ["network-online.target"];
-        wants = ["network-online.target"];
+        wantedBy = [ "multi-user.target" ];
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
         serviceConfig = {
           Type = "oneshot";
           ExecStart = "${pkgs.urlwatch}/bin/urlwatch --urls=${jobsFile} --config=${
-            if cfg.settingsFile != null
-            then cfg.settingsFile
-            else settingsFile
+            if cfg.settingsFile != null then cfg.settingsFile else settingsFile
           } --cache=${cfg.cache}";
           DynamicUser = true;
           StateDirectory = "urlwatch";
@@ -66,7 +66,7 @@ in {
 
       timers.urlwatch = {
         description = "Watch URLs for changes";
-        wantedBy = ["timers.target"];
+        wantedBy = [ "timers.target" ];
         timerConfig.OnCalendar = cfg.schedule;
       };
     };

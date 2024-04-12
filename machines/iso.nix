@@ -1,8 +1,5 @@
+{ modulesPath, pkgs, ... }:
 {
-  modulesPath,
-  pkgs,
-  ...
-}: {
   imports = [
     "${modulesPath}/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix"
     ../utils/no-zfs.nix

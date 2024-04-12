@@ -7,7 +7,7 @@
 
     nginx = {
       upstreams.lidarr = {
-        servers."127.0.0.1:8686" = {};
+        servers."127.0.0.1:8686" = { };
         extraConfig = "keepalive 4;";
       };
 

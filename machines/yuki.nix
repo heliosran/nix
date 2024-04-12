@@ -1,11 +1,9 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: let
+{ pkgs, inputs, ... }:
+let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
   nh = inputs.nixos-hardware.nixosModules;
-in {
+in
+{
   imports = [
     ../shared/desktop.nix
     nh.common-pc
@@ -15,9 +13,16 @@ in {
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
 
-    kernelModules = ["kvm-intel"];
-    blacklistedKernelModules = ["nouveau"];
-    initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
+    kernelModules = [ "kvm-intel" ];
+    blacklistedKernelModules = [ "nouveau" ];
+    initrd.availableKernelModules = [
+      "nvme"
+      "xhci_pci"
+      "ahci"
+      "usbhid"
+      "usb_storage"
+      "sd_mod"
+    ];
 
     loader.bootis = {
       extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
@@ -48,7 +53,7 @@ in {
       "/" = {
         device = "/dev/disk/by-label/nixos_root";
         fsType = "btrfs";
-        options = ["compress=zstd"];
+        options = [ "compress=zstd" ];
       };
 
       "/boot" = {

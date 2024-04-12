@@ -4,5 +4,5 @@
     ./base/dev-tools.nix
   ];
 
-  home-manager.users.k900.imports = [./home/graphical.nix];
+  home-manager.users.k900.imports = [ ./home/graphical.nix ];
 }

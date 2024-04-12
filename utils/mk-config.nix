@@ -1,12 +1,17 @@
 {
   inputs,
-  patches ? _: {},
+  patches ? _: { },
   hostSystem ? builtins.currentSystem,
-  targetSystems ? ["x86_64-linux" "aarch64-linux"],
-  config ? {},
-}: let
+  targetSystems ? [
+    "x86_64-linux"
+    "aarch64-linux"
+  ],
+  config ? { },
+}:
+let
   patchFetchers = rec {
-    pr = repo: id: hash:
+    pr =
+      repo: id: hash:
       builtins.fetchurl {
         url = "https://github.com/${repo}/pull/${builtins.toString id}.diff";
         sha256 = hash;
@@ -15,35 +20,41 @@
     jpr = pr "Jovian-Experiments/Jovian-NixOS";
   };
 
-  pkgsForPatching = import inputs.nixpkgs {system = hostSystem;};
+  pkgsForPatching = import inputs.nixpkgs { system = hostSystem; };
 
   fetchedPatches = patches patchFetchers;
 
-  patchInput = name: value:
-    if (fetchedPatches.${name} or []) != []
-    then let
-      patchedSrc = pkgsForPatching.applyPatches {
-        name = "source";
-        src = value;
-        patches = fetchedPatches.${name};
-      };
+  patchInput =
+    name: value:
+    if (fetchedPatches.${name} or [ ]) != [ ] then
+      let
+        patchedSrc = pkgsForPatching.applyPatches {
+          name = "source";
+          src = value;
+          patches = fetchedPatches.${name};
+        };
+      in
       # wasFlake = (value._type or "plain") == "flake";
-    in
       # if wasFlake
       # then builtins.getFlake patchedSrc
       # else patchedSrc
       patchedSrc
-    else value;
+    else
+      value;
 
   patchedInputs = builtins.mapAttrs patchInput inputs;
 
   patchedNixpkgs = import patchedInputs.nixpkgs;
 
-  patchedNixpkgsBySystem = pkgsForPatching.lib.attrsets.genAttrs targetSystems (system:
+  patchedNixpkgsBySystem = pkgsForPatching.lib.attrsets.genAttrs targetSystems (
+    system:
     patchedNixpkgs {
       inherit system;
-      config = config // {allowUnfree = true;};
-    });
+      config = config // {
+        allowUnfree = true;
+      };
+    }
+  );
   patchedNixpkgsHost = patchedNixpkgsBySystem.${hostSystem};
 
   specialArgs = {
@@ -52,59 +63,62 @@
     pkgsHost = patchedNixpkgsHost;
   };
 
-  mkSystem = {
-    hostname,
-    extraModules ? [],
-    system ? "x86_64-linux",
-  }: let
-    machineSpecificConfig = ../machines + "/${hostname}.nix";
-    machineSpecificModules =
-      if builtins.pathExists machineSpecificConfig
-      then [machineSpecificConfig]
-      else [];
-    pkgs = patchedNixpkgsBySystem.${system};
-  in
+  mkSystem =
+    {
+      hostname,
+      extraModules ? [ ],
+      system ? "x86_64-linux",
+    }:
+    let
+      machineSpecificConfig = ../machines + "/${hostname}.nix";
+      machineSpecificModules =
+        if builtins.pathExists machineSpecificConfig then [ machineSpecificConfig ] else [ ];
+      pkgs = patchedNixpkgsBySystem.${system};
+    in
     import "${patchedInputs.nixpkgs}/nixos/lib/eval-config.nix" {
       inherit system specialArgs;
-      modules =
-        [
-          {
-            networking.hostName = hostname;
-            nixpkgs.pkgs = pkgs;
-          }
-        ]
-        ++ machineSpecificModules
-        ++ extraModules;
+      modules = [
+        {
+          networking.hostName = hostname;
+          nixpkgs.pkgs = pkgs;
+        }
+      ] ++ machineSpecificModules ++ extraModules;
     };
-  mkWslSystem = {hostname}:
+  mkWslSystem =
+    { hostname }:
     mkSystem {
       hostname = "${hostname}-wsl";
-      extraModules = [../shared/wsl.nix];
+      extraModules = [ ../shared/wsl.nix ];
     };
 
-  mkHome = {
-    username,
-    homeDirectory ? "/home/${username}",
-    extraModules ? [],
-    system ? "x86_64-linux",
-  }:
+  mkHome =
+    {
+      username,
+      homeDirectory ? "/home/${username}",
+      extraModules ? [ ],
+      system ? "x86_64-linux",
+    }:
     patchedInputs.home-manager.lib.homeManagerConfiguration {
       pkgs = patchedNixpkgsBySystem.${system};
-      modules =
-        [
-          ../shared/home
-          ../shared/home/dev-tools.nix
-          {
-            home = {
-              inherit username homeDirectory;
-            };
-            programs.home-manager.enable = true;
-          }
-        ]
-        ++ extraModules;
+      modules = [
+        ../shared/home
+        ../shared/home/dev-tools.nix
+        {
+          home = {
+            inherit username homeDirectory;
+          };
+          programs.home-manager.enable = true;
+        }
+      ] ++ extraModules;
       extraSpecialArgs = specialArgs;
     };
-in {
-  inherit mkSystem mkWslSystem mkHome patchedNixpkgsBySystem;
+in
+{
+  inherit
+    mkSystem
+    mkWslSystem
+    mkHome
+    patchedNixpkgsBySystem
+    ;
   pkgs = patchedNixpkgsHost;
 }

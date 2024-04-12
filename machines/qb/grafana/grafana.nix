@@ -77,38 +77,41 @@
           rules.settings = {
             apiVersion = 1;
 
-            groups = let
-              readRule = path: builtins.fromJSON (builtins.readFile path);
-              readRules = builtins.map readRule;
-            in [
-              {
-                name = "Home";
-                folder = "Alerts";
-                interval = "30s";
-                rules = readRules [
-                  ./rules/co2.json
-                ];
-              }
-              {
-                name = "Node";
-                folder = "Alerts";
-                interval = "30s";
-                rules = readRules [
-                  ./rules/node_down.json
-                  ./rules/unit_down.json
-                  ./rules/network_down.json
-                  ./rules/scrape_failed.json
-                  ./rules/no_logs.json
-                ];
-              }
-            ];
+            groups =
+              let
+                readRule = path: builtins.fromJSON (builtins.readFile path);
+                readRules = builtins.map readRule;
+              in
+              [
+                {
+                  name = "Home";
+                  folder = "Alerts";
+                  interval = "30s";
+                  rules = readRules [ ./rules/co2.json ];
+                }
+                {
+                  name = "Node";
+                  folder = "Alerts";
+                  interval = "30s";
+                  rules = readRules [
+                    ./rules/node_down.json
+                    ./rules/unit_down.json
+                    ./rules/network_down.json
+                    ./rules/scrape_failed.json
+                    ./rules/no_logs.json
+                  ];
+                }
+              ];
           };
           policies.settings = {
             apiVersion = 1;
             policies = [
               {
                 receiver = "Telegram";
-                group_by = ["grafana_folder" "alertname"];
+                group_by = [
+                  "grafana_folder"
+                  "alertname"
+                ];
               }
             ];
           };
@@ -117,7 +120,7 @@
     };
 
     postgresql = {
-      ensureDatabases = ["grafana"];
+      ensureDatabases = [ "grafana" ];
       ensureUsers = [
         {
           name = "grafana";
@@ -128,7 +131,7 @@
 
     nginx = {
       upstreams.grafana = {
-        servers."127.0.0.1:2342" = {};
+        servers."127.0.0.1:2342" = { };
         extraConfig = "keepalive 4;";
       };
 
