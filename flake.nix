@@ -295,6 +295,10 @@
             # KF 6.1
             (npr 303657 "sha256:15k2yy8msy00rdgvspnib166s44qg4apbk5khqjyz0nv2m0phswg")
           ];
+          jovian = [
+            # gamescope 3.14.3
+            (jpr 320 "sha256:1ird3wavigsjawnmih7l0f5190qypwj74gqazvp6ssyb8sx0vbcj")
+          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
