@@ -33,6 +33,7 @@
         retention_enabled = true;
         retention_delete_delay = "1s";
         retention_delete_worker_count = 150;
+        delete_request_store = "filesystem";
       };
 
       limits_config.retention_period = "1w";
@@ -40,10 +41,10 @@
       schema_config = {
         configs = [
           {
-            from = "2022-05-15";
+            from = "2024-04-12";
             store = "tsdb";
             object_store = "filesystem";
-            schema = "v12";
+            schema = "v13";
             index = {
               prefix = "index_";
               period = "24h";
