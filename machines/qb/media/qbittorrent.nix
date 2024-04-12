@@ -1,14 +1,10 @@
 { pkgs, ... }:
 {
-  systemd.services.qbittorrent = {
-    description = "qBittorrent (headless)";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "network.target" ];
-
-    serviceConfig = {
-      ExecStart = "${pkgs.qbittorrent-nox}/bin/qbittorrent-nox";
-      User = "media";
-      Restart = "on-failure";
+  systemd = {
+    packages = [ pkgs.qbittorrent-nox ];
+    services."qbittorrent-nox@media" = {
+      wantedBy = [ "multi-user.target" ];
+      overrideStrategy = "asDropin";
     };
   };
 
