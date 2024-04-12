@@ -287,11 +287,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # qt 6.7.0
+            (npr 300933 "sha256:0via32r771snaz4g8yn997s0na5pzw9p1g4igkzlim9acg1kgsy3")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
