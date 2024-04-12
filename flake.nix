@@ -293,7 +293,7 @@
             # qt 6.7.0
             (npr 300933 "sha256:0via32r771snaz4g8yn997s0na5pzw9p1g4igkzlim9acg1kgsy3")
             # KF 6.1
-            (npr 303657 "sha256:0kcaj6gnbhy0fyn6b40qpffgclpvpmndr2zra2g1bw3gnp842kn3")
+            (npr 303657 "sha256:15k2yy8msy00rdgvspnib166s44qg4apbk5khqjyz0nv2m0phswg")
           ];
         };
     }; rec {
