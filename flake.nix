@@ -287,13 +287,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # sonarr update
-            (npr 301622 "sha256:15iamhcrihcd1r7qrsjz3s652z1hx4g4qq9lg3nkv6avb1m9f7di")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
