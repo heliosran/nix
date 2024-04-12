@@ -252,7 +252,7 @@
     };
 
     lix = {
-      url = "git+ssh://git@git.lix.systems/lix-project/lix";
+      url = "git+ssh://k900@gerrit.lix.systems:2022/lix?ref=refs/changes/32/832/4";
       flake = false;
     };
 
