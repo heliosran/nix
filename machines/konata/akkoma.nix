@@ -78,6 +78,8 @@
             live_view.signing_salt._secret = "/run/agenix/akkoma_live_view_signing_salt";
           };
 
+          "Pleroma.Upload".base_url = "https://toot.0upti.me/media/";
+
           ":http_security".sts = true;
 
           ":media_proxy".enabled = false;
