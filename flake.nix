@@ -290,14 +290,12 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # qt 6.7.0
-            (npr 300933 "sha256:0via32r771snaz4g8yn997s0na5pzw9p1g4igkzlim9acg1kgsy3")
-            # KF 6.1
-            (npr 303657 "sha256:15k2yy8msy00rdgvspnib166s44qg4apbk5khqjyz0nv2m0phswg")
+            # gamescope update part 1
+            (npr 303785 "sha256:1x6b0s480dra1bax1pn1pdnc8dl6havq0qgsisyg12bsg56gml27")
           ];
           jovian = [
-            # gamescope 3.14.3
-            (jpr 320 "sha256:1rvyg9h78gb77imllly9hxaq6aqlkjbsa15lk1h3068f2ksp0kll")
+            # gamescope update part 2
+            (jpr 320 "sha256:1d979jz0j0xccxp4dd1d7v9maqjg4bnl4x851gvgc4qbxabxcs7b")
           ];
         };
     }; rec {
