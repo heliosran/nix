@@ -293,6 +293,10 @@
             (npr 303785 "sha256:1x6b0s480dra1bax1pn1pdnc8dl6havq0qgsisyg12bsg56gml27")
             # midea update
             (npr 303788 "sha256:1hs9ziv91s2052hismpxxszr52fqxy2f25fix6594mnkvwq50ccf")
+            # kernel updates
+            (npr 303819 "sha256:0y47z9fywn8fkhki38chi91w4g8ilx0yng026g2bzfjwhd4g3g6y")
+            (npr 303821 "sha256:0cx2q012ib2jj9xmyfwlylvh1gm6ksq2yhq11cizzkapqscj2g8d")
+            (npr 303822 "sha256:1wj98fmpyg4i3c6l6n7g4n584zfnm7nwmpycskzfgqj8422z4cfc")
           ];
           jovian = [
             # gamescope update part 2
