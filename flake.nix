@@ -292,6 +292,8 @@
           nixpkgs = [
             # gamescope update part 1
             (npr 303785 "sha256:1x6b0s480dra1bax1pn1pdnc8dl6havq0qgsisyg12bsg56gml27")
+            # midea update
+            (npr 303788 "sha256:1hs9ziv91s2052hismpxxszr52fqxy2f25fix6594mnkvwq50ccf")
           ];
           jovian = [
             # gamescope update part 2
