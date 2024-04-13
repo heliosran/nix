@@ -471,18 +471,17 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1712917815,
-        "narHash": "sha256-De/hnx8udPXvZxLR73/kX0k1e0GIlvmVxkr1kh7NPBQ=",
-        "ref": "refs/changes/32/832/4",
-        "rev": "ca3f2e9334a010bc19e7db3a834dc9189bd7b76a",
-        "revCount": 15394,
+        "lastModified": 1713010520,
+        "narHash": "sha256-C34WIarYmME4ZgomBeq7Hh/494YfoGsHPbzdNmPMLtg=",
+        "ref": "refs/heads/main",
+        "rev": "ca0c59a251b7c94ef2f6f88dc8a2ecf389b51aed",
+        "revCount": 15398,
         "type": "git",
-        "url": "ssh://k900@gerrit.lix.systems:2022/lix"
+        "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
       "original": {
-        "ref": "refs/changes/32/832/4",
         "type": "git",
-        "url": "ssh://k900@gerrit.lix.systems:2022/lix"
+        "url": "ssh://git@git.lix.systems/lix-project/lix"
       }
     },
     "lix-module": {
