@@ -288,10 +288,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # gamescope update part 1
-            (npr 303785 "sha256:1x6b0s480dra1bax1pn1pdnc8dl6havq0qgsisyg12bsg56gml27")
-          ];
           jovian = [
             # gamescope update part 2
             (jpr 320 "sha256:1d979jz0j0xccxp4dd1d7v9maqjg4bnl4x851gvgc4qbxabxcs7b")
