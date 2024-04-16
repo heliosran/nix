@@ -25,7 +25,7 @@ in
         kinematics = "cartesian";
         max_velocity = 300;
         max_accel = 3000;
-        max_accel_to_decel = 3000;
+        minimum_cruise_ratio = 0.1;
         max_z_velocity = 5;
         max_z_accel = 100;
       };
