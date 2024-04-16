@@ -55,10 +55,6 @@
         pkgs.libglvnd
       ];
     };
-    wireshark = {
-      enable = true;
-      package = pkgs.wireshark-qt;
-    };
   };
 
   environment = {
