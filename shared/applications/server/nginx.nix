@@ -9,6 +9,18 @@
           forceSSL = true;
           useACMEHost = "main";
           kTLS = true;
+          quic = true;
+          http3 = true;
+        };
+
+        options.locations = lib.mkOption {
+          type = lib.types.attrsOf (
+            lib.types.submodule {
+              config.extraConfig = ''
+                add_header Alt-Svc 'h3=":$server_port"; ma=86400';
+              '';
+            }
+          );
         };
       }
     );
@@ -18,14 +30,13 @@
     services = {
       nginx = {
         enable = true;
-        package = pkgs.nginxMainline;
+        package = pkgs.nginxQuic;
 
         recommendedOptimisation = true;
         recommendedTlsSettings = true;
         recommendedGzipSettings = true;
         recommendedBrotliSettings = true;
-        # Intentionally disabled because it causes an nginx rebuild
-        # recommendedZstdSettings = true;
+        recommendedZstdSettings = true;
         recommendedProxySettings = true;
 
         proxyResolveWhileRunning = true;
@@ -39,9 +50,20 @@
         appendConfig = ''
           worker_processes auto;
         '';
+
+        enableQuicBPF = true;
+
+        appendHttpConfig = ''
+          quic_gso on;
+          quic_retry on;
+        '';
+
         eventsConfig = ''
           worker_connections 2048;
         '';
+
+        # Required for QUIC with workers
+        virtualHosts.localhost.reuseport = true;
       };
 
       resolved.enable = true;
