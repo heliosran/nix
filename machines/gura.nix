@@ -87,18 +87,6 @@
 
     pkgs.heroic
     pkgs.protontricks
-    pkgs.wineWowPackages.stagingFull
-
-    (pkgs.kodi.withPackages (
-      ps: with ps; [
-        joystick
-
-        jellyfin
-
-        youtube
-        inputstream-adaptive
-      ]
-    ))
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
