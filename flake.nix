@@ -286,11 +286,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     jovian = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # kernel updates
+            (npr 304826 "sha256:0zp51rpxxchsyl877n4kkahzi6ajql5cnaszs787y8n05d7z4sz3")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
