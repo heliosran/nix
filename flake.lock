@@ -401,11 +401,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1713713092,
-        "narHash": "sha256-rvyr6BBtn3cq5B/48rhJlbIOpxprwlO/71663sd9Gik=",
+        "lastModified": 1713732794,
+        "narHash": "sha256-AYCofb8Zu4Mbc1lHDtju/uxeARawRijmOueAqEMEfMU=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2846d5230a3c3923618eabb367deaf8885df580f",
+        "rev": "670d9ecc3e46a6e3265c203c2d136031a3d3548e",
         "type": "github"
       },
       "original": {
@@ -517,11 +517,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1713457480,
-        "narHash": "sha256-nV8TuMIDs8Z7dPTMAC381pnMueFHzVMEGne7PC+nUn0=",
+        "lastModified": 1713758264,
+        "narHash": "sha256-x7uHPs9qI9hhWW4BJnJaTSX2KO1CGq/ltUR8XlUpYoQ=",
         "ref": "refs/heads/main",
-        "rev": "a8a1c6a24b050fb2de00353e906cf2cedd1f008e",
-        "revCount": 49,
+        "rev": "71f268f215dbd6d8755813d9674a4cd588f10552",
+        "revCount": 51,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       },
