@@ -256,8 +256,9 @@
       flake = false;
     };
 
+    # FIXME: unpin
     lix-module = {
-      url = "git+ssh://git@git.lix.systems/lix-project/nixos-module";
+      url = "git+ssh://git@git.lix.systems/K900/nixos-module?ref=prefetch-npm-fix";
       inputs = {
         flake-compat.follows = "flake-compat";
         flake-utils.follows = "flake-utils";
