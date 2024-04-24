@@ -57,6 +57,12 @@ with keys;
     k900
     qb
   ];
+
+  "headscale_client_secret.age".publicKeys = [
+    k900
+    konata
+  ];
+
   "shadowsocks-client.age".publicKeys = [
     k900
     qb

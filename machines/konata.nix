@@ -13,6 +13,8 @@
 
     ../shared/applications/tailscale.nix
 
+    ./konata/kanidm.nix
+
     ./konata/fileserver.nix
     ./konata/murmur.nix
 

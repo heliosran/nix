@@ -23,6 +23,11 @@ let
     ];
 in
 {
+  age.secrets.headscale_client_secret = {
+    file = ../../secrets/headscale_client_secret.age;
+    owner = "headscale";
+  };
+
   services = {
     headscale = {
       enable = true;
@@ -76,6 +81,19 @@ in
         };
 
         metrics_listen_addr = "0.0.0.0:9092";
+
+        oidc = {
+          only_start_if_oidc_is_available = true;
+          issuer = "https://auth.0upti.me/oauth2/openid/headscale";
+          client_id = "headscale";
+          client_secret_path = "/run/agenix/headscale_client_secret";
+          scope = [
+            "openid"
+            "profile"
+            "email"
+          ];
+          strip_email_domain = true;
+        };
       };
     };
 
