@@ -41,6 +41,7 @@
     ./qb/media/jellyfin.nix
     ./qb/media/ksmbd.nix
     ./qb/media/lidarr.nix
+    ./qb/media/oauth2-proxy.nix
     ./qb/media/prowlarr.nix
     ./qb/media/qbittorrent.nix
     ./qb/media/radarr.nix

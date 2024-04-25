@@ -53,6 +53,7 @@ in
           extra_records = mapServices {
             # morgana
             "100.64.0.3" = [
+              "klipper-auth"
               "fluidd"
               "go2rtc"
             ];
@@ -70,6 +71,9 @@ in
 
               # Media
               "jellyfin"
+
+              # Ahoy
+              "arr-auth"
               "qbt"
               "prowlarr"
               "sonarr"

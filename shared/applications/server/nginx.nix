@@ -39,7 +39,6 @@
         recommendedZstdSettings = true;
         recommendedProxySettings = true;
 
-        proxyResolveWhileRunning = true;
         resolver.addresses = [ "127.0.0.53" ];
 
         statusPage = true;

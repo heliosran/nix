@@ -63,6 +63,16 @@ with keys;
     konata
   ];
 
+  "morgana_oauth2_proxy_secrets.age".publicKeys = [
+    k900
+    morgana
+  ];
+
+  "qb_oauth2_proxy_secrets.age".publicKeys = [
+    k900
+    qb
+  ];
+
   "shadowsocks-client.age".publicKeys = [
     k900
     qb

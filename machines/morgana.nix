@@ -12,6 +12,7 @@
     ../shared/applications/tailscale.nix
 
     ./morgana/3dp
+    ./morgana/oauth2-proxy.nix
   ];
 
   networking = {

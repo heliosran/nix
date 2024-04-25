@@ -65,14 +65,10 @@
       settings = {
         octoprint_compat = { };
         history = { };
-        authorization = {
-          force_logins = true;
-          cors_domains = [ "*.home" ];
-          trusted_clients = [
-            "0.0.0.0/0"
-            "::/0"
-          ];
-        };
+        authorization.trusted_clients = [
+          "0.0.0.0/0"
+          "::/0"
+        ];
 
         file_manager.queue_gcode_uploads = true;
         job_queue.load_on_startup = true;
