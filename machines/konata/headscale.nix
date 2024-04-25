@@ -62,7 +62,6 @@ in
             "100.64.0.4" = [
               # Monitoring
               "grafana"
-              "prometheus"
 
               # Home stuff
               "hass"
