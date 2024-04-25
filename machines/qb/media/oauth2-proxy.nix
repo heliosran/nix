@@ -30,6 +30,10 @@
         "radarr.ts.0upti.me"
         "lidarr.ts.0upti.me"
         "bazarr.ts.0upti.me"
+
+        # FIXME: this is disgusting.
+        "hass.ts.0upti.me"
+        "succ.ts.0upti.me"
       ];
     };
   };
