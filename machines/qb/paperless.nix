@@ -1,12 +1,17 @@
 {
+  age.secrets.paperless_auth_config = {
+    file = ../../secrets/paperless_auth_config.age;
+    owner = "paperless";
+  };
+
   services = {
     paperless = {
       enable = true;
       settings = {
         PAPERLESS_URL = "https://paperless.ts.0upti.me";
-        # FIXME: https://docs.paperless-ngx.com/advanced_usage/#openid-connect-and-social-authentication
-        PAPERLESS_AUTO_LOGIN_USERNAME = "admin";
         PAPERLESS_OCR_LANGUAGE = "rus+eng";
+        PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";
+        PAPERLESS_DISABLE_REGULAR_LOGIN = true;
       };
     };
 
@@ -22,4 +27,6 @@
       };
     };
   };
+
+  systemd.services.paperless-web.serviceConfig.EnvironmentFile = "/run/agenix/paperless_auth_config";
 }

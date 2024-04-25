@@ -73,6 +73,11 @@ with keys;
     morgana
   ];
 
+  "paperless_auth_config.age".publicKeys = [
+    k900
+    qb
+  ];
+
   "qb_oauth2_proxy_secrets.age".publicKeys = [
     k900
     qb
