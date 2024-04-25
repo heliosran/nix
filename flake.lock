@@ -173,17 +173,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1707685877,
-        "narHash": "sha256-XoXRS+5whotelr1rHiZle5t5hDg9kpguS5yk8c8qzOc=",
+        "lastModified": 1713979152,
+        "narHash": "sha256-apdecPuh8SOQnkEET/kW/UcfjCRb8JbV5BKjoH+DcP4=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "2c653e4478476a52c6aa3ac0495e4dea7449ea0e",
+        "rev": "a5eca68a2cf11adb32787fc141cddd29ac8eb79c",
         "type": "github"
       },
       "original": {
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "2c653e4478476a52c6aa3ac0495e4dea7449ea0e",
         "type": "github"
       }
     },
@@ -517,18 +516,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1713819767,
-        "narHash": "sha256-BudM4AYTZU/B+vWZcXaDmOvprazJQNqmD/stiBKJqI8=",
-        "ref": "prefetch-npm-fix",
-        "rev": "4a9e59753a82773f367d9f51d2970c47ccc07bd7",
-        "revCount": 52,
+        "lastModified": 1713823914,
+        "narHash": "sha256-phAcUYvh3tuCTCBkB/i4cfU4QafrNub6rvRqD2Wcbt4=",
+        "ref": "refs/heads/main",
+        "rev": "21907b875dcc5472faea29a0eabf114966fcff84",
+        "revCount": 53,
         "type": "git",
-        "url": "ssh://git@git.lix.systems/K900/nixos-module"
+        "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       },
       "original": {
-        "ref": "prefetch-npm-fix",
         "type": "git",
-        "url": "ssh://git@git.lix.systems/K900/nixos-module"
+        "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       }
     },
     "mesa-panthor": {

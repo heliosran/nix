@@ -41,8 +41,7 @@
     };
 
     crane = {
-      # FIXME: unpin
-      url = "github:ipetkov/crane/2c653e4478476a52c6aa3ac0495e4dea7449ea0e";
+      url = "github:ipetkov/crane";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -256,9 +255,8 @@
       flake = false;
     };
 
-    # FIXME: unpin
     lix-module = {
-      url = "git+ssh://git@git.lix.systems/K900/nixos-module?ref=prefetch-npm-fix";
+      url = "git+ssh://git@git.lix.systems/lix-project/nixos-module";
       inputs = {
         flake-compat.follows = "flake-compat";
         flake-utils.follows = "flake-utils";
