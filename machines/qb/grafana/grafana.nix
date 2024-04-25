@@ -1,7 +1,13 @@
 {
-  age.secrets.grafana_contact_points = {
-    file = ../../../secrets/grafana_contact_points.age;
-    owner = "grafana";
+  age.secrets = {
+    grafana_client_secret = {
+      file = ../../../secrets/grafana_client_secret.age;
+      owner = "grafana";
+    };
+    grafana_contact_points = {
+      file = ../../../secrets/grafana_contact_points.age;
+      owner = "grafana";
+    };
   };
 
   services = {
@@ -13,7 +19,7 @@
           domain = "grafana.ts.0upti.me";
           http_addr = "127.0.0.1";
           http_port = 2342;
-          root_url = "http://grafana.ts.0upti.me/";
+          root_url = "https://grafana.ts.0upti.me/";
         };
 
         database = {
@@ -22,11 +28,33 @@
           host = "/run/postgresql";
         };
 
-        "auth.anonymous" = {
+        "auth.generic_oauth" = {
           enabled = true;
-          org_role = "Admin";
+
+          name = "Kanidm";
+          client_id = "grafana";
+          client_secret = "$__file{/run/agenix/grafana_client_secret}";
+
+          auth_url = "https://auth.0upti.me/ui/oauth2";
+          token_url = "https://auth.0upti.me/oauth2/token";
+          api_url = "https://auth.0upti.me/oauth2/openid/grafana/userinfo";
+
+          login_attribute_path = "preferred_username";
+          scopes = [
+            "openid"
+            "profile"
+            "email"
+            "groups"
+          ];
+
+          use_pkce = true;
+          use_refresh_token = true;
+          allow_sign_up = true;
+          auto_login = true;
+          allow_assign_grafana_admin = true;
+
+          role_attribute_path = "contains(groups[*], 'grafana_admins@auth.0upti.me') && 'GrafanaAdmin' || 'Viewer'";
         };
-        auth.disable_login_form = true;
 
         dashboards.default_home_dashboard_path = "${./dashboards/home.json}";
 

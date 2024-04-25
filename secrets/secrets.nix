@@ -53,6 +53,11 @@ with keys;
     konata
   ];
 
+  "grafana_client_secret.age".publicKeys = [
+    k900
+    qb
+  ];
+
   "grafana_contact_points.age".publicKeys = [
     k900
     qb
