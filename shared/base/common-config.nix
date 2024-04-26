@@ -14,7 +14,7 @@ let
 
       text = ''
         set +u
-        . /etc/set-environment
+        [ -z "$__NIXOS_SET_ENVIRONMENT_DONE" ] && . /etc/set-environment
         hmenv=~/.nix-profile/etc/profile.d/hm-session-vars.sh
         [ -f "$hmenv" ] && . "$hmenv"
         exec ${pkgs.nushell}/bin/nu "$@"
