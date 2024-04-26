@@ -290,6 +290,8 @@
           nixpkgs = [
             # nginx oauth proxy improvements
             (npr 306938 "sha256:1k2pmxdsih8nbngy43lhk5hkkjc6g1qyfwhpprskmhgrigflj43k")
+            # moonraker ldap
+            (npr 306991 "sha256:1dl90id17bb3hgf6kqzwxdn2l5svx1v36whrw7n2nsgk1gksvny5")
           ];
         };
     }; rec {

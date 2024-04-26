@@ -65,10 +65,15 @@
       settings = {
         octoprint_compat = { };
         history = { };
-        authorization.trusted_clients = [
-          "0.0.0.0/0"
-          "::/0"
-        ];
+        authorization.default_source = "ldap";
+
+        ldap = {
+          ldap_host = "auth.0upti.me";
+          ldap_port = 636;
+          ldap_secure = true;
+          base_dn = "dc=auth,dc=0upti,dc=me";
+          group_dn = "spn=klipper_users@auth.0upti.me,dc=auth,dc=0upti,dc=me";
+        };
 
         file_manager.queue_gcode_uploads = true;
         job_queue.load_on_startup = true;

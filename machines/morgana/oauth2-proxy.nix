@@ -13,14 +13,7 @@
 
       nginx = {
         domain = "morgana-auth.ts.0upti.me";
-        virtualHosts = {
-          "fluidd.ts.0upti.me" = {
-            allowed_groups = [ "klipper_users@auth.0upti.me" ];
-          };
-          "go2rtc.ts.0upti.me" = {
-            allowed_groups = [ "klipper_users@auth.0upti.me" ];
-          };
-        };
+        virtualHosts."go2rtc.ts.0upti.me".allowed_groups = [ "klipper_users@auth.0upti.me" ];
       };
     };
   };
