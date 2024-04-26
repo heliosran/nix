@@ -66,7 +66,8 @@
     };
 
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL";
+      # FIXME: unpin
+      url = "github:nix-community/NixOS-WSL/hardcode-paths";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";

@@ -736,15 +736,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1714107221,
-        "narHash": "sha256-Ktwv6GrqI9IR1XMmDNcvjpHj6NuIefPr0edxJPsoAyY=",
+        "lastModified": 1714116279,
+        "narHash": "sha256-UgOwqMIaXcE6x9oFZahgaKN27H4tJFGdEYZHiEHTW0s=",
         "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "8daad551a3e48bec81a952802980a590ff0e417a",
+        "rev": "32bb11ff9a2869b64b38e87662da381530d7d543",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
+        "ref": "hardcode-paths",
         "repo": "NixOS-WSL",
         "type": "github"
       }
