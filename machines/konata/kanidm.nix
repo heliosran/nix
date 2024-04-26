@@ -34,4 +34,6 @@ in
   };
 
   systemd.services.kanidm.serviceConfig.SupplementaryGroups = [ "acme" ];
+
+  networking.firewall.allowedTCPPorts = [ 636 ];
 }

@@ -40,14 +40,24 @@
 
           auth_providers = [
             {
-              type = "trusted_networks";
-              trusted_networks = [
-                "192.168.0.0/16"
-                "100.64.0.0/16"
-              ];
-              allow_bypass_login = true;
+              type = "command_line";
+              command = lib.getExe (
+                pkgs.writeShellApplication {
+                  name = "hass-auth";
+                  text = ''
+                    dns=$(${pkgs.openldap}/bin/ldapsearch \
+                      -H ldaps://auth.0upti.me/ \
+                      -b 'dc=auth,dc=0upti,dc=me' \
+                      -x "(&(name=''${username:?})(memberof=spn=homeowners@auth.0upti.me))" \
+                      -D "uid=''${username:?}" \
+                      -w "''${password:?}" \
+                      dn)
+
+                    [ -n "$dns" ]
+                  '';
+                }
+              );
             }
-            { type = "homeassistant"; }
           ];
         };
 

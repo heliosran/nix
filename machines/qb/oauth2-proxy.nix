@@ -20,7 +20,6 @@
         "lidarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
         "bazarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
 
-        "hass.ts.0upti.me".allowed_groups = [ "homeowners@auth.0upti.me" ];
         "succ.ts.0upti.me".allowed_groups = [ "homeowners@auth.0upti.me" ];
       };
     };
