@@ -14,6 +14,8 @@
 
     ../shared/applications/tailscale.nix
 
+    ./qb/oauth2-proxy.nix
+
     ./qb/grafana/grafana.nix
     ./qb/grafana/prometheus.nix
     ./qb/grafana/loki.nix
@@ -41,7 +43,6 @@
     ./qb/media/jellyfin.nix
     ./qb/media/ksmbd.nix
     ./qb/media/lidarr.nix
-    ./qb/media/oauth2-proxy.nix
     ./qb/media/prowlarr.nix
     ./qb/media/qbittorrent.nix
     ./qb/media/radarr.nix

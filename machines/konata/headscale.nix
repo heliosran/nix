@@ -53,13 +53,15 @@ in
           extra_records = mapServices {
             # morgana
             "100.64.0.3" = [
-              "klipper-auth"
+              "morgana-auth"
               "fluidd"
               "go2rtc"
             ];
 
             # qb
             "100.64.0.4" = [
+              "qb-auth"
+
               # Monitoring
               "grafana"
 
@@ -72,7 +74,6 @@ in
               "jellyfin"
 
               # Ahoy
-              "arr-auth"
               "qbt"
               "prowlarr"
               "sonarr"

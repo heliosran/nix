@@ -286,11 +286,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     jovian = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # nginx oauth proxy improvements
+            (npr 306938 "sha256:1d5j6z7669r4kz4lg14l5hymvq7xr299lga7crzq8gv7kn5c41b9")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
