@@ -289,7 +289,7 @@
         f: with f; {
           jovian = [
             # bumps
-            (jpr 337 "sha256:1a9jx7bbfdjfaks7dwyv13a2v9y0l9c6zdpl0nz8c95x5ayanb43")
+            (jpr 337 "sha256:18q10v4q3ml7qgrf31rszdvf7bldhzy24nj2il2c3adghrzf8qn7")
           ];
         };
     }; rec {
