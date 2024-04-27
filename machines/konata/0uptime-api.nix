@@ -15,10 +15,7 @@
     };
 
     nginx = {
-      upstreams.api = {
-        servers."127.0.0.1:8000" = { };
-        extraConfig = "keepalive 16;";
-      };
+      upstreams.api.servers."127.0.0.1:8000" = { };
 
       virtualHosts."api.0upti.me" = {
         locations."/".proxyPass = "http://api";

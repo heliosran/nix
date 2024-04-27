@@ -22,10 +22,8 @@ in
     };
 
     nginx = {
-      upstreams.kanidm = {
-        servers."127.0.0.1:8443" = { };
-        extraConfig = "keepalive 16;";
-      };
+      upstreams.kanidm.servers."127.0.0.1:8443" = { };
+
       virtualHosts."auth.0upti.me".locations."/" = {
         proxyPass = "https://kanidm";
         proxyWebsockets = true;

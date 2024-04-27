@@ -17,10 +17,7 @@
     };
 
     nginx = {
-      upstreams.conduit = {
-        servers."127.0.0.1:6167" = { };
-        extraConfig = "keepalive 16;";
-      };
+      upstreams.conduit.servers."127.0.0.1:6167" = { };
 
       virtualHosts = {
         "matrix.0upti.me".locations."/" = {

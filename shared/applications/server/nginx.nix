@@ -1,29 +1,36 @@
 { pkgs, lib, ... }:
 {
-  options.services.nginx.virtualHosts = lib.mkOption {
-    type = lib.types.attrsOf (
-      lib.types.submodule {
-        # Priority slightly above normal explicit values, so it wins against service modules,
-        # but still loses to mkForce
-        config = lib.mkOverride 99 {
-          forceSSL = true;
-          useACMEHost = "main";
-          kTLS = true;
-          quic = true;
-          http3 = true;
-        };
+  options.services.nginx = {
+    upstreams = lib.mkOption {
+      type = lib.types.attrsOf (
+        lib.types.submodule { config.extraConfig = lib.mkOverride 99 "keepalive 8;"; }
+      );
+    };
+    virtualHosts = lib.mkOption {
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          # Priority slightly above normal explicit values, so it wins against service modules,
+          # but still loses to mkForce
+          config = lib.mkOverride 99 {
+            forceSSL = true;
+            useACMEHost = "main";
+            kTLS = true;
+            quic = true;
+            http3 = true;
+          };
 
-        options.locations = lib.mkOption {
-          type = lib.types.attrsOf (
-            lib.types.submodule {
-              config.extraConfig = ''
-                add_header Alt-Svc 'h3=":$server_port"; ma=86400';
-              '';
-            }
-          );
-        };
-      }
-    );
+          options.locations = lib.mkOption {
+            type = lib.types.attrsOf (
+              lib.types.submodule {
+                config.extraConfig = ''
+                  add_header Alt-Svc 'h3=":$server_port"; ma=86400';
+                '';
+              }
+            );
+          };
+        }
+      );
+    };
   };
 
   config = {

@@ -80,10 +80,7 @@
     };
 
     nginx = {
-      upstreams.hass = {
-        servers."127.0.0.1:8123" = { };
-        extraConfig = "keepalive 4;";
-      };
+      upstreams.hass.servers."127.0.0.1:8123" = { };
 
       virtualHosts."hass.ts.0upti.me".locations."/" = {
         proxyPass = "http://hass";

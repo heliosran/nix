@@ -6,10 +6,7 @@
     };
 
     nginx = {
-      upstreams.sonarr = {
-        servers."127.0.0.1:8989" = { };
-        extraConfig = "keepalive 4;";
-      };
+      upstreams.sonarr.servers."127.0.0.1:8989" = { };
 
       virtualHosts."sonarr.ts.0upti.me".locations."/" = {
         proxyPass = "http://sonarr";

@@ -6,10 +6,7 @@
     };
 
     nginx = {
-      upstreams.lidarr = {
-        servers."127.0.0.1:8686" = { };
-        extraConfig = "keepalive 4;";
-      };
+      upstreams.lidarr.servers."127.0.0.1:8686" = { };
 
       virtualHosts."lidarr.ts.0upti.me".locations."/" = {
         proxyPass = "http://lidarr";

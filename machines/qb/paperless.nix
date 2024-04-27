@@ -16,10 +16,7 @@
     };
 
     nginx = {
-      upstreams.paperless = {
-        servers."127.0.0.1:28981" = { };
-        extraConfig = "keepalive 4;";
-      };
+      upstreams.paperless.servers."127.0.0.1:28981" = { };
 
       virtualHosts."paperless.ts.0upti.me".locations."/" = {
         proxyPass = "http://paperless";

@@ -9,10 +9,7 @@
     };
 
     nginx = {
-      upstreams.jellyfin = {
-        servers."127.0.0.1:8096" = { };
-        extraConfig = "keepalive 4;";
-      };
+      upstreams.jellyfin.servers."127.0.0.1:8096" = { };
 
       virtualHosts."jellyfin.ts.0upti.me".locations."/" = {
         proxyPass = "http://jellyfin";

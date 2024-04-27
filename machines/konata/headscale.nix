@@ -115,10 +115,7 @@ in
     };
 
     nginx = {
-      upstreams.headscale = {
-        servers."127.0.0.1:8085" = { };
-        extraConfig = "keepalive 16;";
-      };
+      upstreams.headscale.servers."127.0.0.1:8085" = { };
 
       virtualHosts."ts.0upti.me".locations."/" = {
         proxyPass = "http://headscale";

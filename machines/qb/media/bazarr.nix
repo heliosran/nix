@@ -6,10 +6,7 @@
     };
 
     nginx = {
-      upstreams.bazarr = {
-        servers."127.0.0.1:6767" = { };
-        extraConfig = "keepalive 4;";
-      };
+      upstreams.bazarr.servers."127.0.0.1:6767" = { };
 
       virtualHosts."bazarr.ts.0upti.me".locations."/" = {
         proxyPass = "http://bazarr";

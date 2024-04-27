@@ -111,10 +111,7 @@
     };
 
     nginx = {
-      upstreams.akkoma = {
-        servers."127.0.0.1:4000" = { };
-        extraConfig = "keepalive 16;";
-      };
+      upstreams.akkoma.servers."127.0.0.1:4000" = { };
 
       virtualHosts."toot.0upti.me".locations."/" = {
         proxyPass = "http://akkoma";

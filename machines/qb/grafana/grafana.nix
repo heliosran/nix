@@ -158,10 +158,7 @@
     };
 
     nginx = {
-      upstreams.grafana = {
-        servers."127.0.0.1:2342" = { };
-        extraConfig = "keepalive 4;";
-      };
+      upstreams.grafana.servers."127.0.0.1:2342" = { };
 
       virtualHosts."grafana.ts.0upti.me".locations."/" = {
         proxyPass = "http://grafana";

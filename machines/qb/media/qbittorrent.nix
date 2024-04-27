@@ -21,14 +21,8 @@
 
   services.nginx = {
     upstreams = {
-      flood = {
-        servers."127.0.0.1:8081" = { };
-        extraConfig = "keepalive 4;";
-      };
-      qbittorrent = {
-        servers."127.0.0.1:8082" = { };
-        extraConfig = "keepalive 4;";
-      };
+      flood.servers."127.0.0.1:8081" = { };
+      qbittorrent.servers."127.0.0.1:8082" = { };
     };
 
     virtualHosts = {
