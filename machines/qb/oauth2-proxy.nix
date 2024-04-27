@@ -14,6 +14,7 @@
       domain = "qb-auth.ts.0upti.me";
       virtualHosts = {
         "qbt.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
+        "flood.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
         "prowlarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
         "sonarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
         "radarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];

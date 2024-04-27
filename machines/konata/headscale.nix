@@ -75,6 +75,7 @@ in
 
               # Ahoy
               "qbt"
+              "flood"
               "prowlarr"
               "sonarr"
               "radarr"
