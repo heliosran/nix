@@ -73,6 +73,11 @@ with keys;
     morgana
   ];
 
+  "moonraker.age".publicKeys = [
+    k900
+    morgana
+  ];
+
   "paperless_auth_config.age".publicKeys = [
     k900
     qb

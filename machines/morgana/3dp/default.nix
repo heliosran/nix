@@ -1,5 +1,10 @@
 { lib, pkgs, ... }:
 {
+  age.secrets.moonraker = {
+    file = ../../../secrets/moonraker.age;
+    owner = "moonraker";
+  };
+
   imports = [ ./vyper.nix ];
 
   services = {
@@ -91,12 +96,30 @@
           protocol = "https";
           port = 443;
           device = "switch.printer_plug";
-          token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI0Mzg0MGJkZTViMWE0MDI4OTdjZGVhNzY3NDUyOGRlMCIsImlhdCI6MTY5MjgwNTY5MCwiZXhwIjoyMDA4MTY1NjkwfQ.Xzx8YMx_8CXxCF8JyvQRgHokOOou6jpG7DpHC3AsYKc";
+          token = "{secrets.home_assistant.token}";
 
           off_when_shutdown = true;
           on_when_job_queued = true;
           locked_while_printing = true;
           restart_klipper_when_powered = true;
+        };
+
+        "notifier print_start" = {
+          url = "{secrets.telegram.url}";
+          events = "started";
+          body = "Started printing: {event_args[1].filename}";
+        };
+
+        "notifier print_complete" = {
+          url = "{secrets.telegram.url}";
+          events = "complete";
+          body = "Done printing: {event_args[1].filename}";
+        };
+
+        "notifier print_error" = {
+          url = "{secrets.telegram.url}";
+          events = "error";
+          body = "Print error: {event_args[1].message}";
         };
       };
     };
