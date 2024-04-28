@@ -290,12 +290,6 @@
           nixpkgs = [
             # flood update
             (npr 307192 "sha256:12x8hvhj3cp85pp5l2cc355ji2fdlq5ra8iwrk40s6j3i7jii5ph")
-            # nginx fix
-            (npr 307193 "sha256:1knlkw1gq5d935nxckdqc37fkwxhjnfpjqw6zh82di2fn93xxv87")
-          ];
-          jovian = [
-            # bumps
-            (jpr 337 "sha256:18q10v4q3ml7qgrf31rszdvf7bldhzy24nj2il2c3adghrzf8qn7")
           ];
         };
     }; rec {
