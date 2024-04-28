@@ -148,6 +148,8 @@
     };
   };
 
+  systemd.tmpfiles.settings.moonraker."/var/lib/moonraker/moonraker.secrets".L.argument = "/run/agenix/moonraker";
+
   # allow webrtc
   networking.firewall = {
     allowedTCPPorts = [ 8555 ];
