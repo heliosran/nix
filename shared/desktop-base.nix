@@ -25,9 +25,6 @@
     loader.bootis = {
       enable = true;
 
-      # FIXME: WHY IS IT DOING THIS FFS
-      drivers = [ "hfs" ];
-
       extraEntryConfig.graphics = "on";
 
       extraConfig = {
