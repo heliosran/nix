@@ -285,11 +285,7 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     jovian = [
-      #     ];
-      #   };
+      patches = _: { nixpkgs = [ ./hacks/embiggen-gap.patch ]; };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
@@ -352,6 +348,12 @@
         # Orange Pi 5 SBC
         qb = mkSystem {
           hostname = "qb";
+          system = "aarch64-linux";
+        };
+
+        # CM3588 NAS Kit SBC
+        index = mkSystem {
+          hostname = "index";
           system = "aarch64-linux";
         };
 
