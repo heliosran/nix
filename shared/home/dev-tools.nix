@@ -76,6 +76,12 @@
           forwardAgent = true;
         };
 
+        "index" = {
+          hostname = "index";
+          user = "root";
+          forwardAgent = true;
+        };
+
         "gura" = {
           hostname = "gura";
           user = "root";

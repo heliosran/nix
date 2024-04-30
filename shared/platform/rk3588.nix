@@ -23,6 +23,8 @@ in
       generic-extlinux-compatible.enable = true;
     };
 
+    growPartition = true;
+
     initrd.kernelModules = [
       "ahci_dwc"
       "phy_rockchip_naneng_combphy"

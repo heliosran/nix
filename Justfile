@@ -1,6 +1,6 @@
 default: update deploy
 
-deploy +TARGETS=".#konata .#morgana .#qb":
+deploy +TARGETS=".#konata .#morgana .#qb .#index":
     @deploy --targets {{TARGETS}} --skip-checks -- --verbose -j12 --show-trace -L
 
 update:

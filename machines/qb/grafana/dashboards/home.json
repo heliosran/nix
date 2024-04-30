@@ -1258,12 +1258,14 @@
           "text": [
             "konata",
             "qb",
-            "morgana"
+            "morgana",
+            "index"
           ],
           "value": [
             "konata",
             "qb",
-            "morgana"
+            "morgana",
+            "index"
           ]
         },
         "datasource": {

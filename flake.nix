@@ -428,6 +428,13 @@
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.morgana;
         };
 
+        index = {
+          hostname = "index";
+          sshUser = "root";
+          fastConnection = true;
+          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.index;
+        };
+
         akane = {
           hostname = "akane-l";
           sshUser = "root";
