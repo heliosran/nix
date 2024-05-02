@@ -487,11 +487,11 @@
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
-        "lastModified": 1714485854,
-        "narHash": "sha256-NMUPBiw8es2sGHmemVBF+XAnbqZ/REMSbxYrAoFYBr8=",
+        "lastModified": 1714662262,
+        "narHash": "sha256-WPpCwHVepxwXBobLGDHEuapfAzqwPv37eMb4axLNiPA=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "d94e09c1e0d8a99ffe7ee6ba4b45f7634346c9b6",
+        "rev": "45e15e904bc809dd37b38b18a2c037770be8bbbb",
         "type": "github"
       },
       "original": {
@@ -811,11 +811,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1714656274,
-        "narHash": "sha256-H9rZBO23eVDK8VtN3VUgvgkQeDVP16MDWIn2Vc8b4Cw=",
+        "lastModified": 1714661929,
+        "narHash": "sha256-v+Fs5uJj2QgI+I7ZcutdFd8ttGTd7FhL9GdHs/6doDo=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "64a303470d9b2985d35631b4b1724e88b99ded51",
+        "rev": "beb9518b4db95c244146cb0b390ef20894f24916",
         "type": "github"
       },
       "original": {
