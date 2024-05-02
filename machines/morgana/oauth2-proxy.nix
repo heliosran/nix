@@ -3,7 +3,7 @@
 
   age.secrets.oauth2_proxy_secrets = {
     file = ../../secrets/morgana_oauth2_proxy_secrets.age;
-    owner = "oauth2_proxy";
+    owner = "oauth2-proxy";
   };
 
   services.oauth2-proxy = {

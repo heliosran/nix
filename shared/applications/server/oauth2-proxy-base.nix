@@ -2,7 +2,7 @@
   services = {
     redis.servers.oauth2_proxy = {
       enable = true;
-      user = "oauth2_proxy";
+      user = "oauth2-proxy";
     };
 
     oauth2-proxy = {
