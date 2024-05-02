@@ -5,7 +5,7 @@
       user = "oauth2_proxy";
     };
 
-    oauth2_proxy = {
+    oauth2-proxy = {
       enable = true;
 
       provider = "oidc";

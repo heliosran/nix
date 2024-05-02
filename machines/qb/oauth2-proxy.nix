@@ -6,7 +6,7 @@
     owner = "oauth2_proxy";
   };
 
-  services.oauth2_proxy = {
+  services.oauth2-proxy = {
     oidcIssuerUrl = "https://auth.0upti.me/oauth2/openid/qb";
     clientID = "qb";
 
