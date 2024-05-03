@@ -284,7 +284,17 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches = _: { nixpkgs = [ ./hacks/embiggen-gap.patch ]; };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # FIXME: for rk3588 uboot on emmc
+            ./hacks/embiggen-gap.patch
+          ];
+          jovian = [
+            # bumps
+            (jpr 340 "sha256:10li6dpzizjxlr1agsw7z5vfriw7byhhy8jmysclrxz9k5qz06cq")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
