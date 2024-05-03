@@ -258,7 +258,6 @@
     lix-module = {
       url = "git+ssh://git@git.lix.systems/lix-project/nixos-module";
       inputs = {
-        flake-compat.follows = "flake-compat";
         flake-utils.follows = "flake-utils";
         lix.follows = "lix";
         nixpkgs.follows = "nixpkgs";
