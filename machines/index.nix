@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   imports = [
     ../shared/platform/cm3588-nas.nix
@@ -41,10 +42,36 @@
   # Needed to fit in all the NVMe
   boot.kernelParams = [ "cma=256M" ];
 
-  fileSystems."/media" = {
-    device = "/dev/nvme0n1p1:/dev/nvme1n1p1:/dev/nvme2n1p1:/dev/nvme3n1p1";
-    fsType = "bcachefs";
+  # FIXME: ugly workaround for systemd not understanding multi-device filesystems
+  systemd.services.mount-media = rec {
+    description = "Mount /media";
+
+    bindsTo = [
+      "dev-nvme0n1.device"
+      "dev-nvme1n1.device"
+      "dev-nvme2n1.device"
+      "dev-nvme3n1.device"
+    ];
+    after = bindsTo ++ [ "local-fs-pre.target" ];
+
+    wantedBy = [ "local-fs.target" ];
+    before = [
+      "umount.target"
+      "local-fs.target"
+    ];
+
+    conflicts = [ "umount.target" ];
+
+    unitConfig.DefaultDependencies = false;
+
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.bcachefs-tools}/bin/bcachefs mount /dev/nvme0n1p1:/dev/nvme1n1p1:/dev/nvme2n1p1:/dev/nvme3n1p1 /media";
+      ExecStop = "${pkgs.util-linux}/umount /media";
+    };
   };
+  environment.systemPackages = [ pkgs.bcachefs-tools ];
 
   hardware = {
     enableRedistributableFirmware = true;
