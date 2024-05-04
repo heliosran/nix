@@ -4,6 +4,7 @@ in
 with keys;
 {
   "dns.age".publicKeys = [
+    index
     k900
     konata
     morgana
@@ -57,7 +58,6 @@ with keys;
     k900
     qb
   ];
-
   "grafana_contact_points.age".publicKeys = [
     k900
     qb
@@ -79,8 +79,13 @@ with keys;
   ];
 
   "paperless_auth_config.age".publicKeys = [
+    index
     k900
-    qb
+  ];
+
+  "index_oauth2_proxy_secrets.age".publicKeys = [
+    index
+    k900
   ];
 
   "qb_oauth2_proxy_secrets.age".publicKeys = [
@@ -89,9 +94,10 @@ with keys;
   ];
 
   "shadowsocks-client.age".publicKeys = [
+    index
     k900
-    qb
   ];
+
   "urlwatch.age".publicKeys = [
     k900
     qb

@@ -68,7 +68,11 @@ in
               # Home stuff
               "hass"
               "succ"
-              "paperless"
+            ];
+
+            # index
+            "100.64.0.14" = [
+              "index-auth"
 
               # Media
               "jellyfin"
@@ -81,6 +85,9 @@ in
               "radarr"
               "lidarr"
               "bazarr"
+
+              # Doc storage
+              "paperless"
             ];
           };
         };

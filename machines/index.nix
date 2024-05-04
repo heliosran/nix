@@ -4,9 +4,30 @@
     ../shared/platform/cm3588-nas.nix
     ../shared/server.nix
 
+    ../shared/applications/server/acme.nix
+    ../shared/applications/server/nginx.nix
+
     ../shared/applications/monitoring
+    ../shared/applications/monitoring/nginx_exporter.nix
 
     ../shared/applications/tailscale.nix
+
+    ./index/oauth2-proxy.nix
+
+    ./index/media/bazarr.nix
+    ./index/media/group.nix
+    ./index/media/i2p.nix
+    ./index/media/jellyfin.nix
+    ./index/media/ksmbd.nix
+    ./index/media/lidarr.nix
+    ./index/media/prowlarr.nix
+    ./index/media/qbittorrent.nix
+    ./index/media/radarr.nix
+    ./index/media/shadowsocks.nix
+    ./index/media/sonarr.nix
+    ./index/media/yggdrasil.nix
+
+    ./index/paperless.nix
   ];
 
   networking = {
