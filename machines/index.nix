@@ -89,8 +89,10 @@
       Type = "oneshot";
       RemainAfterExit = true;
       ExecStart = "${pkgs.bcachefs-tools}/bin/bcachefs mount /dev/nvme0n1p1:/dev/nvme1n1p1:/dev/nvme2n1p1:/dev/nvme3n1p1 /media";
-      ExecStop = "${pkgs.util-linux}/umount /media";
+      ExecStop = "${pkgs.util-linux}/bin/umount /media";
     };
+
+    restartIfChanged = false;
   };
   environment.systemPackages = [ pkgs.bcachefs-tools ];
 
