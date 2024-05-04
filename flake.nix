@@ -250,8 +250,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # FIXME: unpin
     lix = {
-      url = "git+ssh://git@git.lix.systems/lix-project/lix";
+      url = "git+ssh://k900@gerrit.lix.systems:2022/lix?ref=refs/changes/98/998/1";
       flake = false;
     };
 

@@ -505,17 +505,18 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1714807575,
-        "narHash": "sha256-PYgYJU4AA4s9bYgl8wSen377CMfBV6xFGBEa46E9zzs=",
-        "ref": "refs/heads/main",
-        "rev": "a9c110342b7be4682f863266e9b04e0d0410cb98",
-        "revCount": 15473,
+        "lastModified": 1714812097,
+        "narHash": "sha256-jAtEpm/WHGs1ZDZssgXy15dXNW5sr1zEoqKoFmxKhGE=",
+        "ref": "refs/changes/98/998/1",
+        "rev": "59fa28bb09db962a6b484dcf5a05088c93ecc118",
+        "revCount": 15474,
         "type": "git",
-        "url": "ssh://git@git.lix.systems/lix-project/lix"
+        "url": "ssh://k900@gerrit.lix.systems:2022/lix"
       },
       "original": {
+        "ref": "refs/changes/98/998/1",
         "type": "git",
-        "url": "ssh://git@git.lix.systems/lix-project/lix"
+        "url": "ssh://k900@gerrit.lix.systems:2022/lix"
       }
     },
     "lix-module": {
@@ -527,7 +528,9 @@
         "lix": [
           "lix"
         ],
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1714808005,
@@ -749,16 +752,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1714635257,
-        "narHash": "sha256-4cPymbty65RvF1DWQfc+Bc8B233A1BWxJnNULJKQ1EY=",
-        "owner": "nixos",
+        "lastModified": 1714793036,
+        "narHash": "sha256-q3tjBaPKyrbOpzjMxdLmjXlpyNZ9FniZF47GnQ75sts=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "63c3a29ca82437c87573e4c6919b09a24ea61b0f",
+        "rev": "374e9f9db905676fb37d1c53b60e3c818f5b0924",
         "type": "github"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
+        "owner": "NixOS",
+        "ref": "nixos-unstable-small",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -790,22 +793,6 @@
       "original": {
         "owner": "NixOS",
         "ref": "nixos-23.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1714793036,
-        "narHash": "sha256-q3tjBaPKyrbOpzjMxdLmjXlpyNZ9FniZF47GnQ75sts=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "374e9f9db905676fb37d1c53b60e3c818f5b0924",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable-small",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -911,7 +898,7 @@
         "nix-ld-rs": "nix-ld-rs",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs",
         "poetry2nix": "poetry2nix",
         "pre-commit-hooks": "pre-commit-hooks",
         "rust-cross-windows": "rust-cross-windows",
