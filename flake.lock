@@ -812,11 +812,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1714756029,
-        "narHash": "sha256-vtBSWB3cXUPJfr3euHP6U3i10uqORj3q3VZD1kmKVyQ=",
+        "lastModified": 1714826154,
+        "narHash": "sha256-v2MEzLZ4lLoxUbR1JBNAaTO2e2PRmOitqTzxhg5Drh8=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "5cb89d3dfb83ef4814eba44f389f15ec67531f62",
+        "rev": "27b68655b5fd683cbec6b6fac28ea4266940eac6",
         "type": "github"
       },
       "original": {
