@@ -38,6 +38,14 @@
     };
   };
 
+  # Needed to fit in all the NVMe
+  boot.kernelParams = [ "cma=256M" ];
+
+  fileSystems."/media" = {
+    device = "/dev/nvme0n1p1:/dev/nvme1n1p1:/dev/nvme2n1p1:/dev/nvme3n1p1";
+    fsType = "bcachefs";
+  };
+
   hardware = {
     enableRedistributableFirmware = true;
     opengl.enable = true;
