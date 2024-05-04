@@ -288,8 +288,6 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # FIXME: for rk3588 uboot on emmc
-            ./hacks/embiggen-gap.patch
             # jellyfin-ffmpeg fix
             (npr 308845 "sha256:0rns8pa0bd0p4xcg4z49ndimavhwhgr3n78ddvgmkw57fzs25j1m")
           ];
