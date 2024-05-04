@@ -287,10 +287,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # jellyfin-ffmpeg fix
-            (npr 308845 "sha256:0rns8pa0bd0p4xcg4z49ndimavhwhgr3n78ddvgmkw57fzs25j1m")
-          ];
           jovian = [
             # Plymouth improvements
             (jpr 341 "sha256:020kqmzj3h7yk6l4fmc14hwjs21k5p15sqg8xn1xm7vp4ws47z7q")
