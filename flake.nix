@@ -255,9 +255,8 @@
       flake = false;
     };
 
-    # FIXME: unpin
     lix-module = {
-      url = "git+ssh://git@git.lix.systems/K900/nixos-module?ref=drop-patch";
+      url = "git+ssh://git@git.lix.systems/lix-project/nixos-module";
       inputs = {
         flake-utils.follows = "flake-utils";
         lix.follows = "lix";

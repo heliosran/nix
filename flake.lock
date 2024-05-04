@@ -532,18 +532,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1714808005,
+        "lastModified": 1714856187,
         "narHash": "sha256-NnHQKIzXrqQPR2zBN4cSBQK/2dQrzzR67Wwt4w9hZQo=",
-        "ref": "drop-patch",
-        "rev": "6e97fd4382032e991282e05178c64e0610e69f57",
-        "revCount": 58,
+        "ref": "refs/heads/main",
+        "rev": "ccf7d23df95afe0a1619a6859ae406ac422f83df",
+        "revCount": 59,
         "type": "git",
-        "url": "ssh://git@git.lix.systems/K900/nixos-module"
+        "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       },
       "original": {
-        "ref": "drop-patch",
         "type": "git",
-        "url": "ssh://git@git.lix.systems/K900/nixos-module"
+        "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       }
     },
     "mesa-panthor": {
