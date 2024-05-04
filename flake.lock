@@ -532,11 +532,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1714751987,
-        "narHash": "sha256-zEneiWa+vAQpcGZnd1r6qW4fxVsZ1e+XCYy5eDv4nGA=",
+        "lastModified": 1714808005,
+        "narHash": "sha256-NnHQKIzXrqQPR2zBN4cSBQK/2dQrzzR67Wwt4w9hZQo=",
         "ref": "drop-patch",
-        "rev": "c67ec4ddd9db61f5c8518b236c2055899acf1a73",
-        "revCount": 56,
+        "rev": "6e97fd4382032e991282e05178c64e0610e69f57",
+        "revCount": 58,
         "type": "git",
         "url": "ssh://git@git.lix.systems/K900/nixos-module"
       },
