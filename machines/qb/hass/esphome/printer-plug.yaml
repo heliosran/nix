@@ -1,4 +1,5 @@
 substitutions:
+  name: printer-plug
   device_name: printer-plug
   friendly_name: "Printer plug"
 
