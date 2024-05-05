@@ -78,8 +78,7 @@ in
               "jellyfin"
 
               # Ahoy
-              "qbt"
-              "flood"
+              "bt"
               "prowlarr"
               "sonarr"
               "radarr"

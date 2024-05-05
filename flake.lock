@@ -903,6 +903,7 @@
         "scd4x-exporter": "scd4x-exporter",
         "spicetify-nix": "spicetify-nix",
         "systems": "systems",
+        "trackerlist": "trackerlist",
         "winhibit": "winhibit",
         "yuzu": "yuzu",
         "zero-uptime-api": "zero-uptime-api",
@@ -1050,6 +1051,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "trackerlist": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1714860626,
+        "narHash": "sha256-GoSKikIRGxyRbd8PMIvTRu8eiuFqnGFR6BfbH8TvZuo=",
+        "owner": "ngosang",
+        "repo": "trackerslist",
+        "rev": "5d16aecb81dd8558f2b6af207d1fe6c5523b8668",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ngosang",
+        "repo": "trackerslist",
         "type": "github"
       }
     },

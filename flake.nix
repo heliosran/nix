@@ -263,6 +263,11 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
+
+    trackerlist = {
+      url = "github:ngosang/trackerslist";
+      flake = false;
+    };
   };
 
   nixConfig = {

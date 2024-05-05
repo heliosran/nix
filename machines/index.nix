@@ -21,10 +21,10 @@
     ./index/media/ksmbd.nix
     ./index/media/lidarr.nix
     ./index/media/prowlarr.nix
-    ./index/media/qbittorrent.nix
     ./index/media/radarr.nix
     ./index/media/shadowsocks.nix
     ./index/media/sonarr.nix
+    ./index/media/transmission.nix
     ./index/media/yggdrasil.nix
 
     ./index/paperless.nix

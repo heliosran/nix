@@ -102,4 +102,9 @@ with keys;
     k900
     qb
   ];
+
+  "transmission.age".publicKeys = [
+    index
+    k900
+  ];
 }
