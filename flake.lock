@@ -172,11 +172,11 @@
         "rocksdb": "rocksdb"
       },
       "locked": {
-        "lastModified": 1714717104,
-        "narHash": "sha256-c+LnBnWKPQxNK6ebEe9RYlvGDkhEKJbSO6n0pZrKjdY=",
+        "lastModified": 1714940901,
+        "narHash": "sha256-KB47btZ/h1jKj1ejkc8LRqZXsJ6mDW0ub1oqoioXWlQ=",
         "owner": "girlbossceo",
         "repo": "conduwuit",
-        "rev": "42e3567153f20ace6f287d46fff2d7c070b68840",
+        "rev": "bfb827a418e8ddd7f6e435bdcfdbd35c12407692",
         "type": "github"
       },
       "original": {
@@ -505,11 +505,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1714937735,
-        "narHash": "sha256-7+au2dvjTydMEo6Zwn4+F75gxL323BZQQbKELjNZqF8=",
+        "lastModified": 1714941614,
+        "narHash": "sha256-wk5OThx1xx0QsclCq3Tnc4m+CVx1BsCx/pms8xkamZk=",
         "ref": "refs/heads/main",
-        "rev": "4fd32351f3ebcc72c9d6a36c30f53d9e65f351de",
-        "revCount": 15492,
+        "rev": "7cffd7a3b550deb3b2780780fd0226cbc649da9b",
+        "revCount": 15499,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
