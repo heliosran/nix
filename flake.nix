@@ -291,6 +291,10 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # HASS cards
+            (npr 309353 "sha256:0x2np11hpfbx6lq9qwcg6w3d2wpykiiih6lccfsyy67h0vx289fb")
+          ];
           jovian = [
             # Plymouth improvements
             (jpr 341 "sha256:020kqmzj3h7yk6l4fmc14hwjs21k5p15sqg8xn1xm7vp4ws47z7q")

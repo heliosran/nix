@@ -24,6 +24,22 @@
         yassi
       ];
 
+      customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [
+        android-tv-card
+        button-card
+        card-mod
+        decluttering-card
+        lg-webos-remote-control
+        valetudo-map-card
+        (pkgs.callPackage ./cards { })
+      ];
+
+      lovelaceConfig = lib.importJSON (
+        pkgs.runCommand "lovelace.json" { nativeBuildInputs = [ pkgs.yq ]; } ''
+          yq . < ${./lovelace.yaml} > $out
+        ''
+      );
+
       config = {
         http = {
           use_x_forwarded_for = true;
@@ -60,13 +76,8 @@
         my = { };
         sun = { };
 
-        frontend.themes = "!include_dir_merge_named themes";
-
         mqtt = lib.importJSON ./kettle.json;
       };
-
-      # For HACS
-      extraPackages = ps: [ ps.aiogithubapi ];
     };
 
     nginx = {

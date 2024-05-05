@@ -1,0 +1,243 @@
+views:
+  - title: Home
+    badges: []
+    cards:
+      - type: vertical-stack
+        cards:
+          - show_current: true
+            show_forecast: true
+            type: weather-forecast
+            entity: weather.forecast_home
+            forecast_type: daily
+          - type: horizontal-stack
+            cards:
+              - type: thermostat
+                entity: climate.gostinaia
+                features:
+                  - type: climate-hvac-modes
+                    hvac_modes:
+                      - 'off'
+                      - auto
+                      - cool
+                      - dry
+                      - heat
+                      - fan_only
+                  - type: climate-preset-modes
+                    style: dropdown
+                    preset_modes:
+                      - none
+                      - comfort
+                      - eco
+                      - boost
+                      - sleep
+                      - away
+              - type: thermostat
+                entity: climate.spalnia
+                features:
+                  - type: climate-hvac-modes
+                    hvac_modes:
+                      - 'off'
+                      - auto
+                      - cool
+                      - dry
+                      - heat
+                      - fan_only
+                  - type: climate-preset-modes
+                    style: dropdown
+                    preset_modes:
+                      - none
+                      - comfort
+                      - eco
+                      - boost
+                      - sleep
+                      - away
+      - type: vertical-stack
+        cards:
+          - type: custom:decluttering-card
+            template: androidtv_remote
+            variables:
+              - remote_id: remote.chromecast
+              - media_player_id: media_player.chromecast
+              - adb_id: media_player.chromecast
+              - speaker_id: media_player.soundbar
+          - type: entities
+            entities:
+              - entity: media_player.soundbar
+                icon: mdi:speaker
+              - entity: switch.soundbar_voice_amplifier
+                name: Voice amplifier
+                icon: mdi:account-voice
+          - type: horizontal-stack
+            cards:
+              - type: custom:button-card
+                layout: icon_label
+                icon: mdi:android
+                label: Android TV
+                show_label: true
+                size: 50%
+                tap_action:
+                  action: call-service
+                  service: media_player.select_source
+                  target:
+                    entity_id: media_player.tv
+                  data:
+                    source: Streaming Box
+              - type: custom:button-card
+                layout: icon_label
+                icon: mdi:desktop-tower
+                label: PC
+                show_label: true
+                size: 50%
+                tap_action:
+                  action: call-service
+                  service: media_player.select_source
+                  target:
+                    entity_id: media_player.tv
+                  data:
+                    source: PC
+      - type: vertical-stack
+        cards:
+          - type: entities
+            entities:
+              - entity: water_heater.polaris_kettle
+                name: Kettle
+                secondary_info: last-changed
+          - type: custom:valetudo-map-card
+            vacuum: valetudo_SlowReflectingVulture
+          - type: custom:laundry-card
+            entity: sensor.stiralka
+  - title: Misc
+    path: misc
+    icon: ''
+    badges: []
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: gauge
+            entity: sensor.morgana_progress
+            name: Progress
+            needle: false
+          - type: entities
+            entities:
+              - entity: sensor.morgana_slicer_print_time_left_estimate
+                name: Time left
+              - entity: switch.printer_plug
+                name: Power
+      - type: custom:lg-remote-control
+        entity: media_player.tv
+        mac: F8:B9:5A:2A:42:5C
+      - type: custom:decluttering-card
+        template: androidtv_remote
+        variables:
+          - remote_id: remote.4k_android_tv_box
+          - media_player_id: media_player.4k_android_tv_box
+          - adb_id: media_player.android_tv_yyc_wl
+          - speaker_id: media_player.4k_android_tv_box
+      - type: custom:decluttering-card
+        template: androidtv_remote
+        variables:
+          - remote_id: remote.box_r_4k_plus
+          - media_player_id: media_player.box_r_4k_plus
+          - adb_id: media_player.box_r_4k_plus
+          - speaker_id: media_player.soundbar
+decluttering_templates:
+  androidtv_remote:
+    card:
+      type: custom:android-tv-card
+      remote_id: '[[remote_id]]'
+      media_player_id: '[[media_player_id]]'
+      adb_id: '[[adb_id]]'
+      rows:
+        - - navigation_touchpad
+          - navigation_buttons
+          - - volume_up_fixed
+            - null
+            - volume_down_fixed
+        - - null
+          - back
+          - home
+          - youtube
+          - twitch
+          - jellyfin
+          - null
+        - - null
+          - null
+          - rewind
+          - play_pause
+          - fast_forward
+          - null
+          - null
+      custom_actions:
+        volume_up_fixed:
+          icon: mdi:volume-plus
+          tap_action:
+            action: call-service
+            service: media_player.volume_up
+            target:
+              entity_id: '[[speaker_id]]'
+        volume_down_fixed:
+          icon: mdi:volume-minus
+          tap_action:
+            action: call-service
+            service: media_player.volume_down
+            target:
+              entity_id: '[[speaker_id]]'
+        youtube:
+          icon: mdi:youtube
+          tap_action:
+            action: call-service
+            service: media_player.select_source
+            target:
+              entity_id: '[[adb_id]]'
+            data:
+              source: com.liskovsoft.smarttubetv.beta
+          style:
+            '--size': 22px
+        twitch:
+          icon: mdi:twitch
+          tap_action:
+            action: call-service
+            service: media_player.select_source
+            target:
+              entity_id: '[[adb_id]]'
+            data:
+              source: com.s0und.s0undtv
+          style:
+            '--size': 22px
+        jellyfin:
+          icon: mdi:jellyfish
+          tap_action:
+            action: call-service
+            service: media_player.select_source
+            target:
+              entity_id: '[[adb_id]]'
+            data:
+              source: org.jellyfin.androidtv
+          style:
+            '--size': 22px
+        rewind:
+          style:
+            '--size': 22px
+        play_pause:
+          style:
+            '--size': 28px
+        fast_forward:
+          style:
+            '--size': 22px
+      card_mod:
+        style: |
+          remote-touchpad {
+            @media (hover: hover) {
+              display: none;
+            }
+          }
+
+          .row:nth-child(1) .column:nth-child(2) {
+            @media (hover: none) {
+              display: none;
+            }
+          }
+
+          .row:nth-child(1) .column:nth-child(3) {
+            max-width: 30px;
+          }
