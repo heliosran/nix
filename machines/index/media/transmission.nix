@@ -18,6 +18,7 @@
 
       settings = {
         download-dir = "/media/Torrents";
+        incomplete-dir-enabled = false;
 
         rpc-bind-address = "0.0.0.0";
         rpc-port = 8081;
