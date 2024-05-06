@@ -275,11 +275,13 @@
       "https://nix-community.cachix.org"
       "https://nixpkgs-unfree.cachix.org"
       "https://0uptime.cachix.org"
+      "https://cache.lix.systems"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs="
       "0uptime.cachix.org-1:ctw8yknBLg9cZBdqss+5krAem0sHYdISkw/IFdRbYdE="
+      "cache.lix.systems:aBnZUw8zA7H35Cz2RyKFVs3H4PlGTLawyY5KRbvJR8o="
     ];
   };
 
@@ -291,10 +293,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # HASS cards
-            (npr 309353 "sha256:0x2np11hpfbx6lq9qwcg6w3d2wpykiiih6lccfsyy67h0vx289fb")
-          ];
           jovian = [
             # Plymouth improvements
             (jpr 341 "sha256:020kqmzj3h7yk6l4fmc14hwjs21k5p15sqg8xn1xm7vp4ws47z7q")
