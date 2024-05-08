@@ -65,8 +65,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # FIXME: unpin
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL";
+      url = "github:nix-community/NixOS-WSL/login-shell-fix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
