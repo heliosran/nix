@@ -235,14 +235,12 @@ def --wrapped up (...args) {
   let realFlake = ("/etc/nixos/flake.nix" | path expand | path dirname)
   cd $realFlake
 
-  let args = ($args | str join ' ')
-
   git pull origin master --rebase
 
   nix flake update --commit-lock-file
   git push
 
-  sudo sh -c $"nixos-rebuild switch --flake ($realFlake) --accept-flake-config --log-format internal-json ($args) |& nom --json"
+  nh os switch $realFlake -- ...$args
 }
 
 def --wrapped win (cmd, ...rest) {

@@ -1,5 +1,8 @@
 {
-  imports = [ ./base/common-config.nix ];
+  imports = [
+    ./base/common-config.nix
+    ./base/diff-on-activation.nix
+  ];
 
   time.timeZone = "UTC";
 

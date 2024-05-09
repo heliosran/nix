@@ -28,6 +28,7 @@
       trippy
       rsync
 
+      nh
       nix-your-shell
       nix-output-monitor
     ];
