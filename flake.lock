@@ -172,11 +172,11 @@
         "rocksdb": "rocksdb"
       },
       "locked": {
-        "lastModified": 1715195205,
-        "narHash": "sha256-NT+3dsamSO7IVH6sgJcATMvY86/7Wugs4VO9Q3wcPxY=",
+        "lastModified": 1715262784,
+        "narHash": "sha256-OA9RJ+0+Qlz71oz/0b58SV//antHHFiFqdQG1IxLwrQ=",
         "owner": "girlbossceo",
         "repo": "conduwuit",
-        "rev": "e4e1636da8d87a1fcaf5a65ce9ad14ac69d8f23a",
+        "rev": "154b2ab49051bf14ca62a143e5d2edf9e0ef5c93",
         "type": "github"
       },
       "original": {
@@ -291,11 +291,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1715216293,
-        "narHash": "sha256-2msItsuy0eq92O9DgkULHeJmUHx8+Dc5iliyQq0h8Bk=",
+        "lastModified": 1715257571,
+        "narHash": "sha256-KULtxUcny73+U0xFS4znsnXQwkf1qrxBPSxwZccqJuQ=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "072b624574505bb58f527ea9de0df2fd5c69728a",
+        "rev": "e15f20316f0d2f2349cecb457cb07e4bc833ac34",
         "type": "github"
       },
       "original": {
@@ -505,11 +505,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1715229175,
-        "narHash": "sha256-YDdh0j9/DFenMIytWwq84UvaEdDEIqLsGNGQkVErqas=",
+        "lastModified": 1715260641,
+        "narHash": "sha256-cWUNTgZgshq/JLwjAKx7wlKtys+F/ycD0e4P91/ueHY=",
         "ref": "refs/heads/main",
-        "rev": "da0e1f5716be8e983faf4d507af08283e273f2b7",
-        "revCount": 15530,
+        "rev": "b962a266c437236fa996ddbce7b12345e27643c6",
+        "revCount": 15534,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -810,11 +810,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1715247820,
-        "narHash": "sha256-yvuB2t9lsezEM2DirxeUfA4Mjp1pJNyh2Ii37j1s71g=",
+        "lastModified": 1715251496,
+        "narHash": "sha256-vRBfJCKvJtu5sYev56XStirA3lAOPv0EkoEV2Nfc+tc=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "1272865a6c1af0ffd32f648ba7bf480903d98609",
+        "rev": "291a863e866972f356967d0a270b259f46bf987f",
         "type": "github"
       },
       "original": {
