@@ -70,11 +70,8 @@ views:
           - type: horizontal-stack
             cards:
               - type: custom:button-card
-                layout: icon_label
-                icon: mdi:android
-                label: Android TV
-                show_label: true
-                size: 50%
+                icon: mdi:google-chrome
+                size: 30%
                 tap_action:
                   action: call-service
                   service: media_player.select_source
@@ -83,11 +80,18 @@ views:
                   data:
                     source: Streaming Box
               - type: custom:button-card
-                layout: icon_label
-                icon: mdi:desktop-tower
-                label: PC
-                show_label: true
-                size: 50%
+                icon: mdi:android
+                size: 30%
+                tap_action:
+                  action: call-service
+                  service: media_player.select_source
+                  target:
+                    entity_id: media_player.tv
+                  data:
+                    source: Homatics
+              - type: custom:button-card
+                icon: mdi:monitor
+                size: 30%
                 tap_action:
                   action: call-service
                   service: media_player.select_source
