@@ -1,5 +1,4 @@
 {
-  config,
   inputs,
   lib,
   pkgs,
@@ -11,8 +10,6 @@
     ../shared/base/diff-on-activation.nix
     "${inputs.jovian}/modules"
   ];
-
-  boot.extraModulePackages = [ config.boot.kernelPackages.rtw88 ];
 
   jovian = {
     steam = {
