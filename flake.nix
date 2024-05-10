@@ -297,7 +297,7 @@
             # Plymouth improvements
             (jpr 341 "sha256:020kqmzj3h7yk6l4fmc14hwjs21k5p15sqg8xn1xm7vp4ws47z7q")
             # Bumps
-            (jpr 346 "sha256:0cfgx1vl9d35ydmir36jrwysb10nsjbdq24fr5bkqpzkhyzk7ynp")
+            (jpr 346 "sha256:1sr985r45nc8rvnw2y4655xl0adqvnrhzwqs60m74mwd3hhxvviy")
           ];
         };
     }; rec {
