@@ -305,7 +305,7 @@
           ];
           jovian = [
             # Plymouth improvements
-            (jpr 341 "sha256:18d1xqpcvkhf00f4pq6d0zv9gpi6swimfn8hgs9vgg3mq29pz5q7")
+            (jpr 341 "sha256:1hygqmp2waiicdcvkgbhv7w2i3a1k17qki6bqg82wv9kh1w4hda1")
           ];
         };
     }; rec {
