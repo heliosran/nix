@@ -301,11 +301,11 @@
             # rust workspace dep fix
             (npr 310579 "sha256:0d35y2pfh1frpainr8yssgc0w29ah5lizz4hmpfq34qgc5gdgm9h")
             # asusctl fix
-            (npr 310287 "sha256:1448h68j8jvn5cq7vls9qmnqhagcird2339zzq3diz1kqg2nbi8k")
+            (npr 310287 "sha256:1ihcqi9aj5l0mpbi0yqsi81ysa7rp7ydz5r7i4dzr7g37a6ds63z")
           ];
           jovian = [
             # Plymouth improvements
-            (jpr 341 "sha256:02l2qxqcy9534s74jqplhyfkrr2pn9sd5vfvdnv40b657ximf1r0")
+            (jpr 341 "sha256:18d1xqpcvkhf00f4pq6d0zv9gpi6swimfn8hgs9vgg3mq29pz5q7")
           ];
         };
     }; rec {
