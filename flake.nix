@@ -293,9 +293,19 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # xwayland fix
+            (npr 310784 "sha256:199021snhqs38ivb0aykzgl1k7djzpsfxi3cwpvwmykyzq2hn819")
+            # greetd/plymouth fix
+            (npr 310786 "sha256:1q2j3sa7njkd2nf8zss0zfa25j2nc6xg69rzinl3i2abvkdp2r72")
+            # rust workspace dep fix
+            (npr 310579 "sha256:0d35y2pfh1frpainr8yssgc0w29ah5lizz4hmpfq34qgc5gdgm9h")
+            # asusctl fix
+            (npr 310287 "sha256:1448h68j8jvn5cq7vls9qmnqhagcird2339zzq3diz1kqg2nbi8k")
+          ];
           jovian = [
             # Plymouth improvements
-            (jpr 341 "sha256:020kqmzj3h7yk6l4fmc14hwjs21k5p15sqg8xn1xm7vp4ws47z7q")
+            (jpr 341 "sha256:02l2qxqcy9534s74jqplhyfkrr2pn9sd5vfvdnv40b657ximf1r0")
           ];
         };
     }; rec {
