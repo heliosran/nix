@@ -40,8 +40,8 @@ in
 
   services = {
     # screws with power management somehow
-    # FIXME: investigate
-    # asusd.enable = false;
+    # FIXME: try again after kernel 6.10
+    asusd.enable = false;
     # don't probe hwmon on dGPU as that causes it to wake up
     prometheus.exporters.node.extraFlags = [ "--collector.hwmon.chip-exclude=03:00_0" ];
   };

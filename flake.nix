@@ -298,10 +298,6 @@
             (npr 310784 "sha256:199021snhqs38ivb0aykzgl1k7djzpsfxi3cwpvwmykyzq2hn819")
             # greetd/plymouth fix
             (npr 310786 "sha256:1q2j3sa7njkd2nf8zss0zfa25j2nc6xg69rzinl3i2abvkdp2r72")
-            # rust workspace dep fix
-            (npr 310579 "sha256:0d35y2pfh1frpainr8yssgc0w29ah5lizz4hmpfq34qgc5gdgm9h")
-            # asusctl fix
-            (npr 310287 "sha256:1ihcqi9aj5l0mpbi0yqsi81ysa7rp7ydz5r7i4dzr7g37a6ds63z")
           ];
           jovian = [
             # Plymouth improvements
