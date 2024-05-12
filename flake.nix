@@ -298,6 +298,8 @@
             (npr 310784 "sha256:199021snhqs38ivb0aykzgl1k7djzpsfxi3cwpvwmykyzq2hn819")
             # greetd/plymouth fix
             (npr 310786 "sha256:1q2j3sa7njkd2nf8zss0zfa25j2nc6xg69rzinl3i2abvkdp2r72")
+            # jellyfin update
+            (npr 310932 "sha256:0bwi95cplzl58s7blxc4wgcvzqr6gdqzyl7nnwypdgf2ygcv48gz")
           ];
           jovian = [
             # Plymouth improvements
