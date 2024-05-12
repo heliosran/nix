@@ -101,11 +101,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1714762349,
-        "narHash": "sha256-Hy2xf0Oe/1PNf85wghXNT7R09W0DIVfpre/wuSgeCJ8=",
+        "lastModified": 1715502467,
+        "narHash": "sha256-aKGsW28ygH5Zkdq/YaJX5dpzKuoV12Z7ByDy8m+0yNw=",
         "ref": "refs/heads/master",
-        "rev": "da8bd52478c0e0a02554b4697d4dc5ded30e583c",
-        "revCount": 1698,
+        "rev": "49fa1aa76d2d510b8dda1f35fcee529b505d789e",
+        "revCount": 1699,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -133,11 +133,11 @@
     "complement": {
       "flake": false,
       "locked": {
-        "lastModified": 1714472853,
-        "narHash": "sha256-CNRHSZe3TE+3tFj2dHNyxTMjDqL0MKY3P/3jqUgA7YE=",
+        "lastModified": 1714661560,
+        "narHash": "sha256-E1ZiUbOgo7rWo8zt2M2vzCVSykCxK0Ot2dUAxTL6cpU=",
         "owner": "matrix-org",
         "repo": "complement",
-        "rev": "891d18872c153d39a9ce63b545045efddb845738",
+        "rev": "370a014dca0f720614e0c8f68b9a3e66ecf7f516",
         "type": "github"
       },
       "original": {
@@ -172,11 +172,11 @@
         "rocksdb": "rocksdb"
       },
       "locked": {
-        "lastModified": 1715452140,
-        "narHash": "sha256-X8oTHDqI506wUCgcY+jjZOXX2q19djTq1h1poUGmn1M=",
+        "lastModified": 1715497534,
+        "narHash": "sha256-Pa0IacT2FzlV9GJBuqZWLW8IXNEdybUKi2nJqwUImPI=",
         "owner": "girlbossceo",
         "repo": "conduwuit",
-        "rev": "fe637f481d3dab691f1a755ce590d4b21b688041",
+        "rev": "2bd7a92256849dd2a49c8a01c4bd3254bf023ef7",
         "type": "github"
       },
       "original": {
