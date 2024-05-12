@@ -114,22 +114,6 @@
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       }
     },
-    "compat-list-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1709566002,
-        "narHash": "sha256-rBnsW8ijDEPCXzIkbfQnyhSFhIv91+jIkNPosVHJ2UY=",
-        "owner": "flathub",
-        "repo": "org.yuzu_emu.yuzu",
-        "rev": "4abf1d239aba843180abfed58fa8541432fece5b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "flathub",
-        "repo": "org.yuzu_emu.yuzu",
-        "type": "github"
-      }
-    },
     "complement": {
       "flake": false,
       "locked": {
@@ -905,7 +889,6 @@
         "systems": "systems",
         "trackerlist": "trackerlist",
         "winhibit": "winhibit",
-        "yuzu": "yuzu",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
       }
@@ -1003,42 +986,6 @@
         "type": "github"
       }
     },
-    "sudachi-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1712915107,
-        "narHash": "sha256-ssg9wystUafrV83Odd2dVmizSwoCHl4AinOSDNftjbA=",
-        "ref": "refs/heads/main",
-        "rev": "0f2a1f3f04c2ca309030cffe70e9108f2f01a502",
-        "revCount": 39,
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/sudachi-emu/sudachi.git"
-      },
-      "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/sudachi-emu/sudachi.git"
-      }
-    },
-    "suyu-git-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1712927729,
-        "narHash": "sha256-FjxueUTEPKHcqdcFYTcxjeQaae2D5oVVQM5i+8szsCI=",
-        "ref": "refs/heads/dev",
-        "rev": "526e1d7a76b572b694d2e451620ede4a70bff86c",
-        "revCount": 27373,
-        "submodules": true,
-        "type": "git",
-        "url": "https://git.suyu.dev/suyu/suyu.git"
-      },
-      "original": {
-        "submodules": true,
-        "type": "git",
-        "url": "https://git.suyu.dev/suyu/suyu.git"
-      }
-    },
     "systems": {
       "locked": {
         "lastModified": 1681028828,
@@ -1115,29 +1062,6 @@
         "owner": "K900",
         "repo": "winhibit",
         "type": "gitlab"
-      }
-    },
-    "yuzu": {
-      "inputs": {
-        "compat-list-src": "compat-list-src",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "sudachi-src": "sudachi-src",
-        "suyu-git-src": "suyu-git-src"
-      },
-      "locked": {
-        "lastModified": 1712997242,
-        "narHash": "sha256-qOi9tsj7IyR8pgezsBavaVPliqiyRFF61VIYtQHcgbk=",
-        "ref": "refs/heads/main",
-        "rev": "e5be8adf29a87a4f57b9ca9daa998e45e7a45f50",
-        "revCount": 7,
-        "type": "git",
-        "url": "https://codeberg.org/K900/yuzu-flake.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://codeberg.org/K900/yuzu-flake.git"
       }
     },
     "zero-uptime-api": {

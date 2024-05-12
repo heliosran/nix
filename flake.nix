@@ -245,11 +245,6 @@
       };
     };
 
-    yuzu = {
-      url = "git+https://codeberg.org/K900/yuzu-flake.git";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     lix = {
       url = "git+ssh://git@git.lix.systems/lix-project/lix";
       flake = false;
@@ -294,8 +289,6 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # xwayland fix
-            (npr 310784 "sha256:199021snhqs38ivb0aykzgl1k7djzpsfxi3cwpvwmykyzq2hn819")
             # greetd/plymouth fix
             (npr 310786 "sha256:1q2j3sa7njkd2nf8zss0zfa25j2nc6xg69rzinl3i2abvkdp2r72")
             # jellyfin update
