@@ -293,6 +293,8 @@
             (npr 310786 "sha256:1q2j3sa7njkd2nf8zss0zfa25j2nc6xg69rzinl3i2abvkdp2r72")
             # jellyfin update
             (npr 310932 "sha256:0bwi95cplzl58s7blxc4wgcvzqr6gdqzyl7nnwypdgf2ygcv48gz")
+            # kernel 6.9
+            (npr 311275 "sha256:1gyxs6n7b5vbr2yypm8pjm7dqakgjvz0c0ilcss6a2njdhll60g5")
           ];
           jovian = [
             # Plymouth improvements
