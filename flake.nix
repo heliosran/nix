@@ -297,6 +297,8 @@
             (npr 311275 "sha256:1gyxs6n7b5vbr2yypm8pjm7dqakgjvz0c0ilcss6a2njdhll60g5")
             # kdeconnect fix
             (npr 311269 "sha256:14jj04rzbj0gblilkymg1wmvcb890q586jlqf6sjrx482rwc4dg5")
+            # linux-firmware update
+            (npr 311336 "sha256:1js2786gs6wq04c42fibby8133qdcs03g7arjdx54h5hm6d6rxc4")
           ];
           jovian = [
             # Plymouth improvements
