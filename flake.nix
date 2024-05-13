@@ -288,18 +288,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # greetd/plymouth fix
-            (npr 310786 "sha256:1q2j3sa7njkd2nf8zss0zfa25j2nc6xg69rzinl3i2abvkdp2r72")
-            # jellyfin update
-            (npr 310932 "sha256:1jncnbn7iv2abwgfaf63pca8w827z4hzvyfrhxq1agg355dngg55")
-            # kernel 6.9
-            (npr 311275 "sha256:1gyxs6n7b5vbr2yypm8pjm7dqakgjvz0c0ilcss6a2njdhll60g5")
-            # kdeconnect fix
-            (npr 311269 "sha256:14jj04rzbj0gblilkymg1wmvcb890q586jlqf6sjrx482rwc4dg5")
-            # linux-firmware update
-            (npr 311336 "sha256:1js2786gs6wq04c42fibby8133qdcs03g7arjdx54h5hm6d6rxc4")
-          ];
           jovian = [
             # Plymouth improvements
             (jpr 341 "sha256:1hygqmp2waiicdcvkgbhv7w2i3a1k17qki6bqg82wv9kh1w4hda1")
