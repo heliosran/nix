@@ -183454,10 +183454,10 @@ index 000000000000..23b3924bc962
 +#endif
 diff --git a/drivers/net/wireless/uwe5622/unisocwifi/cmdevt.c b/drivers/net/wireless/uwe5622/unisocwifi/cmdevt.c
 new file mode 100755
-index 000000000000..1f2f6efb9184
+index 000000000000..d7a594c38971
 --- /dev/null
 +++ b/drivers/net/wireless/uwe5622/unisocwifi/cmdevt.c
-@@ -0,0 +1,3624 @@
+@@ -0,0 +1,3621 @@
 +/*
 + * Copyright (C) 2015 Spreadtrum Communications Inc.
 + *
@@ -186761,11 +186761,8 @@ index 000000000000..1f2f6efb9184
 +						NL80211_CHAN_HT20);
 +		else
 +			wl_err("%s, ch is null!\n", __func__);
-+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5,19, 2))
-+		cfg80211_ch_switch_notify(vif->ndev, &chandef, 0, 0);
-+#else
-+		cfg80211_ch_switch_notify(vif->ndev, &chandef);
-+#endif
++
++		cfg80211_ch_switch_notify(vif->ndev, &chandef, 0);
 +	}
 +}
 +
@@ -214890,7 +214887,7 @@ index 000000000000..4e745903eedc
 +
 +#endif
 diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
-index bdee5d649cc6..6cf4be326da7 100644
+index 5c12761cbc0e..3286c347c011 100644
 --- a/include/net/bluetooth/hci.h
 +++ b/include/net/bluetooth/hci.h
 @@ -93,6 +93,12 @@
@@ -214907,10 +214904,10 @@ index bdee5d649cc6..6cf4be326da7 100644
  	 * closing the transport instead of when opening it.
  	 *
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 5716345a26df..3dfb36da2640 100644
+index 4c707eb64e6f..6468f7bb63a7 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -3859,7 +3859,7 @@ static int hci_setup_link_policy_sync(struct hci_dev *hdev)
+@@ -4066,7 +4066,7 @@ static int hci_setup_link_policy_sync(struct hci_dev *hdev)
  		link_policy |= HCI_LP_HOLD;
  	if (lmp_sniff_capable(hdev))
  		link_policy |= HCI_LP_SNIFF;
