@@ -362,11 +362,11 @@
     "fzf-tab-completion": {
       "flake": false,
       "locked": {
-        "lastModified": 1714724997,
-        "narHash": "sha256-CQq/FkMs9YwDaGqGzAel65MY0pC+q8oEs14C2E3yhOA=",
+        "lastModified": 1715607957,
+        "narHash": "sha256-EuZiedB9KICEjeNlQ6cKh3p9tiztV4kQUIwbxIkWc74=",
         "owner": "lincheney",
         "repo": "fzf-tab-completion",
-        "rev": "ff97a3c398e0163194ac1dfea9a4fb7e039c10f1",
+        "rev": "2262b9fc6c0635871b90108e81f1537628a89cbb",
         "type": "github"
       },
       "original": {
@@ -822,11 +822,11 @@
         "nixpkgs-stable": "nixpkgs-stable"
       },
       "locked": {
-        "lastModified": 1714478972,
-        "narHash": "sha256-q//cgb52vv81uOuwz1LaXElp3XAe1TqrABXODAEF6Sk=",
+        "lastModified": 1715609711,
+        "narHash": "sha256-/5u29K0c+4jyQ8x7dUIEUWlz2BoTSZWUP2quPwFCE7M=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "2849da033884f54822af194400f8dff435ada242",
+        "rev": "c182c876690380f8d3b9557c4609472ebfa1b141",
         "type": "github"
       },
       "original": {
