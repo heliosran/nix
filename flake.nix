@@ -286,11 +286,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     jovian = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # jellyfin-media-player update
+            (npr 312153 "sha256:03rpfgafjmnlq1lnmdbnw8aapw1cw4fy76rm6nqhwlb5nw29vbyc")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 

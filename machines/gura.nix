@@ -83,6 +83,8 @@
 
     pkgs.heroic
     pkgs.protontricks
+
+    pkgs.jellyfin-media-player
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
