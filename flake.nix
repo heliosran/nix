@@ -286,13 +286,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          jovian = [
-            # Plymouth improvements
-            (jpr 341 "sha256:1hygqmp2waiicdcvkgbhv7w2i3a1k17qki6bqg82wv9kh1w4hda1")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     jovian = [
+      #     ];
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
