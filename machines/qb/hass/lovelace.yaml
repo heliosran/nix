@@ -12,7 +12,7 @@ views:
           - type: horizontal-stack
             cards:
               - type: thermostat
-                entity: climate.gostinaia
+                entity: climate.144036023383652_climate
                 features:
                   - type: climate-hvac-modes
                     hvac_modes:
@@ -32,7 +32,7 @@ views:
                       - sleep
                       - away
               - type: thermostat
-                entity: climate.spalnia
+                entity: climate.145135535011890_climate
                 features:
                   - type: climate-hvac-modes
                     hvac_modes:
@@ -57,8 +57,8 @@ views:
             template: androidtv_remote
             variables:
               - remote_id: remote.chromecast
-              - media_player_id: media_player.android_tv_sabrina
-              - adb_id: media_player.chromecast
+              - media_player_id: media_player.chromecast
+              - adb_id: media_player.android_tv_sabrina
               - speaker_id: media_player.soundbar
           - type: entities
             entities:

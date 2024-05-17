@@ -18,7 +18,7 @@
       ];
 
       customComponents = with pkgs.home-assistant-custom-components; [
-        midea-air-appliances-lan
+        midea_ac_lan
         moonraker
         smartthinq-sensors
         yassi

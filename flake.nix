@@ -290,6 +290,8 @@
           nixpkgs = [
             # jellyfin-media-player update
             (npr 312153 "sha256:03rpfgafjmnlq1lnmdbnw8aapw1cw4fy76rm6nqhwlb5nw29vbyc")
+            # the other midea integration
+            (npr 312420 "sha256:0i63dlsib6bclhx63j3f7i0k29bj8nmkkwvzskcbm820970idapr")
           ];
         };
     }; rec {
