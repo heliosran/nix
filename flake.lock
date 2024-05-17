@@ -275,11 +275,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1715862442,
-        "narHash": "sha256-ojwNDem8+FsUGgQ+TF/eAfBDy+lBSj1NAWfQTR5s3kk=",
+        "lastModified": 1715907542,
+        "narHash": "sha256-y4AjbfVHSMTkKQQAi92/o4UaEGVolThg2oD2XbOeBrQ=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "378f244c1009018f2034cda01fcd5a003371d484",
+        "rev": "890f67b95bc874e136847bee98526250850fc2e0",
         "type": "github"
       },
       "original": {
@@ -489,11 +489,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1715824080,
-        "narHash": "sha256-kWC51F+F2sRVoVP2KuBGnHMM4Dq+vgU1Jqd/zVSbMs8=",
+        "lastModified": 1715908244,
+        "narHash": "sha256-+aa9ZALET2yJEDK5wmBUcFjj60/lNQqA4+DUPK0wzZE=",
         "ref": "refs/heads/main",
-        "rev": "9249c89dc617084640848d4b429311ed3dc152d9",
-        "revCount": 15572,
+        "rev": "005ee33a9a145f714f4837b1c0b5c430ac3bc588",
+        "revCount": 15578,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -516,11 +516,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1715863402,
-        "narHash": "sha256-WbNIHMe+NPRtn7AwFhIDYwMWwgTNJ5pVUXfcdhxv8ek=",
+        "lastModified": 1715885250,
+        "narHash": "sha256-IUFYAl3158Ig5vySnRBHoPReb2/S97bjodCo6FhzJv4=",
         "ref": "refs/heads/main",
-        "rev": "36dbb9dbfbac2b72c431a3a934258079931d0065",
-        "revCount": 80,
+        "rev": "53d713eb486f21d653af3ef3528e9a19ecfc45e5",
+        "revCount": 81,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       },
@@ -719,11 +719,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1715847440,
-        "narHash": "sha256-a/8+iEMyr2uUsung4G5ge8CKBDe8JoaocOs/DpRIZiA=",
+        "lastModified": 1715888388,
+        "narHash": "sha256-aoO2kmvBeZ1ADKD5QZDu652IesI4aQ8eOgDFQm7DfA8=",
         "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "d7196ac028136ebd2cd8b50a211b5df2a2a8ff35",
+        "rev": "d926f9ff6aa0cafe70b126b20d98086646c166ef",
         "type": "github"
       },
       "original": {
@@ -1001,11 +1001,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1715811049,
-        "narHash": "sha256-SL43+BNztifYsoG69L5WHLN2JLr3/BOoA9DI9hvxy2A=",
+        "lastModified": 1715897443,
+        "narHash": "sha256-L24le2Jq94MV5hotoD4oWebq4oIv4aBih7EhNhmbDHk=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "4dbf80e0810f6e907e57c6f0afe6b8f2351415d5",
+        "rev": "04279414b8546cce0fd69f8f13d8c50c6aeeb103",
         "type": "github"
       },
       "original": {
