@@ -57,7 +57,7 @@ views:
             template: androidtv_remote
             variables:
               - remote_id: remote.chromecast
-              - media_player_id: media_player.chromecast
+              - media_player_id: media_player.android_tv_sabrina
               - adb_id: media_player.chromecast
               - speaker_id: media_player.soundbar
           - type: entities
