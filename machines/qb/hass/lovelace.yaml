@@ -125,7 +125,7 @@ views:
             entities:
               - entity: sensor.morgana_slicer_print_time_left_estimate
                 name: Time left
-              - entity: switch.printer_plug
+              - entity: switch.printer_plug_switch
                 name: Power
       - type: custom:lg-remote-control
         entity: media_player.tv

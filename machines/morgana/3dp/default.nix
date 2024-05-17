@@ -95,7 +95,7 @@
           address = "hass.ts.0upti.me";
           protocol = "https";
           port = 443;
-          device = "switch.printer_plug";
+          device = "switch.printer_plug_switch";
           token = "{secrets.home_assistant.token}";
 
           off_when_shutdown = true;
