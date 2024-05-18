@@ -156,11 +156,11 @@
         "rocksdb": "rocksdb"
       },
       "locked": {
-        "lastModified": 1715931745,
-        "narHash": "sha256-dKdp4HbNp4Y/S8W7Zx8fI0mHsrZHcRuqIvKGgb+MnRc=",
+        "lastModified": 1715983991,
+        "narHash": "sha256-2OL8zPpDHXgOxNqXlWqd1aJ2uZJCAuoqBWaabwWUg2M=",
         "owner": "girlbossceo",
         "repo": "conduwuit",
-        "rev": "6ef4781050c2fa7fd89bcce0bd1f427b8f864a77",
+        "rev": "8bffcfe82b3cc50bb095f41afc585fabacb963e3",
         "type": "github"
       },
       "original": {
@@ -275,11 +275,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1715966129,
-        "narHash": "sha256-i4ug0twHp655hlShbuPzhPu5d/FhqLis3JTz0lY+iTQ=",
+        "lastModified": 1715993913,
+        "narHash": "sha256-YKsVnHZzy8/Ap4bKdRnwgv1SeK+xrvWrLPPiXUxOWP0=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "a6a0a88f89cb3987f6c4f26c3fa97d61409512d6",
+        "rev": "8badf4a11b3b808e0d38a077ec430a8b699ec1ae",
         "type": "github"
       },
       "original": {
@@ -489,11 +489,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1715908244,
-        "narHash": "sha256-+aa9ZALET2yJEDK5wmBUcFjj60/lNQqA4+DUPK0wzZE=",
+        "lastModified": 1715999243,
+        "narHash": "sha256-J34ixCmvSZl5cP4c9JueElS7xWfM6RRB0cnenxVghMw=",
         "ref": "refs/heads/main",
-        "rev": "005ee33a9a145f714f4837b1c0b5c430ac3bc588",
-        "revCount": 15578,
+        "rev": "7a3745b07607d3fc85fb5a0a08832ab078080884",
+        "revCount": 15588,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -1001,11 +1001,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1715897443,
-        "narHash": "sha256-L24le2Jq94MV5hotoD4oWebq4oIv4aBih7EhNhmbDHk=",
+        "lastModified": 1715983793,
+        "narHash": "sha256-VCXccmOrWt/Gp/w1dC3+ixfYI0of5XSOwKXih5LdFto=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "04279414b8546cce0fd69f8f13d8c50c6aeeb103",
+        "rev": "23a4b6841050072b24d74b55e204f4ad8ab26a64",
         "type": "github"
       },
       "original": {
