@@ -69,7 +69,11 @@
         '';
 
         # Required for QUIC with workers
-        virtualHosts.localhost.reuseport = true;
+        virtualHosts.localhost = {
+          reuseport = true;
+          enableACME = lib.mkForce false;
+          forceSSL = lib.mkForce false;
+        };
       };
 
       resolved.enable = true;
