@@ -14,6 +14,7 @@
           config = lib.mkOverride 99 {
             forceSSL = true;
             enableACME = true;
+            acmeRoot = null;
             kTLS = true;
             quic = true;
             http3 = true;
