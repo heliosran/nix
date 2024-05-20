@@ -13,7 +13,7 @@
           # but still loses to mkForce
           config = lib.mkOverride 99 {
             forceSSL = true;
-            useACMEHost = "main";
+            enableACME = true;
             kTLS = true;
             quic = true;
             http3 = true;

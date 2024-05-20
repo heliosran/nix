@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  certsDirectory = config.security.acme.certs.main.directory;
+  certsDirectory = config.security.acme.certs."0upti.me".directory;
 in
 {
   services = {
