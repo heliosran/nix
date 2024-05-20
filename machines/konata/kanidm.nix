@@ -31,7 +31,12 @@ in
     };
   };
 
-  systemd.services.kanidm.serviceConfig.SupplementaryGroups = [ "acme" ];
+  systemd.services.kanidm = {
+    after = [ "acme-auth.0upti.me.service" ];
+    serviceConfig.SupplementaryGroups = [ "acme" ];
+  };
+
+  security.acme.certs."auth.0upti.me".reloadServices = [ "kanidm.service" ];
 
   networking.firewall.allowedTCPPorts = [ 636 ];
 }
