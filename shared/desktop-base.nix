@@ -88,7 +88,10 @@
   };
 
   services = {
-    desktopManager.plasma6.enable = true;
+    desktopManager.plasma6 = {
+      enable = true;
+      enableQt5Integration = false;
+    };
 
     displayManager = {
       sddm = {
