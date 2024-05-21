@@ -419,11 +419,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1716107076,
-        "narHash": "sha256-aB15oIMUv6N/UFsLHzgcGRUvU4YfOjE3gEirIP/k82s=",
+        "lastModified": 1716274466,
+        "narHash": "sha256-upoklExLKqq6LiZTLkaVK5LcBdl/VIiW7kZ8g2vdqhw=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "e8de93b7b4c384650977a20c1f192e23c6e7a12f",
+        "rev": "3516515f04e8ab8339a5d1eefd8f051b00d7c362",
         "type": "github"
       },
       "original": {
@@ -472,11 +472,11 @@
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
-        "lastModified": 1716035898,
-        "narHash": "sha256-6xrwQbmrriXSo8LKj+8D9KGPCdAjt1Izum7f93zhXhs=",
+        "lastModified": 1716275195,
+        "narHash": "sha256-8w+qJEf6xkV6dVTiciDhvfEYvvjSprPJVHbdmp/q+00=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "82c2d84bd6a3535389f9360cc0e737ccca805788",
+        "rev": "0d191baec827ffd29f8eb3b2eaf797779daeab1c",
         "type": "github"
       },
       "original": {
