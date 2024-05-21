@@ -85,6 +85,9 @@
     pkgs.protontricks
 
     pkgs.jellyfin-media-player
+
+    pkgs.maliit-framework
+    pkgs.maliit-keyboard
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";

@@ -174,11 +174,6 @@
   environment = {
     sessionVariables.NIXOS_OZONE_WL = "1";
 
-    systemPackages = with pkgs; [
-      maliit-framework
-      maliit-keyboard
-    ];
-
     plasma6.excludePackages = with pkgs.kdePackages; [
       elisa
       kate
