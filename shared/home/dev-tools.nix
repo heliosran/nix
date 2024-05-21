@@ -192,16 +192,29 @@
     man.enable = true;
   };
 
-  systemd.user.services.rbw-agent = {
-    Unit.Description = "rbw agent";
+  systemd.user.services = {
+    rbw-agent = {
+      Unit.Description = "rbw agent";
 
-    Service = {
-      Type = "simple";
-      RuntimeDirectory = "rbw";
-      ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/.local/share/rbw/";
-      ExecStart = "${pkgs.rbw}/bin/rbw-agent --no-daemonize";
+      Service = {
+        Type = "simple";
+        RuntimeDirectory = "rbw";
+        ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/.local/share/rbw/";
+        ExecStart = "${pkgs.rbw}/bin/rbw-agent --no-daemonize";
+      };
+
+      Install.WantedBy = [ "default.target" ];
     };
 
-    Install.WantedBy = [ "default.target" ];
+    adb-server = {
+      Unit.Description = "adb server daemon";
+
+      Service = {
+        Type = "simple";
+        ExecStart = "${pkgs.android-tools}/bin/adb -a nodaemon server start";
+      };
+
+      Install.WantedBy = [ "default.target" ];
+    };
   };
 }
