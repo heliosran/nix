@@ -285,13 +285,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # kwin clock fix
-            (npr 313596 "sha256:0apqcfah3q30hz9f8wqvvclpp7ad6104681a7pgq5fwgacymqjlw")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
