@@ -289,7 +289,7 @@
         f: with f; {
           nixpkgs = [
             # KDE Gear 24.05
-            (npr 313978 "sha256:0f9nhi7dz9j70xmkwwzwvdrnfhz0mjkzx7ypvh1k4ic9zsk8bapf")
+            (npr 313978 "sha256:176bcfi7a8fdq2yv8h9ls19rlvfl1sjgfwvarfpww5s6kyxxn5zp")
           ];
         };
     }; rec {
