@@ -285,11 +285,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # Nginx oauth2_proxy fixes
+            (npr 307766 "sha256:1m2fhydrmrngchwc1imqws6g7njm9pn3xdnj5ky1yv7i891dfp0b")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
