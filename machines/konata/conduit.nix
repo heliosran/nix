@@ -3,7 +3,7 @@
   services = {
     matrix-conduit = {
       enable = true;
-      package = inputs.conduit.packages.${pkgs.system}.default;
+      package = inputs.conduit.packages.${pkgs.system}.static-x86_64-unknown-linux-musl-jemalloc;
       settings.global = {
         address = "127.0.0.1";
         server_name = "0upti.me";
