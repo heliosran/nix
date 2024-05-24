@@ -288,12 +288,8 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # Nginx oauth2_proxy fixes
-            (npr 307766 "sha256:1m2fhydrmrngchwc1imqws6g7njm9pn3xdnj5ky1yv7i891dfp0b")
-          ];
-          jovian = [
-            # Big bumpa
-            (jpr 353 "sha256:1nv9yvbjvf06rjsx5g0k7xmfmhzqk8y3f1ssjap3ikjdg7cd70vi")
+            # Plasma 6.1
+            (npr 314371 "sha256:0cm2ds62x1pmbh8igp0jw9jqm4dpf6jqi6hlq6ipmnjbhnrgvbxs")
           ];
         };
     }; rec {
