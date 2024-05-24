@@ -275,11 +275,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1716462998,
-        "narHash": "sha256-3rJGhbYoNqXSFUM1sz+lOqW4EQoa1Wgg3P9hASNTV0c=",
+        "lastModified": 1716512382,
+        "narHash": "sha256-vFWEsePRP6NlIRm1xNVL/O/cYTgO0rd0r1crTOkycoI=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "32333d218a1a714d01779d405cd6f3467ef8541b",
+        "rev": "2fd06cf7a843f026c5b171a8eabb19ef37a1cbe6",
         "type": "github"
       },
       "original": {
@@ -489,11 +489,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1716461318,
-        "narHash": "sha256-ON+JNtUDauv56tA840bn3iLakoPIMgDZLnST8BSgeQc=",
+        "lastModified": 1716520105,
+        "narHash": "sha256-EpNYNrJnkZFksNhV6uptW9RBvPIhyNh6i7R65kd3u0Y=",
         "ref": "refs/heads/main",
-        "rev": "79121e0c44d74de6f2f2841770d31090a6ea3c6b",
-        "revCount": 15619,
+        "rev": "2b397c66297bab65c2b5719367a414f9a2efb7e7",
+        "revCount": 15634,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -516,11 +516,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1715885250,
-        "narHash": "sha256-IUFYAl3158Ig5vySnRBHoPReb2/S97bjodCo6FhzJv4=",
+        "lastModified": 1716506851,
+        "narHash": "sha256-fzY708SyfHwLOFrg5ZU0fXW9mNdvRvqz64jg97vvpJM=",
         "ref": "refs/heads/main",
-        "rev": "53d713eb486f21d653af3ef3528e9a19ecfc45e5",
-        "revCount": 81,
+        "rev": "18fa4a89e208cb8e881f5f71c75bbd4c1c2fd37d",
+        "revCount": 83,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       },
@@ -1001,11 +1001,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1716416244,
-        "narHash": "sha256-SkWX3LyoIYNGtqTCC0qhmlanutJmwXd5hqlzXRUEhrw=",
+        "lastModified": 1716502648,
+        "narHash": "sha256-p3X3nOt8zpjKPzCCvyD2o1oAfg3l0c/QuokF4ahEcfI=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "d0d3f4aa182db78bae06fe14810e172d7c657a0e",
+        "rev": "b45165665be836ca12f858ca1848f7eb84c448d1",
         "type": "github"
       },
       "original": {
