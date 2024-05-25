@@ -294,6 +294,8 @@
             (npr 314511 "sha256:0f9ffs07yjs7y07zzkfvq2qn1xi01n3nn3n1j5wxakfrhqdmw9mn")
             # Plasma 6.1
             (npr 314371 "sha256:10hy3kpy69d2ka8cm0z5p6iwvc6ly0406dpiml29m6mxsg9bqzjs")
+            # Kernel 6.9.2
+            (npr 314630 "sha256:1m673g9pv2yr19yc3if262w7hz6xawisdln2ipkg9a4pr5fkh8mp")
           ];
         };
     }; rec {
