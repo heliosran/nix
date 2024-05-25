@@ -293,7 +293,7 @@
             # KF6.2 respins
             (npr 314511 "sha256:0f9ffs07yjs7y07zzkfvq2qn1xi01n3nn3n1j5wxakfrhqdmw9mn")
             # Plasma 6.1
-            (npr 314371 "sha256:1r9i5r0i2xvhj5rrqzl6pbmxrmminm3k4z3hybrgk8k53248ak08")
+            (npr 314371 "sha256:10hy3kpy69d2ka8cm0z5p6iwvc6ly0406dpiml29m6mxsg9bqzjs")
           ];
         };
     }; rec {
