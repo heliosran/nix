@@ -288,8 +288,12 @@
       patches =
         f: with f; {
           nixpkgs = [
+            # pa-qt update
+            (npr 314481 "sha256:1x27hp3vmira33y7zkx26rcsjadif3mva4rn3iip4q1s4aapd78n")
+            # KF6.2 respins
+            (npr 314511 "sha256:0f9ffs07yjs7y07zzkfvq2qn1xi01n3nn3n1j5wxakfrhqdmw9mn")
             # Plasma 6.1
-            (npr 314371 "sha256:0z335mp1g99xhz5cr1kbax32h4ybqk5px2mva1jdyj7wp1bh3v1p")
+            (npr 314371 "sha256:1r9i5r0i2xvhj5rrqzl6pbmxrmminm3k4z3hybrgk8k53248ak08")
           ];
         };
     }; rec {
