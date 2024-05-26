@@ -336,8 +336,8 @@
         akane-wsl = mkWslSystem { hostname = "akane"; };
 
         # Personal laptop (old)
-        yuki = mkSystem { hostname = "yuki"; };
-        yuki-wsl = mkWslSystem { hostname = "yuki"; };
+        # yuki = mkSystem { hostname = "yuki"; };
+        # yuki-wsl = mkWslSystem { hostname = "yuki"; };
 
         # Steam Deck
         gura = mkSystem { hostname = "gura"; };
