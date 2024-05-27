@@ -6,7 +6,7 @@ in
 {
   imports = [ ./rk3588.nix ];
 
-  hardware.deviceTree.name = "rockchip/rk3588-nanopc-cm3588-nas.dtb";
+  hardware.deviceTree.name = "rockchip/rk3588-cm3588-nas.dtb";
 
   system.build = {
     inherit uboot;

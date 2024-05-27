@@ -1,9 +1,4 @@
-{
-  pkgs,
-  pkgsHost,
-  inputs,
-  ...
-}:
+{ pkgsHost, inputs, ... }:
 let
   crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
 in
@@ -11,10 +6,10 @@ in
   boot = {
     kernelPackages = crossPkgs.linuxPackagesFor (
       crossPkgs.buildLinux {
-        version = "6.9.0";
-        modDirVersion = "6.9.0";
+        version = "6.10.0-rc1";
+        modDirVersion = "6.10.0-rc1";
         src = inputs.linux-rockchip-collabora;
-        extraMeta.branch = "6.9";
+        extraMeta.branch = "6.10";
       }
     );
 
@@ -31,25 +26,6 @@ in
     ];
     consoleLogLevel = 7;
   };
-
-  hardware.opengl.package =
-    let
-      mesa = pkgs.callPackage ../../hacks/rk3588/mesa {
-        galliumDrivers = [ "panfrost" ];
-        vulkanDrivers = [ "panfrost" ];
-        OpenGL = null;
-        Xplugin = null;
-        enableGalliumNine = false;
-        enableOSMesa = false;
-        enableVaapi = false;
-        enableVdpau = false;
-        enableXa = false;
-      };
-      mesa-panthor = mesa.overrideAttrs (_: {
-        src = inputs.mesa-panthor;
-      });
-    in
-    mesa-panthor.drivers;
 
   fileSystems = {
     "/" = {
