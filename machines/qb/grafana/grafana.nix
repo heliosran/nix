@@ -58,7 +58,7 @@
 
         dashboards.default_home_dashboard_path = "${./dashboards/home.json}";
 
-        feature_toggles.enable = "autoMigrateOldPanels newVizTooltips";
+        feature_toggles.enable = "autoMigrateOldPanels newVizTooltips dashboardScene";
         security.angular_support_enabled = false;
       };
 
