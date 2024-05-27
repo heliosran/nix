@@ -2,7 +2,6 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -308,15 +307,6 @@
           name = "nix-shell";
           file = "share/zsh-nix-shell/nix-shell.plugin.zsh";
           src = pkgs.zsh-nix-shell;
-        }
-        {
-          name = "jq";
-          src = inputs.jq-zsh-plugin;
-        }
-        {
-          name = "fzf-tab-completion";
-          file = "zsh/fzf-zsh-completion.sh";
-          src = inputs.fzf-tab-completion;
         }
       ];
 

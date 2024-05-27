@@ -16,12 +16,6 @@
       flake = false;
     };
 
-    # FIXME: hack to pin minecraft-servers->flake-utils-plus->flake-utils
-    flake-utils-plus = {
-      url = "github:gytis-ivaskevicius/flake-utils-plus";
-      inputs.flake-utils.follows = "flake-utils";
-    };
-
     # FIXME: hack to pin firefox->lib-aggregate->flake-utils
     lib-aggregate = {
       url = "github:nix-community/lib-aggregate";
@@ -169,24 +163,6 @@
       };
     };
 
-    minecraft-servers = {
-      url = "github:jyooru/nix-minecraft-servers";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        utils.follows = "flake-utils-plus";
-      };
-    };
-
-    jq-zsh-plugin = {
-      url = "github:reegnz/jq-zsh-plugin";
-      flake = false;
-    };
-
-    fzf-tab-completion = {
-      url = "github:lincheney/fzf-tab-completion";
-      flake = false;
-    };
-
     nix-index-database = {
       url = "github:Mic92/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -220,15 +196,6 @@
 
     linux-rockchip-collabora = {
       url = "github:K900/linux/rk3588-test";
-      flake = false;
-    };
-
-    mesa-panthor = {
-      type = "gitlab";
-      host = "gitlab.freedesktop.org";
-      owner = "mesa";
-      repo = "mesa";
-      ref = "63d2aa4eb645e32ea3d5aea453a45aa6a3412e15";
       flake = false;
     };
 
