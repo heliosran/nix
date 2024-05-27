@@ -276,11 +276,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1716771644,
-        "narHash": "sha256-eH6yElB99H2+V2L15iOvDhvv49brQZKSCcH8kFyd2yI=",
+        "lastModified": 1716812887,
+        "narHash": "sha256-b0FRCpaob1aVbzijLMKo+NlWUQegH1w3jxk5VB6l4rE=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "9861d1d26e6c8d520d3e89afe6dc9b01fd617dce",
+        "rev": "35e50c74c381b8f52ba03495c34f00871daacce8",
         "type": "github"
       },
       "original": {
@@ -507,11 +507,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1716760265,
-        "narHash": "sha256-RwNsxkwhNW7oLxtnQauTVeZgIqwMkxaRoIoxoXymmBo=",
+        "lastModified": 1716819615,
+        "narHash": "sha256-6ZhvR3CTuA9djQ2aTiHhL4wP82NV5YIC2o0BIX2agQI=",
         "ref": "refs/heads/main",
-        "rev": "ec5039653d6281f8bbe6158758aa721a1061082a",
-        "revCount": 15657,
+        "rev": "2cd1ef2201cd046cbf041b52040c6e86efd927d8",
+        "revCount": 15659,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -812,11 +812,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1716763591,
-        "narHash": "sha256-/lv+bmoRdKOQBv7pKxlUOrnhFS2Ei7VwljWmQvlFw0w=",
+        "lastModified": 1716813403,
+        "narHash": "sha256-9+G8tEOh3QkjSUV2UMC+TpvzKOR8IUFlkJJTMpVQMkc=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "c978f323532f3d42b46a7bc656f4b09a72f7d6e7",
+        "rev": "12599ecaa9ec641c29dc8fd07f8267b23874bf3a",
         "type": "github"
       },
       "original": {
