@@ -257,8 +257,6 @@
           nixpkgs = [
             # Plasma 6.1
             (npr 314371 "sha256:05w51vjy6fliy6c3rdckgxbfgpv4wfnpx14q5zr0g5k8hhaxpn60")
-            # kanidm LTO
-            (npr 315028 "sha256:0kbj5hl2lpyik8qd8w1a22pxga3y31h4h0lv5qwgzg2pm5j34dj8")
           ];
         };
     }; rec {
