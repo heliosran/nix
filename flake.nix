@@ -260,8 +260,6 @@
           nixpkgs = [
             # Plasma 6.1
             (npr 314371 "sha256:05w51vjy6fliy6c3rdckgxbfgpv4wfnpx14q5zr0g5k8hhaxpn60")
-            # LLVM 18 fix
-            (npr 315790 "sha256:108ncqcy47nq675b3rbnvsv43myy87xk1daf9dgny44z9drvvjsi")
           ];
         };
     }; rec {
