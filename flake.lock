@@ -177,11 +177,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1716745752,
-        "narHash": "sha256-8K1R9Yg4r08rYk86Yq+lu3E9L3uRUb4xMqYHgl0VGS0=",
+        "lastModified": 1717025063,
+        "narHash": "sha256-dIubLa56W9sNNz0e8jGxrX3CAkPXsq7snuFA/Ie6dn8=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "19ca94ec2d288de334ae932107816b4a97736cd8",
+        "rev": "480dff0be03dac0e51a8dfc26e882b0d123a450e",
         "type": "github"
       },
       "original": {
@@ -276,11 +276,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1717006798,
-        "narHash": "sha256-J2lm58JO0ZqJiC86XYJxb4qUp+t8mlropdK0dGKrQTs=",
+        "lastModified": 1717030802,
+        "narHash": "sha256-TiyiKQvJ3hanJInvJL1mqr9Rnuu8n72CvK07ILW5o3g=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "ebd2fafdfa627e0fa75d4686f6ce79288a0d273a",
+        "rev": "1504a49859cef168faa567b902c01fa69437685c",
         "type": "github"
       },
       "original": {
@@ -368,11 +368,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1716930911,
-        "narHash": "sha256-t4HT5j3Jy7skRB5PINnxcEBCkgE89rGBpwTI7YS4Ffo=",
+        "lastModified": 1717020155,
+        "narHash": "sha256-Xpyv9i02ineeGakmmzd45hkBgy2a7Zf/3d6amM6MUb4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "a9b36cbe9292a649222b89fdb9ae9907e9c74086",
+        "rev": "1b589257f72c9c54e92d1d631e988e5346156736",
         "type": "github"
       },
       "original": {
@@ -455,11 +455,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1716890497,
-        "narHash": "sha256-NH7keFO8/FpGZp5OLmmP5wPGRYZ+MtWfdZNa1HPmqUA=",
+        "lastModified": 1717037144,
+        "narHash": "sha256-2AkPzDqF9qndYRZFnb5ovvCiDEMfZ9N5RujV2mMuHUk=",
         "ref": "refs/heads/main",
-        "rev": "71b32bb87cd48dbbd672c8ca6b041ed36f3bae11",
-        "revCount": 15662,
+        "rev": "218630a241d71ea5c136f72e1aaaf2299df6a0b1",
+        "revCount": 15684,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -482,11 +482,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1716856858,
-        "narHash": "sha256-dfNGs2AW/V31nMVeEBSUJCMfT6bZAKJ5qsWgFHWhvUc=",
+        "lastModified": 1717036776,
+        "narHash": "sha256-joKTxvywYlKspGGKOIXho6oRbggOPyayEqAyuZCavO0=",
         "ref": "refs/heads/main",
-        "rev": "38f31ee7c1a60adae58833789dd855c128b056c6",
-        "revCount": 85,
+        "rev": "b4b38e6b5fe18da9464f291ae5fbf2ea9acb9ccb",
+        "revCount": 86,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/nixos-module"
       },
@@ -920,11 +920,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1716934551,
-        "narHash": "sha256-VDkmsQ4SbmXlLIBaRnlqfGqWKaBSbPb4v76tpzYsdo4=",
+        "lastModified": 1717020963,
+        "narHash": "sha256-BAs+IUMBD9ti5DE7Wuz7+bdY32ahnBbLw1UtfEyUXSU=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "f5e9881e4eddb520ff7891992e0992f59ce6c6bb",
+        "rev": "234517b15657016515f1ff4fbf5d169bffa8709c",
         "type": "github"
       },
       "original": {
