@@ -1,14 +1,17 @@
-{ inputs, pkgs, ... }:
+{ inputs, ... }:
 {
+  imports = [ inputs.grapevine.nixosModules.default ];
+
   services = {
-    matrix-conduit = {
+    grapevine = {
       enable = true;
-      package = inputs.conduit.packages.${pkgs.system}.default;
       settings.global = {
+        conduit_compat = true;
         address = "127.0.0.1";
         server_name = "0upti.me";
         database_backend = "rocksdb";
         allow_registration = false;
+        allow_federation = true;
         url_preview_domain_contains_allowlist = [ "*" ];
         sentry = true;
         sentry_traces_sample_rate = 0;

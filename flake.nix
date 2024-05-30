@@ -199,8 +199,11 @@
       flake = false;
     };
 
-    conduit = {
-      url = "github:girlbossceo/conduwuit";
+    grapevine = {
+      type = "gitlab";
+      host = "gitlab.computer.surgery";
+      owner = "matrix";
+      repo = "grapevine-fork";
       inputs = {
         attic.follows = "attic";
         nixpkgs.follows = "nixpkgs";
