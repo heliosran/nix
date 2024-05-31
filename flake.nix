@@ -260,8 +260,6 @@
           nixpkgs = [
             # Plasma 6.1
             (npr 314371 "sha256:05w51vjy6fliy6c3rdckgxbfgpv4wfnpx14q5zr0g5k8hhaxpn60")
-            # Kernel updates
-            (npr 315930 "sha256:0wsk4syzsd327qx24sg4h56db70s616xm6rp8qr6r39f75yz45wr")
           ];
         };
     }; rec {
