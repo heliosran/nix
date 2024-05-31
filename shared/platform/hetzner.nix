@@ -37,13 +37,7 @@
         "172.31.1.1"
         "fe80::1"
       ];
-      routes = [
-        {
-          routeConfig = {
-            Destination = "172.31.1.1";
-          };
-        }
-      ];
+      routes = [ { Destination = "172.31.1.1"; } ];
     };
   };
 }
