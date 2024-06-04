@@ -9,6 +9,7 @@
     ../shared/desktop-base.nix
     ../shared/base/diff-on-activation.nix
     "${inputs.jovian}/modules"
+    inputs.aagl.nixosModules.default
   ];
 
   jovian = {
@@ -29,10 +30,15 @@
     };
   };
 
-  # used by Decky PowerTools
-  programs.nix-ld = {
-    enable = true;
-    libraries = [ pkgs.pciutils ];
+  programs = {
+    anime-game-launcher.enable = true;
+    honkers-railway-launcher.enable = true;
+
+    # used by Decky PowerTools
+    nix-ld = {
+      enable = true;
+      libraries = [ pkgs.pciutils ];
+    };
   };
 
   # force steam-small for jovian stuff

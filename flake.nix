@@ -232,6 +232,14 @@
       url = "github:ngosang/trackerslist";
       flake = false;
     };
+
+    aagl = {
+      url = "github:ezKEa/aagl-gtk-on-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-compat.follows = "flake-compat";
+      };
+    };
   };
 
   nixConfig = {
