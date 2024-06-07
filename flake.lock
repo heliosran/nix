@@ -243,11 +243,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1717676900,
-        "narHash": "sha256-UPm1CzqjKDRUC3LcYv5XRHxGo1TeLnQCAnidvXgEqTk=",
+        "lastModified": 1717716051,
+        "narHash": "sha256-R+5CqcM3LlhpNt9I2NGiQw0EyZQBHQPzU/WemJ1zttw=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "9b907004e87e7a195cdb8ac0123333dfc69f26cc",
+        "rev": "ffa9800544aaca86a33c2f38e2b9286b6711d53f",
         "type": "github"
       },
       "original": {
@@ -352,11 +352,11 @@
       },
       "locked": {
         "host": "gitlab.computer.surgery",
-        "lastModified": 1717630960,
-        "narHash": "sha256-MGm/5JU3LGWZwJHb8tlbNerYhVH+acxtGkCqeIqsiYw=",
+        "lastModified": 1717732596,
+        "narHash": "sha256-LAwWzQ+RjRf3Rx6qn1C+SWeR9YmaD+MuYuzX0puR5b4=",
         "owner": "matrix",
         "repo": "grapevine-fork",
-        "rev": "0bd2c43dab9b89dbfd7e8edde80ca735770367ba",
+        "rev": "0c2094a56fafd233de9fe6dafa749b76116c0c4e",
         "type": "gitlab"
       },
       "original": {
@@ -443,11 +443,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1717643294,
-        "narHash": "sha256-RFdTEMalpklp2uqSkUZF+Mr6o6oU25/nEJ/eRsA9c7Q=",
+        "lastModified": 1717732411,
+        "narHash": "sha256-cxK0tBbUxXtIYKLbjHpH+swiIzEoj61c82I/pN/yBoE=",
         "ref": "refs/heads/main",
-        "rev": "8f9bcd20ebc1a4bdf44e8c1b16cac9a905c505d9",
-        "revCount": 15730,
+        "rev": "4f94531209510c7d580e525a017ea01f18894ded",
+        "revCount": 15739,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -631,11 +631,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1717682400,
-        "narHash": "sha256-nIcmZdFcUbnrFhCIbxajmgbM4hUhTsCYz18vRDOy9do=",
+        "lastModified": 1717712630,
+        "narHash": "sha256-VlwA4W7DtbyYFmXYB4Cimdx0sBjEjus/VV4QMXSc9VU=",
         "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "bb882f44ad1bda470654cbc5f18eb5392802c7bc",
+        "rev": "d6003e57dc64ce9b310a16121fe30fab4b7d9d63",
         "type": "github"
       },
       "original": {
@@ -892,11 +892,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1717625744,
-        "narHash": "sha256-ovSEE5HKZyaeeM3y8y1dtmaZsZt8U3RHzdfWFPB5Aq8=",
+        "lastModified": 1717712177,
+        "narHash": "sha256-bYWbGbE1dcDzZ1fYZGiNwJJeyC9JA+HlaPMgipunofQ=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "e895130012932f9465b5ff071dbb25e844828903",
+        "rev": "d5982ccfebdcd61753ce47d6baa89a850118375f",
         "type": "github"
       },
       "original": {
