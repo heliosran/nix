@@ -268,6 +268,8 @@
           nixpkgs = [
             # Plasma 6.1
             (npr 314371 "sha256:1iqfzc8s1vrhm0f216wdnl8aw1w12qr458nfiipgllxqx2khl6jk")
+            # ugh
+            (npr 317968 "sha256:0kk1kxdsnahrj699i9pzsnmg6n8jb6xfyvdpqcrc7d451gbzgdgn")
           ];
         };
     }; rec {
