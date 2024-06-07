@@ -266,8 +266,10 @@
       patches =
         f: with f; {
           nixpkgs = [
+            # KF 6.3
+            (npr 318031 "sha256:0905ynj8drz5bbyv3m4ryh15bxyvhzsfc0dz9qr5d2hjh2nm1936")
             # Plasma 6.1
-            (npr 314371 "sha256:1iqfzc8s1vrhm0f216wdnl8aw1w12qr458nfiipgllxqx2khl6jk")
+            (npr 314371 "sha256:1fr9z24gylag8hw1wah269wx7w7am9pk0g91naxiwg781dzhbhmd")
             # ugh
             (npr 317968 "sha256:0kk1kxdsnahrj699i9pzsnmg6n8jb6xfyvdpqcrc7d451gbzgdgn")
           ];
