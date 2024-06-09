@@ -37,7 +37,9 @@
     mpv = {
       enable = true;
       defaultProfiles = [ "gpu-hq" ];
-      scripts = [ pkgs.mpvScripts.uosc ];
+      # FIXME: put this back to just `scripts = [ pkgs.mpvScripts.uosc ];`
+      # when HM is updated
+      package = pkgs.mpv.override { scripts = [ pkgs.mpvScripts.uosc ]; };
       config = {
         hwdec = "auto";
         ytdl-format = "bestvideo+bestaudio";
