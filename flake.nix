@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     systems.url = "github:nix-systems/default";
 
@@ -267,7 +267,13 @@
         f: with f; {
           nixpkgs = [
             # Plasma 6.1
-            (npr 314371 "sha256:1fr9z24gylag8hw1wah269wx7w7am9pk0g91naxiwg781dzhbhmd")
+            ./hacks/plasma-6.1-for-next.diff
+            # paperless-ngx fix
+            (npr 319086 "sha256:0mm3xpnxgnpa6c3jrlig8hrzp2b97ip37r55qry5ni9v5j6w6diw")
+          ];
+          jovian = [
+            # Mesa 24.1 fixes
+            (jpr 366 "sha256:1zap2lpc7w15g4brg7pnm89fz6dnkwfaw97231dj8jdz9k7hj0kx")
           ];
         };
     }; rec {
