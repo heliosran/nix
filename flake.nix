@@ -268,8 +268,6 @@
           nixpkgs = [
             # Plasma 6.1
             ./hacks/plasma-6.1-for-next.diff
-            # paperless-ngx fix
-            (npr 319086 "sha256:0mm3xpnxgnpa6c3jrlig8hrzp2b97ip37r55qry5ni9v5j6w6diw")
           ];
           jovian = [
             # Mesa 24.1 fixes
