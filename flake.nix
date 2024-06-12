@@ -267,7 +267,7 @@
         f: with f; {
           nixpkgs = [
             # Plasma 6.1
-            ./hacks/plasma-6.1-for-next.diff
+            (npr 314371 "sha256:1xc75mkv9flqbl400hcv2pm2vm4zyh70mzpliw3qq9jjy1rxpyhy")
           ];
           jovian = [
             # Mesa 24.1 fixes
