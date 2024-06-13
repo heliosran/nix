@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
 
     # FIXME: unpin
     nixos-hardware.url = "github:K900/nixos-hardware/drop-amdvlk";
