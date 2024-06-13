@@ -5,7 +5,7 @@
   services = {
     grapevine = {
       enable = true;
-      settings.global = {
+      settings = {
         conduit_compat = true;
         address = "127.0.0.1";
         server_name = "0upti.me";
