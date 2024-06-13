@@ -35,12 +35,7 @@ in
     };
   };
 
-  hardware = {
-    enableRedistributableFirmware = true;
-
-    # disable amd vendor driver to save some space
-    amdgpu.amdvlk = false;
-  };
+  hardware.enableRedistributableFirmware = true;
 
   # udev rules for keyboard
   services.udev.packages = [

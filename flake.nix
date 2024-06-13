@@ -3,7 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
+
+    # FIXME: unpin
+    nixos-hardware.url = "github:K900/nixos-hardware/drop-amdvlk";
+
     systems.url = "github:nix-systems/default";
 
     flake-utils = {

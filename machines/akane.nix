@@ -32,11 +32,7 @@ in
     };
   };
 
-  hardware = {
-    enableRedistributableFirmware = true;
-    # disable amd vendor driver to save some space
-    amdgpu.amdvlk = false;
-  };
+  hardware.enableRedistributableFirmware = true;
 
   services = {
     # don't probe hwmon on dGPU as that causes it to wake up
