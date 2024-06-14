@@ -27,6 +27,8 @@ in
     consoleLogLevel = 7;
   };
 
+  hardware.opengl.enable = true;
+
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/nixos";
