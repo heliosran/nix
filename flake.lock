@@ -605,16 +605,15 @@
     },
     "nixos-hardware": {
       "locked": {
-        "lastModified": 1718261463,
-        "narHash": "sha256-HwXek9yX2ZPC5UJtmEyAc3SJ66u34zRxJtlnVqNHE9w=",
-        "owner": "K900",
+        "lastModified": 1718429294,
+        "narHash": "sha256-uhKuPVN8IZJCWwFhNupTxES7LMo8ot2KC6+VmVWwzyU=",
+        "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "291c3ee610d94e39fa40f1051ebb14b56a57a5d9",
+        "rev": "239c3864fef6292262d23cff58ce81674f309142",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
-        "ref": "drop-amdvlk",
+        "owner": "NixOS",
         "repo": "nixos-hardware",
         "type": "github"
       }

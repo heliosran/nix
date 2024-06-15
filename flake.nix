@@ -3,10 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
-
-    # FIXME: unpin
-    nixos-hardware.url = "github:K900/nixos-hardware/drop-amdvlk";
-
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -271,10 +268,6 @@
           nixpkgs = [
             # Plasma 6.1
             (npr 314371 "sha256:1xc75mkv9flqbl400hcv2pm2vm4zyh70mzpliw3qq9jjy1rxpyhy")
-          ];
-          jovian = [
-            # Mesa 24.1 fixes
-            (jpr 366 "sha256:1zap2lpc7w15g4brg7pnm89fz6dnkwfaw97231dj8jdz9k7hj0kx")
           ];
         };
     }; rec {
