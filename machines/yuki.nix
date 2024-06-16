@@ -1,14 +1,9 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
-  nh = inputs.nixos-hardware.nixosModules;
 in
 {
-  imports = [
-    ../shared/desktop.nix
-    nh.common-pc
-    nh.lenovo-thinkpad-x1-extreme
-  ];
+  imports = [ ../shared/desktop.nix ];
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;

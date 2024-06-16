@@ -129,6 +129,8 @@
     ratbagd.enable = true;
 
     flatpak.enable = true;
+
+    fstrim.enable = true;
   };
 
   security = {

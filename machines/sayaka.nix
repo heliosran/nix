@@ -1,15 +1,11 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
-  nh = inputs.nixos-hardware.nixosModules;
 in
 {
   imports = [
     ../shared/desktop.nix
     ../shared/homenet-builders.nix
-    nh.common-pc
-    nh.common-cpu-amd
-    nh.common-gpu-amd
   ];
 
   boot = {

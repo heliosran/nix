@@ -1,17 +1,16 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
-  nh = inputs.nixos-hardware.nixosModules;
 in
 {
-  imports = [
-    ../shared/desktop.nix
-    nh.asus-zephyrus-ga402
-  ];
+  imports = [ ../shared/desktop.nix ];
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-amd" ];
+
+    # Tested safe
+    kernelParams = [ "pcie_aspm.policy=powersupersave" ];
 
     initrd.availableKernelModules = [
       "nvme"
