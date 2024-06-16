@@ -74,7 +74,7 @@
 
   hardware = {
     enableRedistributableFirmware = true;
-    opengl.enable = true;
+    graphics.enable = true;
   };
 
   powerManagement.cpuFreqGovernor = "schedutil";

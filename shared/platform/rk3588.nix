@@ -27,7 +27,7 @@ in
     consoleLogLevel = 7;
   };
 
-  hardware.opengl.enable = true;
+  hardware.graphics.enable = true;
 
   fileSystems = {
     "/" = {
