@@ -216,15 +216,10 @@
 
     lix = {
       url = "git+ssh://git@git.lix.systems/lix-project/lix";
-      flake = false;
-    };
-
-    lix-module = {
-      url = "git+ssh://git@git.lix.systems/lix-project/nixos-module";
       inputs = {
-        flake-utils.follows = "flake-utils";
-        lix.follows = "lix";
         nixpkgs.follows = "nixpkgs";
+        pre-commit-hooks.follows = "pre-commit-hooks";
+        flake-compat.follows = "flake-compat";
       };
     };
 

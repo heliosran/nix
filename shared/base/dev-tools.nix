@@ -1,5 +1,7 @@
 {
   config,
+  inputs,
+  lib,
   options,
   pkgs,
   ...
@@ -67,6 +69,8 @@
       DIRENV_LOG_FORMAT = "";
     };
   };
+
+  nix.package = lib.mkForce inputs.lix.packages.${pkgs.system}.default;
 
   # allow podman without sudo for minikube
   security.sudo-rs.extraConfig = ''
