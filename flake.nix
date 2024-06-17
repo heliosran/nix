@@ -264,10 +264,6 @@
             (npr 314371 "sha256:1xc75mkv9flqbl400hcv2pm2vm4zyh70mzpliw3qq9jjy1rxpyhy")
             # OpenGL cleanups
             (npr 320228 "sha256:0x3nsqvijjv1d6ywp9r99mfhijl453sbig8mwdsnc4s17yc2h8fp")
-            # Kernel update stack
-            (npr 320245 "sha256:0aibxhmpqrkvbx377jgh5x32l1g9v5iryn8yh4f0jmv4ljvmg8ci")
-            (npr 320230 "sha256:1q1grcs8zfmzdjmyfq4k2jw1d2zymxs2vqy1if3c7dzasyfpcv40")
-            (npr 318875 "sha256:05ngh13v4x0q7vdm2ps2wj39g48my7rygydy8i87hjb3pih4b9xc")
           ];
           jovian = [
             # Adjust for 320228 
