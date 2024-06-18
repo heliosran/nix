@@ -261,7 +261,7 @@
         f: with f; {
           nixpkgs = [
             # Plasma 6.1
-            (npr 314371 "sha256:1xc75mkv9flqbl400hcv2pm2vm4zyh70mzpliw3qq9jjy1rxpyhy")
+            (npr 314371 "sha256:18534wnsakf55xl5s729xw31b4r9klqvs4m44vn0fnv937b63h24")
             # OpenGL cleanups
             (npr 320228 "sha256:0x3nsqvijjv1d6ywp9r99mfhijl453sbig8mwdsnc4s17yc2h8fp")
             # Jellyfin fix
