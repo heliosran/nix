@@ -264,6 +264,10 @@
             (npr 314371 "sha256:1xc75mkv9flqbl400hcv2pm2vm4zyh70mzpliw3qq9jjy1rxpyhy")
             # OpenGL cleanups
             (npr 320228 "sha256:0x3nsqvijjv1d6ywp9r99mfhijl453sbig8mwdsnc4s17yc2h8fp")
+            # Jellyfin fix
+            (npr 320711 "sha256:1rfxp720zda43vxqnrz8i8j9hbnr4y4lpiin7kjcg0c5k1k9l742")
+            # jellyfin-media-player update
+            (npr 318854 "sha256:1nb3rmkmj6mby1dvs9rd8hkhxmh81ib0z4iw0hgfx1415p5afh56")
           ];
           jovian = [
             # Adjust for 320228 
