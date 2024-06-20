@@ -257,13 +257,9 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          jovian = [
-            # Gamescope update
-            (jpr 372 "sha256:11k1cv0gr1bs8vxh5n2v453w9345fydk0pcpxs9cvlads1rqckd5")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
