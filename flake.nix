@@ -259,10 +259,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # OpenGL cleanups
-            (npr 320228 "sha256:0x3nsqvijjv1d6ywp9r99mfhijl453sbig8mwdsnc4s17yc2h8fp")
-          ];
           jovian = [
             # Adjust for 320228 
             (jpr 370 "sha256:0vmkgscxv3sx2nl9jhwv0diywc5yn9brjmv08ql40qnz6ypz667g")
