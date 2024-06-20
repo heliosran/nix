@@ -260,8 +260,8 @@
       patches =
         f: with f; {
           jovian = [
-            # Adjust for 320228 
-            (jpr 370 "sha256:0vmkgscxv3sx2nl9jhwv0diywc5yn9brjmv08ql40qnz6ypz667g")
+            # Gamescope update
+            (jpr 372 "sha256:11k1cv0gr1bs8vxh5n2v453w9345fydk0pcpxs9cvlads1rqckd5")
           ];
         };
     }; rec {
