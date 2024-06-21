@@ -17,7 +17,6 @@
 
       nixpkgs-review
       nix-update
-      nix-top
       nix-diff
       nix-init
       nix-tree
