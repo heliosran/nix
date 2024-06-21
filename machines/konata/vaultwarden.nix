@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   age.secrets.vaultwarden = {
     file = ../../secrets/vaultwarden.age;
@@ -23,6 +24,21 @@
 
         pushEnabled = true;
       };
+
+      # FIXME: workaround to make beta app work
+      package = pkgs.vaultwarden-postgresql.overrideAttrs (_: rec {
+        src = pkgs.fetchFromGitHub {
+          owner = "dani-garcia";
+          repo = "vaultwarden";
+          rev = "remove_upcase";
+          hash = "sha256-eebXz/Rtmjx5dqMJMAFO/yZ+9fwbH78yQ2thWETLizo=";
+        };
+
+        cargoDeps = pkgs.rustPlatform.importCargoLock {
+          lockFile = "${src}/Cargo.lock";
+          outputHashes."libmimalloc-sys-0.1.38" = "sha256-hDdhZDGD121WAZuyLfbP2I2TLAWo+InSy4NdfrMtH6I=";
+        };
+      });
     };
 
     postgresql = {
