@@ -47,7 +47,7 @@ in
       "/" = {
         device = "/dev/disk/by-label/nixos_root";
         fsType = "bcachefs";
-        options = [ "compression=zstd" ];
+        options = [ "compression=zstd,version_upgrade=compatible,discard" ];
       };
 
       "/boot" = {
