@@ -25,6 +25,8 @@
       glab
       git-revise
       git-absorb
+
+      linuxPackages_latest.perf
     ];
 
     # FIXME: hack to make RBW not try to spawn its agent
