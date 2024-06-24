@@ -412,10 +412,10 @@
       "flake": false,
       "locked": {
         "lastModified": 1719215946,
-        "narHash": "sha256-4Y6ef37mLaU57g2hBWwNKhQbp1BneLlgvfdbeExl1dc=",
+        "narHash": "sha256-M59TlrSmI3tJsz50WFp8+ufS/I4GOk0XiIM2M9Tx4QY=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "70ffe9713c211fd46649eadbf70d2d6783839088",
+        "rev": "0ed750b5f5937c83ea48664aa56ed3235ae6a305",
         "type": "github"
       },
       "original": {
