@@ -257,11 +257,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # Plasma 6.1.1
+            (npr 322466 "sha256:1xc961jh63r8ynii84drfrdhghyhn5fs1dray24i8xp67736jzg9")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
