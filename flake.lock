@@ -243,11 +243,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1719325051,
-        "narHash": "sha256-spZNPBy/DQNmW9XXfJaVzyH1JkeNsmdVNe9UkjMETxA=",
+        "lastModified": 1719363679,
+        "narHash": "sha256-09oGFzt9XIDJVUitkJSHi8iw+Lbr/GThMQlOZ6WCGOQ=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "75c19b1374bf9115855506c740200e13e5a4ec56",
+        "rev": "0dafb85875e4fd1fd932b236fde1d71d60d906bb",
         "type": "github"
       },
       "original": {
@@ -374,11 +374,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1719292813,
-        "narHash": "sha256-6w/buoRKo4ijH9O4D/0KjNtiWjtrJebuV7djTEEa0+k=",
+        "lastModified": 1719380852,
+        "narHash": "sha256-Li7zNOomyu0FVtm3TyyeUUCZex6L8QpGAJtiFQKGZGw=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "d6222e7818aa5528f8369afe84bc53556a57c329",
+        "rev": "fd232b7d5d328619b21b867199b31ce799ae29f3",
         "type": "github"
       },
       "original": {
@@ -440,11 +440,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1719310792,
-        "narHash": "sha256-gChrBj2Gax/BmNPrrkwQbFkcDoXzby+GghQ7vxR/X74=",
+        "lastModified": 1719353906,
+        "narHash": "sha256-Tb0qMlbG/+DvnnBtgJtByBF1vh8pGIUXv0lhivYCCH8=",
         "ref": "refs/heads/main",
-        "rev": "c097ebe66bf474da886ffa20d2f31bdb1d2196a8",
-        "revCount": 15882,
+        "rev": "4ac2c496d499a4a0e2d64edf32eb855268e7aa8d",
+        "revCount": 15890,
         "type": "git",
         "url": "ssh://git@git.lix.systems/lix-project/lix"
       },
@@ -560,11 +560,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1719163360,
-        "narHash": "sha256-+G3xCI3eiZiT7Uj5Rwl8vBTOGUi3TjaclUbfW+3nt7E=",
+        "lastModified": 1719365908,
+        "narHash": "sha256-65PKxM5h3LAAN3RuVbz9bFSgcUa844/FG6TX8UkU9Zk=",
         "owner": "nix-community",
         "repo": "nix-ld-rs",
-        "rev": "311caa66689611bde0c90fe92ddfc9b0d85253fa",
+        "rev": "697ecfd07966038594dc0ae22f54b45b34ee1279",
         "type": "github"
       },
       "original": {
@@ -693,11 +693,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1719235245,
-        "narHash": "sha256-ZzAr51YObcqaDyQtAmW9ggjIPxVBcScnbDP7YluChoA=",
+        "lastModified": 1719358925,
+        "narHash": "sha256-ZV/2YB7nyeYCsDm6EMH0EKtlpxuu2ImEd5WrlceNwRE=",
         "owner": "nix-community",
         "repo": "poetry2nix",
-        "rev": "46ce1e17d4a97a3cd5bf5433a7afd8d3e09ee106",
+        "rev": "bbc1ee74fc1ac4082f617bf32f1c927e759717d2",
         "type": "github"
       },
       "original": {
@@ -877,11 +877,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1719267375,
-        "narHash": "sha256-QuswWTzTpdvYsACOufnqroAX47TO/AiA/ukPfE+0WQY=",
+        "lastModified": 1719353765,
+        "narHash": "sha256-9dZGcxwaZLDdJCQYhQA+vg1MmM5e6C6u8omqMLZX6a4=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "d373194854fd1a4a0f31830b6c1c9b68b73a89d1",
+        "rev": "75821f7f769c23e5a327bd75701bcac54b494883",
         "type": "github"
       },
       "original": {
