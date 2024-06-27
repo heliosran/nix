@@ -257,11 +257,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          jovian = [
+            # Decky 3.0.0
+            (jpr 380 "sha256:1raxp8lx9rhjymf0idyyj4ckx0hw9i53zw1x1dc1l6a304sfpfk1")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
