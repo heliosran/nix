@@ -259,6 +259,10 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # Kwin update
+            (npr 322944 "sha256:1bzdzjkw7iwbw3fk0r2q0zi77zgcypw6s07f2il53z6zchscrf8m")
+          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256:1raxp8lx9rhjymf0idyyj4ckx0hw9i53zw1x1dc1l6a304sfpfk1")
