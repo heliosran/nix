@@ -25,7 +25,7 @@
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/nixos_root";
-      fsType = "btrfs";
+      fsType = "bcachefs";
       options = [ "compression=zstd,version_upgrade=compatible,discard" ];
     };
 
