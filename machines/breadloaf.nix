@@ -76,6 +76,7 @@
       flake = "gitlab:K900/nix";
       operation = "boot";
       persistent = true;
+      flags = [ "--accept-flake-config" ];
     };
 
     stateVersion = lib.mkForce "24.05";
