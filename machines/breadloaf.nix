@@ -14,9 +14,12 @@
       "sd_mod"
     ];
 
-    loader.bootis.refind.theme.regular = {
-      size = "m";
-      font.size = 28;
+    loader.bootis = {
+      refind.theme.regular = {
+        size = "m";
+        font.size = 28;
+      };
+      installAsFallback = true;
     };
   };
 
