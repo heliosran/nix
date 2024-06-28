@@ -23,7 +23,10 @@
     };
   };
 
-  hardware.enableRedistributableFirmware = true;
+  hardware = {
+    enableRedistributableFirmware = true;
+    graphics.extraPackages = [ pkgs.intel-media-driver ];
+  };
 
   fileSystems = {
     "/" = {
