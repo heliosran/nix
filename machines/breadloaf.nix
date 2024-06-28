@@ -51,6 +51,15 @@
   home-manager.users.marina = {
     imports = [ ../shared/home/graphical.nix ];
     home.stateVersion = "24.05";
+
+    programs.firefox.package = lib.mkForce pkgs.firefox;
+
+    xdg.mimeApps.defaultApplications = lib.mkForce {
+      "text/html" = "firefox.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
+      "x-scheme-handler/mailto" = "firefox.desktop";
+    };
   };
 
   services.displayManager.autoLogin.user = lib.mkForce "marina";
@@ -71,4 +80,6 @@
 
     stateVersion = lib.mkForce "24.05";
   };
+
+  services.flatpak.enable = true;
 }

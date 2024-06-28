@@ -57,12 +57,12 @@
         "text/x-log" = "code.desktop";
         "text/x-patch" = "code.desktop";
         "text/html" = "firefox-nightly.desktop";
-        "application/pdf" = "org.kde.okular.desktop";
-        "application/xml" = "code.desktop";
-        "application/x-yaml" = "code.desktop";
         "x-scheme-handler/http" = "firefox-nightly.desktop";
         "x-scheme-handler/https" = "firefox-nightly.desktop";
         "x-scheme-handler/mailto" = "firefox-nightly.desktop";
+        "application/pdf" = "org.kde.okular.desktop";
+        "application/xml" = "code.desktop";
+        "application/x-yaml" = "code.desktop";
         "image/avif" = "org.kde.gwenview.desktop";
         "image/bmp" = "org.kde.gwenview.desktop";
         "image/heif" = "org.kde.gwenview.desktop";
