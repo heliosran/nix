@@ -214,7 +214,7 @@
     };
 
     lix = {
-      url = "git+ssh://git@git.lix.systems/lix-project/lix";
+      url = "git+https://git.lix.systems/lix-project/lix.git";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         pre-commit-hooks.follows = "pre-commit-hooks";

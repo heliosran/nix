@@ -446,11 +446,11 @@
         "rev": "5dc85e8b72d1ba433f69200537146275ff1c4a03",
         "revCount": 15900,
         "type": "git",
-        "url": "ssh://git@git.lix.systems/lix-project/lix"
+        "url": "https://git.lix.systems/lix-project/lix.git"
       },
       "original": {
         "type": "git",
-        "url": "ssh://git@git.lix.systems/lix-project/lix"
+        "url": "https://git.lix.systems/lix-project/lix.git"
       }
     },
     "mozilla": {
