@@ -21,7 +21,7 @@
       inputs.flake-utils.follows = "flake-utils";
     };
 
-    # FIXME: hack to pin conduit->attic->crane
+    # FIXME: hack to pin grapevine->attic->crane
     attic = {
       url = "github:zhaofengli/attic";
       inputs = {

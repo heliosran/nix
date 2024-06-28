@@ -14,17 +14,17 @@
           }
         ];
         server_name = "0upti.me";
-        database_backend = "rocksdb";
+        database.backend = "rocksdb";
         conduit_compat = true;
       };
     };
 
     nginx = {
-      upstreams.conduit.servers."127.0.0.1:6167" = { };
+      upstreams.grapevine.servers."127.0.0.1:6167" = { };
 
       virtualHosts = {
         "matrix.0upti.me".locations."/" = {
-          proxyPass = "http://conduit";
+          proxyPass = "http://grapevine";
           extraConfig = ''
             proxy_hide_header Access-Control-Allow-Origin;
             add_header Access-Control-Allow-Origin *;
