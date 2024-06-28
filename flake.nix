@@ -341,6 +341,9 @@
           system = "aarch64-linux";
         };
 
+        # family computer
+        breadloaf = mkSystem { hostname = "breadloaf"; };
+
         # fake machine to build a generic ISO image
         __iso = mkSystem {
           hostname = "iso";
