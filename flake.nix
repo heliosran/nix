@@ -422,6 +422,12 @@
           fastConnection = true;
           profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.akane;
         };
+
+        breadloaf = {
+          hostname = "breadloaf";
+          sshUser = "root";
+          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.breadloaf;
+        };
       };
     };
 }
