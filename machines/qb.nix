@@ -24,6 +24,7 @@
     ./qb/grafana/blackbox_exporter.nix
 
     ./qb/grafana/scrape_akane.nix
+    ./qb/grafana/scrape_breadloaf.nix
     ./qb/grafana/scrape_gura.nix
     ./qb/grafana/scrape_konata.nix
     ./qb/grafana/scrape_index.nix
