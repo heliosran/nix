@@ -28,10 +28,7 @@
     firefox = {
       enable = true;
       package = inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin;
-      nativeMessagingHosts = [
-        pkgs.fx-cast-bridge
-        pkgs.kdePackages.plasma-browser-integration
-      ];
+      nativeMessagingHosts = [ pkgs.kdePackages.plasma-browser-integration ];
     };
 
     mpv = {
