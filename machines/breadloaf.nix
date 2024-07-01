@@ -82,5 +82,8 @@
     stateVersion = lib.mkForce "24.05";
   };
 
-  services.flatpak.enable = true;
+  services = {
+    flatpak.enable = true;
+    printing.drivers = [ pkgs.gutenprint ];
+  };
 }
