@@ -54,11 +54,19 @@
 
     programs.firefox.package = lib.mkForce pkgs.firefox;
 
-    xdg.mimeApps.defaultApplications = lib.mkForce {
-      "text/html" = "firefox.desktop";
-      "x-scheme-handler/http" = "firefox.desktop";
-      "x-scheme-handler/https" = "firefox.desktop";
-      "x-scheme-handler/mailto" = "firefox.desktop";
+    xdg = {
+      mimeApps.defaultApplications = lib.mkForce {
+        "text/html" = "firefox.desktop";
+        "x-scheme-handler/http" = "firefox.desktop";
+        "x-scheme-handler/https" = "firefox.desktop";
+        "x-scheme-handler/mailto" = "firefox.desktop";
+      };
+
+      userDirs = lib.mkForce {
+        desktop = "$HOME/Рабочий стол";
+        documents = "$HOME/Документы";
+        download = "$HOME/Загрузки";
+      };
     };
   };
 
