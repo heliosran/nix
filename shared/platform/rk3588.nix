@@ -29,6 +29,13 @@ in
 
   hardware.graphics.enable = true;
 
+  # FIXME: disgusting hack to make throttling work.
+  # Writing 0 to emul_temp is supposed to disable temperature emulation.
+  # Why does it work? I don't know. Probably it kicks some internal thing?
+  services.udev.extraRules = ''
+    KERNEL=="thermal_zone0", ATTR{emul_temp}="0"
+  '';
+
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/nixos";
