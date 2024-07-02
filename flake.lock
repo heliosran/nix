@@ -374,15 +374,16 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1719631702,
-        "narHash": "sha256-HMWxIehVO8pHp7OlqBYliiLOds34UJHSRn5FPdEb1j8=",
+        "lastModified": 1719852550,
+        "narHash": "sha256-Qb5JRzNfCDevMfWZx3sgjY5DMRvGX9co8iUIECcEZHQ=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "2f9668e19aff06550cd154c87c0af120735a56a4",
+        "rev": "94ad50688f134d7030e0ed751f3bb46e990f8627",
         "type": "github"
       },
       "original": {
         "owner": "Jovian-Experiments",
+        "ref": "for-next",
         "repo": "Jovian-NixOS",
         "type": "github"
       }
@@ -617,16 +618,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1719824438,
-        "narHash": "sha256-pY0wosAgcr9W4vmGML0T3BVhQiGuKoozCbs2t+Je1zc=",
+        "lastModified": 1719934539,
+        "narHash": "sha256-VrU10kWX64xUa2FFobsQBPRePFBA1t2NVoBlcFGpG1Q=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "7f993cdf26ccef564eabf31fdb40d140821e12bc",
+        "rev": "b6414a2a46cfe5500f6cd702bf9c5253ab3246fa",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-unstable-small",
+        "ref": "staging-next",
         "repo": "nixpkgs",
         "type": "github"
       }
