@@ -259,6 +259,10 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # Plasma 6.1.2
+            (npr 324079 "sha256:0cz02d99zz6747afxnpxcr598gjxbhscnqgyzsmikvdr3k2hb600")
+          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256:0lgklrxz91y4l13k2rf8z89d43592hadq6407cmx6sh8i6b0gnpg")
