@@ -261,7 +261,7 @@
         f: with f; {
           jovian = [
             # Decky 3.0.0
-            (jpr 380 "sha256:0lgklrxz91y4l13k2rf8z89d43592hadq6407cmx6sh8i6b0gnpg")
+            (jpr 380 "sha256:01g1sr92gifnyijg41v7qmhfrl7cjsxsxaqir1qgangn96s9m982")
           ];
         };
     }; rec {
