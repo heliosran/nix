@@ -77,7 +77,7 @@
     };
 
     jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS/for-next";
+      url = "github:Jovian-Experiments/Jovian-NixOS";
       flake = false;
     };
 
