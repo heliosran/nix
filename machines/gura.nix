@@ -33,6 +33,7 @@
   programs = {
     anime-game-launcher.enable = true;
     honkers-railway-launcher.enable = true;
+    sleepy-launcher.enable = true;
 
     # used by Decky PowerTools
     nix-ld = {
