@@ -151,41 +151,43 @@ decluttering_templates:
       remote_id: '[[remote_id]]'
       media_player_id: '[[media_player_id]]'
       adb_id: '[[adb_id]]'
+      slider_id: '[[speaker_id]]'
       rows:
+        - - power
         - - navigation_touchpad
           - navigation_buttons
-          - - volume_up_fixed
-            - null
-            - volume_down_fixed
-        - - null
-          - back
+          - slider
+        - - back
           - home
           - youtube
           - twitch
           - jellyfin
-          - null
         - - null
-          - null
           - rewind
           - play_pause
           - fast_forward
           - null
-          - null
+      row_styles:
+        row-1:
+          height: 22px
+          align-items: start
+          justify-content: start
+          margin-bottom: '-22px'
+        row-6:
+          justify-content: center
+        row-7:
+          justify-content: center
       custom_actions:
-        volume_up_fixed:
-          icon: mdi:volume-plus
-          tap_action:
-            action: call-service
-            service: media_player.volume_up
-            target:
-              entity_id: '[[speaker_id]]'
-        volume_down_fixed:
-          icon: mdi:volume-minus
-          tap_action:
-            action: call-service
-            service: media_player.volume_down
-            target:
-              entity_id: '[[speaker_id]]'
+        slider:
+          vertical: true
+          icon: mdi:volume-high
+          range:
+            - 0
+            - 0.25
+          style:
+            width: 32px;
+            '--thumb-width': 32px;
+            '--thumb-border-radius': 32px;
         youtube:
           icon: mdi:youtube
           tap_action:
@@ -219,14 +221,21 @@ decluttering_templates:
               source: org.jellyfin.androidtv
           style:
             '--size': 22px
+        back:
+          style:
+            '--size': 28px
         rewind:
           style:
             '--size': 22px
         play_pause:
           style:
-            '--size': 28px
+            '--size': 36px
         fast_forward:
           style:
+            '--size': 22px
+        power:
+          style:
+            align-self: start
             '--size': 22px
       card_mod:
         style: |
@@ -236,12 +245,15 @@ decluttering_templates:
             }
           }
 
-          .row:nth-child(1) .column:nth-child(2) {
+          #row-5 #column-1 {
             @media (hover: none) {
               display: none;
             }
           }
 
-          .row:nth-child(1) .column:nth-child(3) {
-            max-width: 30px;
+          remote-slider {
+            @media (hover: none) {
+              max-width: 32px;
+              flex-grow: 0;
+            }
           }
