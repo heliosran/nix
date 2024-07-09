@@ -159,7 +159,10 @@
         tag.sort = "-taggerdate";
         log.date = "iso";
 
-        push.default = "current";
+        push = {
+          default = "current";
+          autosetupremote = true;
+        };
 
         submodule.recurse = true;
         push.recurseSubmodules = false;
