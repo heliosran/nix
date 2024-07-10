@@ -1,3 +1,9 @@
+{ lib, pkgs, ... }:
+let
+  msiScraper = pkgs.writers.writePython3Bin "msi-scrape" {
+    libraries = [ pkgs.python3Packages.httpx ];
+  } (builtins.readFile ./msi.py);
+in
 {
   imports = [ ./default.nix ];
 
@@ -37,6 +43,27 @@
           "html2text"
           "strip"
         ];
+      }
+      {
+        name = "steamdeck-packages";
+        url = "https://steamdeck-packages.steamos.cloud/archlinux-mirror/sources/jupiter-main/";
+        filter = [
+          { css = "td.link"; }
+          "html2text"
+          "strip"
+        ];
+      }
+      {
+        name = "msi-drivers";
+        command = "${lib.getExe msiScraper} 'product=MPG-X670E-CARBON-WIFI&type=driver&os=Win11 64'";
+        filter = [ "format-json" ];
+        max_tries = 5;
+      }
+      {
+        name = "msi-bios";
+        command = "${lib.getExe msiScraper} 'product=MPG-X670E-CARBON-WIFI&type=bios'";
+        filter = [ "format-json" ];
+        max_tries = 5;
       }
     ];
   };
