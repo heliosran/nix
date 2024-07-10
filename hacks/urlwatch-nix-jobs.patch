@@ -1,0 +1,15 @@
+diff --git a/lib/urlwatch/storage.py b/lib/urlwatch/storage.py
+index 0424506..21177b8 100644
+--- a/lib/urlwatch/storage.py
++++ b/lib/urlwatch/storage.py
+@@ -303,6 +303,10 @@ class UrlsBaseFileStorage(BaseTextualFileStorage, metaclass=ABCMeta):
+         if platform.system() == 'Windows':
+             return []
+ 
++        if self.filename.startswith("/nix/store/"):
++            # Nix store is always safe
++            return []
++
+         shelljob_errors = []
+         current_uid = os.getuid()
+ 

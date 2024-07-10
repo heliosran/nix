@@ -7,6 +7,14 @@ in
 {
   imports = [ ./default.nix ];
 
+  nixpkgs.overlays = [
+    (_: prev: {
+      urlwatch = prev.urlwatch.overrideAttrs (old: {
+        patches = old.patches or [ ] ++ [ ../../../hacks/urlwatch-nix-jobs.patch ];
+      });
+    })
+  ];
+
   age.secrets.urlwatch.file = ../../../secrets/urlwatch.age;
 
   services.urlwatch = {
