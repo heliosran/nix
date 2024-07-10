@@ -78,13 +78,19 @@ in
         url = "https://tempfiles.8bitdo.com/PKPK/";
         filter = [
           { css = "a"; }
+          "html2text"
+          "strip"
           { grep = "^(Pro2V|UltimatePC)"; }
         ];
       }
       {
         name = "8bitdo-receiver-firmware";
         url = "https://tempfiles.8bitdo.com/SPSP/";
-        filter = [ { css = "a"; } ];
+        filter = [
+          { css = "a"; }
+          "html2text"
+          "strip"
+        ];
       }
       {
         name = "asus-firmware";
