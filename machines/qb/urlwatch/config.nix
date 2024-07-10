@@ -86,6 +86,11 @@ in
         url = "https://tempfiles.8bitdo.com/SPSP/";
         filter = [ { css = "a"; } ];
       }
+      {
+        name = "asus-firmware";
+        url = "https://rog.asus.com/support/webapi/product/GetPDBIOS?website=global&model=rog-zephyrus-g14-2022&pdid=0&m1id=20279&cpu=GA402RJ&LevelTagId=140049&systemCode=rog";
+        filter = [ "format-json" ];
+      }
     ];
   };
 
