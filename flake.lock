@@ -243,11 +243,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1720614517,
-        "narHash": "sha256-7S1YZizLtG0ofYnSCc453n7YZlVmoyNlM+UXlucpgnE=",
+        "lastModified": 1720631713,
+        "narHash": "sha256-2pMJF+UJsz8+O258aPXaYKQ7TJgbfD0dO8THugR4UyQ=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "207c323786ca4ab0b7750dfa522699cfd9f09da8",
+        "rev": "c1a3fedf579837c620ac2059675f02b578310d42",
         "type": "github"
       },
       "original": {
@@ -374,11 +374,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1720432056,
-        "narHash": "sha256-rw8s4EsRSVtlAGNd5ttO4Ynb/eq0rMJsqG9zyREK3sk=",
+        "lastModified": 1720632304,
+        "narHash": "sha256-DPP3lWzpRxEETzlYbfvQVmIse/ZKWqLkDAFkvu4XRl4=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "5d1928b925da7390eae3e369e6808d64cf916ed7",
+        "rev": "6f9390004b18e8b9be7863ab6506a038129e4f06",
         "type": "github"
       },
       "original": {
@@ -440,11 +440,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1720614167,
-        "narHash": "sha256-waTt93GpWt/yHi6ZME+B9I9V+EavX0qyny+8WvWuC3c=",
+        "lastModified": 1720633647,
+        "narHash": "sha256-CjWvti4wFhRmIHpLduohKAVmU9+wI/PAOhQppCWziK8=",
         "ref": "refs/heads/main",
-        "rev": "3dced96741816db01f9990e0884224d38ee58390",
-        "revCount": 15939,
+        "rev": "014410cbf0bda9c0fcdaf5f894120883cdc805ce",
+        "revCount": 15944,
         "type": "git",
         "url": "https://git.lix.systems/lix-project/lix.git"
       },
