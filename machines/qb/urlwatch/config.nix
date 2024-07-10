@@ -65,6 +65,19 @@ in
         filter = [ "format-json" ];
         max_tries = 5;
       }
+      {
+        name = "8bitdo-firmware";
+        url = "https://tempfiles.8bitdo.com/PKPK/";
+        filter = [
+          { css = "a"; }
+          { grep = "^(Pro2V|UltimatePC)"; }
+        ];
+      }
+      {
+        name = "8bitdo-receiver-firmware";
+        url = "https://tempfiles.8bitdo.com/SPSP/";
+        filter = [ { css = "a"; } ];
+      }
     ];
   };
 
