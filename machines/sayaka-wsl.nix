@@ -1,3 +1,4 @@
+{ lib, pkgs, ... }:
 {
   imports = [ ../shared/homenet-builders.nix ];
 
@@ -21,4 +22,15 @@
       }
     ];
   };
+
+  system.activationScripts.copyWslKernel.text =
+    let
+      kernel = pkgs.callPackage ../hacks/wsl-kernel.nix { };
+    in
+    ''
+      echo "installing WSL kernel image..."
+      cp -f ${kernel}/bzImage /mnt/d/NixOS/bzImage
+    '';
+
+  systemd.oomd.enable = lib.mkForce true;
 }
