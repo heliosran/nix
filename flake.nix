@@ -259,10 +259,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # revert miniupnpc
-            (npr 326057 "sha256:0ljlrj32hs5d9acpfz85xc6g4dfwp71w8dynp3bxdzg4pmwr7cdf")
-          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256:1z1f1yh2qhsdgk44aha3bcy9l3lyj8338006yrkv24zfhj9lmdjg")
