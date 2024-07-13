@@ -846,15 +846,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1704167711,
-        "narHash": "sha256-kFDq+kf/Di/P8bq5sUP8pVwRkrSVrABksBjMPmLic3s=",
-        "owner": "the-argus",
+        "lastModified": 1720901901,
+        "narHash": "sha256-TIbQS94RqxvBhijTGYDPbaUxwvPQPjULxH2ENghH5nw=",
+        "owner": "K900",
         "repo": "spicetify-nix",
-        "rev": "1325416f951d6a82cfddb1289864ad782e2b87c4",
+        "rev": "7cb65f5011021fd7bacf0a66eec407d444b84ea8",
         "type": "github"
       },
       "original": {
-        "owner": "the-argus",
+        "owner": "K900",
         "repo": "spicetify-nix",
         "type": "github"
       }
