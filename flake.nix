@@ -259,6 +259,10 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # Kernel 6.10
+            (npr 327275 "sha256:116ij1i8rf0fpnm2fwhr7xq5al2056f4zh7zjlhcz0yqidk75qra")
+          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256:1z1f1yh2qhsdgk44aha3bcy9l3lyj8338006yrkv24zfhj9lmdjg")
