@@ -12,6 +12,14 @@ in
     # Tested safe
     kernelParams = [ "pcie_aspm.policy=powersupersave" ];
 
+    kernelPatches = [
+      {
+        # FIXME: https://gitlab.freedesktop.org/drm/amd/-/issues/3437
+        name = "drm-amd-3437-hack";
+        patch = ../hacks/drm-amd-3437.patch;
+      }
+    ];
+
     initrd.availableKernelModules = [
       "nvme"
       "xhci_pci"
