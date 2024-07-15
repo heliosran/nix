@@ -261,7 +261,7 @@
         f: with f; {
           nixpkgs = [
             # Kernel 6.10
-            (npr 327275 "sha256:1mc30x8ydm280hxj04ngh3s34sr2miyqnjafskqhfv6xc27shhky")
+            (npr 327275 "sha256:1ak1p95n8ix9y5qqwp37x8k1jf8sg9gcvsx3z5w3bnw8vp015icy")
           ];
           jovian = [
             # Decky 3.0.0
