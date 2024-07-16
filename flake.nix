@@ -264,6 +264,8 @@
             (npr 327657 "sha256:1ch42wdryyircnmnnj36hvd5v48ananp84hg2wdk5vlpjimvfz66")
             # Plasma 6.1.3
             (npr 327658 "sha256:1ri2mwwma499c347q5gk0i1ppy7vn5hl067kid54myi69nnb1cin")
+            # Libreoffice update
+            (npr 327673 "sha256:05fgk6yzn6zzlnrz8pmww3b9gw63a4p00qd0zp0im9n4ykw3zagz")
           ];
           jovian = [
             # Decky 3.0.0
