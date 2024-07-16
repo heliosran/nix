@@ -261,7 +261,7 @@
         f: with f; {
           nixpkgs = [
             # Kirigami shenanigans
-            (npr 327657 "sha256:1m59ihwjcsl1nyf6j18sjcank6w2g0xlhgb7z01vlf2wz6l1rhjl")
+            (npr 327657 "sha256:1ch42wdryyircnmnnj36hvd5v48ananp84hg2wdk5vlpjimvfz66")
             # Plasma 6.1.3
             (npr 327658 "sha256:1ri2mwwma499c347q5gk0i1ppy7vn5hl067kid54myi69nnb1cin")
           ];
