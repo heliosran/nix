@@ -100,10 +100,10 @@
     };
 
     spicetify-nix = {
-      url = "github:K900/spicetify-nix";
+      url = "github:Gerg-L/spicetify-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
+        flake-compat.follows = "flake-compat";
       };
     };
 

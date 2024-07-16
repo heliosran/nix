@@ -14,15 +14,15 @@
 
   programs.spicetify =
     let
-      spicePkgs = inputs.spicetify-nix.packages.${pkgs.system}.default;
+      spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
     in
     {
       enable = true;
-      theme = spicePkgs.themes.Ziro;
+      theme = spicePkgs.themes.ziro;
 
       enabledCustomApps = with spicePkgs.apps; [
-        lyrics-plus
-        new-releases
+        lyricsPlus
+        newReleases
       ];
 
       enabledExtensions = with spicePkgs.extensions; [
