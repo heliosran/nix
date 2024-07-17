@@ -62,6 +62,15 @@ in
         ];
       }
       {
+        name = "steamdeck-packages-holo";
+        url = "https://steamdeck-packages.steamos.cloud/archlinux-mirror/sources/holo-main/";
+        filter = [
+          { css = "td.link"; }
+          "html2text"
+          "strip"
+        ];
+      }
+      {
         name = "msi-drivers";
         command = "${lib.getExe msiScraper} 'product=MPG-X670E-CARBON-WIFI&type=driver&os=Win11 64'";
         filter = [ "format-json" ];
