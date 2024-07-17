@@ -259,11 +259,7 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # Libreoffice update
-            (npr 327673 "sha256:05fgk6yzn6zzlnrz8pmww3b9gw63a4p00qd0zp0im9n4ykw3zagz")
-            ./hacks/flaresolverr.patch
-          ];
+          nixpkgs = [ ./hacks/flaresolverr.patch ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256:1z1f1yh2qhsdgk44aha3bcy9l3lyj8338006yrkv24zfhj9lmdjg")
