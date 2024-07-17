@@ -1,0 +1,1 @@
+{ services.flaresolverr.enable = true; }

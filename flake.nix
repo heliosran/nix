@@ -262,6 +262,8 @@
           nixpkgs = [
             # Libreoffice update
             (npr 327673 "sha256:05fgk6yzn6zzlnrz8pmww3b9gw63a4p00qd0zp0im9n4ykw3zagz")
+            # Flaresolverr
+            (npr 324894 "sha256:12kq7s1avja1v7wydar2nvjshly8w0x0iy6mzdry81z443hlyp0z")
           ];
           jovian = [
             # Decky 3.0.0
