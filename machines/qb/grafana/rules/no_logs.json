@@ -123,6 +123,6 @@
     "execErrState": "Alerting",
     "for": "45s",
     "annotations": {
-        "summary": "{{ .Labels.job }}"
+        "summary": "{{ .Labels.hostname }}"
     }
 }

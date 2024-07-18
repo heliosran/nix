@@ -119,6 +119,6 @@
     "execErrState": "Error",
     "for": "0s",
     "annotations": {
-        "summary": "{{ .Labels.name }} on {{ .Labels.job }}"
+        "summary": "{{ .Labels.name }} on {{ .Labels.hostname }}"
     }
 }

@@ -119,6 +119,6 @@
     "execErrState": "Alerting",
     "for": "5m",
     "annotations": {
-        "summary": "{{ .Labels.job }}"
+        "summary": "{{ .Labels.hostname }}"
     }
 }
