@@ -3,7 +3,7 @@
     prometheus.exporters.postgres = {
       enable = true;
       port = 9003;
-      dataSourceName = "user=postgres-exporter database=postgres host=/run/postgresql sslmode=disable";
+      runAsLocalSuperUser = true;
       extraFlags = [
         "--auto-discover-databases"
         "--collector.long_running_transactions"
@@ -12,10 +12,7 @@
       ];
     };
 
-    postgresql = {
-      settings.shared_preload_libraries = "pg_stat_statements";
-      ensureUsers = [ { name = "postgres-exporter"; } ];
-    };
+    postgresql.settings.shared_preload_libraries = "pg_stat_statements";
 
     grafana-agent.settings.metrics.configs = [
       {
