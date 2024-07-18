@@ -10,7 +10,7 @@
 
     zero-uptime-exporter = {
       enable = true;
-      listenAddress = "0.0.0.0:9005";
+      listenAddress = "127.0.0.1:9006";
       databaseUrl = "postgres:///chinatsu?user=chinatsu&host=/run/postgresql";
     };
 
@@ -26,7 +26,17 @@
         '';
       };
     };
-  };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9005 ];
+    grafana-agent.settings.metrics.configs = [
+      {
+        name = "zero-uptime-api";
+        scrape_configs = [
+          {
+            job_name = "zero-uptime-api";
+            static_configs = [ { targets = [ "localhost:9006" ]; } ];
+          }
+        ];
+      }
+    ];
+  };
 }

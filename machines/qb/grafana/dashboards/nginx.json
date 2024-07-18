@@ -26,7 +26,7 @@
       "collapsed": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -40,7 +40,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "refId": "A"
         }
@@ -51,7 +51,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "",
       "fieldConfig": {
@@ -126,7 +126,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "nginx_up{instance=~\"$instance\"}",
           "format": "time_series",
@@ -142,7 +142,7 @@
       "collapsed": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -156,7 +156,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "refId": "A"
         }
@@ -167,7 +167,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "",
       "fieldConfig": {
@@ -251,7 +251,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "irate(nginx_connections_accepted{instance=~\"$instance\"}[5m])",
           "format": "time_series",
@@ -263,7 +263,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "irate(nginx_connections_handled{instance=~\"$instance\"}[5m])",
           "format": "time_series",
@@ -279,7 +279,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -362,7 +362,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "nginx_connections_active{instance=~\"$instance\"}",
           "format": "time_series",
@@ -373,7 +373,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "nginx_connections_reading{instance=~\"$instance\"}",
           "format": "time_series",
@@ -384,7 +384,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "nginx_connections_waiting{instance=~\"$instance\"}",
           "format": "time_series",
@@ -395,7 +395,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "nginx_connections_writing{instance=~\"$instance\"}",
           "format": "time_series",
@@ -410,7 +410,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -492,7 +492,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "irate(nginx_http_requests_total{instance=~\"$instance\"}[5m])",
           "format": "time_series",
@@ -518,7 +518,7 @@
         "current": {
           "selected": false,
           "text": "Prometheus",
-          "value": "ZZqQ__rnk"
+          "value": "mimir"
         },
         "hide": 0,
         "includeAll": false,
@@ -540,7 +540,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ZZqQ__rnk"
+          "uid": "mimir"
         },
         "definition": "label_values(nginx_up, instance)",
         "hide": 0,

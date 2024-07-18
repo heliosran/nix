@@ -1,9 +1,20 @@
 {
-  services.cadvisor = {
-    enable = true;
-    port = 9010;
-    listenAddress = "0.0.0.0";
-  };
+  services = {
+    cadvisor = {
+      enable = true;
+      port = 9002;
+    };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9010 ];
+    grafana-agent.settings.metrics.configs = [
+      {
+        name = "cadvisor";
+        scrape_configs = [
+          {
+            job_name = "cadvisor";
+            static_configs = [ { targets = [ "localhost:9002" ]; } ];
+          }
+        ];
+      }
+    ];
+  };
 }

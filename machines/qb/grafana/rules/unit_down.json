@@ -14,7 +14,7 @@
                 "from": 600,
                 "to": 0
             },
-            "datasourceUid": "ZZqQ__rnk",
+            "datasourceUid": "mimir",
             "model": {
                 "editorMode": "builder",
                 "expr": "node_systemd_unit_state{state=\"failed\"}",

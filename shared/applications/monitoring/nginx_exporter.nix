@@ -1,9 +1,22 @@
 {
-  services.prometheus.exporters.nginx = {
-    enable = true;
-    port = 9004;
-    sslVerify = false;
-  };
+  services = {
+    prometheus.exporters.nginx = {
+      enable = true;
+      port = 9004;
+      sslVerify = false;
+    };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9004 ];
+    grafana-agent.settings.metrics.configs = [
+      {
+        name = "nginx";
+        scrape_configs = [
+          {
+            job_name = "nginx";
+            static_configs = [ { targets = [ "localhost:9004" ]; } ];
+          }
+        ];
+      }
+    ];
+
+  };
 }

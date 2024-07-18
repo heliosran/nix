@@ -77,23 +77,24 @@
           apiVersion = 1;
           datasources = [
             {
-              name = "Prometheus";
+              name = "Mimir";
               type = "prometheus";
-              uid = "ZZqQ__rnk";
+              uid = "mimir";
               access = "proxy";
-              url = "http://127.0.0.1:9001/";
+              url = "http://127.0.0.1:9000/prometheus";
+              isDefault = true;
             }
             {
               name = "Loki";
               type = "loki";
-              uid = "LuXql_rnk";
+              uid = "loki";
               access = "proxy";
               url = "http://127.0.0.1:9090/";
             }
             {
               name = "Tempo";
               type = "tempo";
-              uid = "YklV3g3nz";
+              uid = "tempo";
               access = "proxy";
               url = "http://127.0.0.1:9190/";
             }

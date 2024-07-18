@@ -45,7 +45,7 @@ in
     # WMI controls
     asusd.enable = true;
     # don't probe hwmon on dGPU as that causes it to wake up
-    prometheus.exporters.node.extraFlags = [ "--collector.hwmon.chip-exclude=03:00_0" ];
+    grafana-agent.settings.integrations.node_exporter.disable_collectors = [ "hwmon" ];
     # enable Thunderbolt/USB4
     hardware.bolt.enable = true;
   };

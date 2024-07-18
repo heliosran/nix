@@ -64,6 +64,8 @@ in
 
               # Monitoring
               "grafana"
+              "loki"
+              "mimir"
 
               # Home stuff
               "hass"

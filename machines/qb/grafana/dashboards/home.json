@@ -42,7 +42,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -67,8 +67,7 @@
               }
             ]
           },
-          "unit": "ppm",
-          "unitScale": true
+          "unit": "ppm"
         },
         "overrides": []
       },
@@ -84,6 +83,7 @@
         "graphMode": "area",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -95,12 +95,12 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "10.3.3",
+      "pluginVersion": "11.1.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
           "expr": "scd4x_co2",
@@ -115,7 +115,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -138,8 +138,7 @@
               }
             ]
           },
-          "unit": "percent",
-          "unitScale": true
+          "unit": "percent"
         },
         "overrides": []
       },
@@ -155,6 +154,7 @@
         "graphMode": "area",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -166,12 +166,12 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "10.3.3",
+      "pluginVersion": "11.1.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
           "expr": "scd4x_humidity",
@@ -186,7 +186,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -207,8 +207,7 @@
               }
             ]
           },
-          "unit": "celsius",
-          "unitScale": true
+          "unit": "celsius"
         },
         "overrides": []
       },
@@ -224,6 +223,7 @@
         "graphMode": "area",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -235,12 +235,12 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "10.3.3",
+      "pluginVersion": "11.1.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
           "expr": "scd4x_temperature",
@@ -268,7 +268,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 13,
@@ -282,20 +282,21 @@
         "keepTime": false,
         "maxItems": 1000,
         "query": "",
+        "showFolderNames": true,
         "showHeadings": false,
         "showRecentlyViewed": false,
         "showSearch": true,
         "showStarred": false,
         "tags": []
       },
-      "pluginVersion": "10.3.3",
+      "pluginVersion": "11.1.0",
       "transparent": true,
       "type": "dashlist"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 13,
@@ -327,7 +328,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -379,8 +380,7 @@
                 "value": 80
               }
             ]
-          },
-          "unitScale": true
+          }
         },
         "overrides": []
       },
@@ -407,7 +407,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
           "expr": "sum(zerouptime_mumble_users) by (channel)",
@@ -422,7 +422,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -475,8 +475,7 @@
               }
             ]
           },
-          "unit": "binBps",
-          "unitScale": true
+          "unit": "binBps"
         },
         "overrides": []
       },
@@ -503,7 +502,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
           "expr": "rate(zerouptime_wireguard_traffic{direction=\"rx\"}[$__rate_interval]) != 0 ",
@@ -514,7 +513,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
           "expr": "-rate(zerouptime_wireguard_traffic{direction=\"tx\"}[$__rate_interval]) != 0",
@@ -525,13 +524,12 @@
         }
       ],
       "title": "WG traffic",
-      "transformations": [],
       "type": "timeseries"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -558,8 +556,7 @@
                 "value": 80
               }
             ]
-          },
-          "unitScale": true
+          }
         },
         "overrides": []
       },
@@ -582,12 +579,12 @@
         },
         "showHeader": false
       },
-      "pluginVersion": "10.3.3",
+      "pluginVersion": "11.1.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "builder",
           "exemplar": false,
@@ -643,7 +640,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -699,8 +696,7 @@
               }
             ]
           },
-          "unit": "short",
-          "unitScale": true
+          "unit": "short"
         },
         "overrides": [
           {
@@ -756,7 +752,6 @@
         "y": 13
       },
       "id": 30,
-      "links": [],
       "options": {
         "legend": {
           "calcs": [],
@@ -774,7 +769,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "sum(mc_players_online_total) by (world)",
           "legendFormat": "Online ({{world}})",
@@ -787,7 +782,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "",
       "fieldConfig": {
@@ -817,8 +812,7 @@
               }
             ]
           },
-          "unit": "none",
-          "unitScale": true
+          "unit": "none"
         },
         "overrides": []
       },
@@ -844,12 +838,12 @@
         "showThresholdMarkers": true,
         "sizing": "auto"
       },
-      "pluginVersion": "10.3.3",
+      "pluginVersion": "11.1.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "expr": "mc_tps",
           "instant": true,
@@ -870,14 +864,15 @@
       },
       "id": 38,
       "panels": [],
-      "repeat": "job",
-      "title": "$job",
+      "repeat": "hostname",
+      "repeatDirection": "h",
+      "title": "$hostname",
       "type": "row"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Time a process spent waiting for a CPU",
       "fieldConfig": {
@@ -933,8 +928,7 @@
               }
             ]
           },
-          "unit": "s",
-          "unitScale": true
+          "unit": "s"
         },
         "overrides": []
       },
@@ -945,7 +939,6 @@
         "y": 21
       },
       "id": 6,
-      "links": [],
       "options": {
         "legend": {
           "calcs": [],
@@ -963,10 +956,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "rate(node_pressure_cpu_waiting_seconds_total{job=\"$job\"}[$__rate_interval])",
+          "expr": "rate(node_pressure_cpu_waiting_seconds_total{hostname=\"$hostname\"}[$__rate_interval])",
           "hide": false,
           "legendFormat": "CPU seconds",
           "range": true,
@@ -979,7 +972,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Time a process spent waiting for IO",
       "fieldConfig": {
@@ -1038,8 +1031,7 @@
               }
             ]
           },
-          "unit": "s",
-          "unitScale": true
+          "unit": "s"
         },
         "overrides": []
       },
@@ -1050,7 +1042,6 @@
         "y": 21
       },
       "id": 9,
-      "links": [],
       "options": {
         "legend": {
           "calcs": [],
@@ -1068,10 +1059,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "rate(node_pressure_io_stalled_seconds_total{job=\"$job\"}[$__rate_interval])",
+          "expr": "rate(node_pressure_io_stalled_seconds_total{hostname=\"$hostname\"}[$__rate_interval])",
           "hide": false,
           "legendFormat": "Stalled",
           "range": true,
@@ -1080,10 +1071,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "rate(node_pressure_io_waiting_seconds_total{job=\"$job\"}[$__rate_interval])",
+          "expr": "rate(node_pressure_io_waiting_seconds_total{hostname=\"$hostname\"}[$__rate_interval])",
           "hide": false,
           "legendFormat": "Waiting",
           "range": true,
@@ -1096,7 +1087,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Time a process spent waiting for free memory",
       "fieldConfig": {
@@ -1155,8 +1146,7 @@
               }
             ]
           },
-          "unit": "s",
-          "unitScale": true
+          "unit": "s"
         },
         "overrides": []
       },
@@ -1167,7 +1157,6 @@
         "y": 21
       },
       "id": 11,
-      "links": [],
       "options": {
         "legend": {
           "calcs": [],
@@ -1185,10 +1174,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "rate(node_pressure_memory_stalled_seconds_total{job=\"$job\"}[$__rate_interval])",
+          "expr": "rate(node_pressure_memory_stalled_seconds_total{hostname=\"$hostname\"}[$__rate_interval])",
           "hide": false,
           "legendFormat": "Stalled",
           "range": true,
@@ -1197,10 +1186,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "rate(node_pressure_memory_waiting_seconds_total{job=\"$job\"}[$__rate_interval])",
+          "expr": "rate(node_pressure_memory_waiting_seconds_total{hostname=\"$hostname\"}[$__rate_interval])",
           "hide": false,
           "legendFormat": "Waiting",
           "range": true,
@@ -1213,7 +1202,7 @@
     {
       "datasource": {
         "type": "loki",
-        "uid": "LuXql_rnk"
+        "uid": "loki"
       },
       "gridPos": {
         "h": 11,
@@ -1236,9 +1225,9 @@
         {
           "datasource": {
             "type": "loki",
-            "uid": "LuXql_rnk"
+            "uid": "loki"
           },
-          "expr": "{host=\"$job\"}",
+          "expr": "{host=\"$hostname\"}",
           "queryType": "range",
           "refId": "A"
         }
@@ -1256,32 +1245,27 @@
         "current": {
           "selected": true,
           "text": [
-            "konata",
-            "qb",
-            "morgana",
-            "index"
+            "All"
           ],
           "value": [
-            "konata",
-            "qb",
-            "morgana",
-            "index"
+            "$__all"
           ]
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ZZqQ__rnk"
+          "uid": "mimir"
         },
-        "definition": "label_values(node_uname_info, job)",
+        "definition": "label_values(hostname)",
         "hide": 1,
-        "includeAll": true,
-        "label": "Job",
+        "includeAll": false,
+        "label": "Hostname",
         "multi": true,
-        "name": "job",
+        "name": "hostname",
         "options": [],
         "query": {
-          "query": "label_values(node_uname_info, job)",
-          "refId": "StandardVariableQuery"
+          "qryType": 1,
+          "query": "label_values(hostname)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
         "regex": "",

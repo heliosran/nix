@@ -31,7 +31,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -105,7 +105,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
           "expr": "sum(zerouptime_mumble_users) by (channel)",
@@ -120,7 +120,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -195,7 +195,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
           "expr": "rate(zerouptime_wireguard_traffic{direction=\"rx\"}[$__rate_interval]) != 0 ",
@@ -206,7 +206,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "editorMode": "code",
           "expr": "-rate(zerouptime_wireguard_traffic{direction=\"tx\"}[$__rate_interval]) != 0",

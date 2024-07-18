@@ -14,7 +14,7 @@
                 "from": 60,
                 "to": 0
             },
-            "datasourceUid": "ZZqQ__rnk",
+            "datasourceUid": "mimir",
             "model": {
                 "editorMode": "code",
                 "expr": "up{job!=\"sayaka\",job!=\"akane\",job!=\"gura\",job!=\"breadloaf\"}",

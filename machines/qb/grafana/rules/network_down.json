@@ -14,7 +14,7 @@
                 "from": 300,
                 "to": 0
             },
-            "datasourceUid": "ZZqQ__rnk",
+            "datasourceUid": "mimir",
             "model": {
                 "expr": "probe_success{instance=\"google.com\"}",
                 "hide": false,

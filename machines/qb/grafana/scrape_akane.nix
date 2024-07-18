@@ -1,14 +1,17 @@
 {
-  services.prometheus.scrapeConfigs = [
+  services.grafana-agent.settings.metrics.configs = [
     {
-      job_name = "akane";
-      static_configs = [
+      name = "akane";
+      scrape_configs = [
         {
-          targets = [
-            "akane-l:9002" # node_exporter
-            "akane-l:9010" # cadvisor
-            "akane-w:9182" # ohmgraphite
-            "akane-w:9183" # wmi_exporter
+          job_name = "akane";
+          static_configs = [
+            {
+              targets = [
+                "akane-w:9182" # ohmgraphite
+                "akane-w:9183" # wmi_exporter
+              ];
+            }
           ];
         }
       ];

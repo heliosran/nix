@@ -33,7 +33,7 @@
       "collapsed": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -49,7 +49,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -138,7 +138,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -227,7 +227,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Busy state of all CPU cores together",
       "fieldConfig": {
@@ -311,7 +311,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Non available RAM memory",
       "fieldConfig": {
@@ -395,7 +395,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "average Wifi quality",
       "fieldConfig": {
@@ -481,7 +481,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Busy state of all CPU cores together (1 min average)",
       "fieldConfig": {
@@ -564,7 +564,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Busy state of all CPU cores together (5 min average)",
       "fieldConfig": {
@@ -648,7 +648,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Used Swap",
       "fieldConfig": {
@@ -730,7 +730,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Used Root FS",
       "fieldConfig": {
@@ -813,7 +813,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Total number of CPU cores",
       "fieldConfig": {
@@ -890,7 +890,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "all connected Wifi clients",
       "fieldConfig": {
@@ -966,7 +966,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "System uptime",
       "fieldConfig": {
@@ -1045,7 +1045,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Total RAM",
       "fieldConfig": {
@@ -1123,7 +1123,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Total network traffic",
       "fieldConfig": {
@@ -1201,7 +1201,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Total NAT traffic (WAN)",
       "fieldConfig": {
@@ -1279,7 +1279,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Total SWAP",
       "fieldConfig": {
@@ -1357,7 +1357,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Total RootFS",
       "fieldConfig": {
@@ -1441,7 +1441,7 @@
       "collapsed": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -1457,7 +1457,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Basic CPU info",
       "fieldConfig": {
@@ -1885,7 +1885,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "Basic memory usage",
       "fieldConfig": {
@@ -2386,7 +2386,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "",
       "fieldConfig": {
@@ -2707,7 +2707,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "",
       "fieldConfig": {
@@ -3185,7 +3185,7 @@
       "collapsed": true,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -3221,7 +3221,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -3337,7 +3337,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -3462,7 +3462,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -3600,7 +3600,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -3723,7 +3723,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -3841,7 +3841,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -3957,7 +3957,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -4083,7 +4083,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -4192,7 +4192,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -4312,7 +4312,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -4422,7 +4422,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -4529,7 +4529,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "decimals": 2,
           "fill": 2,
@@ -4627,7 +4627,7 @@
       "collapsed": true,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -4645,7 +4645,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -4740,7 +4740,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -4843,7 +4843,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -4931,7 +4931,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "description": "",
           "fill": 2,
@@ -5027,7 +5027,7 @@
       "collapsed": true,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -5040,7 +5040,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fieldConfig": {
             "defaults": {
@@ -5111,7 +5111,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "description": "Non available RAM memory",
           "fieldConfig": {
@@ -5192,7 +5192,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "description": "Non available RAM memory",
           "fieldConfig": {
@@ -5273,7 +5273,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "description": "Non available RAM memory",
           "fieldConfig": {
@@ -5359,7 +5359,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 1,
           "fillGradient": 0,
@@ -5441,7 +5441,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 1,
           "fillGradient": 0,
@@ -5521,7 +5521,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "description": "",
           "fill": 1,
@@ -5604,7 +5604,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 1,
           "fillGradient": 0,
@@ -5686,7 +5686,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "description": "",
           "fill": 1,
@@ -5769,7 +5769,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "description": "",
           "fill": 1,
@@ -5852,7 +5852,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 1,
           "fillGradient": 0,
@@ -5934,7 +5934,7 @@
       "collapsed": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -5955,7 +5955,7 @@
       "dashes": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -6045,7 +6045,7 @@
       "dashes": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -6140,7 +6140,7 @@
       "dashes": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -6283,7 +6283,7 @@
       "dashes": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -6421,7 +6421,7 @@
       "dashes": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -6511,7 +6511,7 @@
       "dashes": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -6601,7 +6601,7 @@
       "dashes": false,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -6695,7 +6695,7 @@
       "collapsed": true,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -6713,7 +6713,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -6845,7 +6845,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -6977,7 +6977,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -7101,7 +7101,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -7233,7 +7233,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -7358,7 +7358,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -7490,7 +7490,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -7602,7 +7602,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -7714,7 +7714,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "fill": 2,
           "fillGradient": 0,
@@ -7815,7 +7815,7 @@
       "collapsed": true,
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "gridPos": {
         "h": 1,
@@ -7833,7 +7833,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "description": "",
           "fill": 2,
@@ -7920,7 +7920,7 @@
           "dashes": false,
           "datasource": {
             "type": "prometheus",
-            "uid": "ZZqQ__rnk"
+            "uid": "mimir"
           },
           "description": "",
           "fill": 2,
@@ -8017,7 +8017,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ZZqQ__rnk"
+          "uid": "mimir"
         },
         "definition": "",
         "hide": 0,
@@ -8047,7 +8047,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ZZqQ__rnk"
+          "uid": "mimir"
         },
         "definition": "",
         "hide": 0,
@@ -8077,7 +8077,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ZZqQ__rnk"
+          "uid": "mimir"
         },
         "definition": "",
         "hide": 2,
@@ -8107,7 +8107,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ZZqQ__rnk"
+          "uid": "mimir"
         },
         "definition": "",
         "hide": 0,

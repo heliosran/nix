@@ -14,7 +14,7 @@
                 "from": 600,
                 "to": 0
             },
-            "datasourceUid": "ZZqQ__rnk",
+            "datasourceUid": "mimir",
             "model": {
                 "editorMode": "code",
                 "expr": "rate(promtail_sent_entries_total[5m])",

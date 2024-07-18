@@ -1,7 +1,6 @@
 {
   imports = [
+    ./agent.nix
     ./cadvisor.nix
-    ./node_exporter.nix
-    ./promtail.nix
   ];
 }

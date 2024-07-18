@@ -30,7 +30,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -179,7 +179,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -263,7 +263,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "",
       "fieldConfig": {
@@ -330,7 +330,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "",
       "fieldConfig": {
@@ -402,7 +402,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -499,7 +499,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -612,7 +612,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -710,7 +710,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "description": "",
       "fieldConfig": {
@@ -813,7 +813,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ZZqQ__rnk"
+        "uid": "mimir"
       },
       "fieldConfig": {
         "defaults": {
@@ -925,7 +925,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ZZqQ__rnk"
+          "uid": "mimir"
         },
         "definition": "",
         "hide": 0,
