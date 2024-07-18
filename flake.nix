@@ -422,7 +422,7 @@
         };
 
         akane = {
-          hostname = "akane-l";
+          hostname = "akane";
           sshUser = "root";
           fastConnection = true;
           profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.akane;
