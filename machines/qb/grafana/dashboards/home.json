@@ -1243,7 +1243,7 @@
     "list": [
       {
         "current": {
-          "selected": true,
+          "selected": false,
           "text": [
             "All"
           ],
@@ -1257,7 +1257,7 @@
         },
         "definition": "label_values(hostname)",
         "hide": 1,
-        "includeAll": false,
+        "includeAll": true,
         "label": "Hostname",
         "multi": true,
         "name": "hostname",
