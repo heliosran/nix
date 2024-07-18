@@ -1,15 +1,3 @@
-diff --git a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
-index b102ffb5f6..86775c97ec 100644
---- a/arch/arm/dts/Makefile
-+++ b/arch/arm/dts/Makefile
-@@ -194,6 +194,7 @@ dtb-$(CONFIG_ROCKCHIP_RK3588) += \
- 	rk3588-edgeble-neu6a-io.dtb \
- 	rk3588-edgeble-neu6b-io.dtb \
- 	rk3588-evb1-v10.dtb \
-+	rk3588-nanopc-cm3588-nas.dtb \
- 	rk3588-nanopc-t6.dtb \
- 	rk3588s-orangepi-5.dtb \
- 	rk3588-orangepi-5-plus.dtb \
 diff --git a/arch/arm/dts/rk3588-nanopc-cm3588-nas-u-boot.dtsi b/arch/arm/dts/rk3588-nanopc-cm3588-nas-u-boot.dtsi
 new file mode 100644
 index 0000000000..e167ac36b7
@@ -17,11 +5,205 @@ index 0000000000..e167ac36b7
 +++ b/arch/arm/dts/rk3588-nanopc-cm3588-nas-u-boot.dtsi
 @@ -0,0 +1 @@
 +#include "rk3588-u-boot.dtsi"
-diff --git a/arch/arm/dts/rk3588-nanopc-cm3588-nas.dts b/arch/arm/dts/rk3588-nanopc-cm3588-nas.dts
+diff --git a/arch/arm/mach-rockchip/rk3588/Kconfig b/arch/arm/mach-rockchip/rk3588/Kconfig
+index 820e979abb..73781078e1 100644
+--- a/arch/arm/mach-rockchip/rk3588/Kconfig
++++ b/arch/arm/mach-rockchip/rk3588/Kconfig
+@@ -87,6 +87,10 @@ config TARGET_NOVA_RK3588
+ 	  includes socket for eMMC storage, an SDMMC slot, and a 40-pin
+ 	  GPIO header for expansion.
+ 
++config TARGET_NANOPC_CM3588_NAS_RK3588
++	bool "FriendlyElec NanoPC-CM3588 NAS Kut RK3588 board"
++	select BOARD_LATE_INIT
++
+ config TARGET_RK3588_NEU6
+ 	bool "Edgeble Neural Compute Module 6(Neu6) SoM"
+ 	select BOARD_LATE_INIT
+@@ -231,6 +235,7 @@ config TEXT_BASE
+ 	default 0x00a00000
+ 
+ source "board/edgeble/neural-compute-module-6/Kconfig"
++source "board/friendlyelec/nanopc-cm3588-nas-rk3588/Kconfig"
+ source "board/friendlyelec/nanopc-t6-rk3588/Kconfig"
+ source "board/indiedroid/nova/Kconfig"
+ source "board/pine64/quartzpro64-rk3588/Kconfig"
+diff --git a/board/friendlyelec/nanopc-cm3588-nas-rk3588/Kconfig b/board/friendlyelec/nanopc-cm3588-nas-rk3588/Kconfig
+new file mode 100644
+index 0000000000..fbf3709ae6
+--- /dev/null
++++ b/board/friendlyelec/nanopc-cm3588-nas-rk3588/Kconfig
+@@ -0,0 +1,12 @@
++if TARGET_NANOPC_CM3588_NAS_RK3588
++
++config SYS_BOARD
++	default "nanopc-cm3588-nas-rk3588"
++
++config SYS_VENDOR
++	default "friendlyelec"
++
++config SYS_CONFIG_NAME
++	default "nanopc-cm3588-nas-rk3588"
++
++endif
+diff --git a/board/friendlyelec/nanopc-cm3588-nas-rk3588/Makefile b/board/friendlyelec/nanopc-cm3588-nas-rk3588/Makefile
+new file mode 100644
+index 0000000000..f01036f58d
+--- /dev/null
++++ b/board/friendlyelec/nanopc-cm3588-nas-rk3588/Makefile
+@@ -0,0 +1 @@
++obj-y += nanopc-cm3588-nas-rk3588.o
+diff --git a/board/friendlyelec/nanopc-cm3588-nas-rk3588/nanopc-cm3588-nas-rk3588.c b/board/friendlyelec/nanopc-cm3588-nas-rk3588/nanopc-cm3588-nas-rk3588.c
+new file mode 100644
+index 0000000000..f557e990e0
+--- /dev/null
++++ b/board/friendlyelec/nanopc-cm3588-nas-rk3588/nanopc-cm3588-nas-rk3588.c
+@@ -0,0 +1,39 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (c) 2023 Rockchip Electronics Co,. Ltd.
++ */
++
++#include <fdtdec.h>
++#include <fdt_support.h>
++
++#ifdef CONFIG_OF_BOARD_SETUP
++int nanopc_cm3588_nas_add_reserved_memory_fdt_nodes(void *new_blob)
++{
++	struct fdt_memory gap1 = {
++		.start = 0x3fc000000,
++		.end = 0x3fc4fffff,
++	};
++	struct fdt_memory gap2 = {
++		.start = 0x3fff00000,
++		.end = 0x3ffffffff,
++	};
++	unsigned long flags = FDTDEC_RESERVED_MEMORY_NO_MAP;
++	unsigned int ret;
++
++	/*
++	 * Inject the reserved-memory nodes into the DTS
++	 */
++	ret = fdtdec_add_reserved_memory(new_blob, "gap1", &gap1,  NULL, 0,
++					 NULL, flags);
++	if (ret)
++		return ret;
++
++	return fdtdec_add_reserved_memory(new_blob, "gap2", &gap2,  NULL, 0,
++					  NULL, flags);
++}
++
++int ft_board_setup(void *blob, struct bd_info *bd)
++{
++	return nanopc_cm3588_nas_add_reserved_memory_fdt_nodes(blob);
++}
++#endif
+diff --git a/configs/nanopc-cm3588-nas-rk3588_defconfig b/configs/nanopc-cm3588-nas-rk3588_defconfig
+new file mode 100644
+index 0000000000..52fe80cd37
+--- /dev/null
++++ b/configs/nanopc-cm3588-nas-rk3588_defconfig
+@@ -0,0 +1,95 @@
++CONFIG_ARM=y
++CONFIG_SKIP_LOWLEVEL_INIT=y
++CONFIG_SYS_HAS_NONCACHED_MEMORY=y
++CONFIG_COUNTER_FREQUENCY=24000000
++CONFIG_ARCH_ROCKCHIP=y
++CONFIG_NR_DRAM_BANKS=2
++CONFIG_SF_DEFAULT_SPEED=24000000
++CONFIG_SF_DEFAULT_MODE=0x2000
++CONFIG_DEFAULT_DEVICE_TREE="rockchip/rk3588-nanopc-cm3588-nas"
++CONFIG_ROCKCHIP_RK3588=y
++CONFIG_ROCKCHIP_SPI_IMAGE=y
++CONFIG_SPL_SERIAL=y
++CONFIG_TARGET_NANOPC_CM3588_NAS_RK3588=y
++CONFIG_DEBUG_UART_BASE=0xFEB50000
++CONFIG_DEBUG_UART_CLOCK=24000000
++CONFIG_SPL_SPI_FLASH_SUPPORT=y
++CONFIG_SPL_SPI=y
++CONFIG_SYS_LOAD_ADDR=0xc00800
++CONFIG_PCI=y
++CONFIG_DEBUG_UART=y
++CONFIG_FIT=y
++CONFIG_FIT_VERBOSE=y
++CONFIG_SPL_FIT_SIGNATURE=y
++CONFIG_SPL_LOAD_FIT=y
++CONFIG_LEGACY_IMAGE_FORMAT=y
++CONFIG_OF_BOARD_SETUP=y
++CONFIG_DEFAULT_FDT_FILE="rockchip/rk3588-nanopc-cm3588-nas.dtb"
++# CONFIG_DISPLAY_CPUINFO is not set
++CONFIG_DISPLAY_BOARDINFO_LATE=y
++CONFIG_SPL_MAX_SIZE=0x40000
++CONFIG_SPL_PAD_TO=0x7f8000
++# CONFIG_SPL_RAW_IMAGE_SUPPORT is not set
++CONFIG_SPL_SPI_LOAD=y
++CONFIG_SYS_SPI_U_BOOT_OFFS=0x60000
++CONFIG_SPL_ATF=y
++CONFIG_CMD_GPIO=y
++CONFIG_CMD_GPT=y
++CONFIG_CMD_I2C=y
++CONFIG_CMD_MMC=y
++CONFIG_CMD_PCI=y
++CONFIG_CMD_USB=y
++# CONFIG_CMD_SETEXPR is not set
++CONFIG_CMD_REGULATOR=y
++# CONFIG_SPL_DOS_PARTITION is not set
++CONFIG_SPL_OF_CONTROL=y
++CONFIG_OF_LIVE=y
++CONFIG_OF_SPL_REMOVE_PROPS="clock-names interrupt-parent assigned-clocks assigned-clock-rates assigned-clock-parents"
++CONFIG_SPL_DM_SEQ_ALIAS=y
++CONFIG_SPL_REGMAP=y
++CONFIG_SPL_SYSCON=y
++CONFIG_SPL_CLK=y
++CONFIG_ROCKCHIP_GPIO=y
++CONFIG_SYS_I2C_ROCKCHIP=y
++CONFIG_MISC=y
++CONFIG_SUPPORT_EMMC_RPMB=y
++CONFIG_MMC_DW=y
++CONFIG_MMC_DW_ROCKCHIP=y
++CONFIG_MMC_SDHCI=y
++CONFIG_MMC_SDHCI_SDMA=y
++CONFIG_MMC_SDHCI_ROCKCHIP=y
++CONFIG_SF_DEFAULT_BUS=5
++CONFIG_SPI_FLASH_SFDP_SUPPORT=y
++CONFIG_SPI_FLASH_MACRONIX=y
++CONFIG_SPI_FLASH_WINBOND=y
++CONFIG_SPI_FLASH_XTX=y
++CONFIG_PHYLIB=y
++CONFIG_RTL8169=y
++CONFIG_NVME_PCI=y
++CONFIG_PCIE_DW_ROCKCHIP=y
++CONFIG_PHY_ROCKCHIP_INNO_USB2=y
++CONFIG_PHY_ROCKCHIP_NANENG_COMBOPHY=y
++CONFIG_PHY_ROCKCHIP_USBDP=y
++CONFIG_SPL_PINCTRL=y
++CONFIG_PWM_ROCKCHIP=y
++CONFIG_SPL_RAM=y
++CONFIG_BAUDRATE=1500000
++CONFIG_DEBUG_UART_SHIFT=2
++CONFIG_SYS_NS16550_MEM32=y
++CONFIG_ROCKCHIP_SFC=y
++CONFIG_SYSRESET=y
++CONFIG_USB=y
++CONFIG_USB_XHCI_HCD=y
++CONFIG_USB_EHCI_HCD=y
++CONFIG_USB_EHCI_GENERIC=y
++CONFIG_USB_OHCI_HCD=y
++CONFIG_USB_OHCI_GENERIC=y
++CONFIG_USB_DWC3=y
++CONFIG_USB_DWC3_GENERIC=y
++CONFIG_USB_HOST_ETHER=y
++CONFIG_USB_ETHER_ASIX=y
++CONFIG_USB_ETHER_ASIX88179=y
++CONFIG_USB_ETHER_MCS7830=y
++CONFIG_USB_ETHER_RTL8152=y
++CONFIG_USB_ETHER_SMSC95XX=y
++CONFIG_ERRNO_STR=y
+diff --git a/dts/upstream/src/arm64/rockchip/rk3588-nanopc-cm3588-nas.dts b/dts/upstream/src/arm64/rockchip/rk3588-nanopc-cm3588-nas.dts
 new file mode 100644
 index 0000000000..1f0a0fc99c
 --- /dev/null
-+++ b/arch/arm/dts/rk3588-nanopc-cm3588-nas.dts
++++ b/dts/upstream/src/arm64/rockchip/rk3588-nanopc-cm3588-nas.dts
 @@ -0,0 +1,1221 @@
 +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 +/*
@@ -1244,213 +1426,6 @@ index 0000000000..1f0a0fc99c
 +&wdt {
 +	status = "okay";
 +};
-diff --git a/arch/arm/mach-rockchip/rk3588/Kconfig b/arch/arm/mach-rockchip/rk3588/Kconfig
-index a2193fbd41..3547acf8e9 100644
---- a/arch/arm/mach-rockchip/rk3588/Kconfig
-+++ b/arch/arm/mach-rockchip/rk3588/Kconfig
-@@ -51,6 +51,10 @@ config TARGET_NANOPCT6_RK3588
- 	  Power: 5.5*2.1mm DC Jack, 12VDC input
- 	  Dimensions: 110x80x1.6mm (without case) / 86x114.5x30mm (with case)
- 
-+config TARGET_NANOPC_CM3588_NAS_RK3588
-+	bool "FriendlyElec NanoPC-CM3588 NAS Kut RK3588 board"
-+	select BOARD_LATE_INIT
-+
- config TARGET_RK3588_NEU6
- 	bool "Edgeble Neural Compute Module 6(Neu6) SoM"
- 	select BOARD_LATE_INIT
-@@ -168,6 +172,7 @@ config SYS_MALLOC_F_LEN
- 	default 0x80000
- 
- source board/edgeble/neural-compute-module-6/Kconfig
-+source board/friendlyelec/nanopc-cm3588-nas-rk3588/Kconfig
- source board/friendlyelec/nanopc-t6-rk3588/Kconfig
- source board/pine64/quartzpro64-rk3588/Kconfig
- source board/turing/turing-rk1-rk3588/Kconfig
-diff --git a/board/friendlyelec/nanopc-cm3588-nas-rk3588/Kconfig b/board/friendlyelec/nanopc-cm3588-nas-rk3588/Kconfig
-new file mode 100644
-index 0000000000..fbf3709ae6
---- /dev/null
-+++ b/board/friendlyelec/nanopc-cm3588-nas-rk3588/Kconfig
-@@ -0,0 +1,12 @@
-+if TARGET_NANOPC_CM3588_NAS_RK3588
-+
-+config SYS_BOARD
-+	default "nanopc-cm3588-nas-rk3588"
-+
-+config SYS_VENDOR
-+	default "friendlyelec"
-+
-+config SYS_CONFIG_NAME
-+	default "nanopc-cm3588-nas-rk3588"
-+
-+endif
-diff --git a/board/friendlyelec/nanopc-cm3588-nas-rk3588/Makefile b/board/friendlyelec/nanopc-cm3588-nas-rk3588/Makefile
-new file mode 100644
-index 0000000000..f01036f58d
---- /dev/null
-+++ b/board/friendlyelec/nanopc-cm3588-nas-rk3588/Makefile
-@@ -0,0 +1 @@
-+obj-y += nanopc-cm3588-nas-rk3588.o
-diff --git a/board/friendlyelec/nanopc-cm3588-nas-rk3588/nanopc-cm3588-nas-rk3588.c b/board/friendlyelec/nanopc-cm3588-nas-rk3588/nanopc-cm3588-nas-rk3588.c
-new file mode 100644
-index 0000000000..f557e990e0
---- /dev/null
-+++ b/board/friendlyelec/nanopc-cm3588-nas-rk3588/nanopc-cm3588-nas-rk3588.c
-@@ -0,0 +1,39 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (c) 2023 Rockchip Electronics Co,. Ltd.
-+ */
-+
-+#include <fdtdec.h>
-+#include <fdt_support.h>
-+
-+#ifdef CONFIG_OF_BOARD_SETUP
-+int nanopc_cm3588_nas_add_reserved_memory_fdt_nodes(void *new_blob)
-+{
-+	struct fdt_memory gap1 = {
-+		.start = 0x3fc000000,
-+		.end = 0x3fc4fffff,
-+	};
-+	struct fdt_memory gap2 = {
-+		.start = 0x3fff00000,
-+		.end = 0x3ffffffff,
-+	};
-+	unsigned long flags = FDTDEC_RESERVED_MEMORY_NO_MAP;
-+	unsigned int ret;
-+
-+	/*
-+	 * Inject the reserved-memory nodes into the DTS
-+	 */
-+	ret = fdtdec_add_reserved_memory(new_blob, "gap1", &gap1,  NULL, 0,
-+					 NULL, flags);
-+	if (ret)
-+		return ret;
-+
-+	return fdtdec_add_reserved_memory(new_blob, "gap2", &gap2,  NULL, 0,
-+					  NULL, flags);
-+}
-+
-+int ft_board_setup(void *blob, struct bd_info *bd)
-+{
-+	return nanopc_cm3588_nas_add_reserved_memory_fdt_nodes(blob);
-+}
-+#endif
-diff --git a/configs/nanopc-cm3588-nas-rk3588_defconfig b/configs/nanopc-cm3588-nas-rk3588_defconfig
-new file mode 100644
-index 0000000000..f979fb58c4
---- /dev/null
-+++ b/configs/nanopc-cm3588-nas-rk3588_defconfig
-@@ -0,0 +1,108 @@
-+CONFIG_ARM=y
-+CONFIG_SKIP_LOWLEVEL_INIT=y
-+CONFIG_SYS_HAS_NONCACHED_MEMORY=y
-+CONFIG_COUNTER_FREQUENCY=24000000
-+CONFIG_ARCH_ROCKCHIP=y
-+CONFIG_TEXT_BASE=0x00a00000
-+CONFIG_SPL_LIBCOMMON_SUPPORT=y
-+CONFIG_SPL_LIBGENERIC_SUPPORT=y
-+CONFIG_NR_DRAM_BANKS=2
-+CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR=y
-+CONFIG_CUSTOM_SYS_INIT_SP_ADDR=0xc00000
-+CONFIG_SF_DEFAULT_SPEED=24000000
-+CONFIG_SF_DEFAULT_MODE=0x2000
-+CONFIG_DEFAULT_DEVICE_TREE="rk3588-nanopc-cm3588-nas"
-+CONFIG_ROCKCHIP_RK3588=y
-+CONFIG_SPL_ROCKCHIP_COMMON_BOARD=y
-+CONFIG_ROCKCHIP_SPI_IMAGE=y
-+CONFIG_SPL_SERIAL=y
-+CONFIG_SPL_STACK_R_ADDR=0x600000
-+CONFIG_TARGET_NANOPC_CM3588_NAS_RK3588=y
-+CONFIG_SPL_STACK=0x400000
-+CONFIG_DEBUG_UART_BASE=0xFEB50000
-+CONFIG_DEBUG_UART_CLOCK=24000000
-+CONFIG_SPL_SPI_FLASH_SUPPORT=y
-+CONFIG_SPL_SPI=y
-+CONFIG_SYS_LOAD_ADDR=0xc00800
-+CONFIG_PCI=y
-+CONFIG_DEBUG_UART=y
-+CONFIG_FIT=y
-+CONFIG_FIT_VERBOSE=y
-+CONFIG_SPL_FIT_SIGNATURE=y
-+CONFIG_SPL_LOAD_FIT=y
-+CONFIG_LEGACY_IMAGE_FORMAT=y
-+CONFIG_OF_BOARD_SETUP=y
-+CONFIG_DEFAULT_FDT_FILE="rockchip/rk3588-nanopc-cm3588-nas.dtb"
-+# CONFIG_DISPLAY_CPUINFO is not set
-+CONFIG_DISPLAY_BOARDINFO_LATE=y
-+CONFIG_SPL_MAX_SIZE=0x40000
-+CONFIG_SPL_PAD_TO=0x7f8000
-+CONFIG_SPL_HAS_BSS_LINKER_SECTION=y
-+CONFIG_SPL_BSS_START_ADDR=0x4000000
-+CONFIG_SPL_BSS_MAX_SIZE=0x4000
-+# CONFIG_SPL_RAW_IMAGE_SUPPORT is not set
-+# CONFIG_SPL_SHARES_INIT_SP_ADDR is not set
-+CONFIG_SPL_STACK_R=y
-+CONFIG_SPL_SPI_LOAD=y
-+CONFIG_SYS_SPI_U_BOOT_OFFS=0x60000
-+CONFIG_SPL_ATF=y
-+CONFIG_CMD_GPIO=y
-+CONFIG_CMD_GPT=y
-+CONFIG_CMD_I2C=y
-+CONFIG_CMD_MMC=y
-+CONFIG_CMD_PCI=y
-+CONFIG_CMD_USB=y
-+# CONFIG_CMD_SETEXPR is not set
-+CONFIG_CMD_REGULATOR=y
-+# CONFIG_SPL_DOS_PARTITION is not set
-+CONFIG_SPL_OF_CONTROL=y
-+CONFIG_OF_LIVE=y
-+CONFIG_OF_SPL_REMOVE_PROPS="clock-names interrupt-parent assigned-clocks assigned-clock-rates assigned-clock-parents"
-+CONFIG_SPL_DM_SEQ_ALIAS=y
-+CONFIG_SPL_REGMAP=y
-+CONFIG_SPL_SYSCON=y
-+CONFIG_SPL_CLK=y
-+CONFIG_ROCKCHIP_GPIO=y
-+CONFIG_SYS_I2C_ROCKCHIP=y
-+CONFIG_MISC=y
-+CONFIG_SUPPORT_EMMC_RPMB=y
-+CONFIG_MMC_DW=y
-+CONFIG_MMC_DW_ROCKCHIP=y
-+CONFIG_MMC_SDHCI=y
-+CONFIG_MMC_SDHCI_SDMA=y
-+CONFIG_MMC_SDHCI_ROCKCHIP=y
-+CONFIG_SF_DEFAULT_BUS=5
-+CONFIG_SPI_FLASH_SFDP_SUPPORT=y
-+CONFIG_SPI_FLASH_MACRONIX=y
-+CONFIG_SPI_FLASH_WINBOND=y
-+CONFIG_SPI_FLASH_XTX=y
-+CONFIG_PHYLIB=y
-+CONFIG_RTL8169=y
-+CONFIG_NVME_PCI=y
-+CONFIG_PCIE_DW_ROCKCHIP=y
-+CONFIG_PHY_ROCKCHIP_INNO_USB2=y
-+CONFIG_PHY_ROCKCHIP_NANENG_COMBOPHY=y
-+CONFIG_PHY_ROCKCHIP_USBDP=y
-+CONFIG_SPL_PINCTRL=y
-+CONFIG_PWM_ROCKCHIP=y
-+CONFIG_SPL_RAM=y
-+CONFIG_BAUDRATE=1500000
-+CONFIG_DEBUG_UART_SHIFT=2
-+CONFIG_SYS_NS16550_MEM32=y
-+CONFIG_ROCKCHIP_SFC=y
-+CONFIG_SYSRESET=y
-+CONFIG_USB=y
-+CONFIG_USB_XHCI_HCD=y
-+CONFIG_USB_EHCI_HCD=y
-+CONFIG_USB_EHCI_GENERIC=y
-+CONFIG_USB_OHCI_HCD=y
-+CONFIG_USB_OHCI_GENERIC=y
-+CONFIG_USB_DWC3=y
-+CONFIG_USB_DWC3_GENERIC=y
-+CONFIG_USB_HOST_ETHER=y
-+CONFIG_USB_ETHER_ASIX=y
-+CONFIG_USB_ETHER_ASIX88179=y
-+CONFIG_USB_ETHER_MCS7830=y
-+CONFIG_USB_ETHER_RTL8152=y
-+CONFIG_USB_ETHER_SMSC95XX=y
-+CONFIG_ERRNO_STR=y
 diff --git a/include/configs/nanopc-cm3588-nas-rk3588.h b/include/configs/nanopc-cm3588-nas-rk3588.h
 new file mode 100644
 index 0000000000..723ca716c5
