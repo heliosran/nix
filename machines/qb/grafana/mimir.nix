@@ -38,5 +38,8 @@
     };
   };
 
-  systemd.services.mimir.after = [ "network-online.target" ];
+  systemd.services.mimir = {
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+  };
 }
