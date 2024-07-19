@@ -37,4 +37,6 @@
       };
     };
   };
+
+  systemd.services.mimir.after = [ "network-online.target" ];
 }
