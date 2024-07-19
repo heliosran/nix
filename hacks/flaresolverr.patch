@@ -1,8 +1,8 @@
 diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 7e1127ba6cb1..ef2942b0dead 100644
+index 96cc4301851d..38168b312e41 100644
 --- a/nixos/doc/manual/release-notes/rl-2411.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -12,6 +12,8 @@
+@@ -18,6 +18,8 @@
  
  ## New Services {#sec-release-24.11-new-services}
  
@@ -12,10 +12,10 @@ index 7e1127ba6cb1..ef2942b0dead 100644
    for LLMs. Available as [services.open-webui](#opt-services.open-webui.enable)
    service.
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 3019b23bc870..56ee255d4249 100644
+index e21ac7e9f6fc..0f1efce9fe28 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -730,6 +730,7 @@
+@@ -732,6 +732,7 @@
    ./services/misc/etesync-dav.nix
    ./services/misc/evdevremapkeys.nix
    ./services/misc/felix.nix
@@ -88,10 +88,10 @@ index 000000000000..f8c36d452658
 +  };
 +}
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c22c3e961d08..fcd60edf42e1 100644
+index a004bd4b8664..90523436325a 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -331,6 +331,7 @@ in {
+@@ -332,6 +332,7 @@ in {
    firewall-nftables = handleTest ./firewall.nix { nftables = true; };
    fish = handleTest ./fish.nix {};
    flannel = handleTestOn ["x86_64-linux"] ./flannel.nix {};
@@ -129,14 +129,15 @@ index 000000000000..0cec7adf6d6b
 +)
 diff --git a/pkgs/by-name/fl/flaresolverr/package.nix b/pkgs/by-name/fl/flaresolverr/package.nix
 new file mode 100644
-index 000000000000..07e02231997c
+index 000000000000..493cc4af8283
 --- /dev/null
 +++ b/pkgs/by-name/fl/flaresolverr/package.nix
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,90 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
++  fetchpatch,
 +
 +  makeWrapper,
 +
@@ -175,6 +176,13 @@ index 000000000000..07e02231997c
 +    rev = "v${finalAttrs.version}";
 +    hash = "sha256-M/snpYKZK3pgzlhYjRYEiAPlK9DUKYRiiu43KcrAy9g=";
 +  };
++
++  patches = [
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/FlareSolverr/FlareSolverr/pull/1272.patch";
++      hash = "sha256-Y4tHVjYEVYbVgjR9AGWHDpg+AS4MyH0qAhDQkdMgeVM=";
++    })
++  ];
 +
 +  nativeBuildInputs = [ makeWrapper ];
 +
@@ -519,10 +527,10 @@ index 000000000000..fcb22c406644
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d876ee2929e5..792d9d879b22 100644
+index 4ead26c9e215..9f1ecb29f13a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16700,6 +16700,8 @@ self: super: with self; {
+@@ -16718,6 +16718,8 @@ self: super: with self; {
  
    undefined = callPackage ../development/python-modules/undefined { };
  
