@@ -70,11 +70,7 @@
     };
   };
 
-  nix.package = lib.mkForce (
-    inputs.lix.packages.${pkgs.system}.default.overrideAttrs (_: {
-      patches = [ ../../hacks/lix-fast.patch ];
-    })
-  );
+  nix.package = lib.mkForce inputs.lix.packages.${pkgs.system}.default;
 
   # allow podman without sudo for minikube
   security.sudo-rs.extraConfig = ''
