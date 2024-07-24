@@ -1,4 +1,7 @@
 { lib, pkgs, ... }:
+let
+  keys = import ../keys.nix;
+in
 {
   imports = [ ../shared/desktop.nix ];
 
@@ -46,6 +49,7 @@
   users.users.marina = {
     isNormalUser = true;
     description = "Марина";
+    openssh.authorizedKeys.keys = [ keys.k900 ];
   };
 
   home-manager.users.marina = {
