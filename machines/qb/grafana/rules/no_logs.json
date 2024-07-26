@@ -17,7 +17,7 @@
             "datasourceUid": "mimir",
             "model": {
                 "editorMode": "code",
-                "expr": "rate(promtail_sent_entries_total{job!=\"sayaka\",job!=\"akane\",job!=\"gura\",job!=\"breadloaf\"}[10m])",
+                "expr": "rate(promtail_sent_entries_total{hostname!=\"sayaka\",hostname!=\"akane\",hostname!=\"gura\",hostname!=\"breadloaf\"}[10m])",
                 "hide": false,
                 "intervalMs": 1000,
                 "legendFormat": "__auto",
