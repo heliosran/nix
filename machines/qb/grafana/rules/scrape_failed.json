@@ -17,7 +17,7 @@
             "datasourceUid": "mimir",
             "model": {
                 "editorMode": "code",
-                "expr": "up{hostname!=\"sayaka\",hostname!=\"akane\",hostname!=\"gura\",hostname!=\"breadloaf\"}",
+                "expr": "up{job!=\"sayaka\",job!=\"akane\"}",
                 "hide": false,
                 "intervalMs": 1000,
                 "maxDataPoints": 43200,
