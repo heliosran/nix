@@ -602,15 +602,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1721985912,
-        "narHash": "sha256-GYt49RaYYi09gVE8uwaoAzeN+RI0COQ5dQbIeaOUP2g=",
+        "lastModified": 1721997354,
+        "narHash": "sha256-xba0Ife2VFIAhk6txGNyyztXHOSWzFRplR++nTeSdAc=",
         "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "abfab7ae6234f1cb15803b90137e3f7590c652b6",
+        "rev": "f6bedf23458e3401dd24f3593cd47b55a72d64eb",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
+        "ref": "systemd-256",
         "repo": "NixOS-WSL",
         "type": "github"
       }

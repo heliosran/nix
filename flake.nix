@@ -59,7 +59,8 @@
     };
 
     nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL";
+      # FIXME: unpin
+      url = "github:nix-community/NixOS-WSL/systemd-256";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
