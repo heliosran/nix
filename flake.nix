@@ -262,6 +262,8 @@
           nixpkgs = [
             # android-tv-remote card update
             (npr 330367 "sha256:02p30lqw9c97lrg5zdxdbbjr6l6pfnpi5ma2fjdch16pqm9yhgv5")
+            # kernels
+            (npr 330435 "sha256:19qlxhi8yagf9p4plv5sr24r0zjnkywkzqj93fzcyyngxk766q1v")
           ];
           jovian = [
             # Decky 3.0.0
