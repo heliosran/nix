@@ -142,7 +142,7 @@ views:
         variables:
           - remote_id: remote.box_r_4k_plus
           - media_player_id: media_player.box_r_4k_plus
-          - adb_id: media_player.box_r_4k_plus
+          - adb_id: media_player.android_tv_yyj_wl
           - speaker_id: media_player.soundbar
 decluttering_templates:
   androidtv_remote:
@@ -178,6 +178,12 @@ decluttering_templates:
         row-7:
           justify-content: center
       custom_actions:
+        select_source:
+          tap_action:
+            action: call-service
+            service: media_player.select_source
+            target:
+              entity_id: '[[adb_id]]'
         slider:
           vertical: true
           icon: mdi:volume-high
@@ -190,37 +196,28 @@ decluttering_templates:
             '--thumb-border-radius': 32px;
         youtube:
           icon: mdi:youtube
+          template: select_source
           tap_action:
-            action: call-service
-            service: media_player.select_source
-            target:
-              entity_id: '[[adb_id]]'
             data:
               source: com.liskovsoft.smarttubetv.beta
           style:
             '--size': 22px
         twitch:
           icon: mdi:twitch
+          template: select_source
           tap_action:
-            action: call-service
-            service: media_player.select_source
-            target:
-              entity_id: '[[adb_id]]'
             data:
               source: com.s0und.s0undtv
           style:
-            '--size': 22px
+            '--size': 20px
         jellyfin:
-          icon: mdi:jellyfish
+          icon: jellyfin
+          template: select_source
           tap_action:
-            action: call-service
-            service: media_player.select_source
-            target:
-              entity_id: '[[adb_id]]'
             data:
               source: org.jellyfin.androidtv
           style:
-            '--size': 22px
+            '--size': 18px
         back:
           style:
             '--size': 28px

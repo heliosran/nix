@@ -259,6 +259,10 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # android-tv-remote card update
+            (npr 330367 "sha256:02p30lqw9c97lrg5zdxdbbjr6l6pfnpi5ma2fjdch16pqm9yhgv5")
+          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256:17p34l0c9h9a74bxp9ki9a4i9gxi382jmn623mknp38qk9xf5b5h")
