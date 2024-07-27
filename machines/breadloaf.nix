@@ -27,6 +27,7 @@ in
   };
 
   hardware = {
+    cpu.intel.updateMicrocode = true;
     enableRedistributableFirmware = true;
     graphics.extraPackages = [ pkgs.intel-media-driver ];
   };

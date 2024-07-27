@@ -31,7 +31,10 @@ in
     };
   };
 
-  hardware.enableRedistributableFirmware = true;
+  hardware = {
+    cpu.amd.updateMicrocode = true;
+    enableRedistributableFirmware = true;
+  };
 
   # udev rules for keyboard
   services.udev.packages = [

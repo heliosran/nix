@@ -39,7 +39,10 @@ in
     };
   };
 
-  hardware.enableRedistributableFirmware = true;
+  hardware = {
+    cpu.amd.updateMicrocode = true;
+    enableRedistributableFirmware = true;
+  };
 
   services = {
     # WMI controls

@@ -29,7 +29,10 @@ in
     };
   };
 
-  hardware.enableRedistributableFirmware = true;
+  hardware = {
+    cpu.intel.updateMicrocode = true;
+    enableRedistributableFirmware = true;
+  };
 
   # disable dGPU, see https://github.com/geminis3/envycontrol/blob/main/envycontrol.py#L28
   services.udev.extraRules = ''
