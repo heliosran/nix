@@ -6,12 +6,20 @@ in
   boot = {
     kernelPackages = crossPkgs.linuxPackagesFor (
       crossPkgs.buildLinux {
-        version = "6.10.1";
-        modDirVersion = "6.10.1";
+        version = "6.10.0";
+        modDirVersion = "6.10.0";
         src = inputs.linux-rockchip-collabora;
         extraMeta.branch = "6.10";
       }
     );
+
+    # FIXME: upstream?
+    kernelPatches = [
+      {
+        name = "rk3588-build-fix";
+        patch = ../../hacks/rk3588-build-fix.patch;
+      }
+    ];
 
     loader = {
       grub.enable = false;

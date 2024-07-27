@@ -68,7 +68,49 @@
 
   hardware = {
     enableRedistributableFirmware = true;
-    graphics.enable = true;
+
+    deviceTree.overlays = [
+      {
+        name = "opi5-sata";
+        # FIXME: very bad hack
+        filter = "rk3588s-orangepi-5.dtb";
+        dtsText = ''
+          /dts-v1/;
+          /plugin/;
+          / {
+            compatible = "xunlong,orangepi-5";
+          };
+
+          &pcie2x1l2 {
+            status = "disabled";
+          };
+
+          &sata0 {
+            status = "okay";
+
+            sata-port@0 {
+              target-supply = <&vcc3v3_pcie20>;
+            };
+          };
+        '';
+      }
+      {
+        name = "opi5-i2c";
+        filter = "rk3588s-orangepi-5.dtb";
+        dtsText = ''
+          /dts-v1/;
+          /plugin/;
+          / {
+            compatible = "xunlong,orangepi-5";
+          };
+
+          &i2c1 {
+            pinctrl-0 = <&i2c1m2_xfer>;
+            status = "okay";
+          };
+        '';
+      }
+    ];
   };
 
   powerManagement.cpuFreqGovernor = "schedutil";
