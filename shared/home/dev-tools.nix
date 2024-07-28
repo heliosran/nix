@@ -25,6 +25,7 @@
       glab
       git-revise
       git-absorb
+      git-gr
 
       linuxPackages_latest.perf
     ];
