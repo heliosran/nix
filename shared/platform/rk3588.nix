@@ -13,14 +13,6 @@ in
       }
     );
 
-    # FIXME: upstream?
-    kernelPatches = [
-      {
-        name = "rk3588-build-fix";
-        patch = ../../hacks/rk3588-build-fix.patch;
-      }
-    ];
-
     loader = {
       grub.enable = false;
       generic-extlinux-compatible.enable = true;
