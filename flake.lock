@@ -374,11 +374,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1722491724,
-        "narHash": "sha256-pvZ0sqDNhcUzYXrCF9UYZBf+qd3ri/0fT0b4mFqVuBs=",
+        "lastModified": 1722586310,
+        "narHash": "sha256-3JBPK0XlK032csg/j8x1wvwapDbKyb2PEVlUyEY9n1U=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "ff83ee27a56651dcd6d4c9b3e3b7c08267dc52ae",
+        "rev": "3a2749d2758f38364dab15c309bedb6c7500a3af",
         "type": "github"
       },
       "original": {
@@ -442,11 +442,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1722574225,
-        "narHash": "sha256-KXqtK2SF3ar7y93//6F0PWjQOjKrxKQNpqStsM+g0dg=",
+        "lastModified": 1722585366,
+        "narHash": "sha256-Ax0wi+Lhi32QvyZub0aATTVI7UZssslfAzvJghbzjBw=",
         "ref": "refs/heads/main",
-        "rev": "3bb8c627aecc4abd89e7863cc11a7aef1ee74ed7",
-        "revCount": 16053,
+        "rev": "9eb374dc6da5cd0e8f96522342a5b0a27fc5946b",
+        "revCount": 16055,
         "type": "git",
         "url": "https://git.lix.systems/lix-project/lix.git"
       },
