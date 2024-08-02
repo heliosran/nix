@@ -10,11 +10,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1722602124,
-        "narHash": "sha256-qL/IRxsQhfvlnogKSyuRRRhX7Pydn345GED4/H3Vxlk=",
+        "lastModified": 1722616717,
+        "narHash": "sha256-3ACSv0EEk4wjdyLPGvK8hYD3m206MRIxnFt/ego65ls=",
         "owner": "ezKEa",
         "repo": "aagl-gtk-on-nix",
-        "rev": "97822c69aa6276cb73a23cfb2bc306807f6c9aa1",
+        "rev": "8b2ac119eb5829f1c4a53a0a88f986209e0bad38",
         "type": "github"
       },
       "original": {
@@ -442,11 +442,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1722604364,
-        "narHash": "sha256-o2YO9NZLHO9c4mbv6BgKNbwVcoDxojUCPLA7WYSJJ1M=",
+        "lastModified": 1722606735,
+        "narHash": "sha256-z+PF0RY01zLl7326uovGCmMiAimGd+kfHCbBRaAxDEk=",
         "ref": "refs/heads/main",
-        "rev": "868eb5ecdef294a9e4cf218e907af8f0e822c4e2",
-        "revCount": 16058,
+        "rev": "e5177dddff13e7e5bb1bdecf28776822c6dba528",
+        "revCount": 16061,
         "type": "git",
         "url": "https://git.lix.systems/lix-project/lix.git"
       },
