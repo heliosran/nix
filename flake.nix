@@ -264,6 +264,10 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # Vaultwarden eval fix
+            (npr 332919 "sha256:1dzprmaqxw2rr37gl0qwv18wshg2fm1sxac811pxn5nc8jf3k35y")
+          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256:17p34l0c9h9a74bxp9ki9a4i9gxi382jmn623mknp38qk9xf5b5h")
