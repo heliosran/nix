@@ -267,6 +267,8 @@
           nixpkgs = [
             # Vaultwarden eval fix
             (npr 332919 "sha256:1dzprmaqxw2rr37gl0qwv18wshg2fm1sxac811pxn5nc8jf3k35y")
+            # KDE hardcoding
+            (npr 332933 "sha256:1kx3fyjwvay7j2dz8aby2cfvd93yz1h95iflmmvkl9mvm1nsqbh2")
           ];
           jovian = [
             # Decky 3.0.0
