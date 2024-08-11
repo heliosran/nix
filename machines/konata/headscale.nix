@@ -132,6 +132,8 @@ in
     };
   };
 
+  systemd.services.headscale.after = [ "kanidm.service" ];
+
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9092 ];
 
   environment.systemPackages = [ pkgs.headscale ];
