@@ -264,6 +264,10 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # glew-egl thing
+            (npr 333707 "sha256:0vd3jfvj1a00crmjb65kw47q3h5ls932d432ibrc1ivakm0kxsj8")
+          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256:0wqivqf1gmzjzgy1msfjgskr8yair63isv4zrbf1f30fgavf9hhm")
