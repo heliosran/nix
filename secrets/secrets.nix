@@ -28,6 +28,10 @@ with keys;
     k900
     konata
   ];
+  "wireguard-psk.age".publicKeys = [
+    k900
+    konata
+  ];
 
   "akkoma/secret_key_base.age".publicKeys = [
     k900

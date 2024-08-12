@@ -1,16 +1,42 @@
-{ pkgs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 let
   ipv4 = "10.10.0.1";
   ipv6 = "fdb0:6e09:474b::1";
-  ndproxy = pkgs.callPackage ../../hacks/ndproxy { };
+
+  aipv4 = "10.11.0.1";
+  aipv6 = "fdb0:6e09:474c::1";
+
+  awg-tools = pkgs.callPackage ../../hacks/amneziawg/tools.nix { src = inputs.amneziawg-tools; };
 in
 {
+  boot = {
+    extraModulePackages = [
+      (config.boot.kernelPackages.callPackage ../../hacks/amneziawg/kernel.nix {
+        src = inputs.amneziawg-linux-kernel-module;
+      })
+    ];
+
+    kernelModules = [ "amneziawg" ];
+  };
+
   networking = {
     nat = {
       enable = true;
       enableIPv6 = true;
-      internalIPs = [ "${ipv4}/16" ];
-      internalIPv6s = [ "${ipv6}/48" ];
+      internalIPs = [
+        "${ipv4}/16"
+        "${aipv4}/16"
+      ];
+      internalIPv6s = [
+        "${ipv6}/48"
+        "${aipv6}/48"
+      ];
       forwardPorts = [
         {
           destination = "127.0.0.1:51820";
@@ -21,31 +47,80 @@ in
     };
 
     firewall = {
-      allowedUDPPorts = [ 51820 ];
+      allowedUDPPorts = [
+        51820
+        51822
+      ];
       interfaces.wg0 = {
+        allowedTCPPorts = [ 53 ];
+        allowedUDPPorts = [ 53 ];
+      };
+      interfaces.awg0 = {
         allowedTCPPorts = [ 53 ];
         allowedUDPPorts = [ 53 ];
       };
     };
   };
 
-  systemd.network = {
-    netdevs.wg0 = {
-      netdevConfig = {
-        Name = "wg0";
-        Kind = "wireguard";
-      };
-      wireguardConfig = {
-        ListenPort = 51820;
-        PrivateKeyFile = "/run/agenix/wireguard";
+  systemd = {
+    services = {
+      amneziawg = {
+        wantedBy = [ "network.target" ];
+
+        path = [
+          pkgs.iproute2
+          awg-tools
+        ];
+
+        script = ''
+          ip link add awg0 type amneziawg
+          awg set awg0 \
+            listen-port 51822 \
+            private-key /run/agenix/wireguard \
+            jc 6 \
+            jmin 50 \
+            jmax 1000 \
+            s1 56 \
+            s2 147 \
+            h1 1548060210 \
+            h2 1423311709 \
+            h3 1803398043 \
+            h4 1351438416 
+        '';
       };
     };
-    networks.wg0 = {
-      name = "wg0";
-      address = [
-        "${ipv4}/16"
-        "${ipv6}/48"
-        "2a01:4f9:c010:45c2::1/64"
+
+    network = {
+      netdevs.wg0 = {
+        netdevConfig = {
+          Name = "wg0";
+          Kind = "wireguard";
+        };
+        wireguardConfig = {
+          ListenPort = 51820;
+          PrivateKeyFile = "/run/agenix/wireguard";
+        };
+      };
+      networks = {
+        wg0 = {
+          name = "wg0";
+          address = [
+            "${ipv4}/16"
+            "${ipv6}/48"
+          ];
+        };
+        awg0 = {
+          name = "awg0";
+          address = [
+            "${aipv4}/16"
+            "${aipv6}/48"
+          ];
+        };
+      };
+
+      wait-online.ignoredInterfaces = [
+        "wg0"
+        "awg0"
       ];
     };
   };
@@ -63,35 +138,37 @@ in
       settings = {
         # proxy to local resolved
         server = [ "127.0.0.53" ];
-        interface = "wg0";
+        interface = [
+          "wg0"
+          "awg0"
+        ];
         bind-interfaces = true;
         cache-size = 5000;
-        hostsdir = "/run/chinatsu/hosts";
         host-record = "server.vpn.0upti.me,${ipv4},${ipv6}";
       };
     };
 
     nginx.virtualHosts."server.vpn.0upti.me" = {
-      listen = [
-        {
-          addr = "${ipv4}";
-          port = 80;
-        }
-        {
-          addr = "[${ipv6}]";
-          port = 80;
-        }
-        {
-          addr = "${ipv4}";
-          port = 443;
-          ssl = true;
-        }
-        {
-          addr = "[${ipv6}]";
-          port = 443;
-          ssl = true;
-        }
-      ];
+      listen = lib.flatten (
+        builtins.map
+          (addr: [
+            {
+              inherit addr;
+              port = 80;
+            }
+            {
+              inherit addr;
+              port = 443;
+              ssl = true;
+            }
+          ])
+          [
+            ipv4
+            aipv4
+            "[${ipv6}]"
+            "[${aipv6}]"
+          ]
+      );
 
       locations."/check" = {
         return = "200";
@@ -100,19 +177,10 @@ in
     };
   };
 
-  systemd = {
-    packages = [ ndproxy ];
-    services.ndproxy.wantedBy = [ "multi-user.target" ];
-  };
-
   environment = {
-    systemPackages = [ pkgs.wireguard-tools ];
-    etc."ndproxy.toml".source = (pkgs.formats.toml { }).generate "ndproxy.toml" {
-      ndp."ndp.wireguard" = {
-        type = "static";
-        proxied_prefix = "2a01:4f9:c010:45c2::/64";
-        proxied_ifaces = [ "enp1s0" ];
-      };
-    };
+    systemPackages = [
+      pkgs.wireguard-tools
+      awg-tools
+    ];
   };
 }

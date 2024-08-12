@@ -239,6 +239,16 @@
         flake-compat.follows = "flake-compat";
       };
     };
+
+    amneziawg-linux-kernel-module = {
+      url = "github:amnezia-vpn/amneziawg-linux-kernel-module";
+      flake = false;
+    };
+
+    amneziawg-tools = {
+      url = "github:amnezia-vpn/amneziawg-tools";
+      flake = false;
+    };
   };
 
   nixConfig = {
