@@ -77,11 +77,11 @@ in
           awg set awg0 \
             listen-port 51822 \
             private-key /run/agenix/wireguard \
-            jc 6 \
-            jmin 50 \
-            jmax 1000 \
-            s1 56 \
-            s2 147 \
+            jc 5 \
+            jmin 40 \
+            jmax 70 \
+            s1 10 \
+            s2 5 \
             h1 1548060210 \
             h2 1423311709 \
             h3 1803398043 \
