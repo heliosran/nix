@@ -34,13 +34,6 @@ in
   hardware = {
     cpu.amd.updateMicrocode = true;
     enableRedistributableFirmware = true;
-
-    # Video decode corruption fix
-    # FIXME: remove when upstreamed
-    graphics.package =
-      (pkgs.mesa.overrideAttrs (old: {
-        patches = old.patches ++ [ ../hacks/mesa-vdec.patch ];
-      })).drivers;
   };
 
   services = {
