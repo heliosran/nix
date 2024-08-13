@@ -18,7 +18,8 @@
       nixpkgs-review
       nix-update
       nix-diff
-      nix-init
+      # FIXME: broken with rust 1.80, reenable when fixed
+      # nix-init
       nix-tree
 
       gitoxide
