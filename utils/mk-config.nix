@@ -9,18 +9,18 @@
   config ? { },
 }:
 let
+  pkgsForPatching = import inputs.nixpkgs { system = hostSystem; };
+
   patchFetchers = rec {
     pr =
       repo: id: hash:
-      builtins.fetchurl {
+      pkgsForPatching.fetchpatch2 {
         url = "https://github.com/${repo}/pull/${builtins.toString id}.diff";
-        sha256 = hash;
+        inherit hash;
       };
     npr = pr "NixOS/nixpkgs";
     jpr = pr "Jovian-Experiments/Jovian-NixOS";
   };
-
-  pkgsForPatching = import inputs.nixpkgs { system = hostSystem; };
 
   fetchedPatches = patches patchFetchers;
 
