@@ -179,6 +179,11 @@
   environment = {
     sessionVariables.NIXOS_OZONE_WL = "1";
 
+    systemPackages = with pkgs.kdePackages; [
+      karousel
+      kzones
+    ];
+
     plasma6.excludePackages = with pkgs.kdePackages; [
       elisa
       kate
