@@ -28,6 +28,8 @@
       git-gr
 
       linuxPackages_latest.perf
+
+      wcurl
     ];
 
     # FIXME: hack to make RBW not try to spawn its agent
