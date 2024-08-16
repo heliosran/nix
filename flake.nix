@@ -279,6 +279,8 @@
             (npr 335035 "sha256-xqAjfDiMANhN9iOba5nODl7PZQ7mgsJmf08iLt4unmA=")
             # kwin6 scripts
             (npr 335040 "sha256-SimMamK4IZXuLPRW5UF0p21jvNAD9I8SIFaWuTWlFA0=")
+            # pipewire limits
+            (npr 335066 "sha256-YJhIhxkBA1Nba6inN2AmdANQWb3AeaKf5FwuGlU4ELg=")
           ];
           jovian = [
             # Decky 3.0.0

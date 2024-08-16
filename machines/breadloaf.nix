@@ -51,7 +51,10 @@ in
     isNormalUser = true;
     description = "Марина";
     openssh.authorizedKeys.keys = [ keys.k900 ];
-    extraGroups = [ "adbusers" ];
+    extraGroups = [
+      "adbusers"
+      "pipewire"
+    ];
   };
 
   home-manager.users.marina = {

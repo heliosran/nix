@@ -133,29 +133,7 @@
     fstrim.enable = true;
   };
 
-  security = {
-    polkit.enable = true;
-    pam.loginLimits = [
-      {
-        domain = "@users";
-        item = "rtprio";
-        type = "-";
-        value = 95;
-      }
-      {
-        domain = "@users";
-        item = "nice";
-        type = "-";
-        value = -19;
-      }
-      {
-        domain = "@users";
-        item = "memlock";
-        type = "-";
-        value = 4194304;
-      }
-    ];
-  };
+  security.polkit.enable = true;
 
   console.useXkbConfig = true;
 
@@ -202,6 +180,7 @@
     };
   };
 
+  users.users.k900.extraGroups = [ "pipewire" ];
   home-manager.users.k900.imports = [ ./home/graphical-base.nix ];
 
   time.timeZone = "Europe/Moscow";
