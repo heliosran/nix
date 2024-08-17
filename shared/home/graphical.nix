@@ -14,7 +14,7 @@
 
   programs.spicetify =
     let
-      spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
+      spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.hostPlatform.system};
     in
     {
       enable = true;

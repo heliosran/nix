@@ -26,7 +26,7 @@
   };
 
   environment.systemPackages = [
-    inputs.winhibit.packages."${pkgs.system}".winhibit
+    inputs.winhibit.packages."${pkgs.hostPlatform.system}".winhibit
     pkgs.wslu
   ];
 

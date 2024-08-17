@@ -67,15 +67,6 @@
       };
     };
 
-    nix-ld-rs = {
-      url = "github:nix-community/nix-ld-rs";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
-        flake-compat.follows = "flake-compat";
-      };
-    };
-
     jovian = {
       url = "github:Jovian-Experiments/Jovian-NixOS";
       flake = false;

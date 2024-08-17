@@ -18,7 +18,7 @@
       kdePackages.yakuake
 
       ktailctl
-      syncthingtray-qt6
+      syncthingtray
 
       piper
     ];
@@ -27,7 +27,7 @@
   programs = {
     firefox = {
       enable = true;
-      package = inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin;
+      package = inputs.firefox.packages.${pkgs.hostPlatform.system}.firefox-nightly-bin;
       nativeMessagingHosts = [ pkgs.kdePackages.plasma-browser-integration ];
     };
 

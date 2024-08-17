@@ -84,7 +84,6 @@ in
 
   programs = {
     zsh.enable = true;
-    nix-ld.package = inputs.nix-ld-rs.packages.${pkgs.system}.nix-ld-rs;
     ssh.knownHosts = lib.mapAttrs (_: v: { publicKey = v; }) (import ../../keys.nix);
   };
 

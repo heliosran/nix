@@ -51,6 +51,7 @@ let
     patchedNixpkgs {
       inherit system;
       config = config // {
+        allowAliases = false;
         allowUnfree = true;
       };
     }

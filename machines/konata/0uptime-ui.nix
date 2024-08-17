@@ -1,7 +1,7 @@
 { inputs, pkgs, ... }:
 {
   services.nginx.virtualHosts."0upti.me" = {
-    root = inputs.zero-uptime-ui.packages.${pkgs.system}.default;
+    root = inputs.zero-uptime-ui.packages.${pkgs.hostPlatform.system}.default;
 
     locations = {
       "/" = {
