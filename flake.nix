@@ -274,12 +274,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # kwin6 scripts
-            (npr 335040 "sha256-PglOCAuVhg3EjDS6fC2KDSlU1EP7CpvyLq4A4GZekgw=")
-            # pipewire limits
-            (npr 335066 "sha256-YJhIhxkBA1Nba6inN2AmdANQWb3AeaKf5FwuGlU4ELg=")
-          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256-Rclwt6Dh7jD96zWBAtCeM/GKz+cBd8skGyDILM9OPhQ=")
