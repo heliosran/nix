@@ -55,6 +55,7 @@ in
       "adbusers"
       "pipewire"
     ];
+    packages = [ pkgs.scrcpy ];
   };
 
   home-manager.users.marina = {
