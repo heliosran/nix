@@ -445,20 +445,18 @@
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
-        "host": "gitlab.collabora.com",
-        "lastModified": 1724083126,
-        "narHash": "sha256-NWIod2v0nWb49wjBWGBRMI23ac+laheWXM4t9RIMx6c=",
-        "owner": "hardware-enablement%2Frockchip-3588",
+        "lastModified": 1724086770,
+        "narHash": "sha256-Y9++ON2b7VWhMDNRBXLsEqoKnaxy5++2zLjXMH1cGwY=",
+        "owner": "K900",
         "repo": "linux",
-        "rev": "3d0f13b29be285960684a2b8019278897f045ea6",
-        "type": "gitlab"
+        "rev": "a096709ed4c9e1313c802d766e17d6bc3e40843f",
+        "type": "github"
       },
       "original": {
-        "host": "gitlab.collabora.com",
-        "owner": "hardware-enablement%2Frockchip-3588",
+        "owner": "K900",
         "ref": "rk3588-test",
         "repo": "linux",
-        "type": "gitlab"
+        "type": "github"
       }
     },
     "lix": {
