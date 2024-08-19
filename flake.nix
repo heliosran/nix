@@ -268,8 +268,6 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # kernel updates
-            (npr 335731 "sha256-TAPZZLSgW6jjolblIyD4+rcN+Za+rscveXux4TgGHJ8=")
             # Heroic update
             (npr 335737 "sha256-WtByZH7LjNNkc7QEKH3MRVE6d8qXYKk/oDS2Db3uB8s=")
           ];
