@@ -42,5 +42,8 @@
     };
   };
 
-  systemd.services.grafana-agent.after = [ "tailscaled.service" ];
+  systemd.services.grafana-agent.after = [
+    "tailscaled.service"
+    "network.target"
+  ];
 }
