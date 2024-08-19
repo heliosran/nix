@@ -101,11 +101,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1723558887,
-        "narHash": "sha256-FBaRmikNnCX+HQJXAfNJyiOl3sM1NrlxvcFwQDqwCyk=",
+        "lastModified": 1724086414,
+        "narHash": "sha256-jcY81r8PdMQ9dCGhT0YLZzxPj3kQJXyWCmvQLXbR1EI=",
         "owner": "zhaofengli",
         "repo": "attic",
-        "rev": "26b9417bde03edc6280d1f7ce709cd619cdb72d4",
+        "rev": "acf3c351f8de47c6857f31948ab253f9c7ce2a6f",
         "type": "github"
       },
       "original": {
@@ -370,11 +370,11 @@
       },
       "locked": {
         "host": "gitlab.computer.surgery",
-        "lastModified": 1723923108,
-        "narHash": "sha256-AbbcA4PtjVTMHy8h+xOzwq+sSMQoJhZzYRVj5X6wbpg=",
+        "lastModified": 1724088992,
+        "narHash": "sha256-e45kLOGHA6PDDhYzq3dV4SsYf+hr2+n5SDnta9NrN14=",
         "owner": "matrix",
         "repo": "grapevine-fork",
-        "rev": "71c48b66a53e18c5dd0a43eb10aa86e16f6ffcbe",
+        "rev": "c355e2ad394a3c925acf24c87854e0898d0e328d",
         "type": "gitlab"
       },
       "original": {
