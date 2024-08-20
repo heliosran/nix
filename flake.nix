@@ -189,13 +189,11 @@
       flake = false;
     };
 
-    # FIXME: unpin
     grapevine = {
       type = "gitlab";
       host = "gitlab.computer.surgery";
       owner = "matrix";
       repo = "grapevine-fork";
-      ref = "charles/disable-aliases";
       inputs = {
         attic.follows = "attic";
         nixpkgs.follows = "nixpkgs";

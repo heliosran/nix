@@ -380,7 +380,6 @@
       "original": {
         "host": "gitlab.computer.surgery",
         "owner": "matrix",
-        "ref": "charles/disable-aliases",
         "repo": "grapevine-fork",
         "type": "gitlab"
       }
