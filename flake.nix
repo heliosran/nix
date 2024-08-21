@@ -204,8 +204,9 @@
       };
     };
 
+    # FIXME: unpin
     lix = {
-      url = "git+https://git.lix.systems/lix-project/lix.git";
+      url = "git+https://gerrit.lix.systems/lix?ref=refs/changes/25/1825/3";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         pre-commit-hooks.follows = "pre-commit-hooks";
