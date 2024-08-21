@@ -69,4 +69,6 @@
       };
     };
   };
+
+  systemd.services.grafana-agent.after = [ "loki.service" ];
 }

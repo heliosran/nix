@@ -38,8 +38,12 @@
     };
   };
 
-  systemd.services.mimir = {
-    wants = [ "network-online.target" ];
-    after = [ "network-online.target" ];
+  systemd.services = {
+    mimir = {
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
+    };
+
+    grafana-agent.after = [ "mimir.service" ];
   };
 }
