@@ -44,6 +44,6 @@
 
   systemd.services.grafana-agent.after = [
     "tailscaled.service"
-    "network.target"
+    "network-online.target"
   ];
 }
