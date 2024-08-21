@@ -262,7 +262,7 @@
         f: with f; {
           nixpkgs = [
             # Heroic update
-            (npr 335737 "sha256-WtByZH7LjNNkc7QEKH3MRVE6d8qXYKk/oDS2Db3uB8s=")
+            (npr 335737 "sha256-yK1pufJ+fs52gQu7IqWpCH7SR//6g2NyNXclPyDEWDg=")
           ];
           jovian = [
             # Decky 3.0.0
