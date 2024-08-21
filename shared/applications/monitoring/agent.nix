@@ -42,8 +42,11 @@
     };
   };
 
-  systemd.services.grafana-agent.after = [
-    "tailscaled.service"
-    "network-online.target"
-  ];
+  systemd.services.grafana-agent = {
+    after = [
+      "tailscaled.service"
+      "network-online.target"
+    ];
+    wants = [ "network-online.target" ];
+  };
 }
