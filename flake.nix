@@ -261,10 +261,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # Headscale sigterm fix
-            (npr 254934 "sha256-bT3K+fvNnHCQIAJA9n5NHnzPpDLI97hv3anL1GfLLis=")
-          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256-Rclwt6Dh7jD96zWBAtCeM/GKz+cBd8skGyDILM9OPhQ=")
