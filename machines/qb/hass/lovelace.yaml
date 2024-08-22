@@ -78,7 +78,7 @@ views:
                   target:
                     entity_id: media_player.tv
                   data:
-                    source: Streaming Box
+                    source: Chromecast
               - type: custom:button-card
                 icon: mdi:android
                 size: 30%
