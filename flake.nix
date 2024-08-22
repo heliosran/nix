@@ -262,8 +262,6 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # Heroic update
-            (npr 335737 "sha256-yK1pufJ+fs52gQu7IqWpCH7SR//6g2NyNXclPyDEWDg=")
             # Headscale sigterm fix
             (npr 254934 "sha256-bT3K+fvNnHCQIAJA9n5NHnzPpDLI97hv3anL1GfLLis=")
           ];
