@@ -260,10 +260,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # Gear 24.08
-            (npr 336548 "sha256-fwTb/O12Q57aCAJ4ZiVCREoJAMwDfpgL1FZO9xKDsns=")
-          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256-Rclwt6Dh7jD96zWBAtCeM/GKz+cBd8skGyDILM9OPhQ=")
