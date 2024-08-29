@@ -15,7 +15,8 @@
     ./index/oauth2-proxy.nix
 
     ./index/media/bazarr.nix
-    ./index/media/flaresolverr.nix
+    # FIXME: horked
+    # ./index/media/flaresolverr.nix
     ./index/media/group.nix
     ./index/media/i2p.nix
     ./index/media/jellyfin.nix
