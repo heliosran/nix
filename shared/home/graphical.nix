@@ -4,6 +4,8 @@
 
   home = {
     packages = with pkgs; [
+      anytype
+
       telegram-desktop
       libreoffice-qt6-fresh
 
