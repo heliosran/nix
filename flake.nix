@@ -259,7 +259,7 @@
         f: with f; {
           jovian = [
             # Decky 3.0.0
-            (jpr 380 "sha256-Rclwt6Dh7jD96zWBAtCeM/GKz+cBd8skGyDILM9OPhQ=")
+            (jpr 380 "sha256-/5SzqPWLPpMgZ4YMaoK8qLFF05s1guRXTJ5JhjFddbU=")
           ];
         };
     }; rec {
