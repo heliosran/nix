@@ -223,8 +223,9 @@
       };
     };
 
+    # FIXME: latest commit crashes, report, get fixed, unpin
     amneziawg-linux-kernel-module = {
-      url = "github:amnezia-vpn/amneziawg-linux-kernel-module";
+      url = "github:amnezia-vpn/amneziawg-linux-kernel-module/f097b4441c53cfdb75c45c324dc371e198d96070";
       flake = false;
     };
 
