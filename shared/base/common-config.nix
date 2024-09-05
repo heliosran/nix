@@ -70,6 +70,8 @@ in
 
     dbus.implementation = "broker";
     journald.extraConfig = "SystemMaxUse=100M";
+
+    orca.enable = false;
     speechd.enable = false;
   };
 
