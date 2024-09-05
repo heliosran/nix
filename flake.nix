@@ -258,6 +258,10 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # home-assistant card update
+            ./hacks/339743.diff
+          ];
           jovian = [
             # Decky 3.0.0
             (jpr 380 "sha256-LPhjiPdV6ZDX2a8n9vRq5A9jMNiExpcvbZBH2N/SMYk=")

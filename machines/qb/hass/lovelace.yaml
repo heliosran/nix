@@ -149,12 +149,12 @@ decluttering_templates:
     card:
       type: custom:android-tv-card
       remote_id: '[[remote_id]]'
-      media_player_id: '[[media_player_id]]'
-      adb_id: '[[adb_id]]'
-      slider_id: '[[speaker_id]]'
+      media_player_id: '[[adb_id]]'
+      keyboard_id: '[[adb_id]]'
+
       rows:
         - - power
-        - - navigation_touchpad
+        - - touchpad
           - navigation_buttons
           - slider
         - - back
@@ -167,90 +167,179 @@ decluttering_templates:
           - play_pause
           - fast_forward
           - null
-      row_styles:
-        row-1:
-          height: 22px
-          align-items: start
-          justify-content: start
-          margin-bottom: '-22px'
-        row-6:
-          justify-content: center
-        row-7:
-          justify-content: center
       custom_actions:
-        select_source:
+        - type: button
+          name: power
+          icon: mdi:power
+
           tap_action:
-            action: call-service
-            service: media_player.select_source
+            action: key
+            key: POWER
+
+          styles: |-
+            :host {
+              align-self: start;
+              --size: 22px;
+            }
+
+        - type: button
+          name: back
+          icon: mdi:keyboard-backspace
+
+          tap_action:
+            action: key
+            key: BACK
+
+          styles: |-
+            :host {
+              --size: 28px;
+            }
+
+        - type: button
+          name: rewind
+          icon: mdi:rewind
+
+          tap_action:
+            action: key
+            key: MEDIA_REWIND
+
+          styles: |-
+            :host {
+              --size: 22px;
+            }
+
+        - type: button
+          name: play_pause
+          icon: mdi:play-pause
+
+          tap_action:
+            action: key
+            key: MEDIA_PLAY_PAUSE
+
+          styles: |-
+            :host {
+              --size: 36px;
+            }
+
+        - type: button
+          name: fast_forward
+          icon: mdi:fast-forward
+
+          tap_action:
+            action: key
+            key: MEDIA_FAST_FORWARD
+
+          styles: |-
+            :host {
+              --size: 22px;
+            }
+
+        - type: slider
+          name: slider
+          icon: mdi:volume-high
+          vertical: true
+
+          entity_id: '[[speaker_id]]'
+          value_attribute: volume_level
+
+          range: [0, 0.25]
+          step: 0.01
+
+          tap_action:
+            action: perform-action
+            perform_action: media_player.volume_set
+            data:
+              volume_level: '{{ value | float }}'
+
+          styles: |-
+            :host {
+              max-width: 32px;
+              --thumb-width: 32px;
+              --thumb-border-radius: 32px;
+            }
+
+        - type: button
+          name: youtube
+          icon: mdi:youtube
+
+          tap_action:
+            action: perform-action
             target:
               entity_id: '[[adb_id]]'
-        slider:
-          vertical: true
-          icon: mdi:volume-high
-          range:
-            - 0
-            - 0.25
-          style:
-            max-width: 32px;
-            '--thumb-width': 32px;
-            '--thumb-border-radius': 32px;
-        youtube:
-          icon: mdi:youtube
-          template: select_source
-          tap_action:
+            perform_action: media_player.select_source
             data:
               source: com.liskovsoft.smarttubetv.beta
-          style:
-            '--size': 22px
-        twitch:
+
+          styles: |-
+            :host {
+              --size: 22px;
+            }
+
+        - type: button
+          name: twitch
           icon: mdi:twitch
-          template: select_source
+
           tap_action:
+            action: perform-action
+            target:
+              entity_id: '[[adb_id]]'
+            perform_action: media_player.select_source
             data:
               source: com.s0und.s0undtv
-          style:
-            '--size': 20px
-        jellyfin:
+
+          styles: |-
+            :host {
+              --size: 20px;
+            }
+
+        - type: button
+          name: jellyfin
           icon: jellyfin
-          template: select_source
+
           tap_action:
+            action: perform-action
+            target:
+              entity_id: '[[adb_id]]'
+            perform_action: media_player.select_source
             data:
               source: org.jellyfin.androidtv
-          style:
-            '--size': 18px
-        back:
-          style:
-            '--size': 28px
-        rewind:
-          style:
-            '--size': 22px
-        play_pause:
-          style:
-            '--size': 36px
-        fast_forward:
-          style:
-            '--size': 22px
-        power:
-          style:
-            align-self: start
-            '--size': 22px
-      card_mod:
-        style: |
-          remote-touchpad {
-            @media (hover: hover) {
-              display: none;
-            }
-          }
 
-          #row-5 #column-1 {
-            @media (hover: none) {
-              display: none;
+          styles: |-
+            :host {
+              --size: 18px;
             }
-          }
 
-          remote-slider {
-            @media (hover: none) {
-              max-width: 32px;
-              flex-grow: 0;
-            }
+      styles: |-
+        #row-1 {
+          height: 22px;
+          align-items: start;
+          justify-content: start;
+          margin-bottom: -22px;
+        }
+
+        remote-touchpad {
+          @media (hover: hover) {
+            display: none;
           }
+        }
+
+        #row-5 #column-1 {
+          @media (hover: none) {
+            display: none;
+          }
+        }
+
+        remote-slider {
+          @media (hover: none) {
+            max-width: 32px;
+            flex-grow: 0;
+          }
+        }
+
+        #row-6 {
+          justify-content: center;
+        }
+
+        #row-7 {
+          justify-content: center;
+        }

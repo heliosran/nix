@@ -25,11 +25,10 @@
       ];
 
       customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [
-        android-tv-card
         button-card
-        card-mod
         decluttering-card
         lg-webos-remote-control
+        universal-remote-card
         valetudo-map-card
         (pkgs.callPackage ./cards { })
       ];
