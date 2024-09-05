@@ -281,10 +281,7 @@
         pre-commit-check = inputs.pre-commit-hooks.lib.x86_64-linux.run {
           src = ./.;
           hooks = {
-            nixfmt = {
-              enable = true;
-              package = pkgs.nixfmt-rfc-style;
-            };
+            nixfmt-rfc-style.enable = true;
             deadnix.enable = true;
             statix.enable = true;
           };
