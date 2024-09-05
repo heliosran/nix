@@ -180,6 +180,7 @@ decluttering_templates:
             :host {
               align-self: start;
               --size: 22px;
+              z-index: 1;
             }
 
         - type: button
