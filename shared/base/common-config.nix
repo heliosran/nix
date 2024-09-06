@@ -161,10 +161,5 @@ in
 
     # DO NOT try this at home
     stateVersion = lib.trivial.release;
-
-    switch = {
-      enable = false;
-      enableNg = true;
-    };
   };
 }
