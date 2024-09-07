@@ -8,7 +8,10 @@
         grpc_listen_address = "0.0.0.0";
         grpc_listen_port = 9195;
       };
-      distributor.receivers.otlp.protocols.http.endpoint = "0.0.0.0:4318";
+      distributor.receivers.otlp.protocols = {
+        http.endpoint = "0.0.0.0:4318";
+        grpc.endpoint = "0.0.0.0:4319";
+      };
       storage.trace = {
         backend = "local";
         wal.path = "/var/lib/tempo/wal";
@@ -17,5 +20,8 @@
     };
   };
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 4318 ];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
+    4318
+    4319
+  ];
 }

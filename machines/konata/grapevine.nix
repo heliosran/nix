@@ -16,6 +16,14 @@
         server_name = "0upti.me";
         database.backend = "rocksdb";
         conduit_compat = true;
+
+        observability = {
+          traces = {
+            enable = true;
+            endpoint = "http://qb:4319/";
+          };
+          metrics.enable = true;
+        };
       };
     };
 
@@ -45,5 +53,17 @@
         };
       };
     };
+
+    grafana-agent.settings.metrics.configs = [
+      {
+        name = "grapevine";
+        scrape_configs = [
+          {
+            job_name = "grapevine";
+            static_configs = [ { targets = [ "127.0.0.1:6167" ]; } ];
+          }
+        ];
+      }
+    ];
   };
 }
