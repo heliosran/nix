@@ -27,7 +27,6 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         nixpkgs-stable.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
         crane.follows = "crane";
         flake-compat.follows = "flake-compat";
       };
