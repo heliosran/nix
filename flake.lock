@@ -126,11 +126,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1715694511,
-        "narHash": "sha256-bUihL6zqkZ7Smlh+BQiVv5LBynHkUy6/xudprguHByk=",
+        "lastModified": 1725862538,
+        "narHash": "sha256-0VEov5afHHRa838BGEY5iu886jjVCO/2/0Sgh5OniZE=",
         "owner": "K900",
         "repo": "bootis",
-        "rev": "bea6c45653d978a79bed7eff8c3c406771017e88",
+        "rev": "db07a3bb1b36446d76d816f2bb1763dcba730efa",
         "type": "gitlab"
       },
       "original": {
@@ -155,11 +155,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1723488466,
-        "narHash": "sha256-hQO+ggO6utHqKuqj3ejh5NKZr1SfRNWywucNCvruY84=",
+        "lastModified": 1725862856,
+        "narHash": "sha256-R6u40gE4RDfcBGXHblQUk7cxs+5BvR5ZvxnzVH7/3Ak=",
         "ref": "refs/heads/master",
-        "rev": "a82fdc6d9ed15365d828355a3a6f78347573c7d8",
-        "revCount": 1710,
+        "rev": "171c8f3466f4c410fd5aba927b2244be02f84edc",
+        "revCount": 1712,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
@@ -239,11 +239,11 @@
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1725777030,
-        "narHash": "sha256-mieHgCmdbr/Tok3djbEVnNyLtnxEv5PHngN8wBu+RJA=",
+        "lastModified": 1725863722,
+        "narHash": "sha256-YBcCMVp9RrN2rgqhsMhpu/iw7L8z17N4fp4A129IZ3w=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "7c59cc75e7d2328753b00766ab0a78a075609b25",
+        "rev": "c30b094741641eef4a7200a5d52a8a16f0f345c6",
         "type": "github"
       },
       "original": {
@@ -406,11 +406,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1725831139,
-        "narHash": "sha256-9syY5nEehCswE8AMcjpUO4T0iX9nrNbzq69Kqcs92L0=",
+        "lastModified": 1725863684,
+        "narHash": "sha256-HmdTBpuCsw35Ii35JUKO6AE6nae+kJliQb0XGd4hoLE=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "8a175a89137fe798b33c476d4dae17dba5fb3fd3",
+        "rev": "be47a2bdf278c57c2d05e747a13ed31cef54a037",
         "type": "github"
       },
       "original": {
@@ -820,11 +820,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1722183522,
-        "narHash": "sha256-e05rbweTqvq3KYG8Rv9j9ImmA7gpCORGspMm4XLiWv4=",
+        "lastModified": 1725862871,
+        "narHash": "sha256-q/rYNNPrcb+EfS69W4WfNB+HtZLRyRCPoNXy9Xl+U1k=",
         "owner": "K900",
         "repo": "rust-cross-windows",
-        "rev": "d8333443d62fd4a099df2965f972fbc29bfa7324",
+        "rev": "06600d5279a6d17f873c762a78037bf0d90d48cf",
         "type": "gitlab"
       },
       "original": {
@@ -858,11 +858,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1723552405,
-        "narHash": "sha256-GEf5TkdTB6JyA3Fk/ctpgb3+QSiZsxZgSl23Lbn1c7o=",
+        "lastModified": 1725862563,
+        "narHash": "sha256-2bXdA0KeIhxyoF6DXGXQZ1OPC35WQa014jno3ZOEaeE=",
         "owner": "K900",
         "repo": "scd4x-exporter",
-        "rev": "2216ac52b40aa97775df27c3dd0a185d61d13cb8",
+        "rev": "db173ba62459718ebbd94c3d3a3d119dfefa4df9",
         "type": "gitlab"
       },
       "original": {
@@ -959,11 +959,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1722183609,
-        "narHash": "sha256-dDHgfoYOWV297yZFIn6jL1fAI95YMrMEm4qSF+nlCbI=",
+        "lastModified": 1725862958,
+        "narHash": "sha256-OPAWemtQoCFy/vizD5E4AiwyUZBgkI4zmo/4+r+YNzw=",
         "owner": "K900",
         "repo": "winhibit",
-        "rev": "10bf62a771a15536be31491bb25361cd1934f06b",
+        "rev": "1f281aba037df90327fa5d23787369320309f9f5",
         "type": "gitlab"
       },
       "original": {
@@ -985,11 +985,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1712160680,
-        "narHash": "sha256-XjnNBymCvCVemPiGqGLvXWkni7QO9X3L7UEZbTMpw/M=",
+        "lastModified": 1725862511,
+        "narHash": "sha256-slBsps2RpyXVSDPFOjR3kV1Xc9af+T1OWPcHYjIurbo=",
         "ref": "refs/heads/master",
-        "rev": "dcc8f2c636e280d97f75ebce7cf0a985bd476c8c",
-        "revCount": 219,
+        "rev": "b6b036910ab3137fd6fb0de3ce3fbcbfb141da46",
+        "revCount": 220,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/api"
       },
