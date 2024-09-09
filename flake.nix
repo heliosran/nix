@@ -214,8 +214,9 @@
       flake = false;
     };
 
+    # FIXME: hack, unpin when merged
     aagl = {
-      url = "github:ezKEa/aagl-gtk-on-nix";
+      url = "github:K900/aagl-gtk-on-nix/patch-1";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
