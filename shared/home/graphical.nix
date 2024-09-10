@@ -20,7 +20,8 @@
     in
     {
       enable = true;
-      theme = spicePkgs.themes.ziro;
+      theme = spicePkgs.themes.sleek;
+      colorScheme = "Nord";
 
       enabledCustomApps = with spicePkgs.apps; [
         lyricsPlus
