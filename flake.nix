@@ -254,14 +254,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-
-      patches =
-        f: with f; {
-          jovian = [
-            # Decky 3.0.0
-            (jpr 380 "sha256-LPhjiPdV6ZDX2a8n9vRq5A9jMNiExpcvbZBH2N/SMYk=")
-          ];
-        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
