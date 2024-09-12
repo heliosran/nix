@@ -255,13 +255,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # steamus yeetus
-            (npr 341219 "sha256-9oGgtWWb82/QYFBFJuRoTZY+7Rs+RahXMK25wHF5SG4=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
