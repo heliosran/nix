@@ -254,6 +254,14 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
+
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # steamus yeetus
+            (npr 341219 "sha256-PD6kO/54v21fW2YfbDOKY0B66J2W6dqQaoz+LaMW6R4=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
