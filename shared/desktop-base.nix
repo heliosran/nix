@@ -173,11 +173,7 @@
     dconf.enable = true;
     kdeconnect.enable = true;
     kde-pim.enable = false;
-
-    steam = {
-      enable = true;
-      package = pkgs.steam-small;
-    };
+    steam.enable = true;
   };
 
   users.users.k900.extraGroups = [ "pipewire" ];

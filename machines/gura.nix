@@ -42,9 +42,6 @@
     };
   };
 
-  # force steam-small for jovian stuff
-  nixpkgs.overlays = [ (_: super: { steam = super.steam-small; }) ];
-
   services.displayManager.sddm.enable = lib.mkForce false;
 
   boot.loader.bootis = {

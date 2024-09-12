@@ -259,7 +259,7 @@
         f: with f; {
           nixpkgs = [
             # steamus yeetus
-            (npr 341219 "sha256-PD6kO/54v21fW2YfbDOKY0B66J2W6dqQaoz+LaMW6R4=")
+            (npr 341219 "sha256-9oGgtWWb82/QYFBFJuRoTZY+7Rs+RahXMK25wHF5SG4=")
           ];
         };
     }; rec {
