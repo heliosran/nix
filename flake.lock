@@ -10,15 +10,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1726234341,
-        "narHash": "sha256-PhNjUUkkcfgDDS2vLXz0xxiJZESAwRsn/apAYpOW27Q=",
-        "owner": "ezKEa",
+        "lastModified": 1726246810,
+        "narHash": "sha256-Rh9yMvqFwDsBDiB83xo8NxVZU62q75+5hs546CaeoZQ=",
+        "owner": "K900",
         "repo": "aagl-gtk-on-nix",
-        "rev": "b4a9936028ee47adee28391cda1ad333bc2723e3",
+        "rev": "4050ecf7cd7ccdb5a426761e25c2cdbed85fa4ce",
         "type": "github"
       },
       "original": {
-        "owner": "ezKEa",
+        "owner": "K900",
+        "ref": "proper-overlays",
         "repo": "aagl-gtk-on-nix",
         "type": "github"
       }
