@@ -263,7 +263,7 @@
             # vulkan-loader bcachefs fix
             (npr 341557 "sha256-agTuMgF1o/9fTyo82iyLrmg78Df1h/fBidpMWpG7/qk=")
             # Steam chop
-            (npr 341219 "sha256-PPqurLLIXYJVQ917dLOtzmxZJp/OV/BSQlBWt5/ToDU=")
+            (npr 341219 "sha256-rTzy/pVpU4nY785R8fRXFtazQ0fbuP9WOctZpqZjIbk=")
           ];
         };
     }; rec {
