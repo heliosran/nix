@@ -59,11 +59,6 @@
 
     steam-hardware.enable = true;
     uinput.enable = true;
-
-    sane = {
-      enable = true;
-      extraBackends = [ pkgs.sane-airscan ];
-    };
   };
 
   networking = {
@@ -114,22 +109,7 @@
       };
     };
 
-    printing = {
-      enable = true;
-      browsedConf = ''
-        CreateIPPPrinterQueues Driverless
-      '';
-    };
-    avahi.enable = true;
-
     resolved.enable = true;
-
-    fwupd.enable = true;
-
-    ratbagd.enable = true;
-
-    flatpak.enable = true;
-
     fstrim.enable = true;
   };
 

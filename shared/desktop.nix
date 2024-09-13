@@ -11,4 +11,23 @@
     enable = true;
     package = pkgs.wireshark-qt;
   };
+
+  services = {
+    printing = {
+      enable = true;
+      browsedConf = ''
+        CreateIPPPrinterQueues Driverless
+      '';
+    };
+    avahi.enable = true;
+
+    sane = {
+      enable = true;
+      extraBackends = [ pkgs.sane-airscan ];
+    };
+
+    ratbagd.enable = true;
+
+    flatpak.enable = true;
+  };
 }
