@@ -20,14 +20,12 @@
       '';
     };
     avahi.enable = true;
-
-    sane = {
-      enable = true;
-      extraBackends = [ pkgs.sane-airscan ];
-    };
-
     ratbagd.enable = true;
-
     flatpak.enable = true;
+  };
+
+  hardware.sane = {
+    enable = true;
+    extraBackends = [ pkgs.sane-airscan ];
   };
 }
