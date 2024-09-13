@@ -260,6 +260,10 @@
           nixpkgs = [
             # Plasma 6.2
             (npr 341487 "sha256-NmKIcJLqQuriiIqYGKqSRVNixjA6ayc7mWmn6xnWIUM=")
+            # vulkan-loader bcachefs fix
+            (npr 341557 "sha256-agTuMgF1o/9fTyo82iyLrmg78Df1h/fBidpMWpG7/qk=")
+            # Steam chop
+            (npr 341219 "sha256-FQnWOEUrcVhDFDK4G8V7VWNoHz2BV61h6WwR683BiQI=")
           ];
         };
     }; rec {
