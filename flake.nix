@@ -214,9 +214,8 @@
       flake = false;
     };
 
-    # FIXME: unpin
     aagl = {
-      url = "github:K900/aagl-gtk-on-nix/proper-overlays";
+      url = "github:ezKEa/aagl-gtk-on-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
