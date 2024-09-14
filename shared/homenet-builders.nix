@@ -15,7 +15,6 @@
       })
       [
         "qb"
-        # FIXME: buy a bigger fan
         # "index"
       ];
 }

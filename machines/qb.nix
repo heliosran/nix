@@ -72,8 +72,6 @@
     deviceTree.overlays = [
       {
         name = "opi5-sata";
-        # FIXME: very bad hack, should be filtered by compatible
-        filter = "rk3588s-orangepi-5.dtb";
         dtsText = ''
           /dts-v1/;
           /plugin/;
@@ -96,7 +94,6 @@
       }
       {
         name = "opi5-i2c";
-        filter = "rk3588s-orangepi-5.dtb";
         dtsText = ''
           /dts-v1/;
           /plugin/;
@@ -112,7 +109,6 @@
       }
       {
         name = "opi5-hdmi";
-        filter = "rk3588s-orangepi-5.dtb";
         dtsText = ''
           /dts-v1/;
           /plugin/;
