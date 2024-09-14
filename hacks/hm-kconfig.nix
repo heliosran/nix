@@ -1,3 +1,4 @@
+# FIXME: replace with plasma-manager? Not great but meh
 {
   config,
   lib,

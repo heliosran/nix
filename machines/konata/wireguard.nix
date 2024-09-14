@@ -5,6 +5,7 @@
   pkgs,
   ...
 }:
+# FIXME: upstream maybe?
 let
   ipv4 = "10.10.0.1";
   ipv6 = "fdb0:6e09:474b::1";

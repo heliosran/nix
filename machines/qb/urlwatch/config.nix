@@ -9,6 +9,7 @@ in
 
   nixpkgs.overlays = [
     (_: prev: {
+      # FIXME: discuss upstream maybe?
       urlwatch = prev.urlwatch.overrideAttrs (old: {
         patches = old.patches or [ ] ++ [ ../../../hacks/urlwatch-nix-jobs.patch ];
       });

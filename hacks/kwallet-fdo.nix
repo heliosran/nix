@@ -1,4 +1,5 @@
 # Terrible hacks to make the org.freedesktop.secrets bus name activate KWallet until sorted upstream
+# FIXME: does this even matter anymore
 { pkgs, ... }:
 {
   systemd.user.services."dbus-org.freedesktop.secrets.kwallet" = {

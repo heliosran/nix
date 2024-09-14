@@ -13,14 +13,11 @@ in
   boot = {
     kernelPackages = crossPkgs.linuxPackages_latest;
     kernelPatches = [
+      # FIXME: drop after 6.11
       {
         name = "add-orangepi3b-dts";
         patch = ../../hacks/orangepi3b/kernel/board.patch;
       }
-    ];
-    kernelModules = [
-      "sprdbt_tty"
-      "sprdwl_ng"
     ];
 
     loader = {
@@ -28,7 +25,6 @@ in
       generic-extlinux-compatible.enable = true;
     };
 
-    # initrd.kernelModules = [];
     consoleLogLevel = 7;
   };
 
@@ -46,6 +42,7 @@ in
       copyChannel = false;
       inherit config lib pkgs;
     };
+    # FIXME: replace with upstream after 2024.10 release
     uboot = crossPkgs.callPackage ../../hacks/orangepi3b/uboot { };
   };
 }
