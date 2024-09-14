@@ -262,9 +262,9 @@
             # Plasma 6.2
             (npr 341487 "sha256-NmKIcJLqQuriiIqYGKqSRVNixjA6ayc7mWmn6xnWIUM=")
             # vulkan-loader bcachefs fix
-            (npr 341557 "sha256-agTuMgF1o/9fTyo82iyLrmg78Df1h/fBidpMWpG7/qk=")
+            (npr 341557 "sha256-XH0B1Og3QxdFdG8IKDjjFnZT9aQouy3X/iRwMF4qnqY=")
             # Steam chop
-            (npr 341219 "sha256-pjQlC0gGWBU0wv18f2rB4FF8QHsHasr0oB9ymjkkOjM=")
+            (npr 341219 "sha256-NlSKFqmFugGgFA5pbh25ROZm0J2x03RcNc86g5TW7/w=")
           ];
         };
     }; rec {
