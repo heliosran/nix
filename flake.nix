@@ -266,7 +266,7 @@
             # apply-overlays rewrite
             (npr 341883 "sha256-foMG+VgT0GWf9sLJROpaw1S/WQUfFhHAHyt7NWS0lqY=")
             # kernel 6.11
-            (npr 342117 "sha256-fYx3c6h/289whnjrbWDfq1jcDToefMSssS4mlnMPU04=")
+            (npr 342117 "sha256-3GaYG/U1/Q4FrDpBulLYOL9X2JlePfNXiuYE6bqfPDo=")
           ];
         };
     }; rec {
