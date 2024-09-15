@@ -53,17 +53,16 @@
     "amneziawg-linux-kernel-module": {
       "flake": false,
       "locked": {
-        "lastModified": 1725349656,
-        "narHash": "sha256-vKXQP25FcaLvaS/NRhGJGzd8UhoirgndCtIefZZaKvk=",
+        "lastModified": 1725877970,
+        "narHash": "sha256-MEBXJfEunFsTS+pLxwq200DHPSk73Hu2UGti4mSOzQc=",
         "owner": "amnezia-vpn",
         "repo": "amneziawg-linux-kernel-module",
-        "rev": "f097b4441c53cfdb75c45c324dc371e198d96070",
+        "rev": "5fbaee75265b32da639892e98dd1d4397df7eb9d",
         "type": "github"
       },
       "original": {
         "owner": "amnezia-vpn",
         "repo": "amneziawg-linux-kernel-module",
-        "rev": "f097b4441c53cfdb75c45c324dc371e198d96070",
         "type": "github"
       }
     },
