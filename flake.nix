@@ -259,7 +259,7 @@
         f: with f; {
           nixpkgs = [
             # Plasma 6.2
-            (npr 341487 "sha256-NWCodr8zqW/yl4F5W+R8sH4ShZ7cxj9QwKTpG2ZDTjc=")
+            (npr 341487 "sha256-jNz859gbvQ0AIOQoMY/Aw+R8gWre8Y7wgcCTzQsDZ+k=")
             # vulkan-loader bcachefs fix
             (npr 341557 "sha256-i5gDTACPfaQdhjSfu8VHSkkBH1TRBOVMUKnPGNzB6Xo=")
             # Steam chop
