@@ -10,14 +10,17 @@ in
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
-    initrd.availableKernelModules = [
-      "nvme"
-      "xhci_pci"
-      "ahci"
-      "usbhid"
-      "usb_storage"
-      "sd_mod"
-    ];
+    initrd = {
+      kernelModules = [ "amdgpu" ];
+      availableKernelModules = [
+        "nvme"
+        "xhci_pci"
+        "ahci"
+        "usbhid"
+        "usb_storage"
+        "sd_mod"
+      ];
+    };
     kernelModules = [ "kvm-amd" ];
     kernelParams = [ "amd_pstate=active" ];
 
@@ -36,11 +39,14 @@ in
     enableRedistributableFirmware = true;
   };
 
-  # udev rules for keyboard
-  services.udev.packages = [
-    pkgs.vial
-    pkgs.qmk-udev-rules
-  ];
+  services = {
+    hardware.openrgb.enable = true;
+    # udev rules for keyboard
+    udev.packages = [
+      pkgs.vial
+      pkgs.qmk-udev-rules
+    ];
+  };
 
   fileSystems =
     {
@@ -70,6 +76,7 @@ in
     pkgs.vial
     pkgs.prusa-slicer
   ];
+
   programs.corectrl = {
     enable = true;
     gpuOverclock = {
