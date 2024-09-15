@@ -259,13 +259,13 @@
         f: with f; {
           nixpkgs = [
             # Plasma 6.2
-            (npr 341487 "sha256-NmKIcJLqQuriiIqYGKqSRVNixjA6ayc7mWmn6xnWIUM=")
+            (npr 341487 "sha256-NWCodr8zqW/yl4F5W+R8sH4ShZ7cxj9QwKTpG2ZDTjc=")
             # vulkan-loader bcachefs fix
-            (npr 341557 "sha256-XH0B1Og3QxdFdG8IKDjjFnZT9aQouy3X/iRwMF4qnqY=")
+            (npr 341557 "sha256-i5gDTACPfaQdhjSfu8VHSkkBH1TRBOVMUKnPGNzB6Xo=")
             # Steam chop
             (npr 341219 "sha256-reXDUXgo1vEUuzrhfzLpmETFcV4jOK/roV/zcHJLcXg=")
             # apply-overlays rewrite
-            (npr 341883 "sha256-s9eGHQ+nKBAVzQuSr/fZ4NG4yf066cCBo9AlxIINbjU=")
+            (npr 341883 "sha256-foMG+VgT0GWf9sLJROpaw1S/WQUfFhHAHyt7NWS0lqY=")
           ];
         };
     }; rec {
