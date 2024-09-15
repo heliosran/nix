@@ -12,13 +12,6 @@ in
 {
   boot = {
     kernelPackages = crossPkgs.linuxPackages_latest;
-    kernelPatches = [
-      # FIXME: drop after 6.11
-      {
-        name = "add-orangepi3b-dts";
-        patch = ../../hacks/orangepi3b/kernel/board.patch;
-      }
-    ];
 
     loader = {
       grub.enable = false;
