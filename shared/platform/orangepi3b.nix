@@ -21,7 +21,7 @@ in
     consoleLogLevel = 7;
   };
 
-  hardware.deviceTree.name = "rockchip/rk3566-orangepi-3b.dtb";
+  hardware.deviceTree.name = "rockchip/rk3566-orangepi-3b-v1.1.dtb";
 
   fileSystems."/" = {
     device = "/dev/disk/by-label/nixos";
