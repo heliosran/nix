@@ -150,11 +150,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1726555041,
-        "narHash": "sha256-MB6iekXWVDMyX+BAKO4VAJsqqxl0xtZPn+522LU5ktg=",
+        "lastModified": 1726555448,
+        "narHash": "sha256-pxXY8QsAicyq8h4YMazWhAj3hGGv8NFnh6VVzzpVhv8=",
         "ref": "refs/heads/master",
-        "rev": "a78ff925d0b81897937eb7fbbbfbad4802439854",
-        "revCount": 1713,
+        "rev": "d0003b145c3a8ed5c782997c893233ba74707c91",
+        "revCount": 1714,
         "type": "git",
         "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
       },
