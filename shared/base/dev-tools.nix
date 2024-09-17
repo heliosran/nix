@@ -50,11 +50,11 @@
       # for Slint language server
       libraries = options.programs.nix-ld.libraries.default ++ [
         pkgs.fontconfig
-        pkgs.xorg.libX11
-        pkgs.xorg.libXcursor
-        pkgs.xorg.libXrandr
-        pkgs.xorg.libXi
-        pkgs.libglvnd
+        pkgs.freetype
+        pkgs.libinput
+        pkgs.libxkbcommon
+        pkgs.mesa
+        pkgs.udev
       ];
     };
   };
