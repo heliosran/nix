@@ -2,6 +2,7 @@
   config,
   inputs,
   lib,
+  options,
   pkgs,
   ...
 }:
@@ -43,7 +44,19 @@
   programs = {
     adb.enable = true;
     command-not-found.enable = false; # replaced with nix-index
-    nix-ld.enable = true; # for vscode plugins
+    nix-ld = {
+      enable = true;
+
+      # for Slint language server
+      libraries = options.programs.nix-ld.libraries.default ++ [
+        pkgs.fontconfig
+        pkgs.xorg.libX11
+        pkgs.xorg.libXcursor
+        pkgs.xorg.libXrandr
+        pkgs.xorg.libXi
+        pkgs.libglvnd
+      ];
+    };
   };
 
   environment = {
