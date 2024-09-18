@@ -9,8 +9,12 @@ in
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-amd" ];
 
-    # Tested safe
-    kernelParams = [ "pcie_aspm.policy=powersupersave" ];
+    kernelParams = [
+      # Tested safe
+      "pcie_aspm.policy=powersupersave"
+      # DMCUB debug
+      "drm.debug=0x2"
+    ];
 
     initrd.availableKernelModules = [
       "nvme"
