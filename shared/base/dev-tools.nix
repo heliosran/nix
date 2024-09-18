@@ -8,7 +8,10 @@
 }:
 {
   services = {
-    nixseparatedebuginfod.enable = true;
+    nixseparatedebuginfod = {
+      enable = true;
+      nixPackage = config.nix.package;
+    };
     pcscd.enable = true;
   };
 
