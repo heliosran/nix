@@ -248,8 +248,6 @@
           nixpkgs = [
             # Plasma 6.2
             (npr 341487 "sha256-jNz859gbvQ0AIOQoMY/Aw+R8gWre8Y7wgcCTzQsDZ+k=")
-            # vulkan-loader bcachefs fix
-            (npr 341557 "sha256-i5gDTACPfaQdhjSfu8VHSkkBH1TRBOVMUKnPGNzB6Xo=")
             # Steam chop
             (npr 341219 "sha256-V5HiViNyZyM1YOzZxds1An6PsAlbh3chte5aT85nAzg=")
             # apply-overlays rewrite
