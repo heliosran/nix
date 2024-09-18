@@ -53,11 +53,11 @@
     "amneziawg-linux-kernel-module": {
       "flake": false,
       "locked": {
-        "lastModified": 1726663408,
-        "narHash": "sha256-qM3CyaDrBQuuwaS6H3GaJ4Nnzb3ALSOZ4hcgjEUq6w4=",
+        "lastModified": 1726674541,
+        "narHash": "sha256-lmIx75asL8NQwuc6Cp5RINRzZxJXFB4mabDvP3gCURs=",
         "owner": "amnezia-vpn",
         "repo": "amneziawg-linux-kernel-module",
-        "rev": "d7beb9f7f91589c0c01ebc6a1f9c5be6662f9db1",
+        "rev": "8d1b073205538673f5da4831c4d39ef8acf44f8c",
         "type": "github"
       },
       "original": {
@@ -125,11 +125,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1725862538,
-        "narHash": "sha256-0VEov5afHHRa838BGEY5iu886jjVCO/2/0Sgh5OniZE=",
+        "lastModified": 1726678289,
+        "narHash": "sha256-ZwL3ueLfEfAYTtWQbr8Yb2g767tiGduKq0mUv8Kg3ug=",
         "owner": "K900",
         "repo": "bootis",
-        "rev": "db07a3bb1b36446d76d816f2bb1763dcba730efa",
+        "rev": "f4ff28f59205df23519e5e01b9af9e7d5b958795",
         "type": "gitlab"
       },
       "original": {
