@@ -56,11 +56,12 @@ in
         wants = [ "network-online.target" ];
         serviceConfig = {
           Type = "oneshot";
-          ExecStart = "${pkgs.urlwatch}/bin/urlwatch --urls=${jobsFile} --config=${
+          ExecStart = "${pkgs.urlwatch}/bin/urlwatch --urls=%d/jobs.yaml --config=${
             if cfg.settingsFile != null then cfg.settingsFile else settingsFile
           } --cache=${cfg.cache}";
           DynamicUser = true;
           StateDirectory = "urlwatch";
+          LoadCredential = [ "jobs.yaml:${jobsFile}" ];
         };
       };
 
