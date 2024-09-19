@@ -250,8 +250,6 @@
             (npr 341487 "sha256-jNz859gbvQ0AIOQoMY/Aw+R8gWre8Y7wgcCTzQsDZ+k=")
             # Steam chop
             (npr 341219 "sha256-V5HiViNyZyM1YOzZxds1An6PsAlbh3chte5aT85nAzg=")
-            # apply-overlays rewrite
-            (npr 341883 "sha256-94x0ThyB+jLThL7LbAoy0PSvTVjG3HUpTPC+cJGFPp4=")
           ];
         };
     }; rec {
