@@ -249,7 +249,7 @@
             # Plasma 6.2
             (npr 341487 "sha256-jNz859gbvQ0AIOQoMY/Aw+R8gWre8Y7wgcCTzQsDZ+k=")
             # Steam chop
-            (npr 341219 "sha256-V5HiViNyZyM1YOzZxds1An6PsAlbh3chte5aT85nAzg=")
+            (npr 341219 "sha256-jt8E1XFWq9hiOwr00lnYIa85wbAE9w/BvNlO7gXC6PE=")
           ];
         };
     }; rec {
