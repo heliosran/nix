@@ -18,7 +18,7 @@
         conduit_compat = true;
 
         server_discovery = {
-          server.authority = "matrix.0upti.me";
+          server.authority = "matrix.0upti.me:443";
           client.base_url = "https://matrix.0upti.me";
         };
 
