@@ -21,7 +21,6 @@
     };
     avahi.enable = true;
     ratbagd.enable = true;
-    flatpak.enable = true;
   };
 
   hardware.sane = {
