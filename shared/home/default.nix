@@ -99,9 +99,6 @@
     zellij = {
       enable = true;
 
-      # disable autostart
-      enableZshIntegration = false;
-
       settings = {
         theme = "one-half-dark";
         themes.one-half-dark = {
@@ -271,57 +268,6 @@
             style = darkgray;
           };
         };
-    };
-
-    zsh = {
-      enable = true;
-
-      prezto = {
-        enable = true;
-
-        pmodules = [
-          "environment"
-          "terminal"
-          "editor"
-          "history"
-          "directory"
-          "spectrum"
-          "utility"
-          "completion"
-        ];
-
-        editor = {
-          keymap = "emacs";
-          dotExpansion = true;
-        };
-
-        terminal.autoTitle = true;
-        utility.safeOps = false;
-      };
-
-      enableCompletion = true;
-      syntaxHighlighting.enable = true;
-
-      plugins = [
-        {
-          name = "nix-shell";
-          file = "share/zsh-nix-shell/nix-shell.plugin.zsh";
-          src = pkgs.zsh-nix-shell;
-        }
-      ];
-
-      shellAliases = {
-        ip = "ip --color=auto";
-        ccat = "bat";
-      };
-
-      localVariables = {
-        EDITOR = "micro";
-        VISUAL = "micro";
-        WORDCHARS = "*?_-[]~&;!#$%^(){}<>";
-      };
-
-      initExtra = builtins.readFile ./zshrc;
     };
 
     # fish.enable = true; # only for nushell completions really

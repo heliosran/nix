@@ -84,14 +84,10 @@ in
     daemonCPUSchedPolicy = "batch";
   };
 
-  programs = {
-    zsh.enable = true;
-    ssh.knownHosts = lib.mapAttrs (_: v: { publicKey = v; }) (import ../../keys.nix);
-  };
+  programs.ssh.knownHosts = lib.mapAttrs (_: v: { publicKey = v; }) (import ../../keys.nix);
 
   environment = {
     variables.NIXPKGS_ALLOW_UNFREE = "1";
-    pathsToLink = [ "/share/zsh" ];
     shells = [ nushell-wrapped ];
   };
 
