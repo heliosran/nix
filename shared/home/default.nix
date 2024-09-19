@@ -9,7 +9,9 @@
   imports = [ ../base/nix-settings.nix ];
 
   home = {
-    stateVersion = "22.11";
+    # DO NOT try this at home
+    stateVersion = lib.trivial.release;
+
     sessionVariables.NIX_PATH = "nixpkgs=flake:nixpkgs";
 
     # shut up prezto
