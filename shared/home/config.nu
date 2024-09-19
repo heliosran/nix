@@ -254,7 +254,8 @@ def --wrapped win (cmd, ...rest) {
 def bump [] {
   if ("flake.lock" | path exists) { nix flake update }
   if ("Cargo.lock" | path exists) { cargo update }
-  if ("pyproject.toml" | path exists) { poetry update -vvv --lock }
+  if ("poetry.lock" | path exists) { poetry update -vvv --lock }
+  if ("uv.lock" | path exists) { uv lock --refresh --upgrade }
   if ("yarn.lock" | path exists) { yarn upgrade }
   if (".envrc" | path exists) { direnv reload }
   if ((".pre-commit-config.yaml" | path exists) and (".pre-commit-config.yaml" | path type) != symlink) {
