@@ -278,7 +278,7 @@ try {
   if ("~/.config/rbw/config.json" | path exists) {
     systemctl --user start rbw-agent
     rbw unlock
-    if not (ssh-add -l | str contains "stdin") {
+    if not (try { ssh-add -l | str contains "stdin" } catch { false }) {
       rbw get 'SSH key' | ssh-add -
     }
     $env.CACHIX_AUTH_TOKEN = (rbw get Cachix)
