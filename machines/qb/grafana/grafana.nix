@@ -128,6 +128,7 @@
                     ./rules/network_down.json
                     ./rules/scrape_failed.json
                     ./rules/no_logs.json
+                    ./rules/matrix_federation_down.json
                   ];
                 }
               ];
