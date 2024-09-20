@@ -34,31 +34,17 @@
 
   networking = {
     useDHCP = false;
-    wireless.iwd = {
-      enable = true;
-      settings.General.Country = "RU";
-    };
     firewall.allowedUDPPorts = [ 5353 ]; # mDNS
   };
 
   systemd.network = {
     enable = true;
-    wait-online.anyInterface = true;
 
-    networks = {
-      wired = {
-        name = "en*";
-        DHCP = "yes";
-        domains = [ "home" ];
-        networkConfig.MulticastDNS = true;
-      };
-
-      wireless = {
-        name = "wl*";
-        DHCP = "yes";
-        domains = [ "home" ];
-        networkConfig.MulticastDNS = true;
-      };
+    networks.wired = {
+      name = "en*";
+      DHCP = "yes";
+      domains = [ "home" ];
+      networkConfig.MulticastDNS = true;
     };
   };
 
