@@ -19,7 +19,7 @@
     ./konata/murmur.nix
 
     ./konata/akkoma.nix
-    ./konata/grapevine.nix
+    ./konata/grapevine
     ./konata/lemmy.nix
     ./konata/vaultwarden.nix
 

@@ -1,6 +1,9 @@
 { inputs, ... }:
 {
-  imports = [ inputs.grapevine.nixosModules.default ];
+  imports = [
+    inputs.grapevine.nixosModules.default
+    ./federation-monitoring.nix
+  ];
 
   services = {
     grapevine = {
