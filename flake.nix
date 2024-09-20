@@ -246,10 +246,12 @@
       patches =
         f: with f; {
           nixpkgs = [
+            # kdePackages nixfmt
+            (npr 343189 "sha256-29Ri9pgT9Zf5o6c1XRTSkpFLXG6vrx0sLB8pr+WGQCI=")
             # Plasma 6.2
-            (npr 341487 "sha256-jNz859gbvQ0AIOQoMY/Aw+R8gWre8Y7wgcCTzQsDZ+k=")
+            (npr 341487 "sha256-czLx2+94ia+0e+qhXC4QJW9TC2uoYCtWt9hJE+qs/qo=")
             # Steam chop
-            (npr 341219 "sha256-OJurF3A8MMjjCNb3AXJO84y+n1HRjhU3Pin7vIhf3Cs=")
+            (npr 341219 "sha256-YrH05ywNEybGTALGZZGM2G7/BwUFPPkSjj9OFISk+M8=")
           ];
         };
     }; rec {
