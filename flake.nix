@@ -250,6 +250,8 @@
             (npr 341487 "sha256-czLx2+94ia+0e+qhXC4QJW9TC2uoYCtWt9hJE+qs/qo=")
             # Steam chop
             (npr 341219 "sha256-YrH05ywNEybGTALGZZGM2G7/BwUFPPkSjj9OFISk+M8=")
+            # Tools cleanup
+            (npr 343466 "sha256-E2B3rfLPgWsQMUJ8BKAQ5Swaf+oHKr1n9w2zmeduIYg=")
           ];
         };
     }; rec {

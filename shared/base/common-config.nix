@@ -157,5 +157,14 @@ in
 
     # DO NOT try this at home
     stateVersion = lib.trivial.release;
+
+    # Disable some unnecessary tools
+    tools = {
+      nixos-build-vms.enable = false;
+      nixos-enter.enable = false;
+      nixos-generate-config.enable = false;
+      nixos-install.enable = false;
+      nixos-option.enable = false;
+    };
   };
 }
