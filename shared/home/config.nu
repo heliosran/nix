@@ -23,16 +23,21 @@ def --wrapped nix (...args) {
 # }
 
 def "history fzf" [] {
-  commandline edit (
-    history
-      | each { |it| $it.command }
-      | reverse
-      | uniq
-      | str join (char -i 0)
-      | fzf --read0 --height=40% --scheme=history -q (commandline)
-      | decode utf-8
-      | str trim
-  )
+  try {
+    commandline edit (
+      history
+        | each { |it| $it.command }
+        | reverse
+        | uniq
+        | str join (char -i 0)
+        | fzf --read0 --height=40% --scheme=history -q (commandline)
+        | decode utf-8
+        | str trim
+    )
+  } catch {
+    # probably exited fzf
+    return
+  }
 }
 
 def "=" [name: string] {
