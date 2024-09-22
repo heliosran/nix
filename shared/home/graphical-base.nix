@@ -125,7 +125,10 @@
       videos = "$HOME/";
     };
 
-    configFile."mimeapps.list".force = true;
+    configFile = {
+      "mimeapps.list".force = true;
+      "autostart/org.kde.yakuake.desktop".source = "${pkgs.kdePackages.yakuake}/share/applications/org.kde.yakuake.desktop";
+    };
   };
 
   gtk = {
