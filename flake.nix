@@ -252,6 +252,8 @@
             (npr 341219 "sha256-YrH05ywNEybGTALGZZGM2G7/BwUFPPkSjj9OFISk+M8=")
             # Tools cleanup
             (npr 343466 "sha256-E2B3rfLPgWsQMUJ8BKAQ5Swaf+oHKr1n9w2zmeduIYg=")
+            # asusctl update
+            (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
           ];
         };
     }; rec {
