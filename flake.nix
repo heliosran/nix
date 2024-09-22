@@ -220,6 +220,14 @@
       url = "github:amnezia-vpn/amneziawg-tools";
       flake = false;
     };
+
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
   };
 
   nixConfig = {

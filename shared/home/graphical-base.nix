@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    ../../hacks/hm-kconfig.nix
+    inputs.plasma-manager.homeManagerModules.plasma-manager
     inputs.spicetify-nix.homeManagerModules.default
   ];
 
@@ -16,6 +16,8 @@
 
       kdePackages.skanpage
       kdePackages.yakuake
+
+      arc-kde-theme # for yakuake
 
       ktailctl
       syncthingtray
@@ -38,6 +40,49 @@
       config = {
         hwdec = "auto";
         ytdl-format = "bestvideo+bestaudio";
+      };
+    };
+
+    konsole = {
+      enable = true;
+      customColorSchemes."One Dark" = ./one-dark.colorscheme;
+      profiles.default = {
+        colorScheme = "One Dark";
+        font = {
+          name = "Fira Code";
+          size = 13;
+        };
+      };
+      defaultProfile = "default";
+    };
+
+    plasma = {
+      enable = true;
+
+      input.keyboard = {
+        layouts = [
+          { layout = "us"; }
+          { layout = "ru"; }
+        ];
+        options = [ "grp:caps_toggle" ];
+      };
+
+      spectacle.shortcuts.captureRectangularRegion = "Meta+S";
+
+      workspace = {
+        colorScheme = "BreezeDark";
+        cursor.theme = "Breeze_Light";
+        lookAndFeel = "org.kde.breezedark.desktop";
+      };
+
+      configFile."yakuakerc" = {
+        Appearance.Skin = "arc-dark";
+        "Desktop Entry".DefaultProfile = "default.profile";
+        Dialogs.FirstRun = false;
+        Window = {
+          Height = 80;
+          KeepOpen = false;
+        };
       };
     };
   };
@@ -81,34 +126,6 @@
     };
 
     configFile."mimeapps.list".force = true;
-  };
-
-  plasma = {
-    kconfig = {
-      kdeglobals = {
-        General.ColorScheme = "BreezeDark";
-        Icons.Theme = "breeze-dark";
-        KDE.widgetStyle = "Breeze";
-        KDE.LookAndFeelPackage = "org.kde.breezedark.desktop";
-      };
-      plasmarc.Theme.name = "default";
-      kscreenlockerrc.Greeter = {
-        Theme = "org.kde.breezedark.desktop";
-        Wallpaper."org.kde.image".General.Image = "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/Path/";
-      };
-      ksplashrc.KSplash = {
-        Engine = "KSplashQML";
-        Theme = "org.kde.breezedark.desktop";
-      };
-      kwinrc."org.kde.kdecoration2" = {
-        library = "org.kde.breeze";
-        theme = "Breeze";
-      };
-      kcminputrc.Mouse.cursorTheme = "Breeze_Light";
-      # don't mess with GTK settings
-      kded6rc."Module-gtkconfig".autoload = false;
-    };
-    wallpaper = "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/Path";
   };
 
   gtk = {

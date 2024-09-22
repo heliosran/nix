@@ -11,8 +11,6 @@
     ./applications/tailscale.nix
     ./applications/monitoring
 
-    ../hacks/kwallet-fdo.nix
-
     inputs.bootis.nixosModules.default
     inputs.bootis.nixosModules.theme-regular
   ];

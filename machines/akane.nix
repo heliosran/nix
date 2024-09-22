@@ -68,4 +68,13 @@ in
     };
 
   powerManagement.cpuFreqGovernor = "powersave";
+
+  home-manager.users.k900.programs.plasma.input.touchpads = [
+    {
+      vendorId = "04f3";
+      productId = "319b";
+      name = "ASUE120A:00 04F3:319B Touchpad";
+      naturalScroll = true;
+    }
+  ];
 }
