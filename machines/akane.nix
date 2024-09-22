@@ -6,8 +6,7 @@ in
   imports = [ ../shared/desktop.nix ];
 
   boot = {
-    # FIXME: https://gitlab.freedesktop.org/drm/amd/-/issues/3647
-    kernelPackages = pkgs.linuxKernel.packages.linux_6_10;
+    kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-amd" ];
 
     kernelParams = [
