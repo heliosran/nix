@@ -121,15 +121,31 @@
       dejavu_fonts
       fira-code
       noto-fonts
+      noto-fonts-color-emoji
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
       paratype-pt-sans
       paratype-pt-mono
       paratype-pt-serif
       roboto
-      twemoji-color-font
     ];
     enableDefaultPackages = false;
+
+    # force color emoji in terminal
+    fontconfig.localConf = ''
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+      <fontconfig>
+        <match>
+          <test name="family">
+            <string>monospace</string>
+          </test>
+          <edit name="family" mode="append_last" binding="strong">
+            <string>Noto Color Emoji</string>
+          </edit>
+        </match>
+      </fontconfig>
+    '';
   };
 
   environment = {
