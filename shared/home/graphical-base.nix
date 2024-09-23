@@ -67,7 +67,7 @@
         options = [ "grp:caps_toggle" ];
       };
 
-      spectacle.shortcuts.captureRectangularRegion = "Meta+S";
+      spectacle.shortcuts.captureRectangularRegion = "Meta+Shift+S";
 
       workspace = {
         colorScheme = "BreezeDark";
