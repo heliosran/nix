@@ -261,7 +261,7 @@
             # asusctl update
             (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
             # Ryujinx update
-            (npr 343969 "sha256-Jq8ob1xjZfCU80DK3iHLRI+CGm3pz2YjKzgD8SFd3p0=")
+            (npr 343969 "sha256-kGuFK8tyV1468SywlPIt7bSdiaexdgQNparBPGTVnxc=")
           ];
         };
     }; rec {
