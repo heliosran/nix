@@ -12,8 +12,8 @@ in
     kernelParams = [
       # Tested safe
       "pcie_aspm.policy=powersupersave"
-      # DMCUB debug
-      "drm.debug=0x2"
+      # FIXME: try something for https://gitlab.freedesktop.org/drm/amd/-/issues/3647
+      "amdgpu.dcdebugmask=0x10"
     ];
 
     initrd.availableKernelModules = [
