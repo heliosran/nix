@@ -260,8 +260,6 @@
             (npr 341219 "sha256-pHooOeR3Bmd1157+idtNqK0o798nEJ82h+Ps2GHs+gM=")
             # asusctl update
             (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
-            # Ryujinx update
-            (npr 343969 "sha256-kGuFK8tyV1468SywlPIt7bSdiaexdgQNparBPGTVnxc=")
           ];
         };
     }; rec {
