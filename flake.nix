@@ -257,7 +257,7 @@
             # Plasma 6.2
             (npr 341487 "sha256-7uq/sbKaYHEqEhL93rCDrT+OMt7dcknF7c5CnS2kPMg=")
             # Steam chop
-            (npr 341219 "sha256-xCsKx9O8qE5yaAGdWvoCeLRtdAIaIJrJEmWL6FAO1xQ=")
+            (npr 341219 "sha256-AyqRxIA+NgivokyyA3rx1/CE3i2b2gIXax90SNrwVy8=")
             # asusctl update
             (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
           ];
