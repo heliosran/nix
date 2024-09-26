@@ -254,8 +254,6 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # Plasma 6.2 prereq
-            (npr 344681 "sha256-99PyKotIMrt+MtkNu0MP489xNLaei7RaFbQd9M6baK0=")
             # Plasma 6.2
             (npr 341487 "sha256-7uq/sbKaYHEqEhL93rCDrT+OMt7dcknF7c5CnS2kPMg=")
             # Steam chop
