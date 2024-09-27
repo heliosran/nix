@@ -75,13 +75,16 @@
         lookAndFeel = "org.kde.breezedark.desktop";
       };
 
-      configFile."yakuakerc" = {
-        Appearance.Skin = "arc-dark";
-        "Desktop Entry".DefaultProfile = "default.profile";
-        Dialogs.FirstRun = false;
-        Window = {
-          Height = 80;
-          KeepOpen = false;
+      configFile = {
+        spectaclerc.General.clipboardGroup = "PostScreenshotCopyImage";
+        yakuakerc = {
+          Appearance.Skin = "arc-dark";
+          "Desktop Entry".DefaultProfile = "default.profile";
+          Dialogs.FirstRun = false;
+          Window = {
+            Height = 80;
+            KeepOpen = false;
+          };
         };
       };
     };
