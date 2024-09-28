@@ -15,7 +15,7 @@
     ./index/oauth2-proxy.nix
 
     ./index/media/bazarr.nix
-    # FIXME: horked
+    # FIXME: horked, see https://github.com/NixOS/nixpkgs/issues/332776
     # ./index/media/flaresolverr.nix
     ./index/media/group.nix
     ./index/media/i2p.nix
