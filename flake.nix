@@ -257,9 +257,9 @@
             # Plasma 6.2
             (npr 341487 "sha256-7uq/sbKaYHEqEhL93rCDrT+OMt7dcknF7c5CnS2kPMg=")
             # cursor fallbacks
-            (npr 345057 "sha256-VtGqY/tBxi2UnfFbV1D2nYt9bh4q19t9zDutmmJyykA=")
+            (npr 345057 "sha256-oy+q/5Um+h53dkJ6Q0P8OTJAQriG+eGs8/DpnlKL9aI=")
             # Steam chop
-            (npr 341219 "sha256-AyqRxIA+NgivokyyA3rx1/CE3i2b2gIXax90SNrwVy8=")
+            (npr 341219 "sha256-/nBEcgZqQEepVSHFQFZzThTAs0ukkTWDurBMKttnpl8=")
             # asusctl update
             (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
           ];
