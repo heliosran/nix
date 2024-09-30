@@ -93,69 +93,6 @@
           };
         '';
       }
-      {
-        name = "opi5-hdmi";
-        dtsText = ''
-          /dts-v1/;
-          /plugin/;
-          / {
-            compatible = "xunlong,orangepi-5";
-          };
-
-          &{/} {
-            hdmi0-con {
-              compatible = "hdmi-connector";
-              type = "a";
-
-              port {
-                hdmi0_con_in: endpoint {
-                  remote-endpoint = <&hdmi0_out_con>;
-                };
-              };
-            };
-          };
-
-          &hdmi0 {
-            status = "okay";
-          };
-
-          &hdmi0_in {
-            hdmi0_in_vp0: endpoint {
-              remote-endpoint = <&vp0_out_hdmi0>;
-            };
-          };
-
-          &hdmi0_out {
-            hdmi0_out_con: endpoint {
-              remote-endpoint = <&hdmi0_con_in>;
-            };
-          };
-
-          &hdptxphy_hdmi0 {
-            status = "okay";
-          };
-
-          &vop_mmu {
-            status = "okay";
-          };
-
-          &vop {
-            status = "okay";
-          };
-
-          &vp0 {
-            vp0_out_hdmi0: endpoint@2 {
-              reg = <2>;  // ROCKCHIP_VOP2_EP_HDMI0
-              remote-endpoint = <&hdmi0_in_vp0>;
-            };
-          };
-
-          &display_subsystem {
-            clocks = <&hdptxphy_hdmi0>;
-            clock-names = "hdmi0_phy_pll";
-          };
-        '';
-      }
     ];
   };
 
