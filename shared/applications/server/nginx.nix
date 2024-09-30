@@ -63,6 +63,8 @@
         appendHttpConfig = ''
           quic_gso on;
           quic_retry on;
+
+          access_log syslog:server=unix:/dev/log,severity=debug;
         '';
 
         eventsConfig = ''
@@ -76,6 +78,8 @@
           forceSSL = lib.mkForce false;
         };
       };
+
+      logrotate.enable = false;
 
       resolved.enable = true;
     };
