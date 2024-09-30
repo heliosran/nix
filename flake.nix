@@ -256,8 +256,6 @@
           nixpkgs = [
             # Plasma 6.2
             (npr 341487 "sha256-7uq/sbKaYHEqEhL93rCDrT+OMt7dcknF7c5CnS2kPMg=")
-            # cursor fallbacks
-            (npr 345057 "sha256-oy+q/5Um+h53dkJ6Q0P8OTJAQriG+eGs8/DpnlKL9aI=")
             # Steam chop
             (npr 341219 "sha256-/nBEcgZqQEepVSHFQFZzThTAs0ukkTWDurBMKttnpl8=")
             # asusctl update
