@@ -69,11 +69,11 @@
     "amneziawg-tools": {
       "flake": false,
       "locked": {
-        "lastModified": 1726424989,
-        "narHash": "sha256-DaHxlw4n3jgg1/zrKV0HUE+TclU64eumUVbvB4oajcE=",
+        "lastModified": 1727787762,
+        "narHash": "sha256-y6xkOLT9KVD6ACCH60Myk2iA1S8/+tGXEQbOYnu+dPI=",
         "owner": "amnezia-vpn",
         "repo": "amneziawg-tools",
-        "rev": "f69cd160562a4beb29fc0596e47538e71d4d33df",
+        "rev": "c0b400c6dfc046f5cae8f3051b14cb61686fcf55",
         "type": "github"
       },
       "original": {
