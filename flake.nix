@@ -260,8 +260,6 @@
             (npr 341219 "sha256-/nBEcgZqQEepVSHFQFZzThTAs0ukkTWDurBMKttnpl8=")
             # asusctl update
             (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
-            # kernels
-            (npr 345534 "sha256-tWpXnxNZeVcwgZMOaJ1SgXKDY2kBbY3BfKttk/HvKn8=")
           ];
         };
     }; rec {
