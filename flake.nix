@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:K900/nixpkgs/staginger-nexter";
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -251,17 +251,17 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # Plasma 6.2
-            (npr 341487 "sha256-7uq/sbKaYHEqEhL93rCDrT+OMt7dcknF7c5CnS2kPMg=")
-            # Steam chop
-            (npr 341219 "sha256-/nBEcgZqQEepVSHFQFZzThTAs0ukkTWDurBMKttnpl8=")
-            # asusctl update
-            (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #       # Plasma 6.2
+      #       (npr 341487 "sha256-7uq/sbKaYHEqEhL93rCDrT+OMt7dcknF7c5CnS2kPMg=")
+      #       # Steam chop
+      #       (npr 341219 "sha256-/nBEcgZqQEepVSHFQFZzThTAs0ukkTWDurBMKttnpl8=")
+      #       # asusctl update
+      #       (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
+      #     ];
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 

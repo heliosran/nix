@@ -802,16 +802,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1727795310,
-        "narHash": "sha256-IpOE3mvH0ZjqiLDkpvXqI7DIXnm6o12ZFYBDv2Mh0jY=",
-        "owner": "NixOS",
+        "lastModified": 1727814036,
+        "narHash": "sha256-dQSb50pIoghhEf8aPmw/beaiPDUBNvn46/wKOQGWz+A=",
+        "owner": "K900",
         "repo": "nixpkgs",
-        "rev": "e277415cfed1a4c5bd96183e8ba51c60f046fe22",
+        "rev": "29550213015174ce2fc3a128e9f7d523b867d543",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable-small",
+        "owner": "K900",
+        "ref": "staginger-nexter",
         "repo": "nixpkgs",
         "type": "github"
       }
