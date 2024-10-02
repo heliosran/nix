@@ -258,6 +258,8 @@
             ./hacks/steam-next.patch
             # asusctl update
             (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
+            # cadvisor update
+            (npr 345882 "sha256-+SKJaEdVQHy3XxXSWhtFEuhY6JW3u2oHVenhiP6RoVw=")
           ];
         };
     }; rec {
