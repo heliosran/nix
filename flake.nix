@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -254,10 +254,8 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # Plasma 6.2
-            (npr 341487 "sha256-7uq/sbKaYHEqEhL93rCDrT+OMt7dcknF7c5CnS2kPMg=")
-            # Steam chop
-            (npr 341219 "sha256-/nBEcgZqQEepVSHFQFZzThTAs0ukkTWDurBMKttnpl8=")
+            ./hacks/plasma-6.2-next.patch
+            ./hacks/steam-next.patch
             # asusctl update
             (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
           ];
