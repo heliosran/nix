@@ -6,8 +6,8 @@ in
   boot = {
     kernelPackages = crossPkgs.linuxPackagesFor (
       crossPkgs.buildLinux {
-        version = "6.11.1";
-        modDirVersion = "6.11.1";
+        version = "6.11.2";
+        modDirVersion = "6.11.2";
         src = inputs.linux-rockchip-collabora;
         extraMeta.branch = "6.11";
       }

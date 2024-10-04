@@ -259,6 +259,8 @@
             ./hacks/nix-ld.patch
             # asusctl update
             (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
+            # kernel updates
+            (npr 346452 "sha256-XM4yRQ9INTvzo/ZVxNkRJuJvpdW0dPXlMjaiaRohA5g=")
           ];
         };
     }; rec {
