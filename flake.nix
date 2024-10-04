@@ -256,6 +256,7 @@
           nixpkgs = [
             ./hacks/plasma-6.2-next.patch
             ./hacks/steam-next.patch
+            ./hacks/nix-ld.patch
             # asusctl update
             (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
           ];

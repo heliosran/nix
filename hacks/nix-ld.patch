@@ -1,0 +1,26 @@
+diff --git a/pkgs/by-name/ni/nix-ld/package.nix b/pkgs/by-name/ni/nix-ld/package.nix
+index 2b488054ff39..654c9aa3d494 100644
+--- a/pkgs/by-name/ni/nix-ld/package.nix
++++ b/pkgs/by-name/ni/nix-ld/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   nixosTests,
+   rustPlatform,
+   lib,
+@@ -17,6 +18,13 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-N0rXDMTzDCdMUIMGZpGi04iptUXX3MZcVTshMNkJCSM=";
+   };
+ 
++  patches = [
++  	(fetchpatch {
++  	  url = "https://github.com/nix-community/nix-ld/commit/416a24644a4e27710f6e3bd504ecd865548fdf61.patch";	
++  	  hash = "sha256-+UUppyO+eGttQDul1YJXLqQrYEEz+14i9asodCC/9PU=";
++  	})
++  ];
++
+   cargoHash = "sha256-deh+gFshOTe+Zxd1epHjVoceBtunjp0QcRW/Y4FBKzI=";
+ 
+   hardeningDisable = [ "stackprotector" ];
