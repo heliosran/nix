@@ -251,15 +251,12 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            ./hacks/plasma-6.2-next.patch
-            ./hacks/steam-next.patch
-            # asusctl update
-            (npr 343646 "sha256-t0tf5wA8SGvszy0BYg9m9oFgR4LbQx5i4hndwNQm4dQ=")
-          ];
-        };
+      patches = _: {
+        nixpkgs = [
+          ./hacks/plasma-6.2-next.patch
+          ./hacks/steam-next.patch
+        ];
+      };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
