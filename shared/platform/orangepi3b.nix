@@ -35,7 +35,5 @@ in
       copyChannel = false;
       inherit config lib pkgs;
     };
-    # FIXME: replace with upstream after 2024.10 release
-    uboot = crossPkgs.callPackage ../../hacks/orangepi3b/uboot { };
   };
 }
