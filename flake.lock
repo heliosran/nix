@@ -491,11 +491,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1728183036,
-        "narHash": "sha256-aq8i8LCbbo2gIBcFiMTFxyE4fdAKrjFU1c//zZn0bZM=",
+        "lastModified": 1728410210,
+        "narHash": "sha256-vn6qupt1U0M6Hf3eXhK3/K4Du0Z7A60qYS1G14QsRY8=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "751641e82a34709ed2a177e69e23b1ea08a75561",
+        "rev": "a25f915ec05196d15e3f7f8555ffb612d4f1045d",
         "type": "github"
       },
       "original": {
@@ -557,11 +557,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1728351701,
-        "narHash": "sha256-yZ2Clu0Fxlv9PVjB4Fz/b1hwzeqzWX0rdUbnDEXQv9Y=",
+        "lastModified": 1728351878,
+        "narHash": "sha256-B+gO6ctfKl2qIKTY0Krfq0Pzcr2BSzDjuq5rZy0wWaw=",
         "ref": "refs/heads/main",
-        "rev": "299813f324c9562b0bd6d0bc5d2114776e193d86",
-        "revCount": 16326,
+        "rev": "43e79f443469c55ef4d3a43ce1e455d6eafcd26c",
+        "revCount": 16327,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -802,11 +802,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1728399979,
-        "narHash": "sha256-B+xH4oqVa4pYd/FNNtGXOJmLPJxefFdkIp332aY60co=",
+        "lastModified": 1728411313,
+        "narHash": "sha256-mj7EvywMKX/wHKkckNuW9xKluz4PD4r4v+PJq6dwjB0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5e1d980f8d6848d3f141713a8796c34c3266a680",
+        "rev": "956f9243c06ba48e484d6e3f469e4756cbd04e5e",
         "type": "github"
       },
       "original": {
