@@ -250,6 +250,14 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
+
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # tdesktop next
+            (npr 347291 "sha256-9aCYOtMXR9qDzE6KJKCHm3y3HlgmKQCj6NySJOSKg3M=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
