@@ -250,13 +250,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-
-      patches = _: {
-        nixpkgs = [
-          ./hacks/plasma-6.2-next.patch
-          ./hacks/steam-next.patch
-        ];
-      };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
