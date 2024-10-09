@@ -52,7 +52,7 @@ in
         };
 
         dns = {
-          base_domain = "ts.0upti.me";
+          base_domain = "nodes.ts.0upti.me";
 
           extra_records = mapServices {
             # morgana
