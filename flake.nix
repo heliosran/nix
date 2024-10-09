@@ -255,7 +255,7 @@
         f: with f; {
           nixpkgs = [
             # tdesktop next
-            (npr 347291 "sha256-9aCYOtMXR9qDzE6KJKCHm3y3HlgmKQCj6NySJOSKg3M=")
+            (npr 347291 "sha256-fAmbLz5B0DB+0Qj4ObJpoiTsMgLsNSXBhy2ZCym63Mo=")
           ];
         };
     }; rec {
