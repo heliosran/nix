@@ -33,22 +33,26 @@ in
       enable = true;
 
       settings = {
-        listen_addr = "127.0.0.1:8085";
         server_url = "https://ts.0upti.me/";
+        listen_addr = "127.0.0.1:8085";
+        metrics_listen_addr = "0.0.0.0:9092";
 
-        db_type = "postgres";
-        db_host = "/run/postgresql";
-        db_name = "headscale";
-        db_user = "headscale";
+        prefixes = {
+          v6 = "fd7a:115c:a1e0::/48";
+          v4 = "100.64.0.0/10";
+        };
 
-        ip_prefixes = [
-          "100.64.0.0/10"
-          "fd7a:115c:a1e0::/48"
-        ];
+        database = {
+          type = "postgres";
+          postgres = {
+            host = "/run/postgresql";
+            name = "headscale";
+            user = "headscale";
+          };
+        };
 
-        dns_config = {
+        dns = {
           base_domain = "ts.0upti.me";
-          override_local_dns = true;
 
           extra_records = mapServices {
             # morgana
@@ -92,8 +96,6 @@ in
             ];
           };
         };
-
-        metrics_listen_addr = "0.0.0.0:9092";
 
         oidc = {
           only_start_if_oidc_is_available = true;
