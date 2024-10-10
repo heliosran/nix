@@ -73,7 +73,7 @@
     };
   };
 
-  nix.package = lib.mkForce inputs.lix.packages.${pkgs.hostPlatform.system}.default;
+  nix.package = lib.mkForce inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   # allow podman without sudo for minikube
   security.sudo-rs.extraConfig = ''
