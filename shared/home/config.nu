@@ -245,7 +245,11 @@ def --wrapped up (...args) {
   nix flake update --commit-lock-file
   git push
 
-  nh os switch $realFlake -- ...$args
+  if ("/etc/NIXOS" | path exists) {
+    nh os switch $realFlake -- ...$args
+  } else {
+    nh home switch $realFlake -- ...$args
+  }
 }
 
 def --wrapped win (cmd, ...rest) {
