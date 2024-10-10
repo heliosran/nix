@@ -12,6 +12,8 @@
       wget # vscode server
 
       python3
+      poetry
+      uv
 
       nil
 
