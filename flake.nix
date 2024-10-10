@@ -256,8 +256,6 @@
           nixpkgs = [
             # tdesktop next
             (npr 347291 "sha256-fAmbLz5B0DB+0Qj4ObJpoiTsMgLsNSXBhy2ZCym63Mo=")
-            # kernels
-            (npr 347713 "sha256-DOBGZy/K8kCfyGpgdqA+FXpanriZ5n3D3ZG4hvyP8Ag=")
           ];
         };
     }; rec {
