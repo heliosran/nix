@@ -20,6 +20,7 @@
       arc-kde-theme # for yakuake
 
       ktailctl
+      syncthingtray
 
       piper
     ];
@@ -167,11 +168,5 @@
     };
   };
 
-  services.syncthing = {
-    enable = true;
-    tray = {
-      enable = true;
-      package = pkgs.syncthingtray;
-    };
-  };
+  services.syncthing.enable = true;
 }
