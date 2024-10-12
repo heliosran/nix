@@ -76,7 +76,11 @@
       };
 
       configFile = {
-        spectaclerc.General.clipboardGroup = "PostScreenshotCopyImage";
+        spectaclerc = {
+          General.clipboardGroup = "PostScreenshotCopyImage";
+          ImageSave.imageSaveLocation = config.home.homeDirectory;
+          VideoSave.videoSaveLocation = config.home.homeDirectory;
+        };
         yakuakerc = {
           Appearance.Skin = "arc-dark";
           "Desktop Entry".DefaultProfile = "default.profile";
