@@ -2,8 +2,9 @@
 {
   imports = [
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
-    ../../utils/no-zfs.nix
   ];
+
+  boot.supportedFilesystems.zfs = lib.mkForce false;
 
   hardware = {
     enableRedistributableFirmware = true;
