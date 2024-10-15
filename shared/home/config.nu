@@ -290,6 +290,10 @@ try {
     if not (try { ssh-add -l | str contains "stdin" } catch { false }) {
       rbw get 'SSH key' | ssh-add -
     }
+    # hack to unlock keyring on work laptop with fprintd
+    if not (which gnome-keyring-daemon | is-empty) {
+      rbw get 'Tinkoff' 'i.katsnelson' | gnome-keyring-daemon --unlock | ignore
+    }
     $env.CACHIX_AUTH_TOKEN = (rbw get Cachix)
   }
 }
