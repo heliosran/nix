@@ -15,7 +15,10 @@
     # DO NOT try this at home
     stateVersion = lib.trivial.release;
 
-    sessionVariables.NIX_PATH = "nixpkgs=flake:nixpkgs";
+    sessionVariables = {
+      NIX_PATH = "nixpkgs=flake:nixpkgs";
+      NIXPKGS_ALLOW_UNFREE = "1";
+    };
 
     # shut up prezto
     file.".zlogout".text = lib.mkForce "";

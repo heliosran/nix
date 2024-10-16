@@ -86,10 +86,7 @@ in
 
   programs.ssh.knownHosts = lib.mapAttrs (_: v: { publicKey = v; }) (import ../../keys.nix);
 
-  environment = {
-    variables.NIXPKGS_ALLOW_UNFREE = "1";
-    shells = [ nushell-wrapped ];
-  };
+  environment.shells = [ nushell-wrapped ];
 
   users = {
     mutableUsers = false;
