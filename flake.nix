@@ -251,11 +251,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # fhsenv cleanups
+            (npr 348973 "sha256-LzSw88idk825xv2HmU8chksiOYI7HEe7vCauXOtLoSs=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
