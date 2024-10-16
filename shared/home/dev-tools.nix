@@ -33,13 +33,6 @@
 
       wcurl
     ];
-
-    sessionVariables = {
-      # FIXME: hack to make RBW not try to spawn its agent
-      RBW_AGENT = "true";
-      # shut up direnv
-      DIRENV_LOG_FORMAT = "";
-    };
   };
 
   programs = {
