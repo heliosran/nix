@@ -255,7 +255,7 @@
         f: with f; {
           nixpkgs = [
             # fhsenv cleanups
-            (npr 348973 "sha256-LzSw88idk825xv2HmU8chksiOYI7HEe7vCauXOtLoSs=")
+            (npr 348973 "sha256-Qf9WxmzIsV6o9D98Eop0jGI6fQPYd7akCNqFpa6gT7s=")
           ];
         };
     }; rec {
