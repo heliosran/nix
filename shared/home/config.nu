@@ -299,6 +299,7 @@ load-env (do {
   if not ($tokens | is-empty) {
     return { NIX_CONFIG: $"access-tokens = ($tokens | items { |k, v| $'($k)=($v)' } | str join ' ')" }
   }
+  return {}
 })
 
 try {
