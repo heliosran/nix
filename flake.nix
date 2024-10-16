@@ -113,7 +113,7 @@
     };
 
     chinatsu = {
-      url = "git+ssh://git@gitlab.com/0upti.me/chinatsu";
+      url = "gitlab:0upti.me/chinatsu";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         pre-commit-hooks.follows = "pre-commit-hooks";
@@ -121,7 +121,7 @@
     };
 
     zero-uptime-api = {
-      url = "git+ssh://git@gitlab.com/0upti.me/api";
+      url = "gitlab:0upti.me/api";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
@@ -130,7 +130,7 @@
     };
 
     zero-uptime-ui = {
-      url = "git+ssh://git@gitlab.com/0upti.me/ui";
+      url = "gitlab:0upti.me/ui";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";

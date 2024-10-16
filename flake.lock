@@ -152,15 +152,15 @@
       "locked": {
         "lastModified": 1726555448,
         "narHash": "sha256-pxXY8QsAicyq8h4YMazWhAj3hGGv8NFnh6VVzzpVhv8=",
-        "ref": "refs/heads/master",
+        "owner": "0upti.me",
+        "repo": "chinatsu",
         "rev": "d0003b145c3a8ed5c782997c893233ba74707c91",
-        "revCount": 1714,
-        "type": "git",
-        "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
+        "type": "gitlab"
       },
       "original": {
-        "type": "git",
-        "url": "ssh://git@gitlab.com/0upti.me/chinatsu"
+        "owner": "0upti.me",
+        "repo": "chinatsu",
+        "type": "gitlab"
       }
     },
     "crane": {
@@ -1241,15 +1241,15 @@
       "locked": {
         "lastModified": 1726582044,
         "narHash": "sha256-GhRG5epxBGfwyJPaLCDq4q1b9JLs9xyYPD6H20v3Owg=",
-        "ref": "refs/heads/master",
+        "owner": "0upti.me",
+        "repo": "api",
         "rev": "50cf5e98c04eb1423ba560e89d456606755ad4bb",
-        "revCount": 224,
-        "type": "git",
-        "url": "ssh://git@gitlab.com/0upti.me/api"
+        "type": "gitlab"
       },
       "original": {
-        "type": "git",
-        "url": "ssh://git@gitlab.com/0upti.me/api"
+        "owner": "0upti.me",
+        "repo": "api",
+        "type": "gitlab"
       }
     },
     "zero-uptime-ui": {
@@ -1267,15 +1267,15 @@
       "locked": {
         "lastModified": 1711030094,
         "narHash": "sha256-lE0eafMYrksqaCXaThw7yX6M72SK1InP/+k23Kfb7e8=",
-        "ref": "refs/heads/master",
+        "owner": "0upti.me",
+        "repo": "ui",
         "rev": "844dad7373e61333a40a1f99e0332a2af59b82e0",
-        "revCount": 405,
-        "type": "git",
-        "url": "ssh://git@gitlab.com/0upti.me/ui"
+        "type": "gitlab"
       },
       "original": {
-        "type": "git",
-        "url": "ssh://git@gitlab.com/0upti.me/ui"
+        "owner": "0upti.me",
+        "repo": "ui",
+        "type": "gitlab"
       }
     }
   },
