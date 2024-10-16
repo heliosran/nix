@@ -279,9 +279,18 @@ alias winget = win winget.exe
 
 $env.EDITOR = 'micro'
 
-if not (which gh | is-empty) {
-  $env.NIX_CONFIG = $"access-tokens = github.com=(gh auth token)"
-}
+load-env (do {
+  mut tokens = {}
+  if not (which gh | is-empty) {
+    $tokens = $tokens | insert "github.com" (gh auth token)
+  }
+  if not (which glab | is-empty) {
+    $tokens = $tokens | insert "gitlab.com" $"OAuth2:(glab config get token -h gitlab.com)"
+  }
+  if not ($tokens | is-empty) {
+    return { NIX_CONFIG: $"access-tokens = ($tokens | items { |k, v| $'($k)=($v)' } | str join ' ')" }
+  }
+})
 
 try {
   if ("~/.config/rbw/config.json" | path exists) {
