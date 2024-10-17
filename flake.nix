@@ -255,7 +255,7 @@
         f: with f; {
           nixpkgs = [
             # kernels
-            (npr 349289 "sha256-w/QXSZhFtt1wvRJq6meZiMv01CpW7E/ZOgZMyWADlLU=")
+            (npr 349289 "sha256-KxdLW2T8B6YuVCFzdLp2BKJWHIJ5pBljWYLropVrVRU=")
           ];
         };
     }; rec {
