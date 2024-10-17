@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
 {
   imports = [ inputs.nix-index-database.hmModules.nix-index ];
 
@@ -141,7 +146,10 @@
         color.ui = "auto";
         diff.algorithm = "histogram";
         merge.conflictstyle = "zdiff3";
-        credential.helper = "store";
+        credential = {
+          helper = "store";
+          "https://gitlab.com".helper = "${lib.getExe pkgs.glab} auth git-credential";
+        };
         init.defaultBranch = "main";
 
         branch.autosetuprebase = "always";
