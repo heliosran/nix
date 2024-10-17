@@ -254,8 +254,8 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # fhsenv cleanups
-            (npr 348973 "sha256-Qf9WxmzIsV6o9D98Eop0jGI6fQPYd7akCNqFpa6gT7s=")
+            # kernels
+            (npr 349289 "sha256-w/QXSZhFtt1wvRJq6meZiMv01CpW7E/ZOgZMyWADlLU=")
           ];
         };
     }; rec {
