@@ -44,6 +44,19 @@ def "=" [name: string] {
   (which $name).path | path expand
 }
 
+def "pwd short" [] {
+  try {
+    let short = pwd | path relative-to ("~" | path expand)
+    if $short == "" {
+      return "~"
+    } else {
+      return $"~/($short)"
+    }
+  } catch {
+    return (pwd)
+  }
+}
+
 $env.config = {
   completions: {
     algorithm: "fuzzy"
@@ -184,21 +197,25 @@ $env.config = {
       }
     }
   ]
+  shell_integration: {
+    # use custom shell title
+    osc2: false
+  }
   hooks: {
     pre_prompt: [{
       let title = if "SSH_CLIENT" in $env {
-        $"(whoami)@(hostname):(pwd)>"
+        $"(whoami)@(hostname):(pwd short)>"
       } else {
-        $"(pwd)>"
+        $"(pwd short)>"
       }
 
       print -n $"(ansi title)($title)(ansi st)"
     }]
     pre_execution: [{
       let title = if "SSH_CLIENT" in $env {
-        $"(whoami)@(hostname):(pwd)> (commandline)"
+        $"(whoami)@(hostname):(pwd short)> (commandline)"
       } else {
-        $"(pwd)> (commandline)"
+        $"(pwd short)> (commandline)"
       }
 
       print -n $"(ansi title)($title)(ansi st)"
