@@ -53,11 +53,11 @@
     "amneziawg-linux-kernel-module": {
       "flake": false,
       "locked": {
-        "lastModified": 1726674541,
-        "narHash": "sha256-lmIx75asL8NQwuc6Cp5RINRzZxJXFB4mabDvP3gCURs=",
+        "lastModified": 1729256839,
+        "narHash": "sha256-LOhvMAHH1avaE04cNGQ/D0U+qmr++k4ByP+X+dSa7os=",
         "owner": "amnezia-vpn",
         "repo": "amneziawg-linux-kernel-module",
-        "rev": "8d1b073205538673f5da4831c4d39ef8acf44f8c",
+        "rev": "515fbf63d40b2cfb511e07700394e76a172043eb",
         "type": "github"
       },
       "original": {
@@ -264,11 +264,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1729213868,
-        "narHash": "sha256-1VAKudMAgX1RqKXjBFZheP5BZ1OlO6ZkG8dy0sEB694=",
+        "lastModified": 1729254831,
+        "narHash": "sha256-Ap6RKltvuN5gENKumSGQBzpPeAW53a/+cxgCUDrq3pY=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "f0fe70f3f68826a5c54ef8893630f206ffa92bce",
+        "rev": "14dce7d030ffa7d0ca896ee9b48c8d5528b3e232",
         "type": "github"
       },
       "original": {
