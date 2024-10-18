@@ -301,6 +301,10 @@ $env.RBW_AGENT = "true";
 # shut up direnv
 $env.DIRENV_LOG_FORMAT = "";
 
+if ("~/.local/bin" | path exists) {
+  $env.PATH = $env.PATH | append "~/.local/bin"
+}
+
 load-env (do {
   mut tokens = {}
   if not (which gh | is-empty) {
