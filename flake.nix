@@ -49,8 +49,9 @@
       };
     };
 
+    # FIXME: unpin
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:K900/home-manager/fix-nushell-but-another-thing";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
