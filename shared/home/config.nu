@@ -40,10 +40,6 @@ def "history fzf" [] {
   }
 }
 
-def "=" [name: string] {
-  (which $name).path | path expand
-}
-
 def "pwd short" [] {
   try {
     let short = pwd | path relative-to ("~" | path expand)
