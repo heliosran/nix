@@ -2,7 +2,7 @@
 let
   magic-gc = pkgs.callPackage ./package.nix {
     nix = config.nix.package;
-    root = false;
+    elevateToRoot = false;
   };
 in
 {

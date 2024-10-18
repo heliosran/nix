@@ -1,14 +1,14 @@
 {
   writeShellScriptBin,
   nix,
-  root ? true,
+  elevateToRoot ? true,
 }:
 writeShellScriptBin "gc" ''
   # automagically GC all the known profiles
   set -eu
 
   ${
-    if root then
+    if elevateToRoot then
       ''
         if [ $(id -u) -ne 0 ]; then
           exec sudo $0 $@
