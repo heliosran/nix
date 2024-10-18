@@ -104,6 +104,7 @@ let
       modules = [
         ../shared/home
         ../shared/home/dev-tools.nix
+        ../hacks/magic-gc/home.nix
         {
           home = {
             inherit username homeDirectory;

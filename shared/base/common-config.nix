@@ -31,7 +31,7 @@ in
     inputs.agenix.nixosModules.age
     inputs.home-manager.nixosModules.home-manager
     ./nix-settings.nix
-    ../../hacks/magic-gc.nix
+    ../../hacks/magic-gc/nixos.nix
   ];
 
   boot = {
