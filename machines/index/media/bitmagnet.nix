@@ -20,5 +20,17 @@
         proxyWebsockets = true;
       };
     };
+
+    grafana-agent.settings.metrics.configs = [
+      {
+        name = "bitmagnet";
+        scrape_configs = [
+          {
+            job_name = "bitmagnet";
+            static_configs = [ { targets = [ "127.0.0.1:3333" ]; } ];
+          }
+        ];
+      }
+    ];
   };
 }
