@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ lib, ... }:
 {
   options.services.nginx = {
     upstreams = lib.mkOption {
@@ -16,7 +16,6 @@
             enableACME = true;
             acmeRoot = null;
             kTLS = true;
-            quic = true;
             http3 = true;
           };
 
@@ -38,7 +37,6 @@
     services = {
       nginx = {
         enable = true;
-        package = pkgs.nginxQuic;
 
         recommendedOptimisation = true;
         recommendedTlsSettings = true;
@@ -58,12 +56,7 @@
           worker_processes auto;
         '';
 
-        enableQuicBPF = true;
-
         appendHttpConfig = ''
-          quic_gso on;
-          quic_retry on;
-
           access_log syslog:server=unix:/dev/log,severity=debug;
         '';
 
