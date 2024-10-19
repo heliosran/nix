@@ -3,6 +3,13 @@
     bitmagnet = {
       enable = true;
       openFirewall = true;
+
+      # don't index stuff we don't care about
+      settings.classifier.flags.delete_content_types = [
+        "game"
+        "software"
+        "xxx"
+      ];
     };
 
     nginx = {
