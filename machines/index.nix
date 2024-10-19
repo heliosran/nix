@@ -6,15 +6,18 @@
 
     ../shared/applications/server/acme.nix
     ../shared/applications/server/nginx.nix
+    ../shared/applications/server/postgres.nix
 
     ../shared/applications/monitoring
     ../shared/applications/monitoring/nginx_exporter.nix
+    ../shared/applications/monitoring/postgres_exporter.nix
 
     ../shared/applications/tailscale.nix
 
     ./index/oauth2-proxy.nix
 
     ./index/media/bazarr.nix
+    ./index/media/bitmagnet.nix
     # FIXME: horked, see https://github.com/NixOS/nixpkgs/issues/332776
     # ./index/media/flaresolverr.nix
     ./index/media/group.nix

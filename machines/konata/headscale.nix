@@ -99,6 +99,7 @@ in
               "radarr"
               "lidarr"
               "bazarr"
+              "bitmagnet"
 
               # Doc storage
               "paperless"

@@ -252,11 +252,15 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # bitmagnet module
+            (npr 337310 "sha256-RvG8o1Zx0CDwG6VO1rrOae40ZGcHvqO01aH2iUxC7sc=")
+            # bitmagnet fixes
+            (npr 349760 "sha256-O+ISTftVdoU75Qo4MRRO2ef3ulSyhOWp2nykGqyoc3U=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
