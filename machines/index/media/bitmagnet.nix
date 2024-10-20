@@ -4,12 +4,16 @@
       enable = true;
       openFirewall = true;
 
-      # don't index stuff we don't care about
-      settings.classifier.flags.delete_content_types = [
-        "game"
-        "software"
-        "xxx"
-      ];
+      settings = {
+        # don't load the network too hard (default: 10)
+        dht_crawler.scaling_factor = 3;
+        # don't index stuff we don't care about
+        classifier.flags.delete_content_types = [
+          "game"
+          "software"
+          "xxx"
+        ];
+      };
     };
 
     nginx = {
