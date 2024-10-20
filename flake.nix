@@ -252,11 +252,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          jovian = [
+            # pnpm hash changes
+            (jpr 429 "sha256-7J8EbiznvhrYG1CGUdH4F6PhQglB+ifTaa2eEwq/kMM=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
