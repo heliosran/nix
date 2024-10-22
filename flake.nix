@@ -254,6 +254,12 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # kernel updates
+            (npr 350500 "sha256-SsFTrnmNV9nC+sMty9LQsTKho0BSRo7dDBamjEux9kY=")
+            # plasma 6.2.2
+            (npr 350501 "sha256-L/0/M60Z5UdVVUg8yQ4Nr2P8Zx97kKneRzUdoP0Mu8I=")
+          ];
           jovian = [
             # pnpm hash changes
             (jpr 429 "sha256-7J8EbiznvhrYG1CGUdH4F6PhQglB+ifTaa2eEwq/kMM=")
