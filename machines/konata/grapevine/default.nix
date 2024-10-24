@@ -5,6 +5,13 @@
     ./federation-monitoring.nix
   ];
 
+  # FIXME: horrible horrible no good hack
+  nixpkgs.overlays = [
+    (final: _: {
+      inherit (final.stdenv) hostPlatform;
+    })
+  ];
+
   services = {
     grapevine = {
       enable = true;
