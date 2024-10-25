@@ -229,6 +229,11 @@
         home-manager.follows = "home-manager";
       };
     };
+
+    uboot-bpi-r4 = {
+      url = "github:K900/u-boot/bpi-r4";
+      flake = false;
+    };
   };
 
   nixConfig = {
@@ -334,6 +339,12 @@
         # Orange Pi 3B SBC
         morgana = mkSystem {
           hostname = "morgana";
+          system = "aarch64-linux";
+        };
+
+        # Banana Pi R4 router
+        bananya = mkSystem {
+          hostname = "bananya";
           system = "aarch64-linux";
         };
 

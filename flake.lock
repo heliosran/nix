@@ -993,6 +993,7 @@
         "spicetify-nix": "spicetify-nix",
         "systems": "systems_3",
         "trackerlist": "trackerlist",
+        "uboot-bpi-r4": "uboot-bpi-r4",
         "winhibit": "winhibit",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
@@ -1183,6 +1184,23 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "uboot-bpi-r4": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1729877859,
+        "narHash": "sha256-5FEhmPB8I5q26Cc8iz/ddffRm9XbpNHtb2ulsULesbo=",
+        "owner": "K900",
+        "repo": "u-boot",
+        "rev": "e1c80113df479494ff8258ebf7deb7f9461184d8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "K900",
+        "ref": "bpi-r4",
+        "repo": "u-boot",
         "type": "github"
       }
     },
