@@ -343,10 +343,10 @@
         };
 
         # Banana Pi R4 router
-        bananya = mkSystem {
-          hostname = "bananya";
-          system = "aarch64-linux";
-        };
+        # bananya = mkSystem {
+        #   hostname = "bananya";
+        #   system = "aarch64-linux";
+        # };
 
         # family computer
         breadloaf = mkSystem { hostname = "breadloaf"; };
