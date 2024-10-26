@@ -234,11 +234,11 @@
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1729838036,
-        "narHash": "sha256-xPyVQvwmze7zVa85B+hfR9W11q4Gs/Sy3TVZMaYIsq8=",
+        "lastModified": 1729924178,
+        "narHash": "sha256-ZhDqOYZwx0kYg1vPrmZ2fJm/wem739eNSSK+GlzdeqA=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "c9f079dab2456bd75da8539b7129f8aaea9d4a2d",
+        "rev": "e831b4d256526cc56bd37c7c579842866410bebc",
         "type": "github"
       },
       "original": {
@@ -264,11 +264,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1729898365,
-        "narHash": "sha256-NJX3RvF8YUKMYOS5suL6bSWLBjer9GyWiXMRQvC0a44=",
+        "lastModified": 1729946050,
+        "narHash": "sha256-jsxSJY8Jyv4S/3h9RcTdXuL0DW8EVhya4kWWWg22Yiw=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "af14befd3aa73583e2d838d76cf5e9ffbbdd9ee7",
+        "rev": "af0076a90f81ab625cdcce80023b87a423a38311",
         "type": "github"
       },
       "original": {
@@ -555,11 +555,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1729696851,
-        "narHash": "sha256-XME7TzBvjK6GEmZqPLK+2+Wk0qnwc7DCwYH434hMcOM=",
+        "lastModified": 1729957565,
+        "narHash": "sha256-Yf7KiAQmAXVhiVvc5B3EnSNs9Ilrea1C//dJrBqaw8w=",
         "ref": "refs/heads/main",
-        "rev": "2734a9cf94debc6baef4e7d4d9fa28cc28f5b31d",
-        "revCount": 16379,
+        "rev": "b020d1fc270edee6dd3b434bf1eafe876f12dce9",
+        "revCount": 16381,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -863,11 +863,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1729922661,
-        "narHash": "sha256-NdYnJLiaN/m7i9IeKkCxuSu0pgMeJs4psq9jDLPC4YQ=",
+        "lastModified": 1729950846,
+        "narHash": "sha256-hbQlQtWGH0I+V3b0eRI0hmjpvyO2RGsOmCUM85SIOQ8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d16edfa99623fb055c19adfec41838f568129e54",
+        "rev": "d7830d9e1142f9590f90fdcba00f0155e855e41c",
         "type": "github"
       },
       "original": {
@@ -1002,11 +1002,11 @@
     "rust-analyzer-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1729792465,
-        "narHash": "sha256-op9TGD9sVZojTD6tgjmvH/49g9xyuT9mdjx7SQo10/Y=",
+        "lastModified": 1729845655,
+        "narHash": "sha256-6I3gJLnOLnUIWFUlEnvC0FdzX8Xwu+y3Vo0q4VB6Wbk=",
         "owner": "rust-lang",
         "repo": "rust-analyzer",
-        "rev": "6a67a4d3cd480dbbc3b1dec461a31b1bea1dfba4",
+        "rev": "f4466718b838de706d74e2c13f20a41c034d87a5",
         "type": "github"
       },
       "original": {
@@ -1190,11 +1190,11 @@
     "uboot-bpi-r4": {
       "flake": false,
       "locked": {
-        "lastModified": 1729877859,
-        "narHash": "sha256-5FEhmPB8I5q26Cc8iz/ddffRm9XbpNHtb2ulsULesbo=",
+        "lastModified": 1729932856,
+        "narHash": "sha256-uzCxp7b1bdjbGsvQ7wywtPeJK/4qz4hvtVRERDVNQK0=",
         "owner": "K900",
         "repo": "u-boot",
-        "rev": "e1c80113df479494ff8258ebf7deb7f9461184d8",
+        "rev": "e781e3091168d361a45cc438a18c140ecba6ecc6",
         "type": "github"
       },
       "original": {
