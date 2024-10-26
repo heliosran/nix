@@ -95,6 +95,12 @@
           user = "root";
           forwardAgent = true;
         };
+
+        "bananya" = {
+          hostname = "bananya";
+          user = "root";
+          forwardAgent = true;
+        };
       };
     };
 

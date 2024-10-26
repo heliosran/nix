@@ -523,6 +523,23 @@
         "type": "github"
       }
     },
+    "linux-bpi-r4": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1729965156,
+        "narHash": "sha256-fWr2vD7S0j5xMhqYBAH5i6fccI2rToCTMF2UG/VypVU=",
+        "owner": "K900",
+        "repo": "linux",
+        "rev": "c7373bb910f7230208b9b1f81a4929b74420be62",
+        "type": "github"
+      },
+      "original": {
+        "owner": "K900",
+        "ref": "bpi-r4",
+        "repo": "linux",
+        "type": "github"
+      }
+    },
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
@@ -981,6 +998,7 @@
         "home-manager": "home-manager",
         "jovian": "jovian",
         "lib-aggregate": "lib-aggregate",
+        "linux-bpi-r4": "linux-bpi-r4",
         "linux-rockchip-collabora": "linux-rockchip-collabora",
         "lix": "lix",
         "nix-index-database": "nix-index-database",

@@ -234,6 +234,11 @@
       url = "github:K900/u-boot/bpi-r4";
       flake = false;
     };
+
+    linux-bpi-r4 = {
+      url = "github:K900/linux/bpi-r4";
+      flake = false;
+    };
   };
 
   nixConfig = {
@@ -343,10 +348,10 @@
         };
 
         # Banana Pi R4 router
-        # bananya = mkSystem {
-        #   hostname = "bananya";
-        #   system = "aarch64-linux";
-        # };
+        bananya = mkSystem {
+          hostname = "bananya";
+          system = "aarch64-linux";
+        };
 
         # family computer
         breadloaf = mkSystem { hostname = "breadloaf"; };
@@ -421,6 +426,13 @@
           sshUser = "root";
           fastConnection = true;
           profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.index;
+        };
+
+        bananya = {
+          hostname = "bananya";
+          sshUser = "root";
+          fastConnection = true;
+          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.bananya;
         };
 
         akane = {
