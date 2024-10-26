@@ -880,11 +880,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1729950846,
-        "narHash": "sha256-hbQlQtWGH0I+V3b0eRI0hmjpvyO2RGsOmCUM85SIOQ8=",
+        "lastModified": 1729965947,
+        "narHash": "sha256-xNLfAf1YCitYwKGV2ymhPDYFPNNa+D9yVOoRmBs14tw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d7830d9e1142f9590f90fdcba00f0155e855e41c",
+        "rev": "f21f4ca3ee8205ed0456af59c30aa281f61562c9",
         "type": "github"
       },
       "original": {
@@ -1208,11 +1208,11 @@
     "uboot-bpi-r4": {
       "flake": false,
       "locked": {
-        "lastModified": 1729932856,
-        "narHash": "sha256-uzCxp7b1bdjbGsvQ7wywtPeJK/4qz4hvtVRERDVNQK0=",
+        "lastModified": 1729963845,
+        "narHash": "sha256-xXkY1RkQLCUZ8BP3A/GwFdAwKqvz7YEIpP8iQnIZMZc=",
         "owner": "K900",
         "repo": "u-boot",
-        "rev": "e781e3091168d361a45cc438a18c140ecba6ecc6",
+        "rev": "32ef47da794d49c812cbb1f0a1b8b94df4e4bb19",
         "type": "github"
       },
       "original": {
