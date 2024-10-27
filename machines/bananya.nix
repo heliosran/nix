@@ -6,7 +6,7 @@
     ../shared/applications/monitoring
 
     ../shared/applications/tailscale.nix
-  ];
 
-  hardware.wirelessRegulatoryDatabase = true;
+    ./bananya/hostapd.nix
+  ];
 }
