@@ -174,7 +174,9 @@ in
 
         networks.wl6g = {
           ssid = "Test 6G";
-          authentication = authSettings;
+          authentication = authSettings // {
+            mode = "wpa3-sae"; # hard required on 6GHz
+          };
           settings = {
             # ieee80211w: Whether management frame protection (MFP) is enabled
             # 0 = disabled (default)
