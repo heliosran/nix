@@ -7,4 +7,6 @@
 
     ../shared/applications/tailscale.nix
   ];
+
+  hardware.wirelessRegulatoryDatabase = true;
 }

@@ -74,16 +74,10 @@ let
     hash = "sha256-/oPtUSBNVGJjf43u5bkc0xbj7Qh8bduRsEDi2JxWyxU=";
   };
 
-  mt7996-firmware =
-    pkgsHost.runCommand "mt7996-firmware"
-      {
-        # our kernel can't load compressed firmware
-        passthru.compressFirmware = false;
-      }
-      ''
-        mkdir -p $out/lib/firmware/mediatek
-        cp -rv ${mt76}/firmware/mt7996 $out/lib/firmware/mediatek
-      '';
+  mt7996-firmware = pkgsHost.runCommand "mt7996-firmware" { } ''
+    mkdir -p $out/lib/firmware/mediatek
+    cp -rv ${mt76}/firmware/mt7996 $out/lib/firmware/mediatek
+  '';
 in
 {
   boot = {
