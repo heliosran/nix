@@ -8,5 +8,6 @@
     ../shared/applications/tailscale.nix
 
     ./bananya/hostapd.nix
+    ./bananya/uplink.nix
   ];
 }
