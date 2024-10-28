@@ -73,7 +73,7 @@ in
 
       wl5g = {
         band = "5g";
-        channel = 0;
+        channel = 36;
         countryCode = "RU";
 
         wifi4 = {
@@ -124,6 +124,8 @@ in
         networks.wl5g = {
           ssid = "Test 5G";
           authentication = authSettings;
+          # enable RNR to advertise our 6GHz BSS on the 5GHz band
+          settings.rnr = 1;
         };
       };
 
@@ -145,12 +147,6 @@ in
         };
 
         settings = {
-          # Stationary AP config indicates that the AP doesn't move hence location data
-          # can be considered as always up to date. If configured, LCI data will be sent
-          # as a radio measurement even if the request doesn't contain a max age element
-          # that allows sending of such data. Default: 0.
-          stationary_ap = 1;
-
           # 6 GHz Access Point type
           # This config is to set the 6 GHz Access Point type. Possible options are:
           # 0 = Indoor AP
@@ -182,7 +178,7 @@ in
             # 0 = disabled (default)
             # 1 = optional
             # 2 = required
-            # [This needs to be set for hostapd to actually bring up the AP]
+            # [This is required by the spec for 6GHz]
             ieee80211w = 2;
 
             # Beacon Protection (management frame protection for Beacon frames)
@@ -190,7 +186,7 @@ in
             # and beacon protection support indication from the driver.
             # 0 = disabled (default)
             # 1 = enabled
-            # [This is required by the spec]
+            # [This is required by the spec for 6GHz]
             beacon_prot = 1;
           };
         };
