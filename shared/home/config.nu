@@ -305,20 +305,6 @@ if ("~/.local/bin" | path exists) {
   $env.PATH = $env.PATH | append "~/.local/bin"
 }
 
-load-env (do {
-  mut tokens = {}
-  if not (which gh | is-empty) {
-    $tokens = $tokens | insert "github.com" (gh auth token)
-  }
-  if not (which glab | is-empty) {
-    $tokens = $tokens | insert "gitlab.com" $"OAuth2:(glab config get token -h gitlab.com)"
-  }
-  if not ($tokens | is-empty) {
-    return { NIX_CONFIG: $"access-tokens = ($tokens | items { |k, v| $'($k)=($v)' } | str join ' ')" }
-  }
-  return {}
-})
-
 try {
   if ("~/.config/rbw/config.json" | path exists) {
     systemctl --user start rbw-agent
@@ -326,10 +312,15 @@ try {
     if not (try { ssh-add -l | str contains "stdin" } catch { false }) {
       rbw get 'SSH key' | ssh-add -
     }
+
+    $env.CACHIX_AUTH_TOKEN = (rbw get Cachix)
+    $env.GITLAB_TOKEN = (rbw get "Gitlab token")
+    $env.GITHUB_TOKEN = (rbw get "Github token")
+    $env.NIX_CONFIG = $"access-tokens = github.com=($env.GITHUB_TOKEN) gitlab.com=PAT:($env.GITLAB_TOKEN)"
+
     # hack to unlock keyring on work laptop with fprintd
     if not (which gnome-keyring-daemon | is-empty) {
-      rbw get 'Tinkoff' 'i.katsnelson' | gnome-keyring-daemon --unlock | ignore
+      rbw get 'Tinkoff' 'i.katsnelson' | gnome-keyring-daemon --login | ignore
     }
-    $env.CACHIX_AUTH_TOKEN = (rbw get Cachix)
   }
 }
