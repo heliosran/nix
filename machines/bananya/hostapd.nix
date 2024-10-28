@@ -73,7 +73,7 @@ in
 
       wl5g = {
         band = "5g";
-        channel = 36;
+        channel = 0;
         countryCode = "RU";
 
         wifi4 = {
