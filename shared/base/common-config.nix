@@ -7,30 +7,13 @@
 }:
 let
   keys = import ../../keys.nix;
-
-  nushell-wrapped =
-    (pkgs.writeShellApplication {
-      name = "nu";
-
-      text = ''
-        set +u
-        [ -z "$__NIXOS_SET_ENVIRONMENT_DONE" ] && . /etc/set-environment
-        hmenv=~/.nix-profile/etc/profile.d/hm-session-vars.sh
-        [ -f "$hmenv" ] && . "$hmenv"
-        exec ${pkgs.nushell}/bin/nu "$@"
-      '';
-
-      checkPhase = "";
-    })
-    // {
-      shellPath = "/bin/nu";
-    };
 in
 {
   imports = [
     inputs.agenix.nixosModules.age
     inputs.home-manager.nixosModules.home-manager
     ./nix-settings.nix
+    ../../hacks/nushell-wrapper.nix
     ../../hacks/magic-gc/nixos.nix
   ];
 
@@ -76,7 +59,7 @@ in
   };
 
   nix = {
-    package = pkgs.lix;
+    package = lib.mkDefault pkgs.lix;
 
     nixPath = [ "nixpkgs=flake:nixpkgs" ];
 
@@ -86,21 +69,21 @@ in
 
   programs.ssh.knownHosts = lib.mapAttrs (_: v: { publicKey = v; }) (import ../../keys.nix);
 
-  environment.shells = [ nushell-wrapped ];
+  environment.shells = [ pkgs.nushell-wrapped ];
 
   users = {
     mutableUsers = false;
 
     users = {
       root = {
-        shell = nushell-wrapped;
+        shell = pkgs.nushell-wrapped;
         openssh.authorizedKeys.keys = [ keys.k900 ];
       };
       k900 = {
         isNormalUser = true;
         hashedPassword = "$y$j9T$vLsh8tc6J1/NNTt8qKE2N/$1CVRI/qDhSNXeAz.tUO/W0UF4jmgmS5V81ZDhgw/Xo4";
         extraGroups = [ "wheel" ];
-        shell = nushell-wrapped;
+        shell = pkgs.nushell-wrapped;
         openssh.authorizedKeys.keys = [ keys.k900 ];
         description = "Ilya K";
       };

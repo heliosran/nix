@@ -1,16 +1,10 @@
 {
-  inputs,
   lib,
   config,
   pkgs,
   ...
 }:
 {
-  # intentionally duplicated
-  imports = [ ../base/nix-settings.nix ];
-
-  nix.package = lib.mkDefault inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
-
   home = {
     # DO NOT try this at home
     stateVersion = lib.trivial.release;

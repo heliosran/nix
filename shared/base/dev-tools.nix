@@ -1,7 +1,6 @@
 {
   config,
   inputs,
-  lib,
   options,
   pkgs,
   ...
@@ -69,7 +68,7 @@
     SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
   };
 
-  nix.package = lib.mkForce inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  nix.package = inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   # allow podman without sudo for minikube
   security.sudo-rs.extraConfig = ''

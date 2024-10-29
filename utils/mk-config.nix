@@ -102,14 +102,11 @@ let
     patchedInputs.home-manager.lib.homeManagerConfiguration {
       pkgs = patchedNixpkgsBySystem.${system};
       modules = [
-        ../shared/home
-        ../shared/home/dev-tools.nix
-        ../hacks/magic-gc/home.nix
+        ../shared/home/standalone.nix
         {
           home = {
             inherit username homeDirectory;
           };
-          programs.home-manager.enable = true;
         }
       ] ++ extraModules;
       extraSpecialArgs = specialArgs;
