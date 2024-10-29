@@ -267,6 +267,8 @@
         };
     };
 
+    # for nushell wrapper to pick up HM things
+    bash.enable = true;
     # fish.enable = true; # only for nushell completions really
     carapace.enable = true;
     nushell = {
