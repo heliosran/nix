@@ -65,6 +65,8 @@ in
 
     distributedBuilds = true;
     daemonCPUSchedPolicy = "batch";
+
+    settings.trusted-users = [ "k900" ];
   };
 
   programs.ssh.knownHosts = lib.mapAttrs (_: v: { publicKey = v; }) (import ../../keys.nix);
