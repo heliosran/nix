@@ -266,7 +266,7 @@
         f: with f; {
           nixpkgs = [
             # cursed fhsenvs
-            (npr 351928 "sha256-ddOP59jDrmixTpi+ceVD9EqI95qayIgrWW5qm5seIHk=")
+            (npr 351928 "sha256-JgKq3JdXtETOH1lCd3JsZ2rgJw3AX7Ah15YDWR8H0BE=")
           ];
         };
     }; rec {
