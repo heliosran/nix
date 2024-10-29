@@ -309,6 +309,7 @@ try {
   if ("~/.config/rbw/config.json" | path exists) {
     systemctl --user start rbw-agent
     rbw unlock
+
     if not (try { ssh-add -l | str contains "stdin" } catch { false }) {
       rbw get 'SSH key' | ssh-add -
     }
@@ -317,10 +318,5 @@ try {
     $env.GITLAB_TOKEN = (rbw get "Gitlab token")
     $env.GITHUB_TOKEN = (rbw get "Github token")
     $env.NIX_CONFIG = $"access-tokens = github.com=($env.GITHUB_TOKEN) gitlab.com=PAT:($env.GITLAB_TOKEN)"
-
-    # hack to unlock keyring on work laptop with fprintd
-    if not (which gnome-keyring-daemon | is-empty) {
-      rbw get 'Tinkoff' 'i.katsnelson' | gnome-keyring-daemon --login | ignore
-    }
   }
 }
