@@ -68,6 +68,12 @@ in
         networks.wl24g = {
           ssid = "Test 2G";
           authentication = authSettings;
+
+          settings = {
+            # enable 4addr mode and join the bridge
+            wds_sta = 1;
+            bridge = "br-lan";
+          };
         };
       };
 
@@ -124,8 +130,14 @@ in
         networks.wl5g = {
           ssid = "Test 5G";
           authentication = authSettings;
-          # enable RNR to advertise our 6GHz BSS on the 5GHz band
-          settings.rnr = 1;
+          settings = {
+            # enable RNR to advertise our 6GHz BSS on the 5GHz band
+            rnr = 1;
+
+            # enable 4addr mode and join the bridge
+            wds_sta = 1;
+            bridge = "br-lan";
+          };
         };
       };
 
@@ -188,6 +200,10 @@ in
             # 1 = enabled
             # [This is required by the spec for 6GHz]
             beacon_prot = 1;
+
+            # enable 4addr mode and join the bridge
+            wds_sta = 1;
+            bridge = "br-lan";
           };
         };
       };
