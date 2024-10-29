@@ -16,22 +16,18 @@ in
 
   environment.systemPackages = [ pkgs.iw ];
 
-  systemd.network = {
-    enable = true;
-
-    links = {
-      "50-wl24g" = {
-        matchConfig.MACAddress = "00:0c:43:26:60:10";
-        linkConfig.Name = "wl24g";
-      };
-      "50-wl5g" = {
-        matchConfig.MACAddress = "00:0c:43:26:60:b8";
-        linkConfig.Name = "wl5g";
-      };
-      "50-wl6g" = {
-        matchConfig.MACAddress = "00:0c:43:26:60:12";
-        linkConfig.Name = "wl6g";
-      };
+  systemd.network.links = {
+    "50-wl24g" = {
+      matchConfig.MACAddress = "00:0c:43:26:60:10";
+      linkConfig.Name = "wl24g";
+    };
+    "50-wl5g" = {
+      matchConfig.MACAddress = "00:0c:43:26:60:b8";
+      linkConfig.Name = "wl5g";
+    };
+    "50-wl6g" = {
+      matchConfig.MACAddress = "00:0c:43:26:60:12";
+      linkConfig.Name = "wl6g";
     };
   };
 

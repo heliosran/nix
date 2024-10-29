@@ -1,12 +1,8 @@
 {
   systemd.network = {
-    enable = true;
-
-    netdevs.br-lan = {
-      netdevConfig = {
-        Name = "br-lan";
-        Kind = "bridge";
-      };
+    netdevs.br-lan.netdevConfig = {
+      Name = "br-lan";
+      Kind = "bridge";
     };
 
     networks.lan-ports = {

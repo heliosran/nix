@@ -1,12 +1,6 @@
 {
-  networking.useDHCP = false;
-
-  systemd.network = {
-    enable = true;
-
-    networks.upstream = {
-      name = "wan";
-      DHCP = "ipv4";
-    };
+  systemd.network.networks.upstream = {
+    name = "wan";
+    DHCP = "ipv4";
   };
 }

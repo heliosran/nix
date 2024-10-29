@@ -11,4 +11,7 @@
     ./bananya/hostapd.nix
     ./bananya/uplink.nix
   ];
+
+  networking.useDHCP = false;
+  systemd.network.enable = true;
 }
