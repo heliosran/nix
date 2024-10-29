@@ -9,6 +9,7 @@
 
     ./bananya/downlink.nix
     ./bananya/hostapd.nix
+    ./bananya/interfaces.nix
     ./bananya/uplink.nix
   ];
 
