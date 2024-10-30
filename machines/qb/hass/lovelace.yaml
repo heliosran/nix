@@ -56,9 +56,9 @@ views:
           - type: custom:decluttering-card
             template: androidtv_remote
             variables:
-              - remote_id: remote.chromecast
-              - media_player_id: media_player.chromecast
-              - adb_id: media_player.android_tv_sabrina
+              - remote_id: remote.google_tv_streamer
+              - media_player_id: media_player.google_tv_streamer
+              - adb_id: media_player.android_tv_kirkwood_home
               - speaker_id: media_player.soundbar
           - type: entities
             entities:
@@ -70,28 +70,18 @@ views:
           - type: horizontal-stack
             cards:
               - type: custom:button-card
-                icon: mdi:google-chrome
-                size: 30%
+                icon: mdi:youtube-tv
+                size: 15%
                 tap_action:
                   action: call-service
                   service: media_player.select_source
                   target:
                     entity_id: media_player.tv
                   data:
-                    source: Chromecast
-              - type: custom:button-card
-                icon: mdi:android
-                size: 30%
-                tap_action:
-                  action: call-service
-                  service: media_player.select_source
-                  target:
-                    entity_id: media_player.tv
-                  data:
-                    source: Homatics
+                    source: Google TV
               - type: custom:button-card
                 icon: mdi:monitor
-                size: 30%
+                size: 15%
                 tap_action:
                   action: call-service
                   service: media_player.select_source
@@ -135,15 +125,8 @@ views:
         variables:
           - remote_id: remote.4k_android_tv_box
           - media_player_id: media_player.4k_android_tv_box
-          - adb_id: media_player.android_tv_yyc_wl
+          - adb_id: media_player.android_tv_yyc_home
           - speaker_id: media_player.4k_android_tv_box
-      - type: custom:decluttering-card
-        template: androidtv_remote
-        variables:
-          - remote_id: remote.box_r_4k_plus
-          - media_player_id: media_player.box_r_4k_plus
-          - adb_id: media_player.android_tv_yyj_wl
-          - speaker_id: media_player.soundbar
 decluttering_templates:
   androidtv_remote:
     card:
