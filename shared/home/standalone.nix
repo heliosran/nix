@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   pkgs,
   ...
@@ -14,7 +13,7 @@
   ];
 
   programs.home-manager.enable = true;
-  nix.package = inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  nix.package = pkgs.lix;
 
   # install nushell wrapper as a normal package on standalone
   home.packages = [
