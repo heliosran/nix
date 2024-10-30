@@ -1,5 +1,23 @@
 { lib, pkgs, ... }:
 {
+  # FIXME: patched androidtv for ATV 14 compat
+  nixpkgs.overlays = [
+    (final: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (_: pprev: {
+          androidtv = pprev.androidtv.overrideAttrs {
+            src = final.fetchFromGitHub {
+              owner = "K900";
+              repo = "python-androidtv";
+              rev = "65fed2f2e27826787ed4158b70f9cc7122bd1e78";
+              hash = "sha256-0MqCgrvkpppO22eM/zf66nVtEw/14QLaKiF7M653cYI=";
+            };
+          };
+        })
+      ];
+    })
+  ];
+
   services = {
     home-assistant = {
       enable = true;
