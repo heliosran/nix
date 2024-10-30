@@ -267,6 +267,8 @@
           nixpkgs = [
             # cursed fhsenvs
             (npr 351928 "sha256-ohb7ph1MKZ70ZrvUAZJI9GD6rJLjOk/DSJCioI4Pawk=")
+            # jellyfin update
+            (npr 351966 "sha256-0j6uzkI7wwodDvGuh6FQ5idJZGljmHd0l06qfdBoZRQ=")
           ];
         };
     }; rec {
