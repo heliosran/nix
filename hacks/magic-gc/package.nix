@@ -1,22 +1,14 @@
 {
   writeShellScriptBin,
   nix,
-  elevateToRoot ? true,
 }:
 writeShellScriptBin "gc" ''
   # automagically GC all the known profiles
   set -eu
 
-  ${
-    if elevateToRoot then
-      ''
-        if [ $(id -u) -ne 0 ]; then
-          exec sudo $0 $@
-        fi
-      ''
-    else
-      ""
-  }
+  if [ $(id -u) -ne 0 ]; then
+    exec sudo $0 $@
+  fi
 
   log() {
     echo -ne '\033[0;32m'
