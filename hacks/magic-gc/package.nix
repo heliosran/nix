@@ -6,7 +6,7 @@ writeShellScriptBin "gc" ''
   # automagically GC all the known profiles
   set -eu
 
-  if [ $(id -u) -ne 0 && -t 0 ]; then
+  if [[ $(id -u) -ne 0 && -t 0 ]]; then
     exec sudo $0 $@
   fi
 
