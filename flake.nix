@@ -269,6 +269,8 @@
             (npr 351928 "sha256-ohb7ph1MKZ70ZrvUAZJI9GD6rJLjOk/DSJCioI4Pawk=")
             # jellyfin update
             (npr 351966 "sha256-0j6uzkI7wwodDvGuh6FQ5idJZGljmHd0l06qfdBoZRQ=")
+            # urlwatch update
+            (npr 352591 "sha256-Czq7nMPxvjWqeqnutdyL7kcOEF/e5pykIwzQUbmbHqA=")
           ];
         };
     }; rec {
