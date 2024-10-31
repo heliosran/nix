@@ -6,7 +6,7 @@ writeShellScriptBin "gc" ''
   # automagically GC all the known profiles
   set -eu
 
-  if [ $(id -u) -ne 0 ]; then
+  if [ $(id -u) -ne 0 && -t 0 ]; then
     exec sudo $0 $@
   fi
 
@@ -26,7 +26,7 @@ writeShellScriptBin "gc" ''
   ; do
     if [ -d $profile ]; then
       log "Cleaning up profile $profile..."
-      ${nix}/bin/nix-env --profile $profile --delete-generations $time
+      ${nix}/bin/nix-env --profile $profile --delete-generations $time || true
     fi
   done
 
