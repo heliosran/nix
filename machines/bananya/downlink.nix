@@ -17,9 +17,7 @@
         linkConfig.RequiredForOnline = false;
 
         networkConfig = {
-          Address = "10.1.1.1/24";
-          DHCPServer = true;
-          IPMasquerade = "ipv4";
+          Address = "10.1.0.1/24";
           ConfigureWithoutCarrier = true;
         };
       };

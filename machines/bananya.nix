@@ -7,9 +7,12 @@
 
     ../shared/applications/tailscale.nix
 
+    ./bananya/dhcp.nix
+    ./bananya/dns.nix
     ./bananya/downlink.nix
     ./bananya/hostapd.nix
     ./bananya/interfaces.nix
+    ./bananya/routing.nix
     ./bananya/uplink.nix
   ];
 
