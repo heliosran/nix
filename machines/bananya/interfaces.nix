@@ -12,8 +12,8 @@
       remapAll = lib.attrsets.mapAttrs' remap;
     in
     remapAll {
-      sfp-wan = "02:57:ad:50:06:8b";
-      sfp-lan = "02:57:ad:50:06:8a";
+      wan-sfp = "02:57:ad:50:06:8b";
+      lan-sfp = "02:57:ad:50:06:8a";
       wl24g = "00:0c:43:26:60:10";
       wl5g = "00:0c:43:26:60:b8";
       wl6g = "00:0c:43:26:60:12";
