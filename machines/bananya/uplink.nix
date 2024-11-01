@@ -43,7 +43,7 @@
             allowed-ips 0.0.0.0/0,::/0 \
             advanced-security on
 
-          nft add flowtable ip nat f { devices = {"awg"} \; }
+          nft add flowtable ip forward-offload f { devices = {"awg"} \; }
         '';
       };
     };
