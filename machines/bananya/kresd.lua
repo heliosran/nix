@@ -15,7 +15,6 @@ net.listen('127.0.0.1', 8453, { kind = 'webmgmt' })
 
 tailnet = policy.todnames({'ts.0upti.me', 'nodes.ts.0upti.me'})
 
--- FIXME: DoH or something
 policy.add(
     policy.suffix(
         policy.FLAGS({'NO_CACHE'}),
@@ -32,7 +31,7 @@ policy.add(
 
 policy.add(
     policy.all(
-        policy.STUB('192.168.0.1')
+        policy.STUB('10.11.0.1')
     )
 )
 -- FIXME: dnstap -> policy routing
