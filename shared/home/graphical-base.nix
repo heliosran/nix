@@ -76,6 +76,8 @@
       };
 
       configFile = {
+        # let HM manage GTK settings
+        kded5rc."Module-gtkconfig".autoload = false;
         spectaclerc = {
           General.clipboardGroup = "PostScreenshotCopyImage";
           ImageSave.imageSaveLocation = config.home.homeDirectory;
