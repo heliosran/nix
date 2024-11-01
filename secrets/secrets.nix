@@ -111,4 +111,9 @@ with keys;
     index
     k900
   ];
+
+  "wg-bananya.age".publicKeys = [
+    bananya
+    k900
+  ];
 }

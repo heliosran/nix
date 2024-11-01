@@ -1,6 +1,91 @@
+{ pkgs, ... }:
 {
-  systemd.network.networks.upstream = {
-    name = "wan";
-    DHCP = "ipv4";
+  imports = [
+    ../../hacks/amneziawg
+  ];
+
+  age.secrets.wg-private.file = ../../secrets/wg-bananya.age;
+
+  systemd = {
+    services = {
+      amneziawg = {
+        after = [ "nftables.service" ];
+        wantedBy = [ "network.target" ];
+
+        serviceConfig.Type = "oneshot";
+
+        path = [
+          pkgs.amneziawg-tools
+          pkgs.iproute2
+          pkgs.nftables
+        ];
+
+        script = ''
+          ip link add awg type amneziawg
+
+          awg set awg \
+            private-key /run/agenix/wg-private \
+            jc 5 \
+            jmin 40 \
+            jmax 70 \
+            s1 10 \
+            s2 5 \
+            h1 1548060210 \
+            h2 1423311709 \
+            h3 1803398043 \
+            h4 1351438416
+
+          awg set awg \
+            peer "4qLu8VJ2Lq/4mTSx9zY8IQwAs02dTvAB0zdySf2mimo=" \
+            preshared-key /run/agenix/wg-private \
+            endpoint 95.216.204.176:51822 \
+            persistent-keepalive 30 \
+            allowed-ips 0.0.0.0/0,::/0 \
+            advanced-security on
+
+          nft add flowtable ip nat f { devices = {"awg"} \; }
+        '';
+      };
+    };
+
+    network = {
+      networks = {
+        upstream = {
+          name = "wan";
+          DHCP = "ipv4";
+        };
+
+        amnezia = {
+          name = "awg";
+          address = [
+            "10.11.0.78/32"
+            "fdb0:6e09:474c::4e/128"
+            "fdb0:6e09:474c:4e::/64"
+          ];
+          routes = [
+            {
+              Destination = "10.11.0.0/16";
+              Scope = "link";
+            }
+            {
+              Destination = "fdb0:6e09:474c::1/48";
+            }
+            {
+              Destination = "0.0.0.0/0";
+              Table = "vpn";
+              Scope = "link";
+            }
+            {
+              Destination = "::/0";
+              Table = "vpn";
+            }
+          ];
+        };
+      };
+
+      wait-online.ignoredInterfaces = [ "awg" ];
+
+      config.networkConfig.RouteTable = "vpn:100";
+    };
   };
 }
