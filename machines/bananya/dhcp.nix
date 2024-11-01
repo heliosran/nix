@@ -39,7 +39,6 @@
             }
           ];
 
-          # FIXME: split up the pool, static leases
           subnet4 = [
             {
               id = 1;
