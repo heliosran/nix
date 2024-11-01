@@ -112,6 +112,10 @@ with keys;
     k900
   ];
 
+  "bananya-wireless-password.age".publicKeys = [
+    bananya
+    k900
+  ];
   "wg-bananya.age".publicKeys = [
     bananya
     k900

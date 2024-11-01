@@ -8,15 +8,13 @@ let
   authSettings = {
     mode = "wpa3-sae-transition";
     enableRecommendedPairwiseCiphers = true;
-    wpaPassword = "beepboop";
-    saePasswords = [
-      {
-        password = "beepboop";
-      }
-    ];
+    wpaPasswordFile = "/run/agenix/wireless-password";
+    saePasswordsFile = "/run/agenix/wireless-password";
   };
 in
 {
+  age.secrets.wireless-password.file = ../../secrets/bananya-wireless-password.age;
+
   hardware.wirelessRegulatoryDatabase = true;
 
   environment.systemPackages = [ pkgs.iw ];
