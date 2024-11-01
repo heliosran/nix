@@ -1,6 +1,4 @@
 {
-  config,
-  inputs,
   lib,
   pkgs,
   ...
@@ -12,19 +10,11 @@ let
 
   aipv4 = "10.11.0.1";
   aipv6 = "fdb0:6e09:474c::1";
-
-  awg-tools = pkgs.callPackage ../../hacks/amneziawg/tools.nix { src = inputs.amneziawg-tools; };
 in
 {
-  boot = {
-    extraModulePackages = [
-      (config.boot.kernelPackages.callPackage ../../hacks/amneziawg/kernel.nix {
-        src = inputs.amneziawg-linux-kernel-module;
-      })
-    ];
-
-    kernelModules = [ "amneziawg" ];
-  };
+  imports = [
+    ../../hacks/amneziawg
+  ];
 
   networking = {
     nat = {
@@ -70,7 +60,7 @@ in
 
         path = [
           pkgs.iproute2
-          awg-tools
+          pkgs.amneziawg-tools
         ];
 
         script = ''
@@ -181,7 +171,7 @@ in
   environment = {
     systemPackages = [
       pkgs.wireguard-tools
-      awg-tools
+      pkgs.amneziawg-tools
     ];
   };
 }
