@@ -45,13 +45,7 @@
               id = 1;
               subnet = "10.1.0.0/16";
               pools = [ { pool = "10.1.0.2 - 10.1.0.254"; } ];
-              reservations = [
-                {
-                  hw-address = "B4:8C:9D:01:F4:07";
-                  ip-address = "10.1.1.2";
-                  hostname = "akane";
-                }
-              ];
+              reservations = import ./dhcp-hosts.nix;
             }
           ];
         };

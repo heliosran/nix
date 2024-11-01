@@ -1,0 +1,120 @@
+[
+  # x.0.0/16: dynamic
+
+  # x.1.0/16: workstations
+  {
+    hw-address = "D8:43:AE:5D:47:C1";
+    hostname = "sayaka";
+    ip-address = "10.1.1.1";
+  }
+
+  {
+    hw-address = "B4:8C:9D:01:F4:07";
+    hostname = "akane";
+    ip-address = "10.1.1.2";
+  }
+
+  {
+    hw-address = "2C:3B:70:AA:14:71";
+    hostname = "gura";
+    ip-address = "10.1.1.3";
+  }
+
+  # x.2.0/16: servers
+  {
+    hw-address = "D2:C6:68:60:22:F9";
+    hostname = "qb";
+    ip-address = "10.1.2.1";
+  }
+
+  {
+    hw-address = "DA:42:BF:0F:9D:1C";
+    hostname = "morgana";
+    ip-address = "10.1.2.2";
+  }
+
+  {
+    hw-address = "A6:B4:66:5E:1D:2D";
+    hostname = "index";
+    ip-address = "10.1.2.3";
+  }
+
+  # x.3.0/16: media devices
+  {
+    hw-address = "B4:B2:91:50:BC:2A";
+    hostname = "tv";
+    ip-address = "10.1.3.1";
+  }
+
+  {
+    hw-address = "10:2B:41:0A:30:90";
+    hostname = "soundbar";
+    ip-address = "10.1.3.2";
+  }
+
+  {
+    hw-address = "D4:CF:F9:C7:2E:02";
+    hostname = "yyj";
+    ip-address = "10.1.3.3";
+  }
+
+  {
+    hw-address = "14:85:54:EE:22:78";
+    hostname = "yyc";
+    ip-address = "10.1.3.4";
+  }
+  {
+    hw-address = "50:A0:30:03:AE:40";
+    hostname = "sabrina";
+    ip-address = "10.1.3.5";
+  }
+
+  {
+    hw-address = "B8:7B:D4:96:25:15";
+    hostname = "kirkwood";
+    ip-address = "10.1.3.6";
+  }
+
+  # x.4.0/16: appliances
+  {
+    hw-address = "B8:8C:29:60:24:0A";
+    hostname = "ac-livingroom";
+    ip-address = "10.1.4.1";
+  }
+
+  {
+    hw-address = "B8:8C:29:59:BC:34";
+    hostname = "ac-bedroom";
+    ip-address = "10.1.4.2";
+  }
+
+  {
+    hw-address = "B8:4D:43:99:10:D9";
+    hostname = "succ";
+    ip-address = "10.1.4.3";
+  }
+
+  {
+    hw-address = "4C:EB:D6:CB:D5:4C";
+    hostname = "printer-plug";
+    ip-address = "10.1.4.4";
+  }
+
+  {
+    hw-address = "AE:0B:FB:EC:08:6F";
+    hostname = "kettle";
+    ip-address = "10.1.4.5";
+  }
+
+  {
+    hw-address = "4C:BC:E9:89:15:76";
+    hostname = "washer";
+    ip-address = "10.1.4.6";
+  }
+
+  {
+    hw-address = "E0:BB:9E:7C:C9:1B";
+    hostname = "l3256";
+    ip-address = "10.1.4.7";
+  }
+]
