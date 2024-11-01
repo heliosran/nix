@@ -13,7 +13,26 @@ http.prometheus.namespace = 'kresd_'
 
 net.listen('127.0.0.1', 8453, { kind = 'webmgmt' })
 
--- FIXME: DoH or something
-policy.add(policy.all(policy.FORWARD('192.168.0.1')))
+tailnet = policy.todnames({'ts.0upti.me', 'nodes.ts.0upti.me'})
 
+-- FIXME: DoH or something
+policy.add(
+    policy.suffix(
+        policy.FLAGS({'NO_CACHE'}),
+        tailnet
+    )
+)
+
+policy.add(
+    policy.suffix(
+        policy.STUB('100.100.100.100'),
+        tailnet
+    )
+)
+
+policy.add(
+    policy.all(
+        policy.STUB('192.168.0.1')
+    )
+)
 -- FIXME: dnstap -> policy routing
