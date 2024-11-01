@@ -22,6 +22,10 @@
           interfaces-config = {
             dhcp-socket-type = "raw";
             interfaces = [ "br-lan" ];
+
+            # stupid hack to make Kea wait ~forever (really one day) for the bridge to be up
+            service-sockets-max-retries = 86400000;
+            service-sockets-retry-wait-time = 1000;
           };
 
           option-data = [
