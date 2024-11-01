@@ -80,6 +80,13 @@
               Table = "vpn";
             }
           ];
+          routingPolicyRules = [
+            {
+              Priority = 1;
+              FirewallMark = "0x10000/0xff0000";
+              Table = "vpn";
+            }
+          ];
         };
       };
 
