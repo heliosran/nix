@@ -17,7 +17,7 @@
         linkConfig.RequiredForOnline = false;
 
         networkConfig = {
-          Address = "10.1.0.1/24";
+          Address = "10.1.0.1/16";
           ConfigureWithoutCarrier = true;
         };
       };
