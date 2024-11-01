@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  utils,
+  ...
+}:
 let
   authSettings = {
     mode = "wpa3-sae-transition";
@@ -17,7 +22,7 @@ in
   environment.systemPackages = [ pkgs.iw ];
 
   systemd.services.hostapd = {
-    after = [ "sys-devices-virtual-net-br\x2dlan.device" ];
+    after = [ (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device") ];
 
     # This makes hostapd_cli work, because it creates sockets in /tmp
     serviceConfig.PrivateTmp = lib.mkForce false;
