@@ -1,7 +1,34 @@
 {
-  networking.nat = {
+  networking.nftables = {
     enable = true;
-    internalIPs = [ "10.1.0.0/24" ];
-    externalInterface = "wan";
+    checkRuleset = false; # doesn't support flowtables
+
+    tables.nat = {
+      name = "nat";
+      family = "ip"; # v4
+      content = ''
+        flowtable f {
+          hook ingress priority 0;
+          devices = { "br-lan", "wan", "wan-sfp" };
+          counter;
+          # FIXME: doesn't work yet
+          # flags offload;
+        }
+
+        chain prerouting {
+          type nat hook prerouting priority dstnat; policy accept;
+        }
+
+        chain forward {
+          type filter hook forward priority 0; policy accept;
+          meta l4proto { tcp, udp } flow add @f;
+        }
+
+        chain postrouting {
+          type nat hook postrouting priority srcnat; policy accept;
+          iifname "br-lan" masquerade;
+        }
+      '';
+    };
   };
 }
