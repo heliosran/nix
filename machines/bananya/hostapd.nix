@@ -130,7 +130,7 @@ in
       };
 
       wl6g = {
-        # FIXME: does not send beacons whatsoever, investigate
+        # FIXME: isn't detected, investigate
         band = "5g";
         channel = 0;
         countryCode = "RU";
