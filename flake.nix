@@ -239,6 +239,15 @@
       url = "github:K900/linux/bpi-r4";
       flake = false;
     };
+
+    splitbrain = {
+      url = "gitlab:K900/splitbrain";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+        pre-commit-hooks.follows = "pre-commit-hooks";
+      };
+    };
   };
 
   nixConfig = {

@@ -951,6 +951,7 @@
         "rust-cross-windows": "rust-cross-windows",
         "scd4x-exporter": "scd4x-exporter",
         "spicetify-nix": "spicetify-nix",
+        "splitbrain": "splitbrain",
         "systems": "systems_2",
         "trackerlist": "trackerlist",
         "uboot-bpi-r4": "uboot-bpi-r4",
@@ -1062,6 +1063,32 @@
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
         "type": "github"
+      }
+    },
+    "splitbrain": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pre-commit-hooks": [
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1730564598,
+        "narHash": "sha256-C2N2pCuGvHwBtm89sDHmnnYGNhixkfg/XBoMcYEqLa4=",
+        "owner": "K900",
+        "repo": "splitbrain",
+        "rev": "c02b14ed03e3bc7604c121ffa14ed5dff1a66cf8",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "K900",
+        "repo": "splitbrain",
+        "type": "gitlab"
       }
     },
     "systems": {

@@ -6,6 +6,7 @@ modules = {
     "stats",
     "predict",
     "http",
+    "dnstap",
 }
 
 http.config({ tls = false })
@@ -34,4 +35,8 @@ policy.add(
         policy.STUB('10.11.0.1')
     )
 )
--- FIXME: dnstap -> policy routing
+
+dnstap.config({
+    socket_path = "/run/splitbrain/dnstap",
+    client = { log_responses = true },
+})

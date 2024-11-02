@@ -13,6 +13,7 @@
     ./bananya/hostapd.nix
     ./bananya/interfaces.nix
     ./bananya/routing.nix
+    ./bananya/splitbrain.nix
     ./bananya/uplink.nix
   ];
 

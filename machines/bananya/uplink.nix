@@ -83,7 +83,7 @@
           routingPolicyRules = [
             {
               Priority = 1;
-              FirewallMark = "0x10000/0xff0000";
+              FirewallMark = "0x0100/0xff00";
               Table = "vpn";
             }
           ];
