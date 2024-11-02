@@ -6,7 +6,6 @@
 }:
 let
   authSettings = {
-    mode = "wpa3-sae-transition";
     enableRecommendedPairwiseCiphers = true;
     wpaPasswordFile = "/run/agenix/wireless-password";
     saePasswordsFile = "/run/agenix/wireless-password";
@@ -58,12 +57,17 @@ in
 
         networks.wl24g = {
           ssid = "Asami";
-          authentication = authSettings;
+          authentication = authSettings // {
+            mode = "wpa2-sha1"; # old devices don't like WPA3
+          };
 
           settings = {
             # enable 4addr mode and join the bridge
             wds_sta = 1;
             bridge = "br-lan";
+
+            # disable 802.11w for old devices
+            ieee80211w = 0;
           };
         };
       };
@@ -120,7 +124,9 @@ in
 
         networks.wl5g = {
           ssid = "Korra";
-          authentication = authSettings;
+          authentication = authSettings // {
+            mode = "wpa3-sae-transition";
+          };
           settings = {
             # enable RNR to advertise our 6GHz BSS on the 5GHz band
             rnr = 1;
