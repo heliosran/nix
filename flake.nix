@@ -276,6 +276,8 @@
           nixpkgs = [
             # cursed fhsenvs
             (npr 351928 "sha256-ohb7ph1MKZ70ZrvUAZJI9GD6rJLjOk/DSJCioI4Pawk=")
+            # midea fix
+            (npr 353216 "sha256-rRO4dw8zy60jwx+4mMg37Yvvet7AjQyzHwqE8WUaqlg=")
           ];
         };
     }; rec {
