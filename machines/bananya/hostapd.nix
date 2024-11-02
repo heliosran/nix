@@ -62,6 +62,7 @@ in
           ssid = "Asami";
           authentication = authSettings // {
             mode = "wpa2-sha1"; # old devices don't like WPA3
+            enableRecommendedPairwiseCiphers = false;
           };
 
           settings = {
