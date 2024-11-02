@@ -14,7 +14,7 @@ http.prometheus.namespace = 'kresd_'
 
 net.listen('127.0.0.1', 8453, { kind = 'webmgmt' })
 
-tailnet = policy.todnames({'ts.0upti.me', 'nodes.ts.0upti.me'})
+tailnet = policy.todnames({'.ts.0upti.me'})
 
 policy.add(
     policy.suffix(
