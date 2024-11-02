@@ -21,6 +21,9 @@ in
   systemd.services.hostapd = {
     after = [ (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device") ];
 
+    # don't take down the network
+    reloadIfChanged = true;
+
     # This makes hostapd_cli work, because it creates sockets in /tmp
     serviceConfig.PrivateTmp = lib.mkForce false;
   };
