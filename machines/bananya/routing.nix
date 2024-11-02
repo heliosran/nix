@@ -2,7 +2,7 @@
   networking = {
     nat = {
       enable = true;
-      internalIPs = [ "10.1.0.0/16" ];
+      internalIPs = [ "192.168.0.0/16" ];
     };
 
     nftables = {

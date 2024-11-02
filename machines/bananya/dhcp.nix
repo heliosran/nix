@@ -31,11 +31,11 @@
           option-data = [
             {
               name = "routers";
-              data = "10.1.0.1";
+              data = "192.168.0.1";
             }
             {
               name = "domain-name-servers";
-              data = "10.1.0.1";
+              data = "192.168.0.1";
             }
             {
               name = "domain-name";
@@ -46,8 +46,8 @@
           subnet4 = [
             {
               id = 1;
-              subnet = "10.1.0.0/16";
-              pools = [ { pool = "10.1.0.2 - 10.1.0.254"; } ];
+              subnet = "192.168.0.0/16";
+              pools = [ { pool = "192.168.0.2 - 192.168.0.254"; } ];
               reservations = import ./dhcp-hosts.nix;
             }
           ];

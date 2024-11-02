@@ -57,7 +57,7 @@ in
         };
 
         networks.wl24g = {
-          ssid = "Test 2G";
+          ssid = "Asami";
           authentication = authSettings;
 
           settings = {
@@ -119,7 +119,7 @@ in
         };
 
         networks.wl5g = {
-          ssid = "Test 5G";
+          ssid = "Korra";
           authentication = authSettings;
           settings = {
             # enable RNR to advertise our 6GHz BSS on the 5GHz band
