@@ -26,12 +26,11 @@
         "androidtv"
         "androidtv_remote"
         "cast" # required by ... something?
-        "dhcp" # required by esphome
-        "esphome"
         "met"
         "mobile_app"
         "mqtt"
         "ssdp" # required by webostv
+        "tasmota"
         "webostv"
       ];
 
