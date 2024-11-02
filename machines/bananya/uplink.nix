@@ -53,6 +53,8 @@
         upstream = {
           name = "wan";
           DHCP = "ipv4";
+
+          linkConfig.RequiredForOnline = true;
         };
 
         amnezia = {
@@ -87,6 +89,8 @@
               Table = "vpn";
             }
           ];
+
+          linkConfig.RequiredForOnline = true;
         };
       };
 
