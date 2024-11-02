@@ -24,7 +24,6 @@
     ./qb/grafana/blackbox_exporter.nix
 
     ./qb/grafana/scrape_akane.nix
-    ./qb/grafana/scrape_router.nix
     ./qb/grafana/scrape_sayaka.nix
 
     inputs.scd4x-exporter.nixosModules.default
