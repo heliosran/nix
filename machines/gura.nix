@@ -18,6 +18,7 @@
       autoStart = true;
       user = "k900";
       desktopSession = "plasma";
+      updater.splash = "jovian";
     };
     decky-loader = {
       enable = true;
