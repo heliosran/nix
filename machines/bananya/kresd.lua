@@ -14,21 +14,26 @@ http.prometheus.namespace = 'kresd_'
 
 net.listen('127.0.0.1', 8453, { kind = 'webmgmt' })
 
-tailnet = policy.todnames({'.ts.0upti.me'})
+function splitoff(name, server)
+    dnames = policy.todnames({name})
 
-policy.add(
-    policy.suffix(
-        policy.FLAGS({'NO_CACHE'}),
-        tailnet
+    policy.add(
+        policy.suffix(
+            policy.FLAGS({'NO_CACHE'}),
+            dnames
+        )
     )
-)
+    
+    policy.add(
+        policy.suffix(
+            policy.STUB(server),
+            dnames
+        )
+    )    
+end
 
-policy.add(
-    policy.suffix(
-        policy.STUB('100.100.100.100'),
-        tailnet
-    )
-)
+splitoff('home', '127.0.0.1@5353')
+splitoff('.ts.0upti.me', '100.100.100.100')
 
 policy.add(
     policy.all(

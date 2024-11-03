@@ -7,6 +7,7 @@
 
     ../shared/applications/tailscale.nix
 
+    ./bananya/ddns.nix
     ./bananya/dhcp.nix
     ./bananya/dns.nix
     ./bananya/downlink.nix
