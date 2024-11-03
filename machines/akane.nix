@@ -13,7 +13,7 @@ in
       # Tested safe
       "pcie_aspm.policy=powersupersave"
       # FIXME: try something for https://gitlab.freedesktop.org/drm/amd/-/issues/3647
-      "amdgpu.dcdebugmask=0x200"
+      "amdgpu.dcdebugmask=0x10"
     ];
 
     initrd.availableKernelModules = [
