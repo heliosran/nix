@@ -52,6 +52,7 @@
           name = "Fira Code";
           size = 13;
         };
+        extraConfig.General.StartInCurrentSessionDir = false;
       };
       defaultProfile = "default";
     };
