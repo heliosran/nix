@@ -61,8 +61,8 @@ in
         networks.wl24g = {
           ssid = "Asami";
           authentication = authSettings // {
-            mode = "wpa2-sha1"; # old devices don't like WPA3
-            enableRecommendedPairwiseCiphers = false;
+            mode = "wpa2-sha1"; # old devices don't like WPA3 (soundbar, vacuum, plug)
+            enableRecommendedPairwiseCiphers = false; # printer plug does not like any ciphers but CCMP being _even present_
           };
 
           settings = {
@@ -70,7 +70,7 @@ in
             wds_sta = 1;
             bridge = "br-lan";
 
-            # disable 802.11w for old devices
+            # disable 802.11w for old devices (soundbar, plug?)
             ieee80211w = 0;
           };
         };
