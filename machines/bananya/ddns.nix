@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   services = {
     knot = {
@@ -12,11 +12,17 @@
         };
 
         zone.home = {
-          file = pkgs.writeText "home.zone" ''
-            @ SOA bananya me.0upti.me 0 86400 7200 4000000 11200
-            @ NS bananya.home
-            bananya A 192.168.0.1
-          '';
+          file =
+            let
+              toRecord = { hostname, ip-address, ... }: "${hostname} A ${ip-address}";
+              records = map toRecord (import ./dhcp-hosts.nix);
+            in
+            pkgs.writeText "home.zone" ''
+              @ SOA bananya me.0upti.me 0 86400 7200 4000000 11200
+              @ NS bananya.home
+              bananya A 192.168.0.1
+              ${lib.concatStringsSep "\n" records}
+            '';
           acl = [ "dhcp_ddns" ];
           zonefile-sync = "-1"; # don't write the zonefile to disk
           zonefile-load = "difference-no-serial"; # but do load from disk

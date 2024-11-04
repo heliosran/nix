@@ -54,8 +54,6 @@
         };
       };
 
-      # FIXME: ddns?
-
       ctrl-agent = {
         enable = true;
         settings = {
