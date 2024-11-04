@@ -41,6 +41,10 @@
               name = "domain-name";
               data = "home";
             }
+            {
+              name = "domain-search";
+              data = "home";
+            }
           ];
 
           subnet4 = [
