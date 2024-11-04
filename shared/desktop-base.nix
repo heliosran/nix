@@ -13,6 +13,8 @@
 
     inputs.bootis.nixosModules.default
     inputs.bootis.nixosModules.theme-regular
+
+    ../hacks/kwallet-fdo.nix
   ];
 
   boot = {
