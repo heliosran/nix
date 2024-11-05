@@ -271,11 +271,15 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # qtdeclarative backport
+            (npr 353767 "sha256-OboikVBX5YRs098ie7KWyIy4oU36emmnPEMX/S4yoCE=")
+            # plasma 6.2.3
+            (npr 353866 "sha256-+oj5QkE+7iIxfVUBuQmq43OS9TJmNVoKNoETJs5yELw=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
