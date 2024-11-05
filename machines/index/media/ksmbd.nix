@@ -15,6 +15,9 @@
 
   environment.etc = {
     "ksmbd/ksmbd.conf".text = ''
+      [global]
+      server multi channel support = yes
+
       [media]
       comment = media share
       path = /media
