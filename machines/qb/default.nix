@@ -1,38 +1,38 @@
 { inputs, ... }:
 {
   imports = [
-    ../shared/platform/orangepi5.nix
-    ../shared/server.nix
+    ../../shared/platform/orangepi5.nix
+    ../../shared/server.nix
 
-    ../shared/applications/server/acme.nix
-    ../shared/applications/server/nginx.nix
-    ../shared/applications/server/postgres.nix
+    ../../shared/applications/server/acme.nix
+    ../../shared/applications/server/nginx.nix
+    ../../shared/applications/server/postgres.nix
 
-    ../shared/applications/monitoring
-    ../shared/applications/monitoring/nginx_exporter.nix
-    ../shared/applications/monitoring/postgres_exporter.nix
+    ../../shared/applications/monitoring
+    ../../shared/applications/monitoring/nginx_exporter.nix
+    ../../shared/applications/monitoring/postgres_exporter.nix
 
-    ../shared/applications/tailscale.nix
+    ../../shared/applications/tailscale.nix
 
-    ./qb/oauth2-proxy.nix
+    ./oauth2-proxy.nix
 
-    ./qb/grafana/grafana.nix
-    ./qb/grafana/loki.nix
-    ./qb/grafana/mimir.nix
-    ./qb/grafana/tempo.nix
+    ./grafana/grafana.nix
+    ./grafana/loki.nix
+    ./grafana/mimir.nix
+    ./grafana/tempo.nix
 
-    ./qb/grafana/blackbox_exporter.nix
+    ./grafana/blackbox_exporter.nix
 
-    ./qb/grafana/scrape_akane.nix
-    ./qb/grafana/scrape_sayaka.nix
+    ./grafana/scrape_akane.nix
+    ./grafana/scrape_sayaka.nix
 
     inputs.scd4x-exporter.nixosModules.default
 
-    ./qb/hass/hass.nix
-    ./qb/hass/flashmq
-    ./qb/succ-proxy.nix
+    ./hass/hass.nix
+    ./hass/flashmq
+    ./succ-proxy.nix
 
-    ./qb/urlwatch/config.nix
+    ./urlwatch/config.nix
   ];
 
   networking = {

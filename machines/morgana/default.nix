@@ -1,18 +1,18 @@
 {
   imports = [
-    ../shared/platform/orangepi3b.nix
-    ../shared/server.nix
+    ../../shared/platform/orangepi3b.nix
+    ../../shared/server.nix
 
-    ../shared/applications/server/acme.nix
-    ../shared/applications/server/nginx.nix
+    ../../shared/applications/server/acme.nix
+    ../../shared/applications/server/nginx.nix
 
-    ../shared/applications/monitoring
-    ../shared/applications/monitoring/nginx_exporter.nix
+    ../../shared/applications/monitoring
+    ../../shared/applications/monitoring/nginx_exporter.nix
 
-    ../shared/applications/tailscale.nix
+    ../../shared/applications/tailscale.nix
 
-    ./morgana/3dp
-    ./morgana/oauth2-proxy.nix
+    ./3dp
+    ./oauth2-proxy.nix
   ];
 
   networking = {

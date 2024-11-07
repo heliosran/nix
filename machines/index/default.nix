@@ -1,38 +1,38 @@
 { pkgs, ... }:
 {
   imports = [
-    ../shared/platform/cm3588-nas.nix
-    ../shared/server.nix
+    ../../shared/platform/cm3588-nas.nix
+    ../../shared/server.nix
 
-    ../shared/applications/server/acme.nix
-    ../shared/applications/server/nginx.nix
-    ../shared/applications/server/postgres.nix
+    ../../shared/applications/server/acme.nix
+    ../../shared/applications/server/nginx.nix
+    ../../shared/applications/server/postgres.nix
 
-    ../shared/applications/monitoring
-    ../shared/applications/monitoring/nginx_exporter.nix
-    ../shared/applications/monitoring/postgres_exporter.nix
+    ../../shared/applications/monitoring
+    ../../shared/applications/monitoring/nginx_exporter.nix
+    ../../shared/applications/monitoring/postgres_exporter.nix
 
-    ../shared/applications/tailscale.nix
+    ../../shared/applications/tailscale.nix
 
-    ./index/oauth2-proxy.nix
+    ./oauth2-proxy.nix
 
-    ./index/media/bazarr.nix
-    ./index/media/bitmagnet.nix
+    ./media/bazarr.nix
+    ./media/bitmagnet.nix
     # FIXME: horked, see https://github.com/NixOS/nixpkgs/issues/332776
-    # ./index/media/flaresolverr.nix
-    ./index/media/group.nix
-    ./index/media/i2p.nix
-    ./index/media/jellyfin.nix
-    ./index/media/ksmbd.nix
-    ./index/media/lidarr.nix
-    ./index/media/prowlarr.nix
-    ./index/media/radarr.nix
-    ./index/media/shadowsocks.nix
-    ./index/media/sonarr.nix
-    ./index/media/transmission.nix
-    ./index/media/yggdrasil.nix
+    # ./media/flaresolverr.nix
+    ./media/group.nix
+    ./media/i2p.nix
+    ./media/jellyfin.nix
+    ./media/ksmbd.nix
+    ./media/lidarr.nix
+    ./media/prowlarr.nix
+    ./media/radarr.nix
+    ./media/shadowsocks.nix
+    ./media/sonarr.nix
+    ./media/transmission.nix
+    ./media/yggdrasil.nix
 
-    ./index/paperless.nix
+    ./paperless.nix
   ];
 
   networking = {

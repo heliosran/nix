@@ -72,8 +72,14 @@ let
     }:
     let
       machineSpecificConfig = ../machines + "/${hostname}.nix";
+      machineSpecificConfigDir = ../machines + "/${hostname}/default.nix";
       machineSpecificModules =
-        if builtins.pathExists machineSpecificConfig then [ machineSpecificConfig ] else [ ];
+        if builtins.pathExists machineSpecificConfig then
+          [ machineSpecificConfig ]
+        else if builtins.pathExists machineSpecificConfigDir then
+          [ machineSpecificConfigDir ]
+        else
+          [ ];
       pkgs = patchedNixpkgsBySystem.${system};
     in
     import "${patchedInputs.nixpkgs}/nixos/lib/eval-config.nix" {

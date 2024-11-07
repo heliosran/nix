@@ -1,39 +1,39 @@
 {
   imports = [
-    ../shared/platform/hetzner.nix
-    ../shared/server.nix
+    ../../shared/platform/hetzner.nix
+    ../../shared/server.nix
 
-    ../shared/applications/server/acme.nix
-    ../shared/applications/server/nginx.nix
-    ../shared/applications/server/postgres.nix
+    ../../shared/applications/server/acme.nix
+    ../../shared/applications/server/nginx.nix
+    ../../shared/applications/server/postgres.nix
 
-    ../shared/applications/monitoring
-    ../shared/applications/monitoring/nginx_exporter.nix
-    ../shared/applications/monitoring/postgres_exporter.nix
+    ../../shared/applications/monitoring
+    ../../shared/applications/monitoring/nginx_exporter.nix
+    ../../shared/applications/monitoring/postgres_exporter.nix
 
-    ../shared/applications/tailscale.nix
+    ../../shared/applications/tailscale.nix
 
-    ./konata/kanidm.nix
+    ./kanidm.nix
 
-    ./konata/fileserver.nix
-    ./konata/murmur.nix
+    ./fileserver.nix
+    ./murmur.nix
 
-    ./konata/akkoma.nix
-    ./konata/grapevine
-    ./konata/lemmy.nix
-    ./konata/vaultwarden.nix
+    ./akkoma.nix
+    ./grapevine
+    ./lemmy.nix
+    ./vaultwarden.nix
 
-    ./konata/headscale.nix
-    ./konata/shadowsocks.nix
-    ./konata/wireguard.nix
+    ./headscale.nix
+    ./shadowsocks.nix
+    ./wireguard.nix
 
-    ./konata/0uptime-api.nix
-    ./konata/0uptime-ui.nix
-    ./konata/chinatsu.nix
+    ./0uptime-api.nix
+    ./0uptime-ui.nix
+    ./chinatsu.nix
 
-    ./konata/factorio.nix
+    ./factorio.nix
 
-    # ../utils/upgrade-postgres.nix
+    # ../../utils/upgrade-postgres.nix
   ];
 
   networking = {
