@@ -376,8 +376,8 @@
             "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "rate(hostapd_rx_bytes_total[$__rate_interval]) != 0 ",
-          "legendFormat": "{{macaddr}}",
+          "expr": "(rate(hostapd_rx_bytes_total[$__rate_interval]) != 0) * on(macaddr) group_left(hostname, ipaddr) kea_dhcp_leases ",
+          "legendFormat": "{{hostname}}",
           "range": true,
           "refId": "A"
         },
@@ -387,9 +387,9 @@
             "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "-rate(hostapd_tx_bytes_total[$__rate_interval]) != 0",
+          "expr": "-(rate(hostapd_tx_bytes_total[$__rate_interval]) != 0) * on(macaddr) group_left(hostname, ipaddr) kea_dhcp_leases ",
           "hide": false,
-          "legendFormat": "{{macaddr}}",
+          "legendFormat": "{{hostname}}",
           "range": true,
           "refId": "B"
         }
