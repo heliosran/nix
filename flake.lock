@@ -1105,11 +1105,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1730571149,
-        "narHash": "sha256-lTPwHscUkhLnb9w5/OeFHHVtoBdJ2dzWZU0EzqbtrEs=",
+        "lastModified": 1730983882,
+        "narHash": "sha256-yJ7TWA8ahLnboVq7Q8+3FmEWl650nFG9njU/3dZ88y0=",
         "owner": "K900",
         "repo": "splitbrain",
-        "rev": "5fe4f6682df85b7f20deb919989ddc1153f0c0c3",
+        "rev": "f33e9ab4290256fccda734980f3d8a0e931ffae6",
         "type": "gitlab"
       },
       "original": {
@@ -1268,11 +1268,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1730486659,
-        "narHash": "sha256-2IvgLrD0gBWyZoWQs9aq6pTVyG64HNbtS+9UqIE0mDo=",
+        "lastModified": 1730978955,
+        "narHash": "sha256-x+KdG5gCc9fvFOjCulFbZEN7NMuJgQa2lGvBKizzELc=",
         "owner": "0upti.me",
         "repo": "api",
-        "rev": "32a77fe0fc17c8ce6bcf103c11488025eb72c25e",
+        "rev": "36318981cf880c42e0b0b6b84a2500edfe3ac299",
         "type": "gitlab"
       },
       "original": {
