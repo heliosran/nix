@@ -248,6 +248,15 @@
         pre-commit-hooks.follows = "pre-commit-hooks";
       };
     };
+
+    ecuador = {
+      url = "gitlab:K900/ecuador";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+        pre-commit-hooks.follows = "pre-commit-hooks";
+      };
+    };
   };
 
   nixConfig = {

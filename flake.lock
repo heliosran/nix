@@ -227,6 +227,32 @@
         "type": "github"
       }
     },
+    "ecuador": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pre-commit-hooks": [
+          "pre-commit-hooks"
+        ]
+      },
+      "locked": {
+        "lastModified": 1730983563,
+        "narHash": "sha256-sUDlZ1a58wfx8GZ+Vk1bZ5W/lutZsrWxUECn8KhaMAI=",
+        "owner": "K900",
+        "repo": "ecuador",
+        "rev": "be863666b662dc01509fcc3a42371bf4dc358acb",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "K900",
+        "repo": "ecuador",
+        "type": "gitlab"
+      }
+    },
     "fenix": {
       "inputs": {
         "nixpkgs": [
@@ -932,6 +958,7 @@
         "chinatsu": "chinatsu",
         "crane": "crane",
         "deploy-rs": "deploy-rs",
+        "ecuador": "ecuador",
         "fenix": "fenix",
         "firefox": "firefox",
         "flake-compat": "flake-compat",

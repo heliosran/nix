@@ -11,6 +11,7 @@
     ./bananya/dhcp.nix
     ./bananya/dns.nix
     ./bananya/downlink.nix
+    ./bananya/ecuador.nix
     ./bananya/hostapd.nix
     ./bananya/interfaces.nix
     ./bananya/routing.nix
