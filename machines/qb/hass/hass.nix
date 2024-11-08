@@ -26,11 +26,13 @@
         "androidtv"
         "androidtv_remote"
         "cast" # required by ... something?
+        "matter"
         "met"
         "mobile_app"
         "mqtt"
         "ssdp" # required by webostv
         "tasmota"
+        "thread"
         "webostv"
       ];
 
@@ -95,6 +97,8 @@
         mqtt = lib.importJSON ./kettle.json;
       };
     };
+
+    matter-server.enable = true;
 
     nginx = {
       upstreams.hass.servers."127.0.0.1:8123" = { };

@@ -287,6 +287,8 @@
             (npr 354436 "sha256-7L9PL3A5UAESDMDSFyBaGR1FXi/5QxRoL7hMscrHqC0=")
             # Libreoffice updates
             (npr 354456 "sha256-uc3d2MDOOJvrY151Nb9XoVWqcNXBi3jvmUSgFz7uCjE=")
+            # matter fixes
+            (npr 354491 "sha256-bRSY9+iHXP0rMUqavJT5He72BDqmPOCxXzHYPzmK59A=")
           ];
         };
     }; rec {
