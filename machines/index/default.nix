@@ -10,7 +10,8 @@
 
     ../../shared/applications/monitoring
     ../../shared/applications/monitoring/nginx_exporter.nix
-    ../../shared/applications/monitoring/postgres_exporter.nix
+    # FIXME: it's just broken
+    # ../../shared/applications/monitoring/postgres_exporter.nix
 
     ../../shared/applications/tailscale.nix
 
