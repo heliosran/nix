@@ -285,12 +285,6 @@
           nixpkgs = [
             # Libreoffice updates
             (npr 354456 "sha256-uc3d2MDOOJvrY151Nb9XoVWqcNXBi3jvmUSgFz7uCjE=")
-            # matter fixes
-            (npr 354491 "sha256-bRSY9+iHXP0rMUqavJT5He72BDqmPOCxXzHYPzmK59A=")
-            # KF 6.8.0
-            (npr 354560 "sha256-GnaFYWxT2ABLYPxXRFZxvBdmOwnSIecm9d2Ww5v+ftM=")
-            # kernel updates
-            (npr 354564 "sha256-Q935Qhg1GlQsUKtdiPsyV/1aycuVC5rXlwOsV+zOv8o=")
           ];
         };
     }; rec {
