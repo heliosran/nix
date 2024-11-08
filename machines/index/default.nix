@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   imports = [
     ../../shared/platform/cm3588-nas.nix
@@ -86,6 +86,8 @@
     restartIfChanged = false;
   };
   environment.systemPackages = [ pkgs.bcachefs-tools ];
+
+  services.postgresql.dataDir = "/media/postgresql/${config.services.postgresql.package.psqlSchema}";
 
   hardware = {
     enableRedistributableFirmware = true;
