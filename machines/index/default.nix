@@ -33,6 +33,8 @@
     ./media/yggdrasil.nix
 
     ./paperless.nix
+
+    # ../../utils/upgrade-postgres.nix
   ];
 
   networking = {
