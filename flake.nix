@@ -283,7 +283,7 @@
         f: with f; {
           nixpkgs = [
             # Libreoffice updates
-            (npr 354456 "sha256-uc3d2MDOOJvrY151Nb9XoVWqcNXBi3jvmUSgFz7uCjE=")
+            (npr 354456 "sha256-XFJrCyfKwAS12Wy7yPuFbvigtu8LWtuIHDZDU/MaVD8=")
           ];
         };
     }; rec {
