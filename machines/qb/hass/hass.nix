@@ -33,6 +33,7 @@
         "ssdp" # required by webostv
         "tasmota"
         "thread"
+        "usb" # required by matter
         "webostv"
       ];
 
