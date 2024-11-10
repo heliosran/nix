@@ -284,6 +284,8 @@
           nixpkgs = [
             # Libreoffice updates
             (npr 354456 "sha256-XFJrCyfKwAS12Wy7yPuFbvigtu8LWtuIHDZDU/MaVD8=")
+            # python-androidtv update
+            (npr 354948 "sha256-CPQmCsTHe4smyUA++b5zgp3TMZlc5mNsM6/bcIc/z+A=")
           ];
         };
     }; rec {
