@@ -1155,11 +1155,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1731280009,
-        "narHash": "sha256-8ha+juyHmRPWEIifyvpDrs7WoHkrHU+T6dXbjafGZI4=",
+        "lastModified": 1731337916,
+        "narHash": "sha256-SDXwJpGJgs0kAZnOzGjsHCI1/dQXraypbGKpOR9eggQ=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "f3d423a19a706009e9506c11120591ac443c2f79",
+        "rev": "74bd6119c6d324e63452dd9d05415ad368f58534",
         "type": "github"
       },
       "original": {
