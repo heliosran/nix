@@ -10,6 +10,26 @@ let
     wpaPasswordFile = "/run/agenix/wireless-password";
     saePasswordsFile = "/run/agenix/wireless-password";
   };
+
+  bssSettings = {
+    # enable 4addr mode and join the bridge
+    wds_sta = 1;
+    bridge = "br-lan";
+
+    # Indoor environment only
+    country3 = "0x49";
+
+    # Stationary AP config indicates that the AP doesn't move hence location data
+    # can be considered as always up to date. If configured, LCI data will be sent
+    # as a radio measurement even if the request doesn't contain a max age element
+    # that allows sending of such data. Default: 0.
+    stationary_ap = 1;
+
+    # okc: Opportunistic Key Caching (aka Proactive Key Caching)
+    # Allow PMK cache to be shared opportunistically among configured interfaces
+    # and BSSes (i.e., all configurations within a single hostapd process).
+    okc = 1;
+  };
 in
 {
   age.secrets.wireless-password.file = ../../secrets/bananya-wireless-password.age;
@@ -65,11 +85,7 @@ in
             enableRecommendedPairwiseCiphers = false; # printer plug does not like any ciphers but CCMP being _even present_
           };
 
-          settings = {
-            # enable 4addr mode and join the bridge
-            wds_sta = 1;
-            bridge = "br-lan";
-
+          settings = bssSettings // {
             # disable 802.11w for old devices (soundbar, plug?)
             ieee80211w = 0;
           };
@@ -131,13 +147,9 @@ in
           authentication = authSettings // {
             mode = "wpa3-sae-transition";
           };
-          settings = {
+          settings = bssSettings // {
             # enable RNR to advertise our 6GHz BSS on the 5GHz band
             rnr = 1;
-
-            # enable 4addr mode and join the bridge
-            wds_sta = 1;
-            bridge = "br-lan";
           };
         };
       };
@@ -186,7 +198,7 @@ in
           authentication = authSettings // {
             mode = "wpa3-sae"; # hard required on 6GHz
           };
-          settings = {
+          settings = bssSettings // {
             # ieee80211w: Whether management frame protection (MFP) is enabled
             # 0 = disabled (default)
             # 1 = optional
@@ -201,10 +213,6 @@ in
             # 1 = enabled
             # [This is required by the spec for 6GHz]
             beacon_prot = 1;
-
-            # enable 4addr mode and join the bridge
-            wds_sta = 1;
-            bridge = "br-lan";
           };
         };
       };
