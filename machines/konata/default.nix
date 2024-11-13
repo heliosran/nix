@@ -27,6 +27,8 @@
     ./shadowsocks.nix
     ./wireguard.nix
 
+    ./miniflux.nix
+
     ./0uptime-api.nix
     ./0uptime-ui.nix
     ./chinatsu.nix

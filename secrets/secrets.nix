@@ -120,4 +120,9 @@ with keys;
     bananya
     k900
   ];
+
+  "miniflux_client_secret.age".publicKeys = [
+    k900
+    konata
+  ];
 }
