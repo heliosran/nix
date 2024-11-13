@@ -4,7 +4,24 @@
     inputs.splitbrain.nixosModules.splitbrain
   ];
 
-  services.splitbrain.enable = true;
+  services.splitbrain = {
+    enable = true;
+    settings = {
+      bootstrap_dns = "10.11.0.1:53";
+
+      domains = [
+        { name = "bt4gprx.com"; }
+      ];
+
+      address_lists = [
+        { url = "https://community.antifilter.download/list/community.lst"; }
+      ];
+
+      domain_lists = [
+        { url = "https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-raw.lst"; }
+      ];
+    };
+  };
 
   systemd.services."kresd@" = {
     after = [ "splitbrain.service" ];
