@@ -7,7 +7,9 @@
 {
   home = {
     # DO NOT try this at home
-    stateVersion = lib.trivial.release;
+    # stateVersion = lib.trivial.release;
+    # FIXME
+    stateVersion = "24.11";
 
     # shut up prezto
     file.".zlogout".text = lib.mkForce "";
