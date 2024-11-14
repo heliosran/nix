@@ -42,5 +42,5 @@
     '';
   };
 
-  networking.firewall.allowedTCPPorts = [ 445 ];
+  networking.firewall.interfaces.enP4p65s0.allowedTCPPorts = [ 445 ];
 }
