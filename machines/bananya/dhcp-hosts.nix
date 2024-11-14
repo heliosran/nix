@@ -1,7 +1,7 @@
 [
-  # x.0.0/16: dynamic
+  # x.0.0/24: dynamic
 
-  # x.1.0/16: workstations
+  # x.1.0/24: workstations
   {
     hw-address = "D8:43:AE:5D:47:C1";
     hostname = "sayaka";
@@ -20,7 +20,7 @@
     ip-address = "192.168.1.3";
   }
 
-  # x.2.0/16: servers
+  # x.2.0/24: servers
   {
     hw-address = "D2:C6:68:60:22:F9";
     hostname = "qb";
@@ -39,7 +39,7 @@
     ip-address = "192.168.2.3";
   }
 
-  # x.3.0/16: media devices
+  # x.3.0/24: media devices
   {
     hw-address = "B4:B2:91:50:BC:2A";
     hostname = "tv";
@@ -75,7 +75,7 @@
     ip-address = "192.168.3.6";
   }
 
-  # x.4.0/16: appliances
+  # x.4.0/24: appliances
   {
     hw-address = "B8:8C:29:60:24:0A";
     hostname = "ac-livingroom";
@@ -118,7 +118,7 @@
     ip-address = "192.168.4.7";
   }
 
-  # x.254.0/16: management ports
+  # x.254.0/24: management ports
   {
     hw-address = "8C:A6:82:70:27:C0";
     hostname = "media-switch";
