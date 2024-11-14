@@ -377,7 +377,7 @@
           },
           "editorMode": "code",
           "expr": "(rate(hostapd_rx_bytes_total[$__rate_interval]) != 0) * on(macaddr) group_left(hostname, ipaddr) kea_dhcp_leases ",
-          "legendFormat": "{{hostname}}",
+          "legendFormat": "{{client_hostname}}",
           "range": true,
           "refId": "A"
         },
@@ -389,7 +389,7 @@
           "editorMode": "code",
           "expr": "-(rate(hostapd_tx_bytes_total[$__rate_interval]) != 0) * on(macaddr) group_left(hostname, ipaddr) kea_dhcp_leases ",
           "hide": false,
-          "legendFormat": "{{hostname}}",
+          "legendFormat": "{{client_hostname}}",
           "range": true,
           "refId": "B"
         }
@@ -772,7 +772,7 @@
           "disableTextWrap": false,
           "editorMode": "code",
           "exemplar": false,
-          "expr": "label_replace(kea_dhcp_leases, \"kea_hostname\", \"$1\", \"hostname\", \"(.*)\")",
+          "expr": "kea_dhcp_leases",
           "format": "table",
           "fullMetaSearch": false,
           "hide": false,
@@ -803,7 +803,7 @@
                 "Value #B",
                 "Value #C",
                 "ipaddr",
-                "kea_hostname"
+                "client_hostname"
               ]
             }
           }
@@ -811,26 +811,22 @@
         {
           "id": "organize",
           "options": {
-            "excludeByName": {
-              "hostname": false
-            },
+            "excludeByName": {},
             "includeByName": {},
             "indexByName": {
               "Value #A": 3,
               "Value #B": 4,
               "Value #C": 5,
               "ipaddr": 1,
-              "kea_hostname": 0,
+              "client_hostname": 0,
               "macaddr": 2
             },
             "renameByName": {
               "Value #A": "RSSI",
               "Value #B": "TX rate",
               "Value #C": "RX rate",
-              "hostname": "Host name",
-              "hostname 4": "",
               "ipaddr": "IP address",
-              "kea_hostname": "Hostname",
+              "client_hostname": "Hostname",
               "macaddr": "MAC address"
             }
           }
