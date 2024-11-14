@@ -117,4 +117,11 @@
     hostname = "l3256";
     ip-address = "192.168.4.7";
   }
+
+  # x.254.0/16: management ports
+  {
+    hw-address = "8C:A6:82:70:27:C0";
+    hostname = "media-switch";
+    ip-address = "192.168.254.1";
+  }
 ]
