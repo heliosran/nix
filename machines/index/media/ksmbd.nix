@@ -11,6 +11,7 @@
   services.samba-wsdd = {
     enable = true;
     openFirewall = true;
+    interface = "enP4p65s0";
   };
 
   environment.etc = {
