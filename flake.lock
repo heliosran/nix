@@ -240,11 +240,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1731699659,
-        "narHash": "sha256-9kW/GdBzXVScyA+NfTmMUKk9Kh2Kxs0PyuHC6+N8F6Y=",
+        "lastModified": 1731700222,
+        "narHash": "sha256-6GD0IP40lf3Ueb2wAN3veWD+sRz+D5I0iRFxqSI4qCw=",
         "owner": "K900",
         "repo": "ecuador",
-        "rev": "b3c3f30f4f175ab867b39814e308cc2e9e1744e7",
+        "rev": "7eec90809d7292282f82e39882875166584da143",
         "type": "gitlab"
       },
       "original": {
