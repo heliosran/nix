@@ -119,6 +119,15 @@ in
           ];
           strip_email_domain = true;
         };
+
+        derp.server = {
+          enabled = true;
+          region_code = "fi";
+          region_name = "0upti.me - Finland";
+          stun_listen_addr = "0.0.0.0:3478";
+          ipv4 = "95.216.204.176";
+          ipv6 = "2a01:4f9:c010:45c2::1";
+        };
       };
     };
 
@@ -146,7 +155,10 @@ in
 
   systemd.services.headscale.after = [ "kanidm.service" ];
 
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9092 ];
+  networking.firewall = {
+    allowedUDPPorts = [ 3478 ];
+    interfaces.tailscale0.allowedTCPPorts = [ 9092 ];
+  };
 
   environment.systemPackages = [ pkgs.headscale ];
 }
