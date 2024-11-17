@@ -38,4 +38,16 @@
   };
 
   systemd.services.miniflux.serviceConfig.LoadCredential = "client_secret:/run/agenix/miniflux_client_secret";
+
+  # FIXME?: broken on v6, force v4
+  networking.hosts = {
+    "::" = [
+      "alphyna.org"
+      "maremir.org"
+    ];
+    "46.36.222.38" = [
+      "alphyna.org"
+      "maremir.org"
+    ];
+  };
 }
