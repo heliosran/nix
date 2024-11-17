@@ -28,13 +28,6 @@ in
         "${ipv6}/48"
         "${aipv6}/48"
       ];
-      forwardPorts = [
-        {
-          destination = "127.0.0.1:51820";
-          proto = "udp";
-          sourcePort = 51821;
-        }
-      ];
     };
 
     firewall = {

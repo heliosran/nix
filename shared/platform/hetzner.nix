@@ -23,10 +23,7 @@
     };
   };
 
-  networking = {
-    useDHCP = false;
-    nat.externalInterface = "enp1s0";
-  };
+  networking.useDHCP = false;
 
   systemd.network = {
     enable = true;
