@@ -278,6 +278,8 @@
           nixpkgs = [
             # kernel 6.12
             (npr 356881 "sha256-vZrYuxc0tyhX0Ywduj8HxkcaZLCAoicsp6n+01mjxGc=")
+            # vaultwarden update
+            (npr 356938 "sha256-PWBPJzkCCHK0AezRlzlKkIen0lTH9RIV+gT9XsZk2dU=")
           ];
         };
     }; rec {
