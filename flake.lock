@@ -10,11 +10,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1730486342,
-        "narHash": "sha256-/fNj+vW2oE69JMXqyjadxVeuQoWshn+wHp2LHufiVpw=",
+        "lastModified": 1731956781,
+        "narHash": "sha256-AAZiAMQ2LBCY375NnbQa8HHFJc3KLyfnlGiFXDdb1pE=",
         "owner": "ezKEa",
         "repo": "aagl-gtk-on-nix",
-        "rev": "512940696be1969a42d3b89e1e77f9dc7e0641b4",
+        "rev": "862c5b3acd097906cd242eedd9ddcc95ac9382cb",
         "type": "github"
       },
       "original": {
@@ -426,11 +426,11 @@
       },
       "locked": {
         "host": "gitlab.computer.surgery",
-        "lastModified": 1731820516,
-        "narHash": "sha256-BJiFq5meQMwOLhVS9/m2HCZoNUIN5u5weJXr94dkIRU=",
+        "lastModified": 1731956843,
+        "narHash": "sha256-7Q+Hr7sjKAlO1Tr2gk6Xk4lhrIMEG3qM7yL5uOWAxe0=",
         "owner": "matrix",
         "repo": "grapevine-fork",
-        "rev": "887e59cf03efb70bfa68b56dda32c411ba6cd5fa",
+        "rev": "af15f0c596844a18304ada8818d1e60ebef6c845",
         "type": "gitlab"
       },
       "original": {
@@ -662,11 +662,11 @@
     },
     "nix-filter": {
       "locked": {
-        "lastModified": 1730207686,
-        "narHash": "sha256-SCHiL+1f7q9TAnxpasriP6fMarWE5H43t25F5/9e28I=",
+        "lastModified": 1731533336,
+        "narHash": "sha256-oRam5PS1vcrr5UPgALW0eo1m/5/pls27Z/pabHNy2Ms=",
         "owner": "numtide",
         "repo": "nix-filter",
-        "rev": "776e68c1d014c3adde193a18db9d738458cd2ba4",
+        "rev": "f7653272fd234696ae94229839a99b73c9ab7de0",
         "type": "github"
       },
       "original": {
@@ -1298,11 +1298,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1731430489,
-        "narHash": "sha256-35MD1KgwYOVA4J8XSyWGaKhjjNKMP5v1nPwmr9pl6CU=",
+        "lastModified": 1731958821,
+        "narHash": "sha256-1sQkvPHBe7226/atlynrsaAj4hb5xeC/YkY5h32ASxY=",
         "owner": "0upti.me",
         "repo": "ui",
-        "rev": "48b54b5dce3f0abee7fc74fe8e0188d0ee601136",
+        "rev": "821be364379f01ed5ebb8985e8cd184cb8d83d44",
         "type": "gitlab"
       },
       "original": {
