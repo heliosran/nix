@@ -9,6 +9,7 @@
         LISTEN_ADDR = "localhost:7373";
         BASE_URL = "https://rss.0upti.me/";
         CREATE_ADMIN = 0;
+        DISABLE_LOCAL_AUTH = 1;
         METRICS_COLLECTOR = 1;
         OAUTH2_PROVIDER = "oidc";
         OAUTH2_CLIENT_ID = "miniflux";
