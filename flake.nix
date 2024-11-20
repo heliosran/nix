@@ -273,11 +273,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # libreoffice fix
+            (npr 357555 "sha256-8c16RVDsIwPJnwgg++1h1Nb40vlokBrrZtv0SPILSIc=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
