@@ -406,7 +406,7 @@
         };
 
         konata = {
-          hostname = "konata.0upti.me";
+          hostname = "konata";
           sshUser = "root";
           profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.konata;
         };
