@@ -261,15 +261,16 @@
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1732602776,
-        "narHash": "sha256-PH8tnUSxeSlKf1MRQYBfa64A2RLuvvWAoqPwDjdxfFo=",
-        "owner": "nix-community",
+        "lastModified": 1732608853,
+        "narHash": "sha256-2sN0bEwlFH5CJh7digY8KvczQaIMj5jvpMrEZdG88m8=",
+        "owner": "K900",
         "repo": "fenix",
-        "rev": "e0d44b70dcd2b98dd77857b4c5c7b1dc6b1ef56d",
+        "rev": "b8b1f5c7d92848ac8358d35cd44b749b4e99ebb2",
         "type": "github"
       },
       "original": {
-        "owner": "nix-community",
+        "owner": "K900",
+        "ref": "patch-2",
         "repo": "fenix",
         "type": "github"
       }

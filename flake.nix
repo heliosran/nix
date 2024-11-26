@@ -34,8 +34,9 @@
 
     crane.url = "github:ipetkov/crane";
 
+    # FIXME: unpin
     fenix = {
-      url = "github:nix-community/fenix";
+      url = "github:K900/fenix/patch-2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
