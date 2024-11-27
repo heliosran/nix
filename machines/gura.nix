@@ -27,6 +27,7 @@
     devices.steamdeck = {
       enable = true;
       autoUpdate = true;
+      enableFwupdBiosUpdates = false;
       enableGyroDsuService = true;
     };
   };
