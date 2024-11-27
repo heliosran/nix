@@ -274,11 +274,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          jovian = [
+            # audio updates
+            (jpr 449 "sha256-hTfWUa6V9eU99XIEurGnwRS3mAMBOcO5RtUgAH0ElW8=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
