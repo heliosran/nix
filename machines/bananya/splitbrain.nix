@@ -14,10 +14,12 @@
       ];
 
       address_lists = [
+        { url = "https://antifilter.download/list/allyouneed.lst"; }
         { url = "https://community.antifilter.download/list/community.lst"; }
       ];
 
       domain_lists = [
+        { url = "https://antifilter.download/list/domains.lst"; }
         { url = "https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-raw.lst"; }
       ];
     };
