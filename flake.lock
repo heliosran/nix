@@ -256,21 +256,22 @@
     "fenix": {
       "inputs": {
         "nixpkgs": [
+          "grapevine",
           "nixpkgs"
         ],
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1732608853,
-        "narHash": "sha256-2sN0bEwlFH5CJh7digY8KvczQaIMj5jvpMrEZdG88m8=",
-        "owner": "K900",
+        "lastModified": 1731738660,
+        "narHash": "sha256-tIXhc9lX1b030v812yVJanSR37OnpTb/OY5rU3TbShA=",
+        "owner": "nix-community",
         "repo": "fenix",
-        "rev": "b8b1f5c7d92848ac8358d35cd44b749b4e99ebb2",
+        "rev": "e10ba121773f754a30d31b6163919a3e404a434f",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
-        "ref": "patch-2",
+        "owner": "nix-community",
+        "ref": "main",
         "repo": "fenix",
         "type": "github"
       }
@@ -409,9 +410,7 @@
         "crane": [
           "crane"
         ],
-        "fenix": [
-          "fenix"
-        ],
+        "fenix": "fenix",
         "flake-compat": [
           "flake-compat"
         ],
@@ -964,7 +963,6 @@
         "crane": "crane",
         "deploy-rs": "deploy-rs",
         "ecuador": "ecuador",
-        "fenix": "fenix",
         "firefox": "firefox",
         "flake-compat": "flake-compat",
         "flake-utils": "flake-utils_2",
@@ -995,11 +993,11 @@
     "rust-analyzer-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1732562640,
-        "narHash": "sha256-TMDv2fuLWeoy5EkvlcgbjCoq6D5j230TJHjhPvveku4=",
+        "lastModified": 1731693936,
+        "narHash": "sha256-uHUUS1WPyW6ohp5Bt3dAZczUlQ22vOn7YZF8vaPKIEw=",
         "owner": "rust-lang",
         "repo": "rust-analyzer",
-        "rev": "157c7d01149e9be7179c5724b89d8d073e923bd8",
+        "rev": "1b90e979aeee8d1db7fe14603a00834052505497",
         "type": "github"
       },
       "original": {
@@ -1011,23 +1009,21 @@
     },
     "rust-cross-windows": {
       "inputs": {
-        "fenix": [
-          "fenix"
-        ],
         "naersk": "naersk",
         "nixpkgs": [
           "nixpkgs"
         ],
         "pre-commit-hooks": [
           "pre-commit-hooks"
-        ]
+        ],
+        "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1730487358,
-        "narHash": "sha256-7KWf01tb5u7BQjENn59kH0SkUm33xK6U26FXT+y3uKo=",
+        "lastModified": 1732862977,
+        "narHash": "sha256-h8KPd4d1olkvkPOMLk/pB+ElUUeHJpvB1Jh9+qdw21s=",
         "owner": "K900",
         "repo": "rust-cross-windows",
-        "rev": "3bdf234538e4c057ecede0ab0058773c8b88ebf2",
+        "rev": "40a68c134747a1b5b11f0278d57bf92c25342df0",
         "type": "gitlab"
       },
       "original": {
@@ -1046,6 +1042,27 @@
       "original": {
         "type": "file",
         "url": "https://static.rust-lang.org/dist/channel-rust-1.81.0.toml"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "rust-cross-windows",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1732847586,
+        "narHash": "sha256-SnHHSBNZ+aj8mRzYxb6yXBl9ei3K3j5agC/D8Vjw/no=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "97210ddff72fe139815f4c1ac5da74b5b0dde2d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "scd4x-exporter": {
@@ -1247,11 +1264,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1730487578,
-        "narHash": "sha256-Hmzs1d3xqoRLe1JIBiOczu4kv43kWUPvG4q0eiLmp3A=",
+        "lastModified": 1732863145,
+        "narHash": "sha256-A81a4rUfBgKTIBUhlpUcw1aD6VieYVoP3aioncUxp3k=",
         "owner": "K900",
         "repo": "winhibit",
-        "rev": "15fec4775d95f72ff3be12366df131336924685c",
+        "rev": "1ab9aa90883ed428fcc3afe62be9d96692938eff",
         "type": "gitlab"
       },
       "original": {

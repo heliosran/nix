@@ -34,12 +34,6 @@
 
     crane.url = "github:ipetkov/crane";
 
-    # FIXME: unpin
-    fenix = {
-      url = "github:K900/fenix/patch-2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     firefox = {
       url = "github:nix-community/flake-firefox-nightly";
       inputs = {
@@ -100,7 +94,6 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         pre-commit-hooks.follows = "pre-commit-hooks";
-        fenix.follows = "fenix";
       };
     };
 
@@ -186,7 +179,6 @@
         flake-utils.follows = "flake-utils";
         flake-compat.follows = "flake-compat";
         crane.follows = "crane";
-        fenix.follows = "fenix";
       };
     };
 
