@@ -175,7 +175,8 @@
       repo = "grapevine-fork";
       inputs = {
         attic.follows = "attic";
-        nixpkgs.follows = "nixpkgs";
+        # FIXME: unpin
+        # nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         flake-compat.follows = "flake-compat";
         crane.follows = "crane";
