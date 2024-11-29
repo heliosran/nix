@@ -28,7 +28,7 @@
         "0uptime.cachix.org-1:ctw8yknBLg9cZBdqss+5krAem0sHYdISkw/IFdRbYdE="
       ];
 
-      connect-timeout = 1;
+      connect-timeout = 5;
     };
   };
 }
