@@ -54,7 +54,10 @@
   };
 
   # Needed to fit in all the NVMe
-  boot.kernelParams = [ "cma=256M" ];
+  boot.kernelParams = [
+    "cma=256M"
+    "console=feb90000.serial:0.0,1500000n8"
+  ];
 
   # FIXME: ugly workaround for systemd not understanding multi-device filesystems
   systemd.services.mount-media = rec {
