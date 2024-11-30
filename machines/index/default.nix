@@ -98,6 +98,4 @@
     enableRedistributableFirmware = true;
     graphics.enable = true;
   };
-
-  powerManagement.cpuFreqGovernor = "schedutil";
 }

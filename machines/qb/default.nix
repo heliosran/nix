@@ -98,8 +98,6 @@
     ];
   };
 
-  powerManagement.cpuFreqGovernor = "schedutil";
-
   services = {
     scd4x-exporter = {
       enable = true;
