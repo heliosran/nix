@@ -21,4 +21,6 @@
 
   networking.useDHCP = false;
   systemd.network.enable = true;
+
+  powerManagement.cpuFreqGovernor = "ondemand";
 }
