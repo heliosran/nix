@@ -22,7 +22,7 @@
 
   # x.2.0/24: servers
   {
-    hw-address = "60:7D:09:70:FE:26";
+    hw-address = "50:A0:30:03:AE:40";
     hostname = "qb";
     ip-address = "192.168.2.1";
   }
@@ -62,11 +62,6 @@
     hw-address = "14:85:54:EE:22:78";
     hostname = "yyc";
     ip-address = "192.168.3.4";
-  }
-  {
-    hw-address = "50:A0:30:03:AE:40";
-    hostname = "sabrina";
-    ip-address = "192.168.3.5";
   }
 
   {
