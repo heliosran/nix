@@ -11,6 +11,10 @@
 
       domains = [
         { name = "bt4gprx.com"; }
+        {
+          name = "warframe.com";
+          action = "clear";
+        }
       ];
 
       address_lists = [
