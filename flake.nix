@@ -267,11 +267,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     jovian = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # dbus-next test skip
+            (npr 360361 "sha256-5IqTUH3egKWzsKzcChhd1AyHHOQyONAo24TgwSCXUGk=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
