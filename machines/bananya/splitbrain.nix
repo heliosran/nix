@@ -11,6 +11,7 @@
 
       domains = [
         { name = "bt4gprx.com"; }
+        { name = "assets.xboxservices.com"; }
         {
           name = "warframe.com";
           action = "clear";
