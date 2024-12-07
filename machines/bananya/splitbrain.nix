@@ -18,6 +18,10 @@
           name = "warframe.com";
           action = "clear";
         }
+        {
+          name = "cache.nixos.org";
+          action = "clear";
+        }
       ];
 
       address_lists = [
