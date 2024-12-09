@@ -78,6 +78,13 @@ in
           multiUserBeamformer = true;
         };
 
+        wifi7 = {
+          enable = true;
+          singleUserBeamformee = true;
+          singleUserBeamformer = true;
+          multiUserBeamformer = true;
+        };
+
         networks.wl24g = {
           ssid = "Asami";
           authentication = authSettings // {
@@ -142,6 +149,14 @@ in
           multiUserBeamformer = true;
         };
 
+        wifi7 = {
+          enable = true;
+          operatingChannelWidth = "160";
+          singleUserBeamformee = true;
+          singleUserBeamformer = true;
+          multiUserBeamformer = true;
+        };
+
         networks.wl5g = {
           ssid = "Korra";
           authentication = authSettings // {
@@ -164,6 +179,14 @@ in
         wifi5.enable = false;
 
         wifi6 = {
+          enable = true;
+          operatingChannelWidth = "160";
+          singleUserBeamformee = true;
+          singleUserBeamformer = true;
+          multiUserBeamformer = true;
+        };
+
+        wifi7 = {
           enable = true;
           operatingChannelWidth = "160";
           singleUserBeamformee = true;
