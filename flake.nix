@@ -267,11 +267,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # redis eval fix
+            (npr 363775 "sha256-ezdksLlt4a4A+Ys1jBHqIqez7XAyl8pAUQeoBTNYabw=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
