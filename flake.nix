@@ -272,6 +272,8 @@
           nixpkgs = [
             # redis eval fix
             (npr 363775 "sha256-ezdksLlt4a4A+Ys1jBHqIqez7XAyl8pAUQeoBTNYabw=")
+            # linux-firmware update
+            (npr 364011 "sha256-mj2DvRiPk5GmdhLXmRolw5HJTxuvPOMD0qVQ/b4lYXk=")
           ];
         };
     }; rec {
