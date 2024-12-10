@@ -11,9 +11,18 @@
 
       domains = [
         { name = "bt4gprx.com"; }
-        { name = "*.gamepass.com"; }
-        { name = "*.xboxlive.com"; }
-        { name = "*.xboxservices.com"; }
+        {
+          name = "*.gamepass.com";
+          action = "clear";
+        }
+        {
+          name = "*.xboxlive.com";
+          action = "clear";
+        }
+        {
+          name = "*.xboxservices.com";
+          action = "clear";
+        }
         {
           name = "warframe.com";
           action = "clear";
