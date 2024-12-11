@@ -66,18 +66,6 @@ let
     configfile = "${inputs.linux-bpi-r4}/arch/arm64/configs/mt7988a_bpi-r4_defconfig";
     allowImportFromDerivation = true;
   };
-
-  mt76 = pkgsHost.fetchFromGitHub {
-    owner = "openwrt";
-    repo = "mt76";
-    rev = "8dfead68c20251fccb39113ee864fbbafc5b7f76";
-    hash = "sha256-/oPtUSBNVGJjf43u5bkc0xbj7Qh8bduRsEDi2JxWyxU=";
-  };
-
-  mt7996-firmware = pkgsHost.runCommand "mt7996-firmware" { } ''
-    mkdir -p $out/lib/firmware/mediatek
-    cp -rv ${mt76}/firmware/mt7996 $out/lib/firmware/mediatek
-  '';
 in
 {
   boot = {
@@ -101,7 +89,7 @@ in
   };
 
   hardware = {
-    firmware = [ mt7996-firmware ];
+    enableRedistributableFirmware = true;
 
     deviceTree.overlays = [
       {
