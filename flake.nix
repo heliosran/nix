@@ -267,13 +267,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # linux-firmware update
-            (npr 364011 "sha256-mj2DvRiPk5GmdhLXmRolw5HJTxuvPOMD0qVQ/b4lYXk=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
