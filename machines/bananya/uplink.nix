@@ -55,6 +55,14 @@
           DHCP = "ipv4";
 
           linkConfig.RequiredForOnline = true;
+
+          cakeConfig = {
+            Bandwidth = "1G";
+            NAT = true;
+            PriorityQueueingPreset = "diffserv4";
+            OverheadBytes = 24;
+            FlowIsolationMode = "triple";
+          };
         };
 
         amnezia = {
