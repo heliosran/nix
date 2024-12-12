@@ -62,7 +62,15 @@ in
     imports = [ ../shared/home/graphical.nix ];
     home.stateVersion = "24.05";
 
-    programs.firefox.package = lib.mkForce pkgs.firefox;
+    programs = {
+      firefox.package = lib.mkForce pkgs.firefox;
+
+      plasma.workspace = lib.mkForce {
+        colorScheme = "BreezeLight";
+        cursor.theme = "breeze_cursors";
+        lookAndFeel = "org.kde.breeze.desktop";
+      };
+    };
 
     xdg = {
       mimeApps.defaultApplications = lib.mkForce {
@@ -77,6 +85,14 @@ in
         documents = "$HOME/Документы";
         download = "$HOME/Загрузки";
       };
+    };
+
+    gtk = lib.mkForce {
+      theme.name = "Breeze";
+      cursorTheme.name = "breeze_cursors";
+      iconTheme.name = "breeze";
+      gtk3.extraConfig.gtk-application-prefer-dark-theme = false;
+      gtk4.extraConfig.gtk-application-prefer-dark-theme = false;
     };
   };
 
