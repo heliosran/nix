@@ -267,11 +267,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # Gear 24.12
+            (npr 364590 "sha256-zeOa1eQAX7u3uh64dQ77OUcDcrUEP0iWR10gCteKdwQ=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
