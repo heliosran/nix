@@ -63,7 +63,7 @@ in
     home.stateVersion = "24.05";
 
     programs = {
-      firefox.package = lib.mkForce pkgs.firefox;
+      firefox.package = lib.mkForce pkgs.firefox-bin;
 
       plasma.workspace = lib.mkForce {
         colorScheme = "BreezeLight";
