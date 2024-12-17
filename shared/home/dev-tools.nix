@@ -148,6 +148,16 @@
         slurp = ''!f() { git add "$@"; git absorb --and-rebase; }; f'';
       };
 
+      includes = [
+        {
+          condition = "hasconfig:remote.*.url:tcs:*";
+          contents.user = {
+            email = "i.katsnelson@tbank.ru";
+            name = "Ilya Katsnelson";
+          };
+        }
+      ];
+
       extraConfig = {
         color.ui = "auto";
         diff.algorithm = "histogram";
