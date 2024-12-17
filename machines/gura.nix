@@ -12,6 +12,13 @@
     inputs.aagl.nixosModules.default
   ];
 
+  nixpkgs.overlays = [
+    # FIXME: hack to build on staging-next
+    (final: _: {
+      electron_31 = final.electron_31-bin;
+    })
+  ];
+
   jovian = {
     steam = {
       enable = true;

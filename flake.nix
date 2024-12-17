@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -267,11 +267,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          jovian = [
+            # staging-next shenanigans
+            (jpr 455 "sha256-vCk7COG1S0bpQYMr+XDBbZv1XLTA/deuplYdgdkoKWY=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
