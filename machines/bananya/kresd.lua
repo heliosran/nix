@@ -33,7 +33,7 @@ function splitoff(name, server)
 end
 
 splitoff('home', '127.0.0.1@5353')
-splitoff('.ts.0upti.me', '100.100.100.100')
+splitoff('ts.0upti.me', '100.100.100.100')
 
 policy.add(
     policy.all(
