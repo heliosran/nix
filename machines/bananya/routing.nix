@@ -1,3 +1,4 @@
+{ pkgs, utils, ... }:
 {
   networking = {
     nat = {
@@ -15,7 +16,7 @@
         content = ''
           flowtable f {
             hook ingress priority 0;
-            devices = { "br-lan", "wan", "wan-sfp" };
+            devices = { "wan", "wan-sfp" };
             counter;
             # FIXME: doesn't work yet
             # flags offload;
@@ -28,5 +29,21 @@
         '';
       };
     };
+  };
+
+  systemd.services.offload-bridge = {
+    after = [
+      "nftables.service"
+      (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device")
+    ];
+    wantedBy = [ "network.target" ];
+
+    serviceConfig.Type = "oneshot";
+
+    path = [ pkgs.nftables ];
+
+    script = ''
+      nft add flowtable ip forward-offload f { devices = {"br-lan"} \; }
+    '';
   };
 }
