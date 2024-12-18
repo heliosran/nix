@@ -271,7 +271,7 @@
         f: with f; {
           jovian = [
             # staging-next shenanigans
-            (jpr 455 "sha256-1Xa2hzBOmCsAK+6gw24+K7i2SLXnUZL6z4OpnNql14g=")
+            (jpr 455 "sha256-vCk7COG1S0bpQYMr+XDBbZv1XLTA/deuplYdgdkoKWY=")
           ];
         };
     }; rec {
