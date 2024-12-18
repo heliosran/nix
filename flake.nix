@@ -269,10 +269,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # nox akkoma harder
-            (npr 366012 "sha256-gTSqOZbrawcPi6xNRD4F17uxIALllYeE1faX+yhumxs=")
-          ];
           jovian = [
             # staging-next shenanigans
             (jpr 455 "sha256-1Xa2hzBOmCsAK+6gw24+K7i2SLXnUZL6z4OpnNql14g=")
