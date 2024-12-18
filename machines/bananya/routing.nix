@@ -15,7 +15,7 @@
         content = ''
           flowtable f {
             hook ingress priority 0;
-            devices = { "lan1", "lan2", "lan3", "lan-sfp", "wl24g", "wl5g", "wl6g", "wan", "wan-sfp" };
+            devices = { "br-lan", "wan", "wan-sfp" };
             counter;
             # FIXME: doesn't work yet
             # flags offload;
