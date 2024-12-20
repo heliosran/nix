@@ -35,5 +35,7 @@ stdenv.mkDerivation {
     "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
     "INSTALL_MOD_PATH=${placeholder "out"}"
     "DEPMOD=true"
+    # FIXME: god this is ugly and also wrong
+    "KBUILD_OUTPUT=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
   ] ++ kernel.makeFlags;
 }
