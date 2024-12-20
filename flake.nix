@@ -269,6 +269,10 @@
 
       patches =
         f: with f; {
+          nixpkgs = [
+            # kernel updates
+            (npr 366739 "sha256-PRD5Ghymxd6DzEgMEiard8wRGeqNGcdQhoaUGFETxFw=")
+          ];
           jovian = [
             # staging-next shenanigans
             (jpr 455 "sha256-vCk7COG1S0bpQYMr+XDBbZv1XLTA/deuplYdgdkoKWY=")
