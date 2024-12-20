@@ -418,7 +418,9 @@
           "flake-utils"
         ],
         "nix-filter": "nix-filter",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
         "rocksdb": "rocksdb",
         "rust-manifest": "rust-manifest"
       },
@@ -781,16 +783,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1731676054,
-        "narHash": "sha256-OZiZ3m8SCMfh3B6bfGC/Bm4x3qc1m2SVEAlkV6iY7Yg=",
+        "lastModified": 1734687672,
+        "narHash": "sha256-saqfJEUgnrznctnLl7iGFD++oPgaWC4wum+bf3rfvUM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5e4fbfb6b3de1aa2872b76d49fafc942626e2add",
+        "rev": "59ce48c98b4794da1a7bc3971563b82af70f3afd",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-unstable",
+        "ref": "staging-next",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -838,22 +840,6 @@
       "original": {
         "owner": "NixOS",
         "ref": "nixos-24.05",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1734687672,
-        "narHash": "sha256-saqfJEUgnrznctnLl7iGFD++oPgaWC4wum+bf3rfvUM=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "59ce48c98b4794da1a7bc3971563b82af70f3afd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "staging-next",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -989,7 +975,7 @@
         "lix": "lix",
         "nix-index-database": "nix-index-database",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs",
         "plasma-manager": "plasma-manager",
         "pre-commit-hooks": "pre-commit-hooks",
         "rust-cross-windows": "rust-cross-windows",

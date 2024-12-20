@@ -176,7 +176,7 @@
       inputs = {
         attic.follows = "attic";
         # FIXME: unpin
-        # nixpkgs.follows = "nixpkgs";
+        nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         flake-compat.follows = "flake-compat";
         crane.follows = "crane";
