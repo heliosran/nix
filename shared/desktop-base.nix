@@ -110,7 +110,10 @@
     fstrim.enable = true;
   };
 
-  security.polkit.enable = true;
+  security = {
+    polkit.enable = true;
+    rtkit.enable = true;
+  };
 
   console.useXkbConfig = true;
 

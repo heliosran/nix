@@ -47,6 +47,12 @@ in
     grafana-agent.settings.integrations.node_exporter.disable_collectors = [ "hwmon" ];
     # enable Thunderbolt/USB4
     hardware.bolt.enable = true;
+
+    # xruns with USB-C KVM otherwise
+    pipewire.extraConfig = {
+      pipewire."99-quantum"."context.properties"."default.clock.min-quantum" = 1024;
+      pipewire-pulse."99-quantum"."pulse.properties"."pulse.min.quantum" = "1024/48000";
+    };
   };
 
   fileSystems =
