@@ -79,11 +79,102 @@
       configFile = {
         # let HM manage GTK settings
         kded5rc."Module-gtkconfig".autoload = false;
+
+        # don't restore windows on startup
+        ksmserverrc.General.loginMode = "emptySession";
+
+        # kzones stuff
+        kwinrc = {
+          Plugins.kzonesEnabled = true;
+          Script-kzones = {
+            layoutsJson = builtins.toJSON [
+              {
+                name = "Priority Grid";
+                padding = 16;
+                zones = [
+                  {
+                    x = 0;
+                    y = 0;
+                    height = 100;
+                    width = 25;
+                  }
+                  {
+                    x = 25;
+                    y = 0;
+                    height = 100;
+                    width = 50;
+                  }
+                  {
+                    x = 75;
+                    y = 0;
+                    height = 100;
+                    width = 25;
+                  }
+                ];
+              }
+              {
+                name = "Quadrant Grid";
+                padding = 16;
+                zones = [
+                  {
+                    x = 0;
+                    y = 0;
+                    height = 50;
+                    width = 50;
+                  }
+                  {
+                    x = 0;
+                    y = 50;
+                    height = 50;
+                    width = 50;
+                  }
+                  {
+                    x = 50;
+                    y = 50;
+                    height = 50;
+                    width = 50;
+                  }
+                  {
+                    x = 50;
+                    y = 0;
+                    height = 50;
+                    width = 50;
+                  }
+                ];
+              }
+              {
+                name = "Side by side";
+                padding = 16;
+                zones = [
+                  {
+                    x = 0;
+                    y = 0;
+                    height = 100;
+                    width = 50;
+                  }
+                  {
+                    x = 50;
+                    y = 0;
+                    height = 100;
+                    width = 50;
+                  }
+                ];
+              }
+            ];
+            trackLayoutPerScreen = true;
+            zoneOverlayHighlightTarget = 1;
+            zoneOverlayIndicatorDisplay = 1;
+          };
+        };
+
+        # make spectacle copy to clipboard by default
         spectaclerc = {
           General.clipboardGroup = "PostScreenshotCopyImage";
           ImageSave.imageSaveLocation = config.home.homeDirectory;
           VideoSave.videoSaveLocation = config.home.homeDirectory;
         };
+
+        # make yakuake look nice
         yakuakerc = {
           Appearance.Skin = "arc-dark";
           "Desktop Entry".DefaultProfile = "default.profile";
@@ -137,7 +228,8 @@
 
     configFile = {
       "mimeapps.list".force = true;
-      "autostart/org.kde.yakuake.desktop".source = "${pkgs.kdePackages.yakuake}/share/applications/org.kde.yakuake.desktop";
+      "autostart/org.kde.yakuake.desktop".source =
+        "${pkgs.kdePackages.yakuake}/share/applications/org.kde.yakuake.desktop";
     };
   };
 
