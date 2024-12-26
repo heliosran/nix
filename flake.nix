@@ -268,12 +268,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # mesa vaapi fix
-            (npr 368261 "sha256-Kht/IzdqzyvaxtQVbppCahtFxAcQyYkSTqgaAq6VK0Y=")
-            # akkoma fix
-            (npr 368293 "sha256-4tjTiZ4TGI1M44Luq8BX1GwUxJKw04aJXWeJsNFoo8o=")
-          ];
           jovian = [
             # staging-next shenanigans
             (jpr 455 "sha256-vCk7COG1S0bpQYMr+XDBbZv1XLTA/deuplYdgdkoKWY=")
