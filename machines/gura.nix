@@ -91,7 +91,7 @@
   environment.systemPackages = [
     pkgs.steamdeck-firmware
 
-    pkgs.ryujinx
+    pkgs.ryujinx-greemdev
     pkgs.steam-rom-manager
 
     pkgs.heroic
