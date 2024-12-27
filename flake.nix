@@ -268,9 +268,13 @@
 
       patches =
         f: with f; {
-          jovian = [
-            # staging-next shenanigans
-            (jpr 455 "sha256-vCk7COG1S0bpQYMr+XDBbZv1XLTA/deuplYdgdkoKWY=")
+          nixpkgs = [
+            # CONFIG_MEMORY_HOTPLUG_DEFAULT_ONLINE=y
+            (npr 365686 "sha256-u7TwDDySRLMDgMyQSDGecLwzi2YEl8vAHlOIw7jPjU8=")
+            # CONFIG_BACKLIGHT_CLASS_DEVICE=y
+            (npr 367774 "sha256-TN/9XJW0tPdYn0aqAIHtU5LZ0BYJxUnD0eKhGvNGzUM=")
+            # kernels bump
+            (npr 368634 "sha256-nqpW2FzH6XFiK56peUmmrmtl+wPCL3FJ0fL9PshU0IQ=")
           ];
         };
     }; rec {
