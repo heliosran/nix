@@ -266,13 +266,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # debugpy fix
-            (npr 368643 "sha256-OG/KqcsTrfLJu5IUhAwu7KQ9FymN1pNfjU9rS5m9G58=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
