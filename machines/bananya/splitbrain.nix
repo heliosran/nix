@@ -34,14 +34,18 @@
       ];
 
       address_lists = [
-        { url = "https://antifilter.download/list/allyouneed.lst"; }
-        { url = "https://community.antifilter.download/list/community.lst"; }
+        { url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/ipsum.lst"; }
+        {
+          url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/community_ips.lst";
+        }
       ];
 
       domain_lists = [
-        { url = "https://antifilter.download/list/domains.lst"; }
         {
-          url = "https://raw.githubusercontent.com/itdoginfo/allow-domains/main/Russia/inside-raw.lst";
+          url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/domains_all.lst";
+        }
+        {
+          url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/community.lst";
           preload = true;
         }
       ];
