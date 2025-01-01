@@ -12,8 +12,10 @@ net.listen('127.0.0.1', 8453, {
 })
 
 function splitoff(name, server)
-    policy.add(policy.pattern(policy.FLAGS({'NO_CACHE'}), name))
-    policy.add(policy.pattern(policy.STUB(server), string.format('^.*[.]%s$', name)))
+    dname = kres.str2dname(name)
+    regex = string.format('^.*%s$', dname)
+    policy.add(policy.pattern(policy.FLAGS({'NO_CACHE'}), regex))
+    policy.add(policy.pattern(policy.STUB(server), regex))
 end
 
 splitoff('home', '127.0.0.1@5353')
