@@ -13,7 +13,7 @@ net.listen('127.0.0.1', 8453, {
 
 function splitoff(name, server)
     dname = kres.str2dname(name)
-    regex = string.format('^.*%s$', dname)
+    regex = string.format('^.+%s$', dname)
     policy.add(policy.pattern(policy.FLAGS({'NO_CACHE'}), regex))
     policy.add(policy.pattern(policy.STUB(server), regex))
 end
