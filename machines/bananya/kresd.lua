@@ -16,8 +16,8 @@ function splitoff(name, server)
     policy.add(policy.pattern(policy.STUB(server), string.format('^.*[.]%s$', name)))
 end
 
-splitoff('^.*[.]home$', '127.0.0.1@5353')
-splitoff('^.*[.]ts.0upti.me', '100.100.100.100')
+splitoff('home', '127.0.0.1@5353')
+splitoff('ts.0upti.me', '100.100.100.100')
 
 policy.add(policy.all(policy.STUB('10.11.0.1')))
 
