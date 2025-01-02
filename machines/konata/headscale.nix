@@ -103,6 +103,9 @@ in
 
               # Doc storage
               "paperless"
+
+              # Sync
+              "syncthing"
             ];
           };
         };
