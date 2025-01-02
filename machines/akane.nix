@@ -14,8 +14,6 @@ in
       "pcie_aspm.policy=powersupersave"
       # FIXME: try something for https://gitlab.freedesktop.org/drm/amd/-/issues/3647
       "amdgpu.dcdebugmask=0x10"
-      # FIXME: hack for https://bugzilla.kernel.org/show_bug.cgi?id=219294
-      "btusb.enable_autosuspend=0"
     ];
 
     initrd.availableKernelModules = [
