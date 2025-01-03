@@ -1,0 +1,25 @@
+{
+    "allow-anonymous": true,
+    "auto-subgroups": true,
+    "codecs": [
+        "vp9",
+        "opus"
+    ],
+    "displayName": "0upti.me public lobby",
+    "public": true,
+    "users": {
+        "K900": {
+            "password": {
+                "type": "bcrypt",
+                "key": "$2a$10$ibYBDqERDWFVpqMecJ8.BenJ33wx5lIbNv6zbjK.3UchdEMdwIQCO"
+            },
+            "permissions": "op"
+        }
+    },
+    "wildcard-user": {
+        "password": {
+            "type": "wildcard"
+        },
+        "permissions": "present"
+    }
+}

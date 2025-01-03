@@ -35,7 +35,7 @@
 
     ./factorio.nix
 
-    ./galene.nix
+    ./galene
 
     # ../../utils/upgrade-postgres.nix
   ];

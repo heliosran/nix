@@ -2,9 +2,13 @@
   services = {
     galene = {
       enable = true;
+
       httpAddress = "127.0.0.1";
       httpPort = 8444;
       insecure = true;
+
+      dataDir = toString ./data;
+      groupsDir = toString ./groups;
     };
 
     nginx = {
