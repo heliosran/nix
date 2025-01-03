@@ -273,6 +273,8 @@
             (npr 370556 "sha256-0U0y0VWku+XWjNcFiy7zDP9azyeNWqRqGfP27+D2CBM=")
             # Galene bump
             (npr 370660 "sha256-k81O1KNhKjHGUJKUFFbRV37uYH2QURLGf0SxWsOLc1g=")
+            # Mesa bump
+            (npr 370696 "sha256-Ix0IzXFoB9Aj4wRiif8S+EYYaZAwvCijrqnlVdy2tj4=")
           ];
         };
     }; rec {
