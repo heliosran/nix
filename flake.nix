@@ -271,6 +271,8 @@
           nixpkgs = [
             # Galene bump
             (npr 370660 "sha256-k81O1KNhKjHGUJKUFFbRV37uYH2QURLGf0SxWsOLc1g=")
+            # Paperless fix
+            (npr 370809 "sha256-1+SuME7JZQUk17+8H1mXFvcPddi2BnqWEdt6W0WVjhU=")
           ];
         };
     }; rec {
