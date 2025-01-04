@@ -129,7 +129,9 @@ in
 
           / {
             compatible = "bananapi,bpi-r4";
+          };
 
+          &{/} {
             wifi_12v: regulator-wifi-12v {
               compatible = "regulator-fixed";
               regulator-name = "wifi";

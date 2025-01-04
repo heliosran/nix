@@ -63,6 +63,7 @@
         dtsText = ''
           /dts-v1/;
           /plugin/;
+
           / {
             compatible = "xunlong,orangepi-5";
           };
@@ -85,6 +86,7 @@
         dtsText = ''
           /dts-v1/;
           /plugin/;
+
           / {
             compatible = "xunlong,orangepi-5";
           };
