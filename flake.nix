@@ -273,6 +273,8 @@
             (npr 370660 "sha256-k81O1KNhKjHGUJKUFFbRV37uYH2QURLGf0SxWsOLc1g=")
             # adb-shell fix
             (npr 371204 "sha256-X0jUiDzmTT1Fndjj9YRCKw0eiYxBCPZ6+VUXAU8JTUs=")
+            # midea fix
+            (npr 371213 "sha256-wkXRKSU2r3QDkvu21I3Op1jVuxcaYnozcf37VIh2wzA=")
           ];
         };
     }; rec {
