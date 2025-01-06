@@ -7,8 +7,14 @@
       httpPort = 8444;
       insecure = true;
 
-      dataDir = toString ./data;
-      groupsDir = toString ./groups;
+      dataDir = builtins.path {
+        path = ./data;
+        name = "galene-data";
+      };
+      groupsDir = builtins.path {
+        path = ./groups;
+        name = "galene-groups";
+      };
     };
 
     nginx = {
