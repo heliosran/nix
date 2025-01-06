@@ -27,6 +27,7 @@
       nix-diff
       nix-init
       nix-tree
+      nixfmt-rfc-style
 
       gitoxide
       glab
