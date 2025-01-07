@@ -270,6 +270,8 @@
           nixpkgs = [
             # Galene bump
             (npr 370660 "sha256-k81O1KNhKjHGUJKUFFbRV37uYH2QURLGf0SxWsOLc1g=")
+            # rbw bump
+            (npr 371694 "sha256-kVz/6pb1pwD7ZQl4bmoIL7Td3i495twwlKpv6Y7BjI4=")
           ];
         };
     }; rec {
