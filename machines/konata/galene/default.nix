@@ -31,10 +31,10 @@ let
     };
   };
   makeGroup =
-    name: description:
+    name: displayName:
     pkgs.writeTextFile {
       name = "galene-group-${name}.json";
-      text = builtins.toJSON (defaultGroupConfig // { inherit description; });
+      text = builtins.toJSON (defaultGroupConfig // { inherit displayName; });
       destination = "/${name}.json";
     };
   allGroups = {
