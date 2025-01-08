@@ -1,6 +1,7 @@
 { lib, pkgs, ... }:
 let
   defaultGroupConfig = {
+    public = true;
     codecs = [
       "vp9"
       "opus"
