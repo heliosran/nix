@@ -24,9 +24,7 @@
       trippy
       rsync
 
-      nh
       nix-your-shell
-      nix-output-monitor
     ];
 
     # FIXME: hack to reload dbus activated things

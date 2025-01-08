@@ -20,6 +20,8 @@
       poetry
       uv
 
+      nh
+
       nil
 
       nixpkgs-review
@@ -28,6 +30,7 @@
       nix-init
       nix-tree
       nixfmt-rfc-style
+      nix-output-monitor
 
       gitoxide
       glab
