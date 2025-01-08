@@ -2,23 +2,16 @@
 {
   imports = [ inputs.zero-uptime-api.nixosModules.default ];
 
-  age.secrets = {
-    galene-token-key = {
-      file = ../../secrets/galene-token-key.age;
-      owner = "zero-uptime-api";
-    };
-    zero-uptime-api = {
-      file = ../../secrets/zero-uptime-api.age;
-      owner = "zero-uptime-api";
-    };
+  age.secrets.galene-token-key = {
+    file = ../../secrets/galene-token-key.age;
+    owner = "zero-uptime-api";
   };
-
-  systemd.services.zero-uptime-api.serviceConfig.EnvironmentFile = "/run/agenix/zero-uptime-api";
 
   services = {
     zero-uptime-api = {
       enable = true;
       listenAddress = "127.0.0.1:8000";
+      galeneKeyFile = "/run/agenix/galene-token-key";
     };
 
     zero-uptime-exporter = {
