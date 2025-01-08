@@ -1,4 +1,13 @@
 {
     "proxyURL": "https://chat.0upti.me/",
-    "publicServer": true
+    "publicServer": true,
+    "users": {
+        "api": {
+            "password": {
+                "type": "bcrypt",
+                "key": "$2a$10$dUNo0wplYz7h1eIR8GDFfOup8TdcwEBmfiJq3O6egUlNAY.oqbMXK"
+            },
+            "permissions": "admin"
+        }
+    }
 }
