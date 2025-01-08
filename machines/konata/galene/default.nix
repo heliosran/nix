@@ -1,3 +1,47 @@
+{ lib, pkgs, ... }:
+let
+  defaultGroupConfig = {
+    codecs = [
+      "vp9"
+      "opus"
+    ];
+    users = {
+      K900 = {
+        password = {
+          type = "bcrypt";
+          key = "$2a$10$ibYBDqERDWFVpqMecJ8.BenJ33wx5lIbNv6zbjK.3UchdEMdwIQCO";
+        };
+        permissions = "op";
+      };
+    };
+    authKeys = [
+      {
+        kty = "EC";
+        crv = "P-256";
+        alg = "ES256";
+        x = "Wcz-GbjD5I0kM7wI7dR--Z-fS5XcfcZuBqmbnJcZ3Ms";
+        y = "ZX0pX4tO1kCUiSMDN33wcQInsnZEbXOPd447-pNa6GA";
+      }
+    ];
+    wildcard-user = {
+      password = {
+        type = "wildcard";
+      };
+      permissions = "present";
+    };
+  };
+  makeGroup =
+    name: description:
+    pkgs.writeTextFile {
+      name = "galene-group-${name}.json";
+      text = builtins.toJSON (defaultGroupConfig // { inherit description; });
+      destination = "/${name}.json";
+    };
+  allGroups = {
+    "general" = "General";
+    "pivo" = "Deep Rock Galactic";
+  };
+in
 {
   services = {
     galene = {
@@ -11,10 +55,12 @@
         path = ./data;
         name = "galene-data";
       };
-      groupsDir = builtins.path {
-        path = ./groups;
-        name = "galene-groups";
-      };
+      groupsDir = toString (
+        pkgs.symlinkJoin {
+          name = "galene-groups";
+          paths = lib.mapAttrsToList makeGroup allGroups;
+        }
+      );
     };
 
     nginx = {
