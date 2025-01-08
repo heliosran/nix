@@ -33,6 +33,15 @@ with keys;
     konata
   ];
 
+  "galene-token-key.age".publicKeys = [
+    k900
+    konata
+  ];
+  "zero-uptime-api.age".publicKeys = [
+    k900
+    konata
+  ];
+
   "akkoma/secret_key_base.age".publicKeys = [
     k900
     konata
