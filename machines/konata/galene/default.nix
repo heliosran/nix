@@ -56,12 +56,10 @@ in
         path = ./data;
         name = "galene-data";
       };
-      groupsDir = toString (
-        pkgs.symlinkJoin {
-          name = "galene-groups";
-          paths = lib.mapAttrsToList makeGroup allGroups;
-        }
-      );
+      groupsDir = pkgs.symlinkJoin {
+        name = "galene-groups";
+        paths = lib.mapAttrsToList makeGroup allGroups;
+      };
     };
 
     nginx = {
