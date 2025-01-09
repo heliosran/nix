@@ -274,6 +274,15 @@
             (npr 372387 "sha256-9dxeTCJQ7wZ88WXSuXTuDxbRbdUKm/NQeQ4PIoq96UE=")
             # Galene module fixes
             (npr 372391 "sha256-o66L/trpnBVjI83nSyZrotQaYJOEzvidD3MLzp23P5U=")
+            # KF 6.10
+            (npr 372400 "sha256-rktevO2QPnducYiF+CAevNqghEd3uo25PaE2oCeXUwk=")
+            # Gear 24.12.1
+            (npr 372426 "sha256-KUz90x8KSh/ZSckrolii233G1nv8ERNYmLSgpvnaP9Q=")
+            # qtmultimedia fix
+            (npr 372428 "sha256-XooGVzFWCm+kmWA2s0y0KV6ZpHAbF6F7br0KMND9qOE=")
+            # Plasma 6.3 beta
+            (npr 372458 "sha256-Iu3+HihRUltOYGgZrb6eda/arB7/ah0o7CJSCfuDL50=")
+            ./hacks/revive-spectacle.patch
           ];
         };
     }; rec {
