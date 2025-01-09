@@ -283,6 +283,10 @@
             # Plasma 6.3 beta
             (npr 372458 "sha256-Iu3+HihRUltOYGgZrb6eda/arB7/ah0o7CJSCfuDL50=")
             ./hacks/revive-spectacle.patch
+            # linux-firmware update
+            (npr 372494 "sha256-Vh2UmHVDduMJycG7hmeB/sHdTCap+sdxdf9GJj5AeLA=")
+            # Heroic Qt6
+            (npr 372495 "sha256-+IRdBn+jwTN+64118GpzzHLZcRX+kXprV0VYI5VWRMo=")
           ];
         };
     }; rec {
