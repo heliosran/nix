@@ -270,6 +270,8 @@
           nixpkgs = [
             # Galene bump
             (npr 370660 "sha256-k81O1KNhKjHGUJKUFFbRV37uYH2QURLGf0SxWsOLc1g=")
+            # Kernel bumps
+            (npr 372387 "sha256-9dxeTCJQ7wZ88WXSuXTuDxbRbdUKm/NQeQ4PIoq96UE=")
           ];
         };
     }; rec {
