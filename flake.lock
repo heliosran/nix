@@ -1296,11 +1296,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1736355536,
-        "narHash": "sha256-Jr8AQBp9b2bkXuaYZwNJb0eqD4cKQHA1bAeKxr7Lgv0=",
+        "lastModified": 1736410432,
+        "narHash": "sha256-Ani1VbkN2vAzGvO2Ssb/mAOAa61RY4fqmMQa1tLXSFk=",
         "owner": "0upti.me",
         "repo": "ui",
-        "rev": "bcee6eb0cd0b1dd7831c3326d59432cb0992f9d9",
+        "rev": "53a3261859f4f4b696565b2c374ef3d67cf47fa7",
         "type": "gitlab"
       },
       "original": {
