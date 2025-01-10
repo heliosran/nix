@@ -270,25 +270,11 @@
           nixpkgs = [
             # Galene bump
             (npr 370660 "sha256-k81O1KNhKjHGUJKUFFbRV37uYH2QURLGf0SxWsOLc1g=")
-            # Kernel bumps
-            (npr 372387 "sha256-9dxeTCJQ7wZ88WXSuXTuDxbRbdUKm/NQeQ4PIoq96UE=")
-            # Galene module fixes
-            (npr 372391 "sha256-o66L/trpnBVjI83nSyZrotQaYJOEzvidD3MLzp23P5U=")
             # KF 6.10
             (npr 372400 "sha256-rktevO2QPnducYiF+CAevNqghEd3uo25PaE2oCeXUwk=")
-            # Gear 24.12.1
-            (npr 372426 "sha256-KUz90x8KSh/ZSckrolii233G1nv8ERNYmLSgpvnaP9Q=")
-            # qtmultimedia fix
-            (npr 372428 "sha256-XooGVzFWCm+kmWA2s0y0KV6ZpHAbF6F7br0KMND9qOE=")
             # Plasma 6.3 beta
-            (npr 372458 "sha256-Iu3+HihRUltOYGgZrb6eda/arB7/ah0o7CJSCfuDL50=")
+            (npr 372458 "sha256-pDF7ZS4Z73Fi+RO+LkEPngx6I+Ek49ELTFy+dYfaVg0=")
             ./hacks/revive-spectacle.patch
-            # linux-firmware update
-            (npr 372494 "sha256-Vh2UmHVDduMJycG7hmeB/sHdTCap+sdxdf9GJj5AeLA=")
-            # Heroic Qt6
-            (npr 372495 "sha256-+IRdBn+jwTN+64118GpzzHLZcRX+kXprV0VYI5VWRMo=")
-            # maliit fix
-            (npr 372607 "sha256-JnMFeFoLsOgeh+MzvZng1yhmAhVil1qYFu8D7gR1dx4=")
           ];
         };
     }; rec {
