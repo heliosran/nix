@@ -1081,11 +1081,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1736396171,
-        "narHash": "sha256-1Pr1csD6wVTI2M+Dld77cc+PY83eKoO7ItIrvySWcmU=",
+        "lastModified": 1736482561,
+        "narHash": "sha256-f4hvN4MF26NIYeFA/H1sVW6KU5X9/jy9l95WrMsNUIU=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "511074b9bed99e5cd4ef84999518970fd21af243",
+        "rev": "77fb1ae39e0f5c60a7d0bd6ce078b9c56e3356cb",
         "type": "github"
       },
       "original": {
@@ -1153,11 +1153,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1736377726,
-        "narHash": "sha256-ETsE2ZgPp86BUk1SDGzdffmGfkLMNSxVPT87js9HAZg=",
+        "lastModified": 1736464003,
+        "narHash": "sha256-qwQE2CdvgH0GlG9Dl1v6/wSHWZ7y6wflKv2UKbhf3Io=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "206f95d2dab90512f3adde7b8d3e4dd3e2d99986",
+        "rev": "23777d7c83f54eade751e06b6774e4e4be0ddf52",
         "type": "github"
       },
       "original": {
