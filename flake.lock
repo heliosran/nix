@@ -240,11 +240,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1736524018,
-        "narHash": "sha256-FO1lqZikQZFzLFLDzAkR9OIf6Wn+Nr2Amn8w+fMu6cM=",
+        "lastModified": 1736524715,
+        "narHash": "sha256-MlucSRrT7bAfTH2Oh5RN24cZ3hEumC7agMbsY9YBLEs=",
         "owner": "K900",
         "repo": "ecuador",
-        "rev": "8445e6213fd33672a644a55613184403eb1961d8",
+        "rev": "7f050d115b9c07d9f8c8059bb64067bf7d0d694f",
         "type": "gitlab"
       },
       "original": {
@@ -835,11 +835,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1735049224,
-        "narHash": "sha256-fWUd9kyXdepphJ7cCzOsuSo7l0kbFCkUqfgKqZyFZzE=",
+        "lastModified": 1736524663,
+        "narHash": "sha256-biZx5dJBfMbrQTOdYpQCrh+2DmWrcy69Kf01u8qktq4=",
         "owner": "nix-community",
         "repo": "plasma-manager",
-        "rev": "d16bbded0ae452bc088489e7dca3ef58d8d1830b",
+        "rev": "dc307872b2736159f44180207f8433e04d4fb591",
         "type": "github"
       },
       "original": {
