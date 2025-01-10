@@ -287,6 +287,8 @@
             (npr 372494 "sha256-Vh2UmHVDduMJycG7hmeB/sHdTCap+sdxdf9GJj5AeLA=")
             # Heroic Qt6
             (npr 372495 "sha256-+IRdBn+jwTN+64118GpzzHLZcRX+kXprV0VYI5VWRMo=")
+            # maliit fix
+            (npr 372607 "sha256-JnMFeFoLsOgeh+MzvZng1yhmAhVil1qYFu8D7gR1dx4=")
           ];
         };
     }; rec {
