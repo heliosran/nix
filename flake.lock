@@ -240,11 +240,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1736522683,
-        "narHash": "sha256-kKFuRkxjZmRaNWdMIvMXXIpzKh0As129HZ8Se2nC9qA=",
+        "lastModified": 1736522838,
+        "narHash": "sha256-VlUYvI1ncUg4M6C5zjh8RxmKvaJfRSoz2qKRmoFqfMA=",
         "owner": "K900",
         "repo": "ecuador",
-        "rev": "966b6b3b36bf659fb16a70f8dcda3ab94340c6bb",
+        "rev": "284b90f09b2601fe2181f531e92c4f702fbe2846",
         "type": "gitlab"
       },
       "original": {
@@ -1270,11 +1270,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1736522608,
-        "narHash": "sha256-9aQt3qYg0cV2coPnTTamvUsijPwmq5RDe68fmivGcSs=",
+        "lastModified": 1736522810,
+        "narHash": "sha256-5alynVgLJOw4vvVuKF7QGUY1VMixjJRKwpa1/r5OzH8=",
         "owner": "0upti.me",
         "repo": "api",
-        "rev": "f013c16e9dd1282d1c0cc56f5099908b9930d47e",
+        "rev": "03d50329a504029e3fb8bc97aa7b6edef64aa46b",
         "type": "gitlab"
       },
       "original": {
