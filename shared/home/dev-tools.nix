@@ -41,6 +41,8 @@
       linuxPackages_latest.perf
 
       wcurl
+
+      ast-grep
     ];
   };
 
