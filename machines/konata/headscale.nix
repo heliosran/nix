@@ -156,7 +156,10 @@ in
     };
   };
 
-  systemd.services.headscale.after = [ "kanidm.service" ];
+  systemd.services.headscale.after = [
+    "kanidm.service"
+    "nginx.service"
+  ];
 
   networking.firewall = {
     allowedUDPPorts = [ 3478 ];
