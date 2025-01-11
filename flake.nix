@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -268,13 +268,9 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # KF 6.10
-            (npr 372400 "sha256-rktevO2QPnducYiF+CAevNqghEd3uo25PaE2oCeXUwk=")
             # Plasma 6.3 beta
             (npr 372458 "sha256-pDF7ZS4Z73Fi+RO+LkEPngx6I+Ek49ELTFy+dYfaVg0=")
             ./hacks/revive-spectacle.patch
-            # HASS plugin updates
-            (npr 372947 "sha256-CveIEDj3P4ouhZzfmdVmcsXJ5G6KzP8OA1xWYPePVhA=")
           ];
         };
     }; rec {
