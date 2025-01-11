@@ -268,8 +268,6 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # Galene bump
-            (npr 370660 "sha256-k81O1KNhKjHGUJKUFFbRV37uYH2QURLGf0SxWsOLc1g=")
             # KF 6.10
             (npr 372400 "sha256-rktevO2QPnducYiF+CAevNqghEd3uo25PaE2oCeXUwk=")
             # Plasma 6.3 beta
