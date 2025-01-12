@@ -34,7 +34,7 @@
       ];
 
       address_lists = [
-        { url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/ipsum.lst"; }
+        { url = "https://antifilter.network/download/ipsmart.lst"; }
         {
           url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/community_ips.lst";
         }
