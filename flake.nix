@@ -58,7 +58,7 @@
     };
 
     jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
+      url = "github:Jovian-Experiments/Jovian-NixOS/greeter-cleanups";
       flake = false;
     };
 
@@ -271,10 +271,6 @@
             # Plasma 6.3 beta
             (npr 372458 "sha256-pDF7ZS4Z73Fi+RO+LkEPngx6I+Ek49ELTFy+dYfaVg0=")
             ./hacks/revive-spectacle.patch
-          ];
-          jovian = [
-            # greeter helper rewrite
-            (jpr 462 "sha256-rFtqYAkDljrGZS4Kc+L6N0sSogKTSQjqROqhuduZdQ8=")
           ];
         };
     }; rec {
