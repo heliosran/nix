@@ -54,7 +54,7 @@
           name = "wan";
           DHCP = "ipv4";
 
-          linkConfig.RequiredForOnline = true;
+          linkConfig.RequiredForOnline = false;
 
           cakeConfig = {
             Bandwidth = "1G";
@@ -98,7 +98,7 @@
             }
           ];
 
-          linkConfig.RequiredForOnline = true;
+          linkConfig.RequiredForOnline = false;
         };
       };
 
