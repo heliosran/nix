@@ -49,6 +49,10 @@
 
           nft add flowtable ip forward-offload f { devices = {"awg"} \; }
         '';
+
+        preStop = ''
+          ip link del awg
+        '';
       };
     };
 
