@@ -501,11 +501,11 @@
     "linux-bpi-r4": {
       "flake": false,
       "locked": {
-        "lastModified": 1736409530,
-        "narHash": "sha256-PpjfHq81SY3avbwSeLAKzD/n7o44AE2BwJ/5C3Yz2Q8=",
+        "lastModified": 1736753211,
+        "narHash": "sha256-Ywyr33l3cewA8Ow6qsl9gZ8xTHAARCCc3samNIrrS5w=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "5fbc3e7d0b8b27b588fc7094f239cb10e6923e95",
+        "rev": "d06323330129c5deddca64bb06ddbd92d552df63",
         "type": "github"
       },
       "original": {
@@ -518,11 +518,11 @@
     "linux-rockchip-collabora": {
       "flake": false,
       "locked": {
-        "lastModified": 1735539124,
-        "narHash": "sha256-XC7PCbutn/pubt/5JlbYnvrM0hkVNHU2w7Lueo8nuL0=",
+        "lastModified": 1736753478,
+        "narHash": "sha256-TTao3D4JPeJlsc3335vCvTjf6n9wQ/zLHoUP8yQGLEA=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "debaca3df1b63828e7f3b066de1578be181e3832",
+        "rev": "091df66e1e4876cbf2164bd965e759508b6228ab",
         "type": "github"
       },
       "original": {
