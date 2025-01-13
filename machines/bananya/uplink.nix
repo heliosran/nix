@@ -16,7 +16,10 @@
         wantedBy = [ "network.target" ];
         wants = [ "systemd-networkd-wait-online@wan.service" ];
 
-        serviceConfig.Type = "oneshot";
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+        };
 
         path = [
           pkgs.amneziawg-tools
