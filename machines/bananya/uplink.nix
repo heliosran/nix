@@ -9,8 +9,12 @@
   systemd = {
     services = {
       amneziawg = {
-        after = [ "nftables.service" ];
+        after = [
+          "nftables.service"
+          "systemd-networkd-wait-online@wan.service"
+        ];
         wantedBy = [ "network.target" ];
+        wants = [ "systemd-networkd-wait-online@wan.service" ];
 
         serviceConfig.Type = "oneshot";
 

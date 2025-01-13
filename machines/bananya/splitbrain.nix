@@ -52,8 +52,15 @@
     };
   };
 
-  systemd.services."kresd@" = {
-    after = [ "splitbrain.service" ];
-    overrideStrategy = "asDropin";
+  systemd.services = {
+    "kresd@" = {
+      after = [ "splitbrain.service" ];
+      overrideStrategy = "asDropin";
+    };
+
+    splitbrain = {
+      after = [ "amneziawg.service" ];
+      wants = [ "amneziawg.service" ];
+    };
   };
 }
