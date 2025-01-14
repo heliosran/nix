@@ -271,8 +271,6 @@
             # Plasma 6.3 beta
             (npr 372458 "sha256-pDF7ZS4Z73Fi+RO+LkEPngx6I+Ek49ELTFy+dYfaVg0=")
             ./hacks/revive-spectacle.patch
-            # fhsenv vulkan hack?
-            (npr 373231 "sha256-gpxCkkT9MyKhRQyc4WsaryqYXUUxbJNeVPrdVV78nLs=")
           ];
         };
     }; rec {
