@@ -132,7 +132,7 @@
     go2rtc = {
       enable = true;
       settings = {
-        streams.printer = "ffmpeg:device?video=0&input_format=h264";
+        streams.printer = "ffmpeg:device?video=/dev/v4l/by-id/usb-ANYKA_FHD_Camera_12345-video-index0&input_format=h264";
         ffmpeg.bin = "${lib.getBin pkgs.ffmpeg_6-full}/bin/ffmpeg";
         webrtc.candidates = [ "100.64.0.11:8555" ];
       };
@@ -148,7 +148,8 @@
     };
   };
 
-  systemd.tmpfiles.settings.moonraker."/var/lib/moonraker/moonraker.secrets".L.argument = "/run/agenix/moonraker";
+  systemd.tmpfiles.settings.moonraker."/var/lib/moonraker/moonraker.secrets".L.argument =
+    "/run/agenix/moonraker";
 
   # allow webrtc
   networking.firewall = {
