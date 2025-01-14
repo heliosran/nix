@@ -91,12 +91,15 @@ let
     in
     import "${patchedInputs.nixpkgs}/nixos/lib/eval-config.nix" {
       inherit system specialArgs;
-      modules = [
-        {
-          networking.hostName = hostname;
-          nixpkgs.pkgs = pkgs;
-        }
-      ] ++ machineSpecificModules ++ extraModules;
+      modules =
+        [
+          {
+            networking.hostName = hostname;
+            nixpkgs.pkgs = pkgs;
+          }
+        ]
+        ++ machineSpecificModules
+        ++ extraModules;
     };
   mkWslSystem =
     { hostname }:
