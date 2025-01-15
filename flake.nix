@@ -58,7 +58,7 @@
     };
 
     jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS/greeter-cleanups";
+      url = "github:Jovian-Experiments/Jovian-NixOS";
       flake = false;
     };
 
