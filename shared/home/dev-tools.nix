@@ -156,7 +156,7 @@
 
       includes = [
         {
-          condition = "hasconfig:remote.*.url:tcs:*";
+          condition = "hasconfig:remote.*.url:tcs:*/**";
           contents.user = {
             email = "i.katsnelson@tbank.ru";
             name = "Ilya Katsnelson";
