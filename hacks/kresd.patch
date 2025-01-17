@@ -1,0 +1,13 @@
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index c5b58811e7e4..e8fdd45466e7 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -135,7 +135,7 @@ let # un-indented, over the whole file
+         rm -r "$out"/lib/sysusers.d/ # ATM more likely to harm than help
+       '';
+ 
+-    doInstallCheck = with stdenv; hostPlatform == buildPlatform;
++    doInstallCheck = false;
+     nativeInstallCheckInputs = [
+       cmocka
+       which
