@@ -271,8 +271,6 @@
             # Plasma 6.3 beta
             (npr 372458 "sha256-pDF7ZS4Z73Fi+RO+LkEPngx6I+Ek49ELTFy+dYfaVg0=")
             ./hacks/revive-spectacle.patch
-            # kresd staging-next hork
-            ./hacks/kresd.patch
           ];
         };
     }; rec {
