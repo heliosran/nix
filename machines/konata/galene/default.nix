@@ -3,7 +3,9 @@ let
   defaultGroupConfig = {
     public = true;
     codecs = [
+      "vp8"
       "vp9"
+      "h264"
       "opus"
     ];
     users = {
