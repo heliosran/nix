@@ -54,9 +54,10 @@
     };
   };
 
-  # Needed to fit in all the NVMe
   boot.kernelParams = [
+    # Needed to fit in all the NVMe
     "cma=256M"
+    # Redirect console to a UART that's not weirdly shorted
     "console=feb90000.serial:0.0,1500000n8"
   ];
 
