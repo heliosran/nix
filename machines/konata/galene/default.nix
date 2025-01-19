@@ -65,9 +65,17 @@ in
     nginx = {
       upstreams.galene.servers."127.0.0.1:8444" = { };
 
-      virtualHosts."chat.0upti.me".locations."/" = {
-        proxyPass = "http://galene";
-        proxyWebsockets = true;
+      virtualHosts."chat.0upti.me".locations = {
+        "/" = {
+          proxyPass = "http://galene";
+          proxyWebsockets = true;
+        };
+
+        "/public-groups.json" = {
+          proxyPass = "http://galene";
+          proxyWebsockets = true;
+          extraConfig = "add_header Access-Control-Allow-Origin *;";
+        };
       };
     };
   };
