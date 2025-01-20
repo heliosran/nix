@@ -266,6 +266,8 @@
             # Plasma 6.3 beta
             (npr 372458 "sha256-pDF7ZS4Z73Fi+RO+LkEPngx6I+Ek49ELTFy+dYfaVg0=")
             ./hacks/revive-spectacle.patch
+            # Ryubing update
+            (npr 375297 "sha256-DsTlgV1Nam9kI7floaZ8RmHusY4GTMqb409TwAbEvnQ=")
           ];
         };
     }; rec {
