@@ -2,16 +2,12 @@
   config,
   lib,
   pkgs,
-  pkgsHost,
   inputs,
   ...
 }:
-let
-  crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
-in
 {
   boot = {
-    kernelPackages = crossPkgs.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackages_latest;
 
     loader = {
       grub.enable = false;

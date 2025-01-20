@@ -266,8 +266,6 @@
             # Plasma 6.3 beta
             (npr 372458 "sha256-pDF7ZS4Z73Fi+RO+LkEPngx6I+Ek49ELTFy+dYfaVg0=")
             ./hacks/revive-spectacle.patch
-            # kernel 6.13
-            (npr 375250 "sha256-uIphTCB/aTOOr99P9zvcJJ+RC1YeGahGel8p18+hSPw=")
           ];
         };
     }; rec {
