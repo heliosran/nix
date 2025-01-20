@@ -121,6 +121,7 @@ in
             "email"
           ];
           strip_email_domain = true;
+          pkce.enabled = true;
         };
 
         derp.server = {
