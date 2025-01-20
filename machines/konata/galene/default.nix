@@ -43,6 +43,7 @@ let
   allGroups = {
     "general" = "General";
     "pivo" = "Deep Rock Galactic";
+    "tabletop" = "Tabletop & role playing";
   };
 in
 {
