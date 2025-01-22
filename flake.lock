@@ -529,15 +529,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1737468268,
-        "narHash": "sha256-RVR/Wh+iTTmw3IYe9b52Gho3If9iGc6Xxpw+gmJZ50s=",
-        "ref": "refs/heads/main",
-        "rev": "9b290081147fb2abf79d2d1e0afd72d1490145f2",
-        "revCount": 16659,
+        "lastModified": 1737524820,
+        "narHash": "sha256-0t/dVFII3c5I6AgAXsfsOiFhSQQsUFmCnwagHzGRj90=",
+        "ref": "refs/changes/11/2411/4",
+        "rev": "3cb1fd0d2da927ad91a21f720d0cba947ced0769",
+        "revCount": 16660,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
       "original": {
+        "ref": "refs/changes/11/2411/4",
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       }
