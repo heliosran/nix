@@ -1,8 +1,9 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
-  imports = [
-    ../../hacks/amneziawg
-  ];
+  boot = {
+    extraModulePackages = [ config.boot.kernelPackages.amneziawg ];
+    kernelModules = [ "amneziawg" ];
+  };
 
   age.secrets.wg-private.file = ../../secrets/wg-bananya.age;
 

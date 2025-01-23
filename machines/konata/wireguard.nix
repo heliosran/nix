@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -12,9 +13,10 @@ let
   aipv6 = "fdb0:6e09:474c::1";
 in
 {
-  imports = [
-    ../../hacks/amneziawg
-  ];
+  boot = {
+    extraModulePackages = [ config.boot.kernelPackages.amneziawg ];
+    kernelModules = [ "amneziawg" ];
+  };
 
   networking = {
     nat = {

@@ -50,38 +50,6 @@
         "type": "github"
       }
     },
-    "amneziawg-linux-kernel-module": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1731664618,
-        "narHash": "sha256-YwTGeHfPOaQXalzUcGlpnc1IzTvwPkDqsQk4dF6YBy0=",
-        "owner": "amnezia-vpn",
-        "repo": "amneziawg-linux-kernel-module",
-        "rev": "7e7dfca6b2824e5a14c5b011a4e05aac89d85231",
-        "type": "github"
-      },
-      "original": {
-        "owner": "amnezia-vpn",
-        "repo": "amneziawg-linux-kernel-module",
-        "type": "github"
-      }
-    },
-    "amneziawg-tools": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1727787762,
-        "narHash": "sha256-y6xkOLT9KVD6ACCH60Myk2iA1S8/+tGXEQbOYnu+dPI=",
-        "owner": "amnezia-vpn",
-        "repo": "amneziawg-tools",
-        "rev": "c0b400c6dfc046f5cae8f3051b14cb61686fcf55",
-        "type": "github"
-      },
-      "original": {
-        "owner": "amnezia-vpn",
-        "repo": "amneziawg-tools",
-        "type": "github"
-      }
-    },
     "attic": {
       "inputs": {
         "crane": [
@@ -918,8 +886,6 @@
       "inputs": {
         "aagl": "aagl",
         "agenix": "agenix",
-        "amneziawg-linux-kernel-module": "amneziawg-linux-kernel-module",
-        "amneziawg-tools": "amneziawg-tools",
         "attic": "attic",
         "bootis": "bootis",
         "chinatsu": "chinatsu",
