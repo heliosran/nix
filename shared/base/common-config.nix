@@ -14,7 +14,7 @@ in
     inputs.home-manager.nixosModules.home-manager
     ./nix-settings.nix
     ../../hacks/nushell-wrapper.nix
-    ../../hacks/magic-gc/nixos.nix
+    ../../shared/magic-gc/nixos.nix
   ];
 
   boot = {

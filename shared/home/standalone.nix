@@ -8,7 +8,7 @@
     ./default.nix
     ./dev-tools.nix
     ../base/nix-settings.nix
-    ../../hacks/magic-gc/home.nix
+    ../magic-gc/home.nix
     ../../hacks/nushell-wrapper.nix
   ];
 
