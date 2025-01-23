@@ -48,8 +48,7 @@
             preshared-key /run/agenix/wg-private \
             endpoint 95.216.204.176:51822 \
             persistent-keepalive 30 \
-            allowed-ips 0.0.0.0/0,::/0 \
-            advanced-security on
+            allowed-ips 0.0.0.0/0,::/0
 
           nft add flowtable ip forward-offload f { devices = {"awg"} \; }
         '';
