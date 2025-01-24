@@ -255,7 +255,7 @@
         f: with f; {
           nixpkgs = [
             # Plasma 6.3 beta
-            (npr 372458 "sha256-l2/jmM7ouIgGLpefEJfrNXakpTMQHPDMbal1FXbX4qA=")
+            (npr 372458 "sha256-FiOo30lUt8+HSYV+mWV4OyTyOhox9AaFD9cRCUCf/ZE=")
             ./hacks/revive-spectacle.patch
           ];
         };
