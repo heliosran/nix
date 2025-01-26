@@ -11,7 +11,7 @@
     packages = with pkgs; [
       libarchive # for bsdtar
       bat
-      diskonaut
+      dua
       lls
 
       wget # vscode server
