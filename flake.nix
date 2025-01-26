@@ -257,8 +257,6 @@
             # Plasma 6.3 beta
             (npr 372458 "sha256-FiOo30lUt8+HSYV+mWV4OyTyOhox9AaFD9cRCUCf/ZE=")
             ./hacks/revive-spectacle.patch
-            # Vaultwarden security
-            (npr 376765 "sha256-NVplAzXpDLi3AhB1lCxetjRB4CRqnqc6ciuwJPR0EDQ=")
             # kresd staging-next hork
             ./hacks/kresd.patch
           ];
