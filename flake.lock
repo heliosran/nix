@@ -910,7 +910,7 @@
         "scd4x-exporter": "scd4x-exporter",
         "spicetify-nix": "spicetify-nix",
         "splitbrain": "splitbrain",
-        "systems": "systems_3",
+        "systems": "systems_2",
         "trackerlist": "trackerlist",
         "uboot-bpi-r4": "uboot-bpi-r4",
         "winhibit": "winhibit",
@@ -1027,19 +1027,22 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "systems": "systems_2"
+        "systems": [
+          "systems"
+        ]
       },
       "locked": {
-        "lastModified": 1737951414,
-        "narHash": "sha256-BSE7KclfVdQzu8SnYnFrgfGBWND6MqWZ7jW6mz+aySk=",
-        "owner": "Gerg-L",
-        "repo": "spicetify-nix",
-        "rev": "c54e245b9af38b432cb17cc918f3128c44abdf21",
+        "lastModified": 1737962687,
+        "narHash": "sha256-4HpWhnmSYIzLarr8gUwGId92bRPB8U7KTaGck1j8hhI=",
+        "owner": "K900",
+        "repo": "spicetify-nix-1",
+        "rev": "a4039b1055b4d9d9e6bff6d7e8f55f84cd209771",
         "type": "github"
       },
       "original": {
-        "owner": "Gerg-L",
-        "repo": "spicetify-nix",
+        "owner": "K900",
+        "ref": "patch-1",
+        "repo": "spicetify-nix-1",
         "type": "github"
       }
     },
@@ -1085,21 +1088,6 @@
       }
     },
     "systems_2": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_3": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
