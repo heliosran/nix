@@ -41,7 +41,7 @@
 
   # x.3.0/24: media devices
   {
-    hw-address = "74:C1:7E:03:64:5E";
+    hw-address = "F8:B9:5A:2A:42:5C";
     hostname = "tv";
     ip-address = "192.168.3.1";
   }
