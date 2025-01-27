@@ -26,7 +26,7 @@ let
         y = "ZX0pX4tO1kCUiSMDN33wcQInsnZEbXOPd447-pNa6GA";
       }
     ];
-    authServer = "https://0upti.me";
+    authPortal = "https://0upti.me";
     wildcard-user = {
       password = {
         type = "wildcard";
