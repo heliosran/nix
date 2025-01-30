@@ -113,6 +113,12 @@
     ip-address = "192.168.4.7";
   }
 
+  {
+    hw-address = "50:8B:B9:56:07:CD";
+    hostname = "cat-fountain";
+    ip-address = "192.168.4.8";
+  }
+
   # x.254.0/24: management ports
   {
     hw-address = "8C:A6:82:70:27:C0";
