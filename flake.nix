@@ -261,8 +261,6 @@
             ./hacks/revive-spectacle.patch
             # kresd staging-next hork
             ./hacks/kresd.patch
-            # tuya update
-            (npr 377998 "sha256-7QO0go9XJDenyaxPXx5bLtxg59EH0y33/ZCHM7NAC9U=")
           ];
         };
     }; rec {
