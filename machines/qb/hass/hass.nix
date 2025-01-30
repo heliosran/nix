@@ -23,6 +23,7 @@
         midea_ac_lan
         moonraker
         smartthinq-sensors
+        tuya_local
         yassi
       ];
 
