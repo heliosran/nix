@@ -100,6 +100,19 @@ views:
             vacuum: valetudo_SlowReflectingVulture
           - type: custom:laundry-card
             entity: sensor.stiralka
+          - type: entities
+            entities:
+              - entity: switch.pet_fountain
+                name: Power
+              - entity: select.pet_fountain_mode
+                name: Mode
+                icon: mdi:timer
+              - entity: binary_sensor.pet_fountain_geyser_mode_status
+              - entity: sensor.pet_fountain_water_level
+                name: Water level
+                icon: mdi:car-coolant-level
+            state_color: false
+            title: Fountain
   - title: Misc
     path: misc
     icon: ''
@@ -134,7 +147,6 @@ decluttering_templates:
       remote_id: '[[remote_id]]'
       media_player_id: '[[adb_id]]'
       keyboard_id: '[[adb_id]]'
-
       rows:
         - - power
         - - touchpad
@@ -154,98 +166,79 @@ decluttering_templates:
         - type: button
           name: power
           icon: mdi:power
-
           tap_action:
             action: key
             key: POWER
-
           styles: |-
             :host {
               align-self: start;
               --size: 22px;
               z-index: 1;
             }
-
         - type: button
           name: back
           icon: mdi:keyboard-backspace
-
           tap_action:
             action: key
             key: BACK
-
           styles: |-
             :host {
               --size: 28px;
             }
-
         - type: button
           name: rewind
           icon: mdi:rewind
-
           tap_action:
             action: key
             key: MEDIA_REWIND
-
           styles: |-
             :host {
               --size: 22px;
             }
-
         - type: button
           name: play_pause
           icon: mdi:play-pause
-
           tap_action:
             action: key
             key: MEDIA_PLAY_PAUSE
-
           styles: |-
             :host {
               --size: 36px;
             }
-
         - type: button
           name: fast_forward
           icon: mdi:fast-forward
-
           tap_action:
             action: key
             key: MEDIA_FAST_FORWARD
-
           styles: |-
             :host {
               --size: 22px;
             }
-
         - type: slider
           name: slider
           icon: mdi:volume-high
           vertical: true
-
           entity_id: '[[speaker_id]]'
           value_attribute: volume_level
-
-          range: [0, 0.25]
+          range:
+            - 0
+            - 0.25
           step: 0.01
-
           tap_action:
             action: perform-action
             perform_action: media_player.volume_set
             data:
               volume_level: '{{ value | float }}'
-
           styles: |-
             :host {
               max-width: 32px;
               --thumb-width: 32px;
               --thumb-border-radius: 32px;
             }
-
         - type: button
           name: youtube
           icon: mdi:youtube
-
           tap_action:
             action: perform-action
             target:
@@ -253,16 +246,13 @@ decluttering_templates:
             perform_action: media_player.select_source
             data:
               source: com.liskovsoft.smarttubetv.beta
-
           styles: |-
             :host {
               --size: 22px;
             }
-
         - type: button
           name: twitch
           icon: mdi:twitch
-
           tap_action:
             action: perform-action
             target:
@@ -270,16 +260,13 @@ decluttering_templates:
             perform_action: media_player.select_source
             data:
               source: com.s0und.s0undtv
-
           styles: |-
             :host {
               --size: 20px;
             }
-
         - type: button
           name: jellyfin
           icon: jellyfin
-
           tap_action:
             action: perform-action
             target:
@@ -287,12 +274,10 @@ decluttering_templates:
             perform_action: media_player.select_source
             data:
               source: org.jellyfin.androidtv
-
           styles: |-
             :host {
               --size: 18px;
             }
-
       styles: |-
         #row-1 {
           height: 22px;
