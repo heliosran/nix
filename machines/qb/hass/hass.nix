@@ -87,6 +87,8 @@
         sun = { };
 
         mqtt = lib.importJSON ./kettle.json;
+
+        "automation ui" = "!include automations.yaml";
       };
     };
 
