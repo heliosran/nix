@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -261,6 +261,8 @@
             ./hacks/revive-spectacle.patch
             # kresd staging-next hork
             ./hacks/kresd.patch
+            # staging-next broken symlink cross hork
+            ./hacks/cross-next.patch
           ];
         };
     }; rec {
