@@ -2,12 +2,13 @@
   config,
   lib,
   pkgs,
+  pkgsHost,
   inputs,
   ...
 }:
 {
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = pkgsHost.pkgsCross.aarch64-multiplatform.linuxPackages_latest;
 
     loader = {
       grub.enable = false;
