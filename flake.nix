@@ -261,10 +261,8 @@
             ./hacks/revive-spectacle.patch
             # kresd staging-next hork
             ./hacks/kresd.patch
-            # FIXME: staging-next broken symlink cross hork
+            # staging-next broken symlink cross hork
             ./hacks/cross-next.patch
-            # FIXME: grafana update revert for aarch64
-            ./hacks/revert-grafana.patch
           ];
         };
     }; rec {
