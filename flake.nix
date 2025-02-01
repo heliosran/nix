@@ -263,10 +263,6 @@
             ./hacks/kresd.patch
             # staging-next broken symlink cross hork
             ./hacks/cross-next.patch
-            # grafana fix
-            (npr 378612 "sha256-WgjfQGxgKDBfpdiPp3SL0xQ66xrFbUJS9b53IZMUXk8=")
-            # kernels
-            (npr 378616 "sha256-2gToqA0cmFe8nYpTKcomW/ZdzxWWjDd+AQPo8AQsQTE=")
           ];
         };
     }; rec {
