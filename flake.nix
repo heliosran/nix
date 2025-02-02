@@ -261,8 +261,6 @@
             ./hacks/revive-spectacle.patch
             # kresd staging-next hork
             ./hacks/kresd.patch
-            # staging-next broken symlink cross hork
-            ./hacks/cross-next.patch
           ];
         };
     }; rec {
