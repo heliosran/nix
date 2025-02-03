@@ -46,8 +46,11 @@ in
       # This makes hostapd_cli work, because it creates sockets in /tmp
       serviceConfig.PrivateTmp = lib.mkForce false;
 
-      unitConfig = {
+      unitConfig = rec {
+        # needs to be here to remove the dependencies on individual interfaces,
+        # because those are now vifs
         After = lib.mkForce [ (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device") ];
+        Wants = After;
         BindsTo = lib.mkForce [ ];
       };
     };
