@@ -260,6 +260,10 @@
             (npr 372458 "sha256-FiOo30lUt8+HSYV+mWV4OyTyOhox9AaFD9cRCUCf/ZE=")
             ./hacks/revive-spectacle.patch
           ];
+          jovian = [
+            # gamescope 3.16
+            (jpr 475 "sha256-6HUtoc66BctkyHfAa5hSCRZRKdx9c6/mcvrUoS18Pdc=")
+          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
