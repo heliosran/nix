@@ -31,11 +31,13 @@
     };
   };
 
-  systemd.services.offload-bridge = {
+  systemd.services.offload-bridge = rec {
     after = [
       "nftables.service"
       (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device")
     ];
+    wants = after;
+
     wantedBy = [ "network.target" ];
 
     serviceConfig.Type = "oneshot";
