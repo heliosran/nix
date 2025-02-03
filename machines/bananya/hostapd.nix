@@ -38,14 +38,38 @@ in
 
   environment.systemPackages = [ pkgs.iw ];
 
-  systemd.services.hostapd = {
-    after = [ (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device") ];
+  systemd = {
+    services.hostapd = {
+      # don't take down the network
+      reloadIfChanged = true;
 
-    # don't take down the network
-    reloadIfChanged = true;
+      # This makes hostapd_cli work, because it creates sockets in /tmp
+      serviceConfig.PrivateTmp = lib.mkForce false;
 
-    # This makes hostapd_cli work, because it creates sockets in /tmp
-    serviceConfig.PrivateTmp = lib.mkForce false;
+      unitConfig = {
+        After = lib.mkForce [ (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device") ];
+        BindsTo = lib.mkForce [ ];
+      };
+    };
+
+    network.netdevs =
+      let
+        mkNetdev = name: {
+          netdevConfig = {
+            Name = name;
+            Kind = "wlan";
+          };
+          wlanConfig = {
+            PhysicalDevice = 0;
+            Type = "ap";
+          };
+        };
+      in
+      {
+        wl24g = mkNetdev "wl24g";
+        wl5g = mkNetdev "wl5g";
+        wl6g = mkNetdev "wl6g";
+      };
   };
 
   services.hostapd = {
@@ -87,6 +111,7 @@ in
 
         networks.wl24g = {
           ssid = "Asami";
+          bssid = "00:0c:43:26:60:10";
           authentication = authSettings // {
             mode = "wpa2-sha1"; # old devices don't like WPA3 (soundbar, vacuum, plug)
             enableRecommendedPairwiseCiphers = false; # printer plug does not like any ciphers but CCMP being _even present_
@@ -159,6 +184,7 @@ in
 
         networks.wl5g = {
           ssid = "Korra";
+          bssid = "00:0c:43:26:60:b8";
           authentication = authSettings // {
             mode = "wpa3-sae-transition";
           };
@@ -218,6 +244,7 @@ in
 
         networks.wl6g = {
           ssid = "Test 6G";
+          bssid = "00:0c:43:26:60:12";
           authentication = authSettings // {
             mode = "wpa3-sae"; # hard required on 6GHz
           };
