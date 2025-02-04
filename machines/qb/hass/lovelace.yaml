@@ -108,6 +108,7 @@ views:
                 name: Mode
                 icon: mdi:timer
               - entity: binary_sensor.pet_fountain_geyser_mode_status
+                name: Pump status
               - entity: sensor.pet_fountain_water_level
                 name: Water level
                 icon: mdi:car-coolant-level
