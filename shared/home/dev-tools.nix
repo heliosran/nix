@@ -31,6 +31,7 @@
       nix-tree
       nixfmt-rfc-style
       nix-output-monitor
+      hydra-check
 
       gitoxide
       glab
