@@ -1022,9 +1022,6 @@
     },
     "spicetify-nix": {
       "inputs": {
-        "flake-compat": [
-          "flake-compat"
-        ],
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -1033,17 +1030,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1737962687,
-        "narHash": "sha256-4HpWhnmSYIzLarr8gUwGId92bRPB8U7KTaGck1j8hhI=",
-        "owner": "K900",
-        "repo": "spicetify-nix-1",
-        "rev": "a4039b1055b4d9d9e6bff6d7e8f55f84cd209771",
+        "lastModified": 1738725875,
+        "narHash": "sha256-KJeErSFeuVVo+EOgoZoAKAbh9jOxgd7g/ldgUjbHvOA=",
+        "owner": "Gerg-L",
+        "repo": "spicetify-nix",
+        "rev": "0be8bb03478dad374659369be3b2a5017c63fa61",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
-        "ref": "patch-1",
-        "repo": "spicetify-nix-1",
+        "owner": "Gerg-L",
+        "repo": "spicetify-nix",
         "type": "github"
       }
     },

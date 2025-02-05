@@ -81,11 +81,9 @@
     };
 
     spicetify-nix = {
-      # FIXME: unpin
-      url = "github:K900/spicetify-nix-1/patch-1";
+      url = "github:Gerg-L/spicetify-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        flake-compat.follows = "flake-compat";
         systems.follows = "systems";
       };
     };
