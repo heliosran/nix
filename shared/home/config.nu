@@ -1,15 +1,15 @@
 let maybe_nom = if (which nom | is-not-empty) {
-  "--nom"
+  ["--nom"]
 } else {
-  ""
+  []
 }
 
 def --wrapped nix-shell (...args) {
-  nix-your-shell nu $maybe_nom nix-shell -- ...$args
+  nix-your-shell nu ...$maybe_nom nix-shell -- ...$args
 }
 
 def --wrapped nix (...args) {
-  nix-your-shell nu $maybe_nom nix -- ...$args
+  nix-your-shell nu ...$maybe_nom nix -- ...$args
 }
 
 # https://www.nushell.sh/cookbook/external_completers.html#fish-completer
