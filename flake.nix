@@ -293,6 +293,7 @@
         # work laptop setup
         "i.katsnelson" = mkHome {
           username = "i.katsnelson";
+          extraModules = [ ./home/work.nix ];
         };
       };
 
