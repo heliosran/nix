@@ -19,6 +19,7 @@
       # misc utils
       erdtree
       fd
+      isd
       jq
       doggo
       trippy
