@@ -23,15 +23,16 @@
         midea_ac_lan
         moonraker
         smartthinq-sensors
-        (tuya_local.overrideAttrs (old: {
-          patches = old.patches or [ ] ++ [
-            # FIXME: pet fountain
-            (pkgs.fetchpatch {
-              url = "https://github.com/make-all/tuya-local/commit/a125399b6087c6fb84bd4debcd61cee4486b6de6.patch";
-              hash = "sha256-vjP1YTsBRHRKwFlpaHsta9xKkrGR3bWCiQRyLijInX8=";
-            })
-          ];
-        }))
+        (tuya_local.overrideAttrs {
+          version = "2025.1.2-unstable-2025-02-05";
+
+          src = pkgs.fetchFromGitHub {
+            owner = "make-all";
+            repo = "tuya-local";
+            rev = "192cb0aceb8b70ed596c44939f53a7b92c0644f0";
+            hash = "sha256-6fbPfydJDpCLDnud5iKbzJoe/YgClswAXpwOHZsmL5U=";
+          };
+        })
         yassi
       ];
 
