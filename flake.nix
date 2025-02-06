@@ -257,6 +257,10 @@
             (npr 372458 "sha256-FiOo30lUt8+HSYV+mWV4OyTyOhox9AaFD9cRCUCf/ZE=")
             ./hacks/revive-spectacle.patch
           ];
+          jovian = [
+            # kernel 6.11
+            (jpr 477 "sha256-pEOfLiEjRa69yrYq1838m0gjEdgCMTY9eoZzxTcD4yM=")
+          ];
         };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
