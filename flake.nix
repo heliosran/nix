@@ -178,7 +178,7 @@
 
     lix = {
       # FIXME: unpin
-      url = "git+https://gerrit.lix.systems/lix?ref=refs/changes/52/2452/1";
+      url = "git+https://gerrit.lix.systems/lix?ref=refs/changes/52/2452/2";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         pre-commit-hooks.follows = "pre-commit-hooks";
