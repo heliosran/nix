@@ -256,6 +256,8 @@
             # Plasma 6.3 beta
             (npr 372458 "sha256-FiOo30lUt8+HSYV+mWV4OyTyOhox9AaFD9cRCUCf/ZE=")
             ./hacks/revive-spectacle.patch
+            # Sonarr update
+            (npr 380045 "sha256-9OI15PwJAcu0hLiaX6DTvG/JP4p1CtohV53d0STRZIA=")
           ];
           jovian = [
             # kernel 6.11
