@@ -119,6 +119,12 @@
     ip-address = "192.168.4.8";
   }
 
+  {
+    hw-address = "CC:8C:BF:2D:23:F2";
+    hostname = "cat-feeder";
+    ip-address = "192.168.4.9";
+  }
+
   # x.254.0/24: management ports
   {
     hw-address = "8C:A6:82:70:27:C0";
