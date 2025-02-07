@@ -24,13 +24,13 @@
         moonraker
         smartthinq-sensors
         (tuya_local.overrideAttrs {
-          version = "2025.1.2-unstable-2025-02-05";
+          version = "2025.1.2-unstable-2025-02-07";
 
           src = pkgs.fetchFromGitHub {
-            owner = "make-all";
+            owner = "K900";
             repo = "tuya-local";
-            rev = "192cb0aceb8b70ed596c44939f53a7b92c0644f0";
-            hash = "sha256-6fbPfydJDpCLDnud5iKbzJoe/YgClswAXpwOHZsmL5U=";
+            rev = "7737826f1e171fcb9a80b06776b79007f94ad903";
+            hash = "sha256-GrfZ3g9aIh7ok+wTla5snK3ej0E2a+ApD4dpxgrgszw=";
           };
         })
         yassi
