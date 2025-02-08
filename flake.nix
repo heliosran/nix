@@ -257,7 +257,7 @@
             (npr 372458 "sha256-FiOo30lUt8+HSYV+mWV4OyTyOhox9AaFD9cRCUCf/ZE=")
             ./hacks/revive-spectacle.patch
             # Sonarr update
-            (npr 380045 "sha256-9OI15PwJAcu0hLiaX6DTvG/JP4p1CtohV53d0STRZIA=")
+            (npr 380045 "sha256-LNCQki5Ey8L7BL73pUFvHVspP4xne8XbFmrX8qLAj5M=")
             # kernel updates
             (npr 380327 "sha256-xwljNTJ+IlkEA1qxSXfrv5ypj5uG+jiT/JYRuQmrdX0=")
           ];
