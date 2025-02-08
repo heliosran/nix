@@ -258,6 +258,8 @@
             ./hacks/revive-spectacle.patch
             # Sonarr update
             (npr 380045 "sha256-9OI15PwJAcu0hLiaX6DTvG/JP4p1CtohV53d0STRZIA=")
+            # kernel updates
+            (npr 380327 "sha256-xwljNTJ+IlkEA1qxSXfrv5ypj5uG+jiT/JYRuQmrdX0=")
           ];
           jovian = [
             # kernel 6.11
