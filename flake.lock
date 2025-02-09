@@ -1218,11 +1218,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1736524086,
-        "narHash": "sha256-ajKfOeA6rpmovvA+HdK28tOVH7fdgQPxBSg/TqJdkaU=",
+        "lastModified": 1739090243,
+        "narHash": "sha256-ZIZfTytTKskNU9vuj9s8SwHh1A5AIuhfBmMLWLXgLlo=",
         "owner": "0upti.me",
         "repo": "api",
-        "rev": "47b02e467cd240e27af70bb06ead4201f1f15a9a",
+        "rev": "fd51830b629098062775c3922884fe235ad5a307",
         "type": "gitlab"
       },
       "original": {
