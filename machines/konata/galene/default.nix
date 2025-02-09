@@ -64,6 +64,16 @@ in
         name = "galene-groups";
         paths = lib.mapAttrsToList makeGroup allGroups;
       };
+
+      # FIXME: auth fix, remove when merged
+      package = pkgs.galene.overrideAttrs (old: {
+        patches = old.patches or [ ] ++ [
+          (pkgs.fetchpatch {
+            url = "https://github.com/K900/galene/commit/d129fd54acc078a711f7931a7f5261899aab8993.patch";
+            hash = "sha256-ZijuDei0WQms2Jnt7QHwPEOMt7HekU+2YhETOQMBYcM=";
+          })
+        ];
+      });
     };
 
     nginx = {
