@@ -254,7 +254,7 @@
         f: with f; {
           nixpkgs = [
             # Plasma 6.3 beta
-            (npr 372458 "sha256-FiOo30lUt8+HSYV+mWV4OyTyOhox9AaFD9cRCUCf/ZE=")
+            (npr 372458 "sha256-qNWlzTaRZjLi/HxZfanB6/6kk8BM2uEF1qKmXYJXvQo=")
             ./hacks/revive-spectacle.patch
           ];
           jovian = [
