@@ -94,6 +94,7 @@
 
     zellij = {
       enable = true;
+      enableBashIntegration = false;
 
       settings = {
         theme = "one-half-dark";
