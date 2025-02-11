@@ -252,11 +252,6 @@
 
       patches =
         f: with f; {
-          nixpkgs = [
-            # Plasma 6.3 beta
-            (npr 372458 "sha256-qNWlzTaRZjLi/HxZfanB6/6kk8BM2uEF1qKmXYJXvQo=")
-            ./hacks/revive-spectacle.patch
-          ];
           jovian = [
             # kernel 6.11
             (jpr 477 "sha256-pEOfLiEjRa69yrYq1838m0gjEdgCMTY9eoZzxTcD4yM=")
