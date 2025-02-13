@@ -250,13 +250,9 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          jovian = [
-            # kernel 6.11
-            (jpr 477 "sha256-pEOfLiEjRa69yrYq1838m0gjEdgCMTY9eoZzxTcD4yM=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #   };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
