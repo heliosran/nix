@@ -284,11 +284,6 @@
           username = "k900";
           homeDirectory = "/home/deck";
         };
-        # work laptop setup
-        "i.katsnelson" = mkHome {
-          username = "i.katsnelson";
-          extraModules = [ ./home/work.nix ];
-        };
       };
 
       nixosConfigurations = {
