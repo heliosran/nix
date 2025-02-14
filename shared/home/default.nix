@@ -287,7 +287,103 @@
 
     man.enable = lib.mkDefault false;
 
-    git.enable = true;
+    git = {
+      enable = true;
+
+      difftastic = {
+        enable = true;
+        background = "dark";
+        display = "inline";
+      };
+
+      userName = "K900";
+      userEmail = "me@0upti.me";
+
+      signing.format = "ssh";
+
+      aliases = {
+        a = "add";
+        br = "branch";
+        cc = "commit -v";
+        ci = "commit -a -v";
+        co = "checkout";
+        d = "diff";
+        st = "status -s";
+
+        ls = ''log --pretty=format:"%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]" --decorate'';
+        ll = ''log --pretty=format:"%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]" --decorate --numstat'';
+
+        filelog = "log -u";
+        fl = "log -u";
+
+        dl = "!git ll -1";
+
+        dr = ''!f() { git diff "$1"^.."$1"; }; f'';
+
+        fixup = "commit --fixup HEAD";
+        fix = "rebase -i --autosquash";
+
+        rhh = "reset --hard HEAD";
+        alias = "config --get-regexp ^alias\\.";
+
+        slurp = ''!f() { git add "$@"; git absorb --and-rebase; }; f'';
+      };
+
+      extraConfig = {
+        color.ui = "auto";
+        diff.algorithm = "histogram";
+        merge.conflictstyle = "zdiff3";
+        credential = {
+          helper = "store";
+          "https://gitlab.com".helper = "${lib.getExe pkgs.glab} auth git-credential";
+        };
+        init.defaultBranch = "main";
+
+        branch.autosetuprebase = "always";
+        pull.rebase = "merges";
+        rebase.autostash = true;
+        rebase.updateRefs = true;
+
+        fetch = {
+          prune = true;
+          recurseSubmodules = true;
+        };
+
+        commit.verbose = true;
+        rerere.enabled = true;
+
+        branch.sort = "-committerdate";
+        tag.sort = "-taggerdate";
+        log.date = "iso";
+
+        push = {
+          default = "current";
+          autosetupremote = true;
+        };
+
+        submodule.recurse = true;
+        push.recurseSubmodules = false;
+        status.submoduleSummary = true;
+        diff.submodule = "log";
+
+        url = {
+          "ssh://aur@aur.archlinux.org/".insteadOf = "aur:";
+          "ssh://git@codeberg.org/".insteadOf = "cb:";
+          "ssh://git@gitlab.freedesktop.org/".insteadOf = "fdo:";
+          "ssh://git@github.com/".insteadOf = "gh:";
+          "ssh://git@gitlab.com/".insteadOf = "gl:";
+          "ssh://git@invent.kde.org/".insteadOf = "kde:";
+          "ssh://git@git.lix.systems/".insteadOf = "lix:";
+        };
+
+        sendemail = {
+          smtpuser = "me@0upti.me";
+          smtpserver = "smtp.yandex.ru";
+          smtpencryption = "tls";
+          smtpserverport = 587;
+        };
+      };
+    };
 
     ripgrep = {
       enable = true;
