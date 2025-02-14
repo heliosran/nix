@@ -157,16 +157,6 @@
         slurp = ''!f() { git add "$@"; git absorb --and-rebase; }; f'';
       };
 
-      includes = [
-        {
-          condition = "hasconfig:remote.*.url:tcs:*/**";
-          contents.user = {
-            email = "i.katsnelson@tbank.ru";
-            name = "Ilya Katsnelson";
-          };
-        }
-      ];
-
       extraConfig = {
         color.ui = "auto";
         diff.algorithm = "histogram";
@@ -212,7 +202,6 @@
           "ssh://git@gitlab.com/".insteadOf = "gl:";
           "ssh://git@invent.kde.org/".insteadOf = "kde:";
           "ssh://git@git.lix.systems/".insteadOf = "lix:";
-          "ssh://git@gitlab.tcsbank.ru:7999/".insteadOf = "tcs:";
         };
 
         sendemail = {
