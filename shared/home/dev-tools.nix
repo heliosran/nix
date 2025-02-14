@@ -127,6 +127,8 @@
       userName = "K900";
       userEmail = "me@0upti.me";
 
+      signing.format = "ssh";
+
       aliases = {
         a = "add";
         br = "branch";
