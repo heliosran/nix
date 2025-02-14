@@ -250,11 +250,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # moonraker analysis
+            (npr 382068 "sha256-HWHo0dKI9CZjUq5FYWpFqOr/2YtgP4eP3sXGOQeIj84=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 

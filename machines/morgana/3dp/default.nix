@@ -67,6 +67,9 @@
     moonraker = {
       enable = true;
       allowSystemControl = true;
+      analysis.enable = true;
+      address = "0.0.0.0"; # FIXME: breaks klipper-estimator detection upstream
+
       settings = {
         octoprint_compat = { };
         history = { };
@@ -82,6 +85,11 @@
 
         file_manager.queue_gcode_uploads = true;
         job_queue.load_on_startup = true;
+
+        analysis = {
+          enable_auto_analysis = true;
+          auto_dump_default_config = true;
+        };
 
         "webcam Camera" = rec {
           service = "iframe";
