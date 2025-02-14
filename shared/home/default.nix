@@ -333,10 +333,7 @@
         color.ui = "auto";
         diff.algorithm = "histogram";
         merge.conflictstyle = "zdiff3";
-        credential = {
-          helper = "store";
-          "https://gitlab.com".helper = "${lib.getExe pkgs.glab} auth git-credential";
-        };
+        credential.helper = "store";
         init.defaultBranch = "main";
 
         branch.autosetuprebase = "always";
