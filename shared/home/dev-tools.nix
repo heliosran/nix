@@ -47,6 +47,12 @@
   };
 
   programs = {
+    git.difftastic = {
+      enable = true;
+      background = "dark";
+      display = "inline";
+    };
+
     rbw = {
       enable = true;
       settings = {

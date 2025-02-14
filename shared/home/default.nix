@@ -290,12 +290,6 @@
     git = {
       enable = true;
 
-      difftastic = {
-        enable = true;
-        background = "dark";
-        display = "inline";
-      };
-
       userName = "K900";
       userEmail = "me@0upti.me";
 
