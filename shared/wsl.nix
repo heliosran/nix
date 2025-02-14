@@ -17,7 +17,6 @@
     enable = true;
     defaultUser = "k900";
     startMenuLaunchers = false;
-    nativeSystemd = true;
 
     # slows down completion way too much
     interop.includePath = false;
