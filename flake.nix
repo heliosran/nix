@@ -250,9 +250,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # mangohud crash fix
+            (npr 381984 "sha256-wc0nZAZwkuM7gPjOGFxWYleyz9Tr1s2UFZhJyX3O7YY=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
