@@ -255,8 +255,6 @@
           nixpkgs = [
             # moonraker analysis
             (npr 382068 "sha256-HWHo0dKI9CZjUq5FYWpFqOr/2YtgP4eP3sXGOQeIj84=")
-            # kernels
-            (npr 382806 "sha256-ccgCBbivILsPst7MDuY+S7uUmUdwj9wrMKQpAaBKXJI=")
           ];
         };
     }; rec {
