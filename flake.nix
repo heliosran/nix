@@ -250,11 +250,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # mesa 25.0
+            (npr 383432 "sha256-LS1l7zeC4ygV6MA0uVspJV9SxqmXm4qCp/8k3vgoRt8=")
+          ];
+        };
     }; rec {
       legacyPackages = patchedNixpkgsBySystem;
 
