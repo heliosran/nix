@@ -254,7 +254,7 @@
         f: with f; {
           nixpkgs = [
             # moonraker analysis
-            (npr 382068 "sha256-HWHo0dKI9CZjUq5FYWpFqOr/2YtgP4eP3sXGOQeIj84=")
+            (npr 382068 "sha256-0nICwebxd6GnBqH2JLQ6oC+WbFY7QcF8RmZ6OIr5kF0=")
           ];
         };
     }; rec {
