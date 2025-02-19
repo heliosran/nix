@@ -12,6 +12,13 @@
     inputs.aagl.nixosModules.default
   ];
 
+  # avoid very slow rebuilds
+  nixpkgs.overlays = [
+    (final: _: {
+      electron_32 = final.electron_32-bin;
+    })
+  ];
+
   jovian = {
     steam = {
       enable = true;
