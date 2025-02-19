@@ -30,6 +30,8 @@ let
     # and BSSes (i.e., all configurations within a single hostapd process).
     okc = 1;
   };
+
+  countryCode = "RU";
 in
 {
   age.secrets.wireless-password.file = ../../secrets/bananya-wireless-password.age;
@@ -82,7 +84,7 @@ in
       wl24g = {
         band = "2g";
         channel = 0;
-        countryCode = "RU";
+        inherit countryCode;
 
         wifi4 = {
           enable = true;
@@ -130,7 +132,7 @@ in
       wl5g = {
         band = "5g";
         channel = 0;
-        countryCode = "RU";
+        inherit countryCode;
 
         wifi4 = {
           enable = true;
@@ -202,7 +204,7 @@ in
         # FIXME: isn't detected, investigate
         band = "5g";
         channel = 0;
-        countryCode = "RU";
+        inherit countryCode;
 
         wifi4.enable = false;
         wifi5.enable = false;
