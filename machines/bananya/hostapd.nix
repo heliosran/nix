@@ -31,7 +31,7 @@ let
     okc = 1;
   };
 
-  countryCode = "RU";
+  countryCode = "JP";
 in
 {
   age.secrets.wireless-password.file = ../../secrets/bananya-wireless-password.age;
