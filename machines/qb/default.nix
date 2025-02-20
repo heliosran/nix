@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   imports = [
-    ../../shared/platform/orangepi5.nix
+    ../../shared/platform/orangepi5max.nix
     ../../shared/server.nix
 
     ../../shared/applications/server/acme.nix
@@ -59,40 +59,17 @@
 
     deviceTree.overlays = [
       {
-        name = "opi5-sata";
+        name = "opi5max-i2c";
         dtsText = ''
           /dts-v1/;
           /plugin/;
 
           / {
-            compatible = "xunlong,orangepi-5";
+            compatible = "xunlong,orangepi-5-max";
           };
 
-          &pcie2x1l2 {
-            status = "disabled";
-          };
-
-          &sata0 {
-            status = "okay";
-
-            sata-port@0 {
-              target-supply = <&vcc3v3_pcie20>;
-            };
-          };
-        '';
-      }
-      {
-        name = "opi5-i2c";
-        dtsText = ''
-          /dts-v1/;
-          /plugin/;
-
-          / {
-            compatible = "xunlong,orangepi-5";
-          };
-
-          &i2c1 {
-            pinctrl-0 = <&i2c1m2_xfer>;
+          &i2c2 {
+            pinctrl-0 = <&i2c2m0_xfer>;
             status = "okay";
           };
         '';
@@ -103,7 +80,7 @@
   services = {
     scd4x-exporter = {
       enable = true;
-      i2cDevice = "/dev/i2c-1";
+      i2cDevice = "/dev/i2c-2";
       listenAddress = "0.0.0.0:9099";
     };
 

@@ -22,7 +22,7 @@
 
   # x.2.0/24: servers
   {
-    hw-address = "D2:C6:68:60:22:F9";
+    hw-address = "C0:74:2B:FD:CD:C4";
     hostname = "qb";
     ip-address = "192.168.2.1";
   }
