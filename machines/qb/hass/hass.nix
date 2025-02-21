@@ -8,14 +8,11 @@
         "androidtv"
         "androidtv_remote"
         "cast" # required by ... something?
-        "matter"
         "met"
         "mobile_app"
         "mqtt"
         "ssdp" # required by webostv
         "tasmota"
-        "thread"
-        "usb" # required by matter
         "webostv"
       ];
 
@@ -83,8 +80,6 @@
         "automation ui" = "!include automations.yaml";
       };
     };
-
-    matter-server.enable = true;
 
     nginx = {
       upstreams.hass.servers."127.0.0.1:8123" = { };
