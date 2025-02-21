@@ -74,6 +74,31 @@
           };
         '';
       }
+
+      {
+        name = "opi5max-fan";
+        dtsText = ''
+          /dts-v1/;
+          /plugin/;
+
+          / {
+            compatible = "xunlong,orangepi-5-max";
+          };
+
+          &pwm0 {
+            pinctrl-names = "default";
+            pinctrl-0 = <&pwm0m2_pins>;
+            status = "okay";
+          };
+
+          &fan {
+            pwms = <&pwm0 0 50000 0>;
+            interrupt-parent = <&gpio1>;
+            interrupts = <10 2>; // RK_PB2 IRQ_TYPE_EDGE_FALLING
+            pulses-per-revolution = <2>;
+          };
+        '';
+      }
     ];
   };
 
