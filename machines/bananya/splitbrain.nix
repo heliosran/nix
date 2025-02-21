@@ -11,6 +11,7 @@
 
       domains = [
         { name = "bt4gprx.com"; }
+        { name = "*.googlevideo.com"; }
         {
           name = "*.gamepass.com";
           action = "clear";
