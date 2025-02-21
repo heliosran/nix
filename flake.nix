@@ -257,6 +257,8 @@
             (npr 383432 "sha256-kbhMoUIBmO3LtmhwWsRRNKn+R94MJiYlLP6sF7RvodY=")
             # gamescope fix
             (npr 383896 "sha256-8+jFGZeLemW6aEkm1tYSl77fVkQv5vX95k7IgYNiZHE=")
+            # kernel updates
+            (npr 383943 "sha256-YQynaPQAiP2meyrCQ1oAhFf5jL1p58TmTqKth8lX/u4=")
           ];
         };
     }; rec {
