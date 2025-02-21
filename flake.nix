@@ -255,6 +255,8 @@
           nixpkgs = [
             # mesa 25.0
             (npr 383432 "sha256-LS1l7zeC4ygV6MA0uVspJV9SxqmXm4qCp/8k3vgoRt8=")
+            # gamescope fix
+            (npr 383896 "sha256-8+jFGZeLemW6aEkm1tYSl77fVkQv5vX95k7IgYNiZHE=")
           ];
         };
     }; rec {
