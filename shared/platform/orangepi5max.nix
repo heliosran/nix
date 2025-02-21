@@ -12,7 +12,7 @@ in
 {
   imports = [ ./rk3588.nix ];
 
-  boot.kernelPackages = lib.mkForce pkgs.linuxPackages_testing;
+  boot.kernelPackages = lib.mkForce crossPkgs.linuxPackages_testing;
 
   hardware.deviceTree.name = "rockchip/rk3588-orangepi-5-max.dtb";
 
