@@ -261,11 +261,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1740158193,
-        "narHash": "sha256-z8v3NLQnT+mJo+NcIxCcmj6B7nELcWCJRwePNtbCMcI=",
+        "lastModified": 1740179935,
+        "narHash": "sha256-KPl3UmhqEx+QnmnyWFnX+MWq+yMCILukjj3DNFC+t5Q=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "1d74f763e6fcd1a3f3dc9da7bc7fa680ef585509",
+        "rev": "1ec7df597d8967546904da0844e8505724703c70",
         "type": "github"
       },
       "original": {
@@ -415,11 +415,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1740158902,
-        "narHash": "sha256-eEWMXpHBONrfYsSwkXy9WRU/bxJhIvlH45qCMuPuUDQ=",
+        "lastModified": 1740201607,
+        "narHash": "sha256-JX1m0cY2g2Kl5HvIgyJn/KBbuU/e8j0Vfifua/FtF84=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "1a78a4c7fe9d484c1de9ff0e46007f1970fd0a73",
+        "rev": "439a125afef8c97308ec0c6db75d38e15d92208d",
         "type": "github"
       },
       "original": {
@@ -497,11 +497,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1740105353,
-        "narHash": "sha256-fVqnJI4g1qk8TnSjjC0v/wF6pmLvHNyszxqJHscEPkQ=",
+        "lastModified": 1740188830,
+        "narHash": "sha256-5oNhuRYf/RNh058TwmvalGMlsq2gOSVihz2j+0pfQYE=",
         "ref": "refs/heads/main",
-        "rev": "e7aa55ca3481843561c5c24eae6c5467dea7fb0f",
-        "revCount": 17442,
+        "rev": "148f4eefe9136e722752c0f73633ea271f271278",
+        "revCount": 17446,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -1101,11 +1101,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1740092857,
-        "narHash": "sha256-a07hBvYROxjhWmAJMvgl/sglgVs2prWLQTDMq8cfM2Q=",
+        "lastModified": 1740179255,
+        "narHash": "sha256-Vcw40m4OGSWnswXASJZa80MVuPnIoOGOutjUA9ct4tc=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "c96102cc678cecebf0044d63f64cf527ccecdb0e",
+        "rev": "398f8d82d7b63a736500ae70f57e86c80f63ffd0",
         "type": "github"
       },
       "original": {
