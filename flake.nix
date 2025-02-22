@@ -254,7 +254,7 @@
         f: with f; {
           nixpkgs = [
             # mesa 25.0
-            (npr 383432 "sha256-kbhMoUIBmO3LtmhwWsRRNKn+R94MJiYlLP6sF7RvodY=")
+            (npr 383432 "sha256-zC2uqLseaKggEKALsgGTANQ+R909jV9ECQyZOM1e0CU=")
             # gamescope fix
             (npr 383896 "sha256-8+jFGZeLemW6aEkm1tYSl77fVkQv5vX95k7IgYNiZHE=")
             # kernel updates
