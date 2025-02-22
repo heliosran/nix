@@ -92,7 +92,7 @@
           };
 
           &fan {
-            pwms = <&pwm0 0 50000 0>;
+            pwms = <&pwm0 0 40000 0>;
             interrupt-parent = <&gpio1>;
             interrupts = <10 2>; // RK_PB2 IRQ_TYPE_EDGE_FALLING
             pulses-per-revolution = <2>;
