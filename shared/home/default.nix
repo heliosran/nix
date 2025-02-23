@@ -384,7 +384,4 @@
   };
 
   manual.manpages.enable = false;
-
-  # force overwrite htop config
-  xdg.configFile."htop/htoprc".force = true;
 }
