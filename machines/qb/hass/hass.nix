@@ -11,6 +11,7 @@
         "met"
         "mobile_app"
         "mqtt"
+        "prometheus"
         "ssdp" # required by webostv
         "tasmota"
         "webostv"
@@ -73,6 +74,9 @@
         homeassistant_alerts = { };
         mobile_app = { };
         my = { };
+        prometheus = {
+          requires_auth = false;
+        };
         sun = { };
 
         mqtt = lib.importJSON ./kettle.json;
@@ -89,5 +93,22 @@
         proxyWebsockets = true;
       };
     };
+
+    grafana-agent.settings.metrics.configs = [
+      {
+        name = "hass";
+        scrape_configs = [
+          {
+            job_name = "hass";
+            metrics_path = "/api/prometheus";
+            static_configs = [
+              {
+                targets = [ "localhost:8123" ];
+              }
+            ];
+          }
+        ];
+      }
+    ];
   };
 }
