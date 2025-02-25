@@ -17,13 +17,14 @@
       editorconfig-core-c
 
       # misc utils
+      doggo
       erdtree
       fd
       isd
       jq
-      doggo
-      trippy
+      lurk
       rsync
+      trippy
 
       nix-your-shell
     ];
