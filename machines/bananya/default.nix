@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   imports = [
     ../../shared/platform/bpi-r4.nix
@@ -23,4 +24,6 @@
   systemd.network.enable = true;
 
   powerManagement.cpuFreqGovernor = "ondemand";
+
+  environment.systemPackages = [ pkgs.wol ];
 }
