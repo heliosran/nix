@@ -246,30 +246,27 @@
     },
     "firefox": {
       "inputs": {
-        "cachix": [
-          "nixpkgs"
-        ],
         "flake-compat": [
           "flake-compat"
         ],
         "lib-aggregate": [
           "lib-aggregate"
         ],
-        "mozilla": "mozilla",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1740439125,
-        "narHash": "sha256-devR70TTBHe5/yFkUwlJx+KtFWBRBZ6y6RtpMNUTJZI=",
-        "owner": "nix-community",
+        "lastModified": 1740489263,
+        "narHash": "sha256-DvOwsJeCLZPwhYNiDasEtvCHW+Cqvxbt7EqKcZ9LLt4=",
+        "owner": "K900",
         "repo": "flake-firefox-nightly",
-        "rev": "6f78aec5ac5a46c81379ea64294f0cc4e2d1e575",
+        "rev": "88e1f8ead83edbe7a0bcf792180a173f744c5386",
         "type": "github"
       },
       "original": {
-        "owner": "nix-community",
+        "owner": "K900",
+        "ref": "oops-i-rewrote-it",
         "repo": "flake-firefox-nightly",
         "type": "github"
       }
@@ -571,22 +568,6 @@
       "original": {
         "owner": "adisbladis",
         "repo": "mdbook-nixdoc",
-        "type": "github"
-      }
-    },
-    "mozilla": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1736765918,
-        "narHash": "sha256-oh7GSCjBGHpxaU8/gejT55mlvI3qoKObXgqyn1XR7SA=",
-        "owner": "mozilla",
-        "repo": "nixpkgs-mozilla",
-        "rev": "534ee26d3dbcbb9da3766c556638b9bcc3627871",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mozilla",
-        "repo": "nixpkgs-mozilla",
         "type": "github"
       }
     },

@@ -34,11 +34,11 @@
 
     crane.url = "github:ipetkov/crane";
 
+    # FIXME: unpin
     firefox = {
-      url = "github:nix-community/flake-firefox-nightly";
+      url = "github:K900/flake-firefox-nightly/oops-i-rewrote-it";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        cachix.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
         lib-aggregate.follows = "lib-aggregate";
       };
