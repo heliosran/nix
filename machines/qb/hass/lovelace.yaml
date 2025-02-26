@@ -98,8 +98,17 @@ views:
                 secondary_info: last-changed
           - type: custom:valetudo-map-card
             vacuum: valetudo_SlowReflectingVulture
-          - type: custom:laundry-card
-            entity: sensor.stiralka
+          - type: entities
+            entities:
+              - entity: sensor.stiralka_current_status
+                name: Status
+              - entity: sensor.stiralka_remaining_time_2
+                name: Remaining
+                secondary_info: none
+              - entity: sensor.stiralka_total_time
+                name: Total
+            state_color: false
+            title: Washer
           - type: entities
             entities:
               - entity: switch.pet_fountain
@@ -108,7 +117,7 @@ views:
                 name: Mode
                 icon: mdi:timer
               - entity: binary_sensor.pet_fountain_geyser_mode_status
-                name: Pump status
+                name: Geyser status
               - entity: sensor.pet_fountain_water_level
                 name: Water level
                 icon: mdi:car-coolant-level

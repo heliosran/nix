@@ -8,6 +8,7 @@
         "androidtv"
         "androidtv_remote"
         "cast" # required by ... something?
+        "lg_thinq"
         "met"
         "mobile_app"
         "mqtt"
@@ -20,7 +21,6 @@
       customComponents = with pkgs.home-assistant-custom-components; [
         midea_ac_lan
         moonraker
-        smartthinq-sensors
         tuya_local
         yassi
       ];
