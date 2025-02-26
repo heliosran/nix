@@ -428,11 +428,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1740471659,
-        "narHash": "sha256-LWy/wUm+1212PIi3LaStYKZ3cTVzTANrH7ejHmeHyHM=",
+        "lastModified": 1740553144,
+        "narHash": "sha256-ujQ/f3mcYECH1o0vzakMLAQRCMeF/SXd8w4uBFHxYO8=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "b217d3a65d7454192fd90d498012fcce3d08f410",
+        "rev": "14a125ea5c440c57310dc1bb3acf7641078d783a",
         "type": "github"
       },
       "original": {
@@ -494,11 +494,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1740502011,
-        "narHash": "sha256-H5itHYNtWHzM1nlZozYfLvN+CHRL3A95uO8qKBNx7Xo=",
+        "lastModified": 1740528905,
+        "narHash": "sha256-2mbs9sxM159MWoEfXavZO7sP0a8S4S0HJlFxj+lRGuw=",
         "ref": "refs/heads/main",
-        "rev": "ffe2dd40f4fae2d8f0ff94063c8522efddc2a3e6",
-        "revCount": 17493,
+        "rev": "11cde67e21965be20e7aa982104f735a99aaa1ce",
+        "revCount": 17500,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -1082,11 +1082,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1740438461,
-        "narHash": "sha256-9eRWp01psQ2snyalqDM4Y2UVz8bcVZr2B67JVJ9R8CM=",
+        "lastModified": 1740524857,
+        "narHash": "sha256-4rIgMQVqne4VmGK//iI0fsa0ueRYTOUWXg7SC1oSJlo=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "db9752d50089c91eea586d8e4d76f01f4cf455f1",
+        "rev": "38abeb7ec85421aaf216f5a2204664b475a3cbef",
         "type": "github"
       },
       "original": {
