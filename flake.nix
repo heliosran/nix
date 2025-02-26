@@ -255,8 +255,6 @@
           nixpkgs = [
             # mesa 25.0
             (npr 383432 "sha256-zC2uqLseaKggEKALsgGTANQ+R909jV9ECQyZOM1e0CU=")
-            # plasma 6.3.2
-            (npr 385078 "sha256-1O5bnzZLUDwuSsmFNfEX7NcEaBMi462SUu6hN8TSbk0=")
           ];
         };
     }; rec {
