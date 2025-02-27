@@ -1,7 +1,7 @@
 { pkgsHost, ... }:
 {
   boot = {
-    kernelPackages = pkgsHost.pkgsCross.aarch64-multiplatform.linuxPackages_latest;
+    kernelPackages = pkgsHost.pkgsCross.aarch64-multiplatform.linuxPackages_testing;
 
     loader = {
       grub.enable = false;
