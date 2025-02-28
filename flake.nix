@@ -255,6 +255,8 @@
           nixpkgs = [
             # mesa 25.0
             (npr 383432 "sha256-zC2uqLseaKggEKALsgGTANQ+R909jV9ECQyZOM1e0CU=")
+            # kernel updates
+            (npr 385734 "sha256-+YNCnDd09l7X14rYZhAJ59pM3gwlWlZ33Qhah2OpAi0=")
           ];
         };
     }; rec {
