@@ -36,7 +36,7 @@
 
     # FIXME: unpin
     firefox = {
-      url = "github:K900/flake-firefox-nightly/oops-i-rewrote-it";
+      url = "github:K900/flake-firefox-nightly";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
