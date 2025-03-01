@@ -54,6 +54,7 @@ in
     extraGroups = [
       "adbusers"
       "pipewire"
+      "wheel"
     ];
     packages = [ pkgs.scrcpy ];
   };
