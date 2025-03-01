@@ -1,5 +1,16 @@
 {
   services = {
+    pgscv = {
+      enable = true;
+      logLevel = "debug";
+      settings = {
+        services.postgres = {
+          service_type = "postgres";
+          conninfo = "postgres://";
+        };
+      };
+    };
+
     prometheus.exporters.postgres = {
       enable = true;
       port = 9003;
@@ -21,6 +32,15 @@
           {
             job_name = "postgres";
             static_configs = [ { targets = [ "localhost:9003" ]; } ];
+          }
+        ];
+      }
+      {
+        name = "pgscv";
+        scrape_configs = [
+          {
+            job_name = "pgscv";
+            static_configs = [ { targets = [ "localhost:9890" ]; } ];
           }
         ];
       }
