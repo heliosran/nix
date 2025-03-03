@@ -266,8 +266,6 @@
             (npr 383432 "sha256-zC2uqLseaKggEKALsgGTANQ+R909jV9ECQyZOM1e0CU=")
             # kernel 6.14-rc5
             (npr 386613 "sha256-HyzpLXUMvazyZ/DGT/65buu+S/HNJZgbuFIXnBopBkY=")
-            # xdp-tools fix
-            (npr 386619 "sha256-yCOxBLKiG55MK2uAjurI2eoTyBRdDnugNu6uYiFZg7c=")
           ];
         };
     }; {
