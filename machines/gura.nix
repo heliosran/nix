@@ -38,6 +38,11 @@
     };
   };
 
+  services = {
+    displayManager.sddm.enable = lib.mkForce false;
+    flatpak.enable = true;
+  };
+
   programs = {
     anime-game-launcher.enable = true;
     honkers-railway-launcher.enable = true;
@@ -49,8 +54,6 @@
       libraries = [ pkgs.pciutils ];
     };
   };
-
-  services.displayManager.sddm.enable = lib.mkForce false;
 
   boot.loader.bootis = {
     extraEntries."SteamOS" = {
