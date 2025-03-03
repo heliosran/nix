@@ -16,7 +16,7 @@ build-all +ARGS="":
     @colmena build --keep-result --nix-option max-jobs 4 --nix-option cores 16 --show-trace
     
 push +ARGS="": (build-all ARGS)
-    @cachix push 0uptime .deploy-gc/all-machines
+    @cachix push 0uptime .gcroots/*
 
 sd TARGET:
     @nom build ".#nixosConfigurations.{{TARGET}}.config.system.build.sdImage" --verbose -j4 --show-trace -L
