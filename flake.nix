@@ -303,6 +303,8 @@
         };
       };
 
+      nixosConfigurations = (inputs.colmena.lib.makeHive inputs.self.colmena).nodes;
+
       colmena = mkHive {
         # Home desktop
         sayaka = mkSystem {
