@@ -271,7 +271,7 @@
           ];
         };
     }; {
-      legacyPackages = patchedNixpkgsBySystem;
+      legacyPackages.x86_64-linux = pkgs;
 
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
         packages = [
