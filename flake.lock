@@ -120,16 +120,18 @@
         "pre-commit-hooks": [
           "pre-commit-hooks"
         ],
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
         "uv2nix": [
           "uv2nix"
         ]
       },
       "locked": {
-        "lastModified": 1733411555,
-        "narHash": "sha256-w6ZTeKXi+aFT8OeIpkyi0dGyIL7DzQezjAvw6pL6WHE=",
+        "lastModified": 1740996112,
+        "narHash": "sha256-BGthtuP0Mr30Eyfl9NiFB5928oDRUlJjC6Pkcx2bAh4=",
         "owner": "0upti.me",
         "repo": "chinatsu",
-        "rev": "c02980a822e6a1d88a6706099e51199e638cb6d4",
+        "rev": "03993ac7eb3157a3635d1bad4b2f54c8a76b1a3c",
         "type": "gitlab"
       },
       "original": {
@@ -709,7 +711,57 @@
         "type": "github"
       }
     },
+    "pyproject-build-systems": {
+      "inputs": {
+        "nixpkgs": [
+          "chinatsu",
+          "nixpkgs"
+        ],
+        "pyproject-nix": [
+          "chinatsu",
+          "pyproject-nix"
+        ],
+        "uv2nix": [
+          "chinatsu",
+          "uv2nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1740362541,
+        "narHash": "sha256-S8Mno07MspggOv/xIz5g8hB2b/C5HPiX8E+rXzKY+5U=",
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "rev": "e151741c848ba92331af91f4e47640a1fb82be19",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "build-system-pkgs",
+        "type": "github"
+      }
+    },
     "pyproject-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "chinatsu",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1740921768,
+        "narHash": "sha256-4d27TdYoJ8B99b4kU7qESB4QVjiV9gPSuP2/MDqjDWo=",
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "rev": "ca5d23f044943a23cc4274b2d3dea45682dc025f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pyproject-nix",
+        "repo": "pyproject.nix",
+        "type": "github"
+      }
+    },
+    "pyproject-nix_2": {
       "inputs": {
         "nixpkgs": [
           "uv2nix",
@@ -976,7 +1028,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "pyproject-nix": "pyproject-nix"
+        "pyproject-nix": "pyproject-nix_2"
       },
       "locked": {
         "lastModified": 1740497536,
