@@ -257,11 +257,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1740880650,
-        "narHash": "sha256-RjO2kEpYQOIfO1FYpbGOUzlnHxfGL1IzNzIaYutHZhk=",
+        "lastModified": 1740966970,
+        "narHash": "sha256-FmyTNV9nTEgxFDMZsiEF36T+shCGLyT5fzxKfU+cYD0=",
         "owner": "K900",
         "repo": "flake-firefox-nightly",
-        "rev": "b7ee6c76415dc6a0cd4e2e5da5e2d336b72ed5e9",
+        "rev": "91211316507424d9b66e3aba062159fc8ba1373f",
         "type": "github"
       },
       "original": {
@@ -385,16 +385,15 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rocksdb": "rocksdb",
-        "rust-manifest": "rust-manifest"
+        "rocksdb": "rocksdb"
       },
       "locked": {
         "host": "gitlab.computer.surgery",
-        "lastModified": 1739898368,
-        "narHash": "sha256-yRU+aE0p0WSkMVwe+QHvDwqrdCILHS9Ahfq0fJaVNUU=",
+        "lastModified": 1740942758,
+        "narHash": "sha256-Pri7VL0QzKLZhQGUMYAVSQfRfsaJevEIN3I1lqkMv5M=",
         "owner": "matrix",
         "repo": "grapevine-fork",
-        "rev": "65ec500d75a669a17058de5ccfd0a67e6d6bdeb9",
+        "rev": "adb174d98530391856ea99a308e9c725fcebb343",
         "type": "gitlab"
       },
       "original": {
@@ -448,11 +447,11 @@
         "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
-        "lastModified": 1740312740,
-        "narHash": "sha256-z3M+zR18jGF1IIJ7Fp9LVOkEIUBhtY+65TSNq/DbgzQ=",
+        "lastModified": 1740917539,
+        "narHash": "sha256-qPD1tBGEbcbwhBtky03oBaK6Ey8jQX/BsFNCSNeVAug=",
         "owner": "nix-community",
         "repo": "lib-aggregate",
-        "rev": "1229db6582e2ee6337d6fbc4c3c59f2ef0b6d481",
+        "rev": "b9a95414d22eab4701218be76d9a63a6c8d102bf",
         "type": "github"
       },
       "original": {
@@ -493,11 +492,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1740795467,
-        "narHash": "sha256-kuz6SiStNIdS86byslbuJKTQ/th8/u2RcYIfZ/DIm8g=",
+        "lastModified": 1740967489,
+        "narHash": "sha256-1tRrm3yxoVnaNne5mPIHM+xpBAQ/sn5zemcjyxkYIAQ=",
         "ref": "refs/heads/main",
-        "rev": "20fea969965ac36bd2aba5568dd443d48cb598d6",
-        "revCount": 17540,
+        "rev": "201c0d5b7fb85924b7dec34ffbab2977b4a67f0d",
+        "revCount": 17557,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -711,11 +710,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1740890112,
-        "narHash": "sha256-FeD3a67tquB4DR617nT27MSyvBaCqr0jYcZlsOE3uck=",
+        "lastModified": 1740981371,
+        "narHash": "sha256-Up7YlXIupmT7fEtC4Oj676M91INg0HAoamiswAsA3rc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "228ff38be73a153fb8422596bdf69262eb37a0a2",
+        "rev": "1d2fe0135f360c970aee1d57a53f816f3c9bddae",
         "type": "github"
       },
       "original": {
@@ -727,11 +726,11 @@
     },
     "nixpkgs-lib": {
       "locked": {
-        "lastModified": 1740272720,
+        "lastModified": 1740877520,
         "narHash": "sha256-oiwv/ZK/2FhGxrCkQkB83i7GnWXPPLzoqFHpDD3uYpk=",
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "rev": "3d8ac19b63cf9d8305eed7301e4e83ff4ce9f495",
+        "rev": "147dee35aab2193b174e4c0868bd80ead5ce755c",
         "type": "github"
       },
       "original": {
@@ -790,11 +789,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1740870877,
-        "narHash": "sha256-LWDIJvKWMW0tiih1jTcAK0ncTi3S9IF3gOhpCT1ydik=",
+        "lastModified": 1740915799,
+        "narHash": "sha256-JvQvtaphZNmeeV+IpHgNdiNePsIpHD5U/7QN5AeY44A=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "25d4946dfc2021584f5bde1fbd2aa97353384a95",
+        "rev": "42b1ba089d2034d910566bf6b40830af6b8ec732",
         "type": "github"
       },
       "original": {
@@ -940,18 +939,6 @@
         "type": "gitlab"
       }
     },
-    "rust-manifest": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-dm4qOlaZ/uZ+O2TmOrWEjjMAzZNWAGE8S0ne79Fo8OA=",
-        "type": "file",
-        "url": "https://static.rust-lang.org/dist/channel-rust-1.84.0.toml"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://static.rust-lang.org/dist/channel-rust-1.84.0.toml"
-      }
-    },
     "rust-overlay": {
       "inputs": {
         "nixpkgs": [
@@ -1081,11 +1068,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1740870458,
-        "narHash": "sha256-07PWR+vfPdi0DzLD+uMLlcmIUKkVLsqyBWGEnNkTCE8=",
+        "lastModified": 1740956858,
+        "narHash": "sha256-jW+9cGgrebSkEcBaK0Ud5Al+eKWB0HLsa9QM3bPIQKw=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "29ff7ba2a301ab4d529cc539869a4af698a35e22",
+        "rev": "714a2933d3830988689d52259641833a071c3ee2",
         "type": "github"
       },
       "original": {
