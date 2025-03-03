@@ -53,10 +53,6 @@ let
       config = config // {
         allowAliases = false;
         allowUnfree = true;
-        # FIXME: remove this
-        permittedInsecurePackages = [
-          "emacs-nox-29.4"
-        ];
       };
     }
   );
