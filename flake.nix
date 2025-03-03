@@ -33,11 +33,6 @@
       };
     };
 
-    uv2nix = {
-      url = "github:adisbladis/uv2nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-github-actions = {
       url = "github:nix-community/nix-github-actions";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -113,7 +108,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         pre-commit-hooks.follows = "pre-commit-hooks";
-        uv2nix.follows = "uv2nix";
       };
     };
 

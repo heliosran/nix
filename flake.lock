@@ -122,9 +122,7 @@
         ],
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
-        "uv2nix": [
-          "uv2nix"
-        ]
+        "uv2nix": "uv2nix"
       },
       "locked": {
         "lastModified": 1740996112,
@@ -761,27 +759,6 @@
         "type": "github"
       }
     },
-    "pyproject-nix_2": {
-      "inputs": {
-        "nixpkgs": [
-          "uv2nix",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1739758351,
-        "narHash": "sha256-Aoa4dEoC7Hf6+gFVk/SDquZTMFlmlfsgdTWuqQxzePs=",
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "rev": "1329712f7f9af3a8b270764ba338a455b7323811",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pyproject-nix",
-        "repo": "pyproject.nix",
-        "type": "github"
-      }
-    },
     "rocksdb": {
       "flake": false,
       "locked": {
@@ -831,7 +808,6 @@
         "systems": "systems",
         "trackerlist": "trackerlist",
         "uboot-bpi-r4": "uboot-bpi-r4",
-        "uv2nix": "uv2nix",
         "winhibit": "winhibit",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
@@ -1026,20 +1002,24 @@
     "uv2nix": {
       "inputs": {
         "nixpkgs": [
+          "chinatsu",
           "nixpkgs"
         ],
-        "pyproject-nix": "pyproject-nix_2"
+        "pyproject-nix": [
+          "chinatsu",
+          "pyproject-nix"
+        ]
       },
       "locked": {
         "lastModified": 1740497536,
         "narHash": "sha256-K+8wsVooqhaqyxuvew3+62mgOfRLJ7whv7woqPU3Ypo=",
-        "owner": "adisbladis",
+        "owner": "pyproject-nix",
         "repo": "uv2nix",
         "rev": "d01fd3a141755ad5d5b93dd9fcbd76d6401f5bac",
         "type": "github"
       },
       "original": {
-        "owner": "adisbladis",
+        "owner": "pyproject-nix",
         "repo": "uv2nix",
         "type": "github"
       }
