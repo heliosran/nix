@@ -125,11 +125,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1740996112,
-        "narHash": "sha256-BGthtuP0Mr30Eyfl9NiFB5928oDRUlJjC6Pkcx2bAh4=",
+        "lastModified": 1740997406,
+        "narHash": "sha256-pMos67HxPsaRqOfoIm2OyXO9sNNyWkua6W8YoCCXOhY=",
         "owner": "0upti.me",
         "repo": "chinatsu",
-        "rev": "03993ac7eb3157a3635d1bad4b2f54c8a76b1a3c",
+        "rev": "d5344196e7863b9396183de675497fc22e4c87c6",
         "type": "gitlab"
       },
       "original": {
@@ -889,11 +889,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1730487413,
-        "narHash": "sha256-cYMm9o/dGQNzYl/TuIDIt41tIGtrdeIVSbT+tQuFuR8=",
+        "lastModified": 1740997439,
+        "narHash": "sha256-J22bOoYrup5+CT/ro1fVl15EavhoqAAOGIQFJJF80tU=",
         "owner": "K900",
         "repo": "scd4x-exporter",
-        "rev": "fcea76c2e9da1536e0114ee8b90fb21c189048f5",
+        "rev": "c1f22d8032bcd97fd177a413d6259ab4705f420e",
         "type": "gitlab"
       },
       "original": {
