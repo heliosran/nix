@@ -265,7 +265,7 @@ def --wrapped up (...args) {
   git push
 
   if ("/etc/NIXOS" | path exists) {
-    colmena apply-local --sudo ...$args
+    nix develop --command colmena apply-local --sudo ...$args
   } else {
     home-manager switch --flake $realFlake ...$args
   }
