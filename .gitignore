@@ -1,4 +1,4 @@
-.deploy-gc/
+.gcroots/
 .direnv/
 result
 

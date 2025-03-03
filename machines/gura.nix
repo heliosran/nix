@@ -7,7 +7,6 @@
 {
   imports = [
     ../shared/desktop-base.nix
-    ../shared/base/diff-on-activation.nix
     "${inputs.jovian}/modules"
     inputs.aagl.nixosModules.default
   ];

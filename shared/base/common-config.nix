@@ -12,6 +12,7 @@ in
   imports = [
     inputs.agenix.nixosModules.age
     inputs.home-manager.nixosModules.home-manager
+    ./diff-on-activation.nix
     ./nix-settings.nix
     ../../hacks/nushell-wrapper.nix
     ../../shared/magic-gc/nixos.nix

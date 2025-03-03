@@ -2,11 +2,6 @@
   inputs,
   patches ? _: { },
   hostSystem ? builtins.currentSystem,
-  targetSystems ? [
-    "x86_64-linux"
-    "aarch64-linux"
-  ],
-  config ? { },
 }:
 let
   pkgsForPatching = import inputs.nixpkgs { system = hostSystem; };
@@ -45,18 +40,7 @@ let
   patchedInputs = builtins.mapAttrs patchInput inputs;
 
   patchedNixpkgs = import patchedInputs.nixpkgs;
-
-  patchedNixpkgsBySystem = pkgsForPatching.lib.attrsets.genAttrs targetSystems (
-    system:
-    patchedNixpkgs {
-      inherit system;
-      config = config // {
-        allowAliases = false;
-        allowUnfree = true;
-      };
-    }
-  );
-  patchedNixpkgsHost = patchedNixpkgsBySystem.${hostSystem};
+  patchedNixpkgsHost = patchedNixpkgs { system = hostSystem; };
 
   specialArgs = {
     inputs = patchedInputs;
@@ -69,6 +53,7 @@ let
       hostname,
       extraModules ? [ ],
       system ? "x86_64-linux",
+      allowLocalDeployment ? false,
     }:
     let
       machineSpecificConfig = ../machines + "/${hostname}.nix";
@@ -80,15 +65,25 @@ let
           [ machineSpecificConfigDir ]
         else
           [ ];
-      pkgs = patchedNixpkgsBySystem.${system};
     in
-    import "${patchedInputs.nixpkgs}/nixos/lib/eval-config.nix" {
-      inherit system specialArgs;
-      modules =
+    {
+      imports =
         [
           {
+            nixpkgs = {
+              config = {
+                allowAliases = false;
+                allowUnfree = true;
+              };
+              hostPlatform = system;
+            };
+
+            deployment = {
+              inherit allowLocalDeployment;
+              targetHost = hostname;
+            };
+
             networking.hostName = hostname;
-            nixpkgs.pkgs = pkgs;
           }
         ]
         ++ machineSpecificModules
@@ -99,7 +94,18 @@ let
     mkSystem {
       hostname = "${hostname}-wsl";
       extraModules = [ ../shared/wsl.nix ];
+      allowLocalDeployment = true;
     };
+
+  mkHive =
+    nodes:
+    {
+      meta = {
+        nixpkgs = patchedNixpkgsHost;
+        inherit specialArgs;
+      };
+    }
+    // nodes;
 
   mkHome =
     {
@@ -109,7 +115,7 @@ let
       system ? "x86_64-linux",
     }:
     patchedInputs.home-manager.lib.homeManagerConfiguration {
-      pkgs = patchedNixpkgsBySystem.${system};
+      pkgs = patchedNixpkgs { inherit system; };
       modules = [
         ../shared/home/standalone.nix
         {
@@ -125,8 +131,8 @@ in
   inherit
     mkSystem
     mkWslSystem
+    mkHive
     mkHome
-    patchedNixpkgsBySystem
     ;
   pkgs = patchedNixpkgsHost;
 }

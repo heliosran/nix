@@ -59,7 +59,9 @@
           "flake-compat"
         ],
         "flake-parts": "flake-parts",
-        "nix-github-actions": "nix-github-actions",
+        "nix-github-actions": [
+          "nix-github-actions"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -109,14 +111,18 @@
     },
     "chinatsu": {
       "inputs": {
-        "flake-utils": "flake-utils",
+        "flake-utils": [
+          "flake-utils"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ],
         "pre-commit-hooks": [
           "pre-commit-hooks"
         ],
-        "uv2nix": "uv2nix"
+        "uv2nix": [
+          "uv2nix"
+        ]
       },
       "locked": {
         "lastModified": 1733411555,
@@ -130,6 +136,38 @@
         "owner": "0upti.me",
         "repo": "chinatsu",
         "type": "gitlab"
+      }
+    },
+    "colmena": {
+      "inputs": {
+        "flake-compat": [
+          "flake-compat"
+        ],
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nix-github-actions": [
+          "nix-github-actions"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "stable": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1739900653,
+        "narHash": "sha256-hPSLvw6AZQYrZyGI6Uq4XgST7benF/0zcCpugn/P0yM=",
+        "owner": "zhaofengli",
+        "repo": "colmena",
+        "rev": "2370d4336eda2a9ef29fce10fa7076ae011983ab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zhaofengli",
+        "repo": "colmena",
+        "type": "github"
       }
     },
     "crane": {
@@ -166,32 +204,6 @@
         "owner": "lnl7",
         "ref": "master",
         "repo": "nix-darwin",
-        "type": "github"
-      }
-    },
-    "deploy-rs": {
-      "inputs": {
-        "flake-compat": [
-          "flake-compat"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "utils": [
-          "flake-utils"
-        ]
-      },
-      "locked": {
-        "lastModified": 1727447169,
-        "narHash": "sha256-3KyjMPUKHkiWhwR91J1YchF6zb6gvckCAY1jOE+ne0U=",
-        "owner": "serokell",
-        "repo": "deploy-rs",
-        "rev": "aa07eb05537d4cd025e2310397a6adcedfe72c76",
-        "type": "github"
-      },
-      "original": {
-        "owner": "serokell",
-        "repo": "deploy-rs",
         "type": "github"
       }
     },
@@ -308,24 +320,6 @@
       }
     },
     "flake-utils": {
-      "inputs": {
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1726560853,
-        "narHash": "sha256-X6rJYSESBVr3hBoH0WbKE5KvhPU5bloyZ2L4K60/fPQ=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "c1dfcf08411b08f6b8615f7d8971a2bfa81d5e8a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "flake-utils_2": {
       "inputs": {
         "systems": [
           "systems"
@@ -505,70 +499,6 @@
         "url": "https://gerrit.lix.systems/lix"
       }
     },
-    "lix-unit": {
-      "inputs": {
-        "mdbook-nixdoc": [
-          "chinatsu",
-          "uv2nix",
-          "mdbook-nixdoc"
-        ],
-        "nix-github-actions": [
-          "chinatsu",
-          "uv2nix",
-          "nix-github-actions"
-        ],
-        "nixpkgs": [
-          "chinatsu",
-          "uv2nix",
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "chinatsu",
-          "uv2nix",
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1728348648,
-        "narHash": "sha256-5mTiVyrIMtx1lK1BG3qxtMHDKHJEVzC3lftL2IlDg/k=",
-        "owner": "adisbladis",
-        "repo": "lix-unit",
-        "rev": "88a97ff4dd88b3f6c83747d286ad98dc3dd8de64",
-        "type": "github"
-      },
-      "original": {
-        "owner": "adisbladis",
-        "repo": "lix-unit",
-        "type": "github"
-      }
-    },
-    "mdbook-nixdoc": {
-      "inputs": {
-        "nix-github-actions": [
-          "chinatsu",
-          "uv2nix",
-          "nix-github-actions"
-        ],
-        "nixpkgs": [
-          "chinatsu",
-          "uv2nix",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1708395692,
-        "narHash": "sha256-smf0VmxGbjJDZqKvxxG3ZVqubgbVwAWG26wPo+BT/A0=",
-        "owner": "adisbladis",
-        "repo": "mdbook-nixdoc",
-        "rev": "d6a71b114b9221c0b4f20d31b81766d072cc26be",
-        "type": "github"
-      },
-      "original": {
-        "owner": "adisbladis",
-        "repo": "mdbook-nixdoc",
-        "type": "github"
-      }
-    },
     "naersk": {
       "inputs": {
         "nixpkgs": [
@@ -609,38 +539,15 @@
     "nix-github-actions": {
       "inputs": {
         "nixpkgs": [
-          "attic",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1729742964,
-        "narHash": "sha256-B4mzTcQ0FZHdpeWcpDYPERtyjJd/NIuaQ9+BV1h+MpA=",
+        "lastModified": 1737420293,
+        "narHash": "sha256-F1G5ifvqTpJq7fdkT34e/Jy9VCyzd5XfJ9TO8fHhJWE=",
         "owner": "nix-community",
         "repo": "nix-github-actions",
-        "rev": "e04df33f62cdcf93d73e9a04142464753a16db67",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nix-github-actions",
-        "type": "github"
-      }
-    },
-    "nix-github-actions_2": {
-      "inputs": {
-        "nixpkgs": [
-          "chinatsu",
-          "uv2nix",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1729742964,
-        "narHash": "sha256-B4mzTcQ0FZHdpeWcpDYPERtyjJd/NIuaQ9+BV1h+MpA=",
-        "owner": "nix-community",
-        "repo": "nix-github-actions",
-        "rev": "e04df33f62cdcf93d73e9a04142464753a16db67",
+        "rev": "f4158fa080ef4503c8f4c820967d946c2af31ec9",
         "type": "github"
       },
       "original": {
@@ -804,42 +711,21 @@
     },
     "pyproject-nix": {
       "inputs": {
-        "lix-unit": [
-          "chinatsu",
-          "uv2nix",
-          "lix-unit"
-        ],
-        "mdbook-nixdoc": [
-          "chinatsu",
-          "uv2nix",
-          "mdbook-nixdoc"
-        ],
-        "nix-github-actions": [
-          "chinatsu",
-          "uv2nix",
-          "nix-github-actions"
-        ],
         "nixpkgs": [
-          "chinatsu",
           "uv2nix",
           "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "chinatsu",
-          "uv2nix",
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1730416848,
-        "narHash": "sha256-uepODBt+0XwP1AY3/4TCsdVBlXwB4Xop4bKfBeZx3dM=",
-        "owner": "nix-community",
+        "lastModified": 1739758351,
+        "narHash": "sha256-Aoa4dEoC7Hf6+gFVk/SDquZTMFlmlfsgdTWuqQxzePs=",
+        "owner": "pyproject-nix",
         "repo": "pyproject.nix",
-        "rev": "eba6cb244b057e9f6e98cd7586771249973f64fc",
+        "rev": "1329712f7f9af3a8b270764ba338a455b7323811",
         "type": "github"
       },
       "original": {
-        "owner": "nix-community",
+        "owner": "pyproject-nix",
         "repo": "pyproject.nix",
         "type": "github"
       }
@@ -868,18 +754,19 @@
         "attic": "attic",
         "bootis": "bootis",
         "chinatsu": "chinatsu",
+        "colmena": "colmena",
         "crane": "crane",
-        "deploy-rs": "deploy-rs",
         "ecuador": "ecuador",
         "firefox": "firefox",
         "flake-compat": "flake-compat",
-        "flake-utils": "flake-utils_2",
+        "flake-utils": "flake-utils",
         "grapevine": "grapevine",
         "home-manager": "home-manager",
         "jovian": "jovian",
         "lib-aggregate": "lib-aggregate",
         "linux-bpi-r4": "linux-bpi-r4",
         "lix": "lix",
+        "nix-github-actions": "nix-github-actions",
         "nix-index-database": "nix-index-database",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
@@ -889,9 +776,10 @@
         "scd4x-exporter": "scd4x-exporter",
         "spicetify-nix": "spicetify-nix",
         "splitbrain": "splitbrain",
-        "systems": "systems_2",
+        "systems": "systems",
         "trackerlist": "trackerlist",
         "uboot-bpi-r4": "uboot-bpi-r4",
+        "uv2nix": "uv2nix",
         "winhibit": "winhibit",
         "zero-uptime-api": "zero-uptime-api",
         "zero-uptime-ui": "zero-uptime-ui"
@@ -1050,21 +938,6 @@
         "type": "github"
       }
     },
-    "systems_2": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
     "trackerlist": {
       "flake": false,
       "locked": {
@@ -1078,28 +951,6 @@
       "original": {
         "owner": "ngosang",
         "repo": "trackerslist",
-        "type": "github"
-      }
-    },
-    "treefmt-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "chinatsu",
-          "uv2nix",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1730321837,
-        "narHash": "sha256-vK+a09qq19QNu2MlLcvN4qcRctJbqWkX7ahgPZ/+maI=",
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "rev": "746901bb8dba96d154b66492a29f5db0693dbfcc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "treefmt-nix",
         "type": "github"
       }
     },
@@ -1122,22 +973,17 @@
     },
     "uv2nix": {
       "inputs": {
-        "lix-unit": "lix-unit",
-        "mdbook-nixdoc": "mdbook-nixdoc",
-        "nix-github-actions": "nix-github-actions_2",
         "nixpkgs": [
-          "chinatsu",
           "nixpkgs"
         ],
-        "pyproject-nix": "pyproject-nix",
-        "treefmt-nix": "treefmt-nix"
+        "pyproject-nix": "pyproject-nix"
       },
       "locked": {
-        "lastModified": 1730453890,
-        "narHash": "sha256-t2wsx43sZ0eYWgZcET82MnW3kd1qfr0eWfOb7ASwUHY=",
+        "lastModified": 1740497536,
+        "narHash": "sha256-K+8wsVooqhaqyxuvew3+62mgOfRLJ7whv7woqPU3Ypo=",
         "owner": "adisbladis",
         "repo": "uv2nix",
-        "rev": "514212bf28ae767362e7e4430ec5732ec0b3279a",
+        "rev": "d01fd3a141755ad5d5b93dd9fcbd76d6401f5bac",
         "type": "github"
       },
       "original": {

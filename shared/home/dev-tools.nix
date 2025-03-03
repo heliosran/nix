@@ -19,8 +19,6 @@
       poetry
       uv
 
-      nh
-
       nil
 
       nixpkgs-review

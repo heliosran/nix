@@ -21,7 +21,7 @@
       inputs.flake-utils.follows = "flake-utils";
     };
 
-    # FIXME: hack to pin grapevine->attic->crane
+    # FIXME: hack to pin grapevine->attic->{crane,nix-github-actions}
     attic = {
       url = "github:zhaofengli/attic";
       inputs = {
@@ -29,7 +29,18 @@
         nixpkgs-stable.follows = "nixpkgs";
         crane.follows = "crane";
         flake-compat.follows = "flake-compat";
+        nix-github-actions.follows = "nix-github-actions";
       };
+    };
+
+    uv2nix = {
+      url = "github:adisbladis/uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-github-actions = {
+      url = "github:nix-community/nix-github-actions";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     crane.url = "github:ipetkov/crane";
@@ -71,15 +82,6 @@
       };
     };
 
-    deploy-rs = {
-      url = "github:serokell/deploy-rs";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        utils.follows = "flake-utils";
-        flake-compat.follows = "flake-compat";
-      };
-    };
-
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs = {
@@ -109,7 +111,9 @@
       url = "gitlab:0upti.me/chinatsu";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
         pre-commit-hooks.follows = "pre-commit-hooks";
+        uv2nix.follows = "uv2nix";
       };
     };
 
@@ -233,6 +237,17 @@
         pre-commit-hooks.follows = "pre-commit-hooks";
       };
     };
+
+    colmena = {
+      url = "github:zhaofengli/colmena";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        stable.follows = "nixpkgs";
+        nix-github-actions.follows = "nix-github-actions";
+        flake-compat.follows = "flake-compat";
+        flake-utils.follows = "flake-utils";
+      };
+    };
   };
 
   nixConfig = {
@@ -261,13 +276,13 @@
             (npr 386619 "sha256-yCOxBLKiG55MK2uAjurI2eoTyBRdDnugNu6uYiFZg7c=")
           ];
         };
-    }; rec {
+    }; {
       legacyPackages = patchedNixpkgsBySystem;
 
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
         packages = [
           inputs.agenix.packages.x86_64-linux.agenix
-          inputs.deploy-rs.packages.x86_64-linux.deploy-rs
+          inputs.colmena.packages.x86_64-linux.colmena
           pkgs.cachix
           pkgs.just
         ];
@@ -294,14 +309,24 @@
         };
       };
 
-      nixosConfigurations = {
+      colmena = mkHive {
         # Home desktop
-        sayaka = mkSystem { hostname = "sayaka"; };
-        sayaka-wsl = mkWslSystem { hostname = "sayaka"; };
+        sayaka = mkSystem {
+          hostname = "sayaka";
+          allowLocalDeployment = true;
+        };
+        sayaka-wsl = mkWslSystem {
+          hostname = "sayaka";
+        };
 
         # Personal laptop (new)
-        akane = mkSystem { hostname = "akane"; };
-        akane-wsl = mkWslSystem { hostname = "akane"; };
+        akane = mkSystem {
+          hostname = "akane";
+          allowLocalDeployment = true;
+        };
+        akane-wsl = mkWslSystem {
+          hostname = "akane";
+        };
 
         # Personal laptop (old)
         # yuki = mkSystem { hostname = "yuki"; };
@@ -345,98 +370,6 @@
 
         # family computer
         breadloaf = mkSystem { hostname = "breadloaf"; };
-
-        # fake machine to build a generic ISO image
-        __iso = mkSystem {
-          hostname = "iso";
-          system = "x86_64-linux";
-        };
-      };
-
-      allMachines =
-        let
-          toLink = name: value: {
-            inherit name;
-            path = value.config.system.build.toplevel;
-          };
-          realConfigurations = pkgs.lib.filterAttrs (k: _: k != "__iso") nixosConfigurations;
-          links = pkgs.lib.mapAttrsToList toLink realConfigurations;
-        in
-        pkgs.linkFarm "all-machines" (
-          links
-          ++ [
-            {
-              name = "shell";
-              path = devShells.x86_64-linux.default.inputDerivation;
-            }
-            {
-              name = "deploy-rs-aa64";
-              path = inputs.deploy-rs.packages.aarch64-linux.deploy-rs;
-            }
-          ]
-        );
-
-      deploy.nodes = with inputs.deploy-rs.lib; {
-        gura = {
-          hostname = "gura";
-          sshUser = "root";
-          fastConnection = true;
-          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.gura;
-        };
-
-        konata = {
-          hostname = "konata.nodes.ts.0upti.me";
-          sshUser = "root";
-          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.konata;
-        };
-
-        # yui = {
-        #   hostname = "yui";
-        #   sshUser = "root";
-        #   fastConnection = true;
-        #   profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.yui;
-        # };
-
-        qb = {
-          hostname = "qb";
-          sshUser = "root";
-          fastConnection = true;
-          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.qb;
-        };
-
-        morgana = {
-          hostname = "morgana";
-          sshUser = "root";
-          fastConnection = true;
-          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.morgana;
-        };
-
-        index = {
-          hostname = "index";
-          sshUser = "root";
-          fastConnection = true;
-          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.index;
-        };
-
-        bananya = {
-          hostname = "bananya";
-          sshUser = "root";
-          fastConnection = true;
-          profiles.system.path = aarch64-linux.activate.nixos inputs.self.nixosConfigurations.bananya;
-        };
-
-        akane = {
-          hostname = "akane";
-          sshUser = "root";
-          fastConnection = true;
-          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.akane;
-        };
-
-        breadloaf = {
-          hostname = "breadloaf";
-          sshUser = "root";
-          profiles.system.path = x86_64-linux.activate.nixos inputs.self.nixosConfigurations.breadloaf;
-        };
       };
     };
 }
