@@ -265,6 +265,10 @@
             # mesa 25.0
             (npr 383432 "sha256-o+uDE85G9oa3E8a7Uc2dD3aqDkSP6V7PYJRoOBdq1LQ=")
           ];
+          jovian = [
+            # adjust for mesa 25.0
+            (jpr 491 "sha256-iQ2AD6sBq0KRivm4DUUEcP05QqVSG9AyfRQOZSKgVzs=")
+          ];
         };
     }; {
       legacyPackages.x86_64-linux = pkgs;
