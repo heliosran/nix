@@ -97,15 +97,10 @@ let
       allowLocalDeployment = true;
     };
 
-  mkHive =
-    nodes:
-    {
-      meta = {
-        nixpkgs = patchedNixpkgsHost;
-        inherit specialArgs;
-      };
-    }
-    // nodes;
+  hiveMeta = {
+    nixpkgs = patchedNixpkgsHost;
+    inherit specialArgs;
+  };
 
   mkHome =
     {
@@ -129,9 +124,9 @@ let
 in
 {
   inherit
+    hiveMeta
     mkSystem
     mkWslSystem
-    mkHive
     mkHome
     ;
   pkgs = patchedNixpkgsHost;

@@ -299,9 +299,11 @@
         };
       };
 
-      nixosConfigurations = (inputs.colmena.lib.makeHive inputs.self.colmena).nodes;
+      nixosConfigurations = inputs.self.colmenaHive.nodes;
 
-      colmena = mkHive {
+      colmenaHive = inputs.colmena.lib.makeHive {
+        meta = hiveMeta;
+
         # Home desktop
         sayaka = mkSystem {
           hostname = "sayaka";

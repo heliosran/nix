@@ -1,7 +1,9 @@
+COLMENA_FLAGS := "--nix-option max-jobs 4 --nix-option cores 16 --show-trace --verbose --keep-result --evaluator streaming --experimental-flake-eval"
+
 default: update deploy
 
-deploy +TARGETS="konata,morgana,qb,index,bananya":
-    @colmena apply --on {{TARGETS}} --nix-option max-jobs 4 --nix-option cores 16 --show-trace --verbose
+deploy TARGETS="konata,morgana,qb,index,bananya" +ARGS="":
+    @colmena apply --on {{TARGETS}} {{COLMENA_FLAGS}} {{ARGS}}
 
 update:
     @nix flake update --commit-lock-file
@@ -13,7 +15,7 @@ wat OPTION HOST="$(hostname)":
     @nix eval ".#nixosConfigurations.{{HOST}}.config.{{OPTION}}"
 
 build-all +ARGS="":
-    @colmena build --keep-result --nix-option max-jobs 4 --nix-option cores 16 --show-trace --verbose
+    @colmena build {{COLMENA_FLAGS}} {{ARGS}}
 
 push +ARGS="": (build-all ARGS)
     @cachix push 0uptime .gcroots/*
