@@ -263,11 +263,7 @@
         f: with f; {
           nixpkgs = [
             # mesa 25.0
-            (npr 383432 "sha256-H+a/WUDQfVAG7XWH1fwf6uAHVkOaQrJIpq6KT0KO/Lw=")
-          ];
-          jovian = [
-            # adjust for mesa 25.0
-            (jpr 491 "sha256-iQ2AD6sBq0KRivm4DUUEcP05QqVSG9AyfRQOZSKgVzs=")
+            (npr 383432 "sha256-dDVGtNCFVcZu1irsL+isgZ1Y5zKdS2ADE0suryfvjMU=")
           ];
         };
     }; {
