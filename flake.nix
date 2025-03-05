@@ -263,7 +263,7 @@
         f: with f; {
           nixpkgs = [
             # mesa 25.0
-            (npr 383432 "sha256-Ch0HvbXQY+yc+4RONld0a1CNHpDlNY5o/6MbLGHwIBI=")
+            (npr 383432 "sha256-H+a/WUDQfVAG7XWH1fwf6uAHVkOaQrJIpq6KT0KO/Lw=")
           ];
           jovian = [
             # adjust for mesa 25.0
