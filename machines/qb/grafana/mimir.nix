@@ -24,6 +24,7 @@
           ingestion_rate = 1000000; # can't set to unlimited :(
           out_of_order_time_window = "12h";
           max_global_series_per_user = 0; # unlimited
+          max_label_value_length = 10000; # we have pgscv queries that are LONG
         };
       };
     };
