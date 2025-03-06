@@ -269,11 +269,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1741226149,
-        "narHash": "sha256-vQkEAO0TQwe2JnOvoxf3r0T6pW6eHHQCvKZ9G12BEPY=",
+        "lastModified": 1741265810,
+        "narHash": "sha256-spadi1byerzqCcdTdu0htN8VvYupftAAczWN39Pbwe0=",
         "owner": "K900",
         "repo": "flake-firefox-nightly",
-        "rev": "c523d5e5e6b1e259abaed8e243a40caeddd74cb3",
+        "rev": "020a556f9ab358a1f317ae72324aee9c0bcd5508",
         "type": "github"
       },
       "original": {
