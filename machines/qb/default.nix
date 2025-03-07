@@ -42,16 +42,20 @@
     firewall.allowedUDPPorts = [ 5353 ]; # mDNS
   };
 
-  systemd.network = {
-    enable = true;
-    wait-online.anyInterface = true;
+  systemd = {
+    network = {
+      enable = true;
+      wait-online.anyInterface = true;
 
-    networks.wired = {
-      name = "en*";
-      DHCP = "yes";
-      domains = [ "home" ];
-      networkConfig.MulticastDNS = true;
+      networks.wired = {
+        name = "en*";
+        DHCP = "yes";
+        domains = [ "home" ];
+        networkConfig.MulticastDNS = true;
+      };
     };
+
+    services.nix-daemon.environment.TMPDIR = "/var/tmp/nix";
   };
 
   hardware = {
