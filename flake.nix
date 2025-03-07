@@ -299,6 +299,16 @@
 
       nixosConfigurations = inputs.self.colmenaHive.nodes;
 
+      allMachines =
+        let
+          toLink = name: value: {
+            inherit name;
+            path = value.config.system.build.toplevel;
+          };
+          links = pkgs.lib.mapAttrsToList toLink inputs.self.nixosConfigurations;
+        in
+        pkgs.linkFarm "all-machines" links;
+
       colmenaHive = inputs.colmena.lib.makeHive {
         meta = hiveMeta;
 
