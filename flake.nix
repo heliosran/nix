@@ -266,6 +266,8 @@
             (npr 387894 "sha256-fJCSlT09THGgkDpt9Faw8AT3NV0M/a8kU4waeP9bPPE=")
             # mesa refactor
             (npr 387292 "sha256-evx+Oa3ZiwcmGVkHzbx/lS0Ljm9OuKeb/UpNDz+oP6U=")
+            # kernel updates
+            (npr 387983 "sha256-o0/fP+JzIZ+RvF/+6dY+dBSoCUmWnlyoVavmB1Q4i8U=")
           ];
           jovian = [
             # mesa refactor fixes
