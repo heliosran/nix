@@ -69,6 +69,7 @@
 
         # selected bits of default config
         backup = { };
+        cloud = { }; # required by smartthings integration for auth
         config = { };
         history = { };
         homeassistant_alerts = { };
