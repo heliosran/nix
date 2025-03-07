@@ -31,10 +31,7 @@
     };
   };
 
-  hardware = {
-    enableRedistributableFirmware = true;
-    graphics.enable = true;
-  };
+  hardware.enableRedistributableFirmware = true;
 
   powerManagement.cpuFreqGovernor = "schedutil";
 }

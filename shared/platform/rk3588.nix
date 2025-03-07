@@ -17,8 +17,6 @@
     consoleLogLevel = 7;
   };
 
-  hardware.graphics.enable = true;
-
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/nixos";

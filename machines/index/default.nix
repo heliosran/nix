@@ -96,8 +96,5 @@
 
   services.postgresql.dataDir = "/media/postgresql/${config.services.postgresql.package.psqlSchema}";
 
-  hardware = {
-    enableRedistributableFirmware = true;
-    graphics.enable = true;
-  };
+  hardware.enableRedistributableFirmware = true;
 }
