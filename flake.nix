@@ -265,7 +265,7 @@
             # xdg-desktop-portal update
             (npr 387894 "sha256-fJCSlT09THGgkDpt9Faw8AT3NV0M/a8kU4waeP9bPPE=")
             # mesa refactor
-            (npr 387292 "sha256-jCL03F9PSksM1D0r+EZPT93Pcn7RaPitD5E3FXiavJM=")
+            (npr 387292 "sha256-evx+Oa3ZiwcmGVkHzbx/lS0Ljm9OuKeb/UpNDz+oP6U=")
           ];
           jovian = [
             # mesa refactor fixes
