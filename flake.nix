@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -259,11 +259,19 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # xdg-desktop-portal update
+            (npr 387894 "sha256-fJCSlT09THGgkDpt9Faw8AT3NV0M/a8kU4waeP9bPPE=")
+            # mesa refactor
+            (npr 387292 "sha256-jCL03F9PSksM1D0r+EZPT93Pcn7RaPitD5E3FXiavJM=")
+          ];
+          jovian = [
+            # mesa refactor fixes
+            (jpr 491 "sha256-iQ2AD6sBq0KRivm4DUUEcP05QqVSG9AyfRQOZSKgVzs=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
