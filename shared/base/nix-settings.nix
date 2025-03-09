@@ -29,6 +29,8 @@
       ];
 
       connect-timeout = 5;
+
+      build-dir = "/var/tmp/nix";
     };
   };
 }

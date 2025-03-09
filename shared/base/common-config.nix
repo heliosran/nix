@@ -113,6 +113,9 @@ in
     };
     # always reserve some memory for sshd just in case
     services.sshd.serviceConfig.MemoryMin = "100M";
+
+    # Clean up /var/tmp/nix way more often
+    tmpfiles.rules = [ "d /var/tmp/nix 1777 root root 1d" ];
   };
 
   # enable nftables based firewall

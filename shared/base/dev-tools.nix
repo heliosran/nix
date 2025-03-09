@@ -29,12 +29,8 @@
 
       nix-daemon.environment = {
         inherit (config.environment.variables) SSH_AUTH_SOCK;
-        TMPDIR = "/var/tmp/nix";
       };
     };
-
-    # Clean up /var/tmp/nix way more often
-    tmpfiles.rules = [ "d /var/tmp/nix 1777 root root 1d" ];
   };
 
   virtualisation.podman = {
