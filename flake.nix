@@ -263,9 +263,9 @@
         f: with f; {
           nixpkgs = [
             # xdg-desktop-portal update
-            (npr 387894 "sha256-lgEApBChPp5OL+GtxWcMdrayHVPm555+/XVAUTj/lxY=")
+            (npr 387894 "sha256-wWgM6wnBOQwRngv3xNbJT8HmEdvSORM/wYAawSs/jRI=")
             # mesa refactor
-            (npr 387292 "sha256-7qWRzka4UUvXBcnoNZcV78jUwRehTtIrQ5lOa7AcjGA=")
+            (npr 387292 "sha256-evx+Oa3ZiwcmGVkHzbx/lS0Ljm9OuKeb/UpNDz+oP6U=")
           ];
           jovian = [
             # mesa refactor fixes
