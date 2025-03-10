@@ -83,6 +83,7 @@ in
               # Home stuff
               "hass"
               "succ"
+              "z2m"
             ];
 
             # index

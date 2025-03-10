@@ -83,6 +83,8 @@
         mqtt = lib.importJSON ./kettle.json;
 
         "automation ui" = "!include automations.yaml";
+
+        shell_command.ding = "${lib.getExe' pkgs.pipewire "pw-play"} ${pkgs.kdePackages.ocean-sound-theme}/share/sounds/ocean/stereo/phone-incoming-call.oga";
       };
     };
 
@@ -112,4 +114,6 @@
       }
     ];
   };
+
+  users.users.hass.extraGroups = [ "pipewire" ];
 }

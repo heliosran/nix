@@ -12,7 +12,10 @@
 
     nginx = {
       domain = "qb-auth.ts.0upti.me";
-      virtualHosts."succ.ts.0upti.me".allowed_groups = [ "homeowners@auth.0upti.me" ];
+      virtualHosts = {
+        "succ.ts.0upti.me".allowed_groups = [ "homeowners@auth.0upti.me" ];
+        "z2m.ts.0upti.me".allowed_groups = [ "homeowners@auth.0upti.me" ];
+      };
     };
   };
 }

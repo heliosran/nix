@@ -29,7 +29,9 @@
     inputs.scd4x-exporter.nixosModules.default
 
     ./hass/hass.nix
+    ./hass/audio.nix
     ./hass/flashmq
+    ./hass/zigbee2mqtt.nix
     ./succ-proxy.nix
 
     ./urlwatch/config.nix
