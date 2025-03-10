@@ -457,11 +457,11 @@
     "linux-bpi-r4": {
       "flake": false,
       "locked": {
-        "lastModified": 1741183291,
-        "narHash": "sha256-Zc6kXuMnB1S+04V85pxKIuPtdkrXQ4O7GvVggHVw2T0=",
+        "lastModified": 1741587252,
+        "narHash": "sha256-TkEIgQKUQc0M/B7fhYUU7tXVqUNFtnUPZ+2ZkWHkZOc=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "1b57606bc64d388c58c0190e5eb0d4f0ff5e6b32",
+        "rev": "dd32ac8233abeb2708dbe849ac325f76419228a4",
         "type": "github"
       },
       "original": {
