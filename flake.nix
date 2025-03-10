@@ -263,7 +263,7 @@
         f: with f; {
           nixpkgs = [
             # xdg-desktop-portal update
-            (npr 387894 "sha256-iOCWptETi35HJ1S1Pkbbnjk5T6DIw90/TITEfAQALF0=")
+            (npr 387894 "sha256-lgEApBChPp5OL+GtxWcMdrayHVPm555+/XVAUTj/lxY=")
             # mesa refactor
             (npr 387292 "sha256-7qWRzka4UUvXBcnoNZcV78jUwRehTtIrQ5lOa7AcjGA=")
           ];
