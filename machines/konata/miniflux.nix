@@ -41,7 +41,7 @@
   systemd.services.miniflux.serviceConfig.LoadCredential =
     "client_secret:/run/agenix/miniflux_client_secret";
 
-  # FIXME?: broken on v6, force v4
+  # broken on v6, force v4
   networking.hosts = {
     "::" = [
       "alphyna.org"

@@ -28,9 +28,6 @@
 
         # breaks startup order funny
         federation.self_test = false;
-
-        # FIXME: remove eventually
-        serve_media_unauthenticated = true;
       };
     };
 
