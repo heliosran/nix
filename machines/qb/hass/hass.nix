@@ -8,6 +8,7 @@
         "androidtv"
         "androidtv_remote"
         "cast" # required by ... something?
+        "html5"
         "lg_thinq"
         "met"
         "mobile_app"
