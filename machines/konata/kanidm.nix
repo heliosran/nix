@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   certsDirectory = config.security.acme.certs."auth.0upti.me".directory;
 in
@@ -6,6 +6,9 @@ in
   services = {
     kanidm = {
       enableServer = true;
+
+      package = pkgs.kanidm_1_5;
+
       serverSettings = {
         bindaddress = "0.0.0.0:8443";
         ldapbindaddress = "0.0.0.0:636";
