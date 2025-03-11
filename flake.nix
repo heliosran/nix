@@ -2,7 +2,7 @@
   description = "A mess of NixOS configs";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/staging-next";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -263,7 +263,7 @@
         f: with f; {
           nixpkgs = [
             # mesa refactor
-            (npr 387292 "sha256-evx+Oa3ZiwcmGVkHzbx/lS0Ljm9OuKeb/UpNDz+oP6U=")
+            (npr 387292 "sha256-S655T3/KWr74tojV9ZZ5adPysuiyg3v5tyYfnEozoj8=")
           ];
           jovian = [
             # mesa refactor fixes
