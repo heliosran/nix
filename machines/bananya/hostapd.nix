@@ -45,9 +45,6 @@ in
       # don't take down the network
       reloadIfChanged = true;
 
-      # This makes hostapd_cli work, because it creates sockets in /tmp
-      serviceConfig.PrivateTmp = lib.mkForce false;
-
       unitConfig = rec {
         # needs to be here to remove the dependencies on individual interfaces,
         # because those are now vifs
