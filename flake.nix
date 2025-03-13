@@ -258,10 +258,6 @@
             # kernel updates
             (npr 389495 "sha256-4Zm5QyrfXNNT8a2UnvQgAm/rRVd2biig3QEMdeApxDk=")
           ];
-          jovian = [
-            # mesa refactor fixes
-            (jpr 491 "sha256-iQ2AD6sBq0KRivm4DUUEcP05QqVSG9AyfRQOZSKgVzs=")
-          ];
         };
     }; {
       legacyPackages.x86_64-linux = pkgs;
