@@ -14,23 +14,23 @@
         { name = "*.googlevideo.com"; }
         {
           name = "*.gamepass.com";
-          action = "clear";
+          action = "Clear";
         }
         {
           name = "*.xboxlive.com";
-          action = "clear";
+          action = "Clear";
         }
         {
           name = "*.xboxservices.com";
-          action = "clear";
+          action = "Clear";
         }
         {
           name = "warframe.com";
-          action = "clear";
+          action = "Clear";
         }
         {
           name = "cache.nixos.org";
-          action = "clear";
+          action = "Clear";
         }
       ];
 
