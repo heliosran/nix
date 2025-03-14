@@ -250,15 +250,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # mesa refactor
-            (npr 387292 "sha256-S655T3/KWr74tojV9ZZ5adPysuiyg3v5tyYfnEozoj8=")
-            # kernel updates
-            (npr 389495 "sha256-4Zm5QyrfXNNT8a2UnvQgAm/rRVd2biig3QEMdeApxDk=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
