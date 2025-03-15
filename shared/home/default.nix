@@ -270,8 +270,11 @@
 
     # for nushell wrapper to pick up HM things
     bash.enable = true;
-    # fish.enable = true; # only for nushell completions really
-    carapace.enable = true;
+    fish.enable = true; # only for nushell completions really
+    carapace = {
+      enable = true;
+      enableNushellIntegration = false; # use smarter dispatch completer
+    };
     nushell = {
       enable = true;
       configFile.source = ./config.nu;

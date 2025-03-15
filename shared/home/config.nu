@@ -13,20 +13,40 @@ def --wrapped nix (...args) {
 }
 
 # https://www.nushell.sh/cookbook/external_completers.html#fish-completer
-# let external_completer = {|spans|
-#     # if the current command is an alias, get it's expansion
-#     let expanded_alias = (scope aliases | where name == $spans.0 | get -i 0 | get -i expansion)
+let fish_completer = {|spans|
+     fish --command $'complete "--do-complete=($spans | str join " ")"'
+    | from tsv --flexible --noheaders --no-infer
+    | rename value description
+}
 
-#     # overwrite
-#     let spans = (if $expanded_alias != null  {
-#         # put the first word of the expanded alias first in the span
-#         $spans | skip 1 | prepend ($expanded_alias | split words)
-#     } else { $spans })
+let carapace_completer = {|spans: list<string>|
+    carapace $spans.0 nushell ...$spans
+    | from json
+    | if ($in | default [] | where value =~ '^-.*ERR$' | is-empty) { $in } else { null }
+}
 
-#     fish --command $'complete "--do-complete=($spans | str join " ")"'
-#     | $"value(char tab)description(char newline)" + $in
-#     | from tsv --flexible --no-infer
-# }
+let zoxide_completer = {|spans|
+    $spans | skip 1 | zoxide query -l ...$in | lines | where {|x| $x != $env.PWD}
+}
+
+let external_completer = {|spans|
+    # if the current command is an alias, get it's expansion
+    let expanded_alias = (scope aliases | where name == $spans.0 | get -i 0 | get -i expansion)
+
+    # overwrite
+    let spans = (if $expanded_alias != null  {
+        # put the first word of the expanded alias first in the span
+        $spans | skip 1 | prepend ($expanded_alias | split words)
+    } else { $spans })
+
+    match $spans.0 {
+        # fish completes commits and branch names in a nicer way
+        git => $fish_completer
+        # use zoxide completions for zoxide commands
+        __zoxide_z | __zoxide_zi => $zoxide_completer
+        _ => $carapace_completer
+    } | do $in $spans
+}
 
 def "history fzf" [] {
   try {
@@ -62,10 +82,10 @@ def "pwd short" [] {
 $env.config = {
   completions: {
     algorithm: "fuzzy"
-    # external: {
-    #   enable: true,
-    #   completer: $external_completer
-    # }
+    external: {
+      enable: true,
+      completer: $external_completer
+    }
   }
   show_banner: false
   color_config: {
