@@ -14,7 +14,7 @@ def --wrapped nix (...args) {
 
 # https://www.nushell.sh/cookbook/external_completers.html#fish-completer
 let fish_completer = {|spans|
-     fish --command $'complete "--do-complete=($spans | str join " ")"'
+    fish -i --command $'complete "--do-complete=($spans | str join " ")"'
     | from tsv --flexible --noheaders --no-infer
     | rename value description
 }
