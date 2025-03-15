@@ -38,7 +38,7 @@
       initSecrets = false;
 
       extraStatic = {
-        "emoji/blobs.gg" = pkgs.akkoma-emoji.blobs_gg;
+        "emoji/blobs.gg" = pkgs.blobs_gg;
         "static/terms-of-service.html" = pkgs.writeTextFile {
           name = "tos.html";
           text = ''
