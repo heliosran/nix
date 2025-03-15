@@ -250,11 +250,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # plasma-workspace fix
+            (npr 390187 "sha256-a6ScFgCPpGGj550eUvEn0YrcJvaPGf7f2xeASgjKUII=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
