@@ -8,6 +8,7 @@
   imports = [
     ../shared/desktop-base.nix
     "${inputs.jovian}/modules"
+    inputs.aagl.nixosModules.default
   ];
 
   # avoid very slow rebuilds
@@ -40,6 +41,18 @@
   services = {
     displayManager.sddm.enable = lib.mkForce false;
     flatpak.enable = true;
+  };
+
+  programs = {
+    anime-game-launcher.enable = true;
+    honkers-railway-launcher.enable = true;
+    sleepy-launcher.enable = true;
+
+    # used by Decky PowerTools
+    nix-ld = {
+      enable = true;
+      libraries = [ pkgs.pciutils ];
+    };
   };
 
   boot.loader.bootis = {
