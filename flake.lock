@@ -172,16 +172,15 @@
     },
     "crane": {
       "locked": {
-        "lastModified": 1742113459,
-        "narHash": "sha256-xZfxqXNoCTB8K5DJNo359whKw4CJS5V7zGh+GQIVxMY=",
-        "owner": "K900",
+        "lastModified": 1742085745,
+        "narHash": "sha256-QkT5Bg6m40We/w9n5ljCsWRJs29qQM6+MztDBduYvfU=",
+        "owner": "ipetkov",
         "repo": "crane",
-        "rev": "878df800e8fe702add192ff7a50914510921a2b4",
+        "rev": "1715a8fa7258bcf74ff645541d8d4ab4c53c4f6b",
         "type": "github"
       },
       "original": {
-        "owner": "K900",
-        "ref": "fix-aliases",
+        "owner": "ipetkov",
         "repo": "crane",
         "type": "github"
       }

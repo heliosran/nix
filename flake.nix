@@ -38,8 +38,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # FIXME: unpin
-    crane.url = "github:K900/crane/fix-aliases";
+    crane.url = "github:ipetkov/crane";
 
     firefox = {
       url = "github:nix-community/flake-firefox-nightly";
