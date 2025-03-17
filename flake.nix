@@ -258,11 +258,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            # kernel 6.14-rc7
+            (npr 390576 "sha256-EIGomEN5YOpW7DdD/DWfYRlP5TuMkei+4tGCxCQAtCg=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
