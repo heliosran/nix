@@ -4,6 +4,15 @@
     home-assistant = {
       enable = true;
 
+      # FIXME: remove when merged
+      package = pkgs.home-assistant.overrideAttrs (old: {
+        patches = old.patches or [ ] ++ [
+          ../../../hacks/hass-soundbars.patch
+        ];
+
+        doInstallCheck = false;
+      });
+
       extraComponents = [
         "androidtv"
         "androidtv_remote"
@@ -14,6 +23,7 @@
         "mobile_app"
         "mqtt"
         "prometheus"
+        "smartthings"
         "ssdp" # required by webostv
         "tasmota"
         "webostv"
@@ -23,7 +33,6 @@
         midea_ac_lan
         moonraker
         tuya_local
-        yassi
       ];
 
       customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [

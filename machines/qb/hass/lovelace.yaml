@@ -59,14 +59,11 @@ views:
               - remote_id: remote.google_tv_streamer
               - media_player_id: media_player.google_tv_streamer
               - adb_id: media_player.android_tv_kirkwood_home
-              - speaker_id: media_player.soundbar
+              - speaker_id: media_player.samsung_soundbar_q950a
           - type: entities
             entities:
-              - entity: media_player.soundbar
+              - entity: media_player.samsung_soundbar_q950a
                 icon: mdi:speaker
-              - entity: switch.soundbar_voice_amplifier
-                name: Voice amplifier
-                icon: mdi:account-voice
           - type: horizontal-stack
             cards:
               - type: custom:button-card
