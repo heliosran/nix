@@ -52,7 +52,10 @@
           name = "Fira Code";
           size = 13;
         };
-        extraConfig.General.StartInCurrentSessionDir = false;
+        extraConfig = {
+          General.StartInCurrentSessionDir = false;
+          Scrolling.HistoryMode = 2; # infinite scrollback
+        };
       };
       defaultProfile = "default";
     };
