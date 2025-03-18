@@ -1,3 +1,4 @@
+{ lib, pkgs, ... }:
 {
   imports = [
     ../../shared/platform/hetzner.nix
@@ -79,4 +80,15 @@
     "95.216.204.176/32"
     "2a01:4f9:c010:45c2::1/128"
   ];
+
+  services.networkd-dispatcher = {
+    enable = true;
+    rules.tailscale-perf = {
+      onState = [ "routable" ];
+      script = ''
+        #!${pkgs.runtimeShell}
+        ${lib.getExe pkgs.ethtool} -K enp1s0 rx-udp-gro-forwarding on rx-gro-list off
+      '';
+    };
+  };
 }
