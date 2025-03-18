@@ -1037,11 +1037,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1741859257,
-        "narHash": "sha256-vk9WfwcORtzTYR4jfurEVCVegBYcjjh3oDUiTC281CQ=",
+        "lastModified": 1742284345,
+        "narHash": "sha256-JEIOCa4F+fIoRAxL7YtG/yE2mFE6W/YtrzYja3QnbM0=",
         "owner": "K900",
         "repo": "winhibit",
-        "rev": "927714b611530ade77a78c963345220957f48a23",
+        "rev": "b7338cd91b62b61497ee6f44187f474bbf2dd305",
         "type": "gitlab"
       },
       "original": {
