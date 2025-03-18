@@ -6,7 +6,10 @@
     identd.enable = true;
   };
 
-  systemd.services.heisenbridge.after = [ "grapevine.service" ];
+  systemd.services.heisenbridge.after = [
+    "grapevine.service"
+    "nginx.service"
+  ];
 
   networking.firewall.allowedTCPPorts = [ 113 ];
 }
