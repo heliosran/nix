@@ -12,10 +12,10 @@ index 849044945d1..d37e5ed9445 100644
      Platform.SWITCH,
 diff --git a/homeassistant/components/smartthings/media_player.py b/homeassistant/components/smartthings/media_player.py
 new file mode 100644
-index 00000000000..cbf7702e2ac
+index 00000000000..fa2cb6c16eb
 --- /dev/null
 +++ b/homeassistant/components/smartthings/media_player.py
-@@ -0,0 +1,299 @@
+@@ -0,0 +1,340 @@
 +"""Support for media players through the SmartThings cloud API."""
 +from __future__ import annotations
 +
@@ -29,8 +29,9 @@ index 00000000000..cbf7702e2ac
 +    MediaPlayerDeviceClass
 +)
 +from homeassistant.core import HomeAssistant
-+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
++from homeassistant.helpers import config_validation as cv, entity_platform
 +from pysmartthings import Capability, Command, SmartThings, Attribute, Category
++import voluptuous as vol
 +
 +from . import FullDevice, SmartThingsConfigEntry
 +from .const import MAIN
@@ -40,6 +41,7 @@ index 00000000000..cbf7702e2ac
 +    Capability.AUDIO_MUTE,
 +    Capability.AUDIO_TRACK_DATA,
 +    Capability.AUDIO_VOLUME,
++    #Capability.MEDIA_INPUT_SOURCE,
 +    Capability.MEDIA_PLAYBACK,
 +)
 +
@@ -64,10 +66,13 @@ index 00000000000..cbf7702e2ac
 +}
 +
 +
++SERVICE_OCF_POST = "ocf_post"
++
++
 +async def async_setup_entry(
 +        hass: HomeAssistant,
 +        entry: SmartThingsConfigEntry,
-+        async_add_entities: AddConfigEntryEntitiesCallback,
++        async_add_entities: entity_platform.AddConfigEntryEntitiesCallback,
 +) -> None:
 +    """Add media players for a config entry."""
 +    entry_data = entry.runtime_data
@@ -77,9 +82,18 @@ index 00000000000..cbf7702e2ac
 +        for device in entry_data.devices.values()
 +        if all(capability in device.status[MAIN] for capability in MEDIA_PLAYER_CAPABILITIES)
 +    ]
-+
 +    async_add_entities(entities)
 +
++    platform = entity_platform.async_get_current_platform()
++
++    platform.async_register_entity_service(
++        SERVICE_OCF_POST,
++        {
++            vol.Required('path'): str,
++            vol.Optional('params', default={}): dict,
++        },
++        "do_ocf_post",
++    )
 +
 +class SmartThingsMediaPlayer(SmartThingsEntity, MediaPlayerEntity):
 +    """Define a SmartThings media player."""
@@ -99,6 +113,7 @@ index 00000000000..cbf7702e2ac
 +                Capability.MEDIA_PLAYBACK,
 +                Capability.MEDIA_PLAYBACK_REPEAT,
 +                Capability.MEDIA_PLAYBACK_SHUFFLE,
++                Capability.SAMSUNG_VD_AUDIO_INPUT_SOURCE,
 +                Capability.SWITCH,
 +            },
 +        )
@@ -124,6 +139,8 @@ index 00000000000..cbf7702e2ac
 +        if self.supports_capability(Capability.SWITCH):
 +            flags |= (MediaPlayerEntityFeature.TURN_ON | MediaPlayerEntityFeature.TURN_OFF)
 +        if self.supports_capability(Capability.MEDIA_INPUT_SOURCE):
++            flags |= MediaPlayerEntityFeature.SELECT_SOURCE
++        if self.supports_capability(Capability.SAMSUNG_VD_AUDIO_INPUT_SOURCE):
 +            flags |= MediaPlayerEntityFeature.SELECT_SOURCE
 +        if self.supports_capability(Capability.MEDIA_PLAYBACK_SHUFFLE):
 +            flags |= MediaPlayerEntityFeature.SHUFFLE_SET
@@ -212,11 +229,18 @@ index 00000000000..cbf7702e2ac
 +
 +    async def async_select_source(self, source: str) -> None:
 +        """Select source."""
-+        await self.execute_device_command(
-+            Capability.MEDIA_INPUT_SOURCE,
-+            Command.SET_INPUT_SOURCE,
-+            argument=source,
-+        )
++        if self.supports_capability(Capability.MEDIA_INPUT_SOURCE):
++            await self.execute_device_command(
++                Capability.MEDIA_INPUT_SOURCE,
++                Command.SET_INPUT_SOURCE,
++                argument=source,
++            )
++        elif self.supports_capability(Capability.SAMSUNG_VD_AUDIO_INPUT_SOURCE):
++            await self.execute_device_command(
++                Capability.MEDIA_INPUT_SOURCE,
++                Command.SET_INPUT_SOURCE,
++                argument=source,
++            )
 +
 +    async def async_set_shuffle(self, shuffle: bool) -> None:
 +        """Set shuffle mode."""
@@ -255,7 +279,7 @@ index 00000000000..cbf7702e2ac
 +    def state(self) -> MediaPlayerState | None:
 +        """State of the media player."""
 +        if self.get_attribute_value(Capability.SWITCH, Attribute.SWITCH) == "on":
-+            if self.source is not None and self.source in CONTROLLABLE_SOURCES: # todo ???
++            if self.source is not None and self.source in CONTROLLABLE_SOURCES:  # todo ???
 +                if self.get_attribute_value(Capability.MEDIA_PLAYBACK, Attribute.PLAYBACK_STATUS) in VALUE_TO_STATE:
 +                    return VALUE_TO_STATE[
 +                        self.get_attribute_value(Capability.MEDIA_PLAYBACK, Attribute.PLAYBACK_STATUS)]
@@ -287,6 +311,10 @@ index 00000000000..cbf7702e2ac
 +            return self.get_attribute_value(
 +                Capability.MEDIA_INPUT_SOURCE, Attribute.INPUT_SOURCE
 +            )
++        if self.supports_capability(Capability.SAMSUNG_VD_AUDIO_INPUT_SOURCE):
++            return self.get_attribute_value(
++                Capability.SAMSUNG_VD_AUDIO_INPUT_SOURCE, Attribute.INPUT_SOURCE
++            )
 +        return None
 +
 +    @property
@@ -295,6 +323,10 @@ index 00000000000..cbf7702e2ac
 +        if self.supports_capability(Capability.MEDIA_INPUT_SOURCE):
 +            return self.get_attribute_value(
 +                Capability.MEDIA_INPUT_SOURCE, Attribute.SUPPORTED_INPUT_SOURCES
++            )
++        if self.supports_capability(Capability.SAMSUNG_VD_AUDIO_INPUT_SOURCE):
++            return self.get_attribute_value(
++                Capability.SAMSUNG_VD_AUDIO_INPUT_SOURCE, Attribute.SUPPORTED_INPUT_SOURCES
 +            )
 +        return None
 +
@@ -315,3 +347,34 @@ index 00000000000..cbf7702e2ac
 +                Capability.MEDIA_PLAYBACK_REPEAT, Attribute.PLAYBACK_REPEAT_MODE
 +            )
 +        return None
++
++    async def do_ocf_post(self, path, params):
++        if self.supports_capability(Capability.EXECUTE):
++            return await self.execute_device_command(
++                Capability.EXECUTE,
++                Command.EXECUTE,
++                argument=[path, params],
++            )
++        return None
+diff --git a/homeassistant/components/smartthings/services.yaml b/homeassistant/components/smartthings/services.yaml
+new file mode 100644
+index 00000000000..092f49f9387
+--- /dev/null
++++ b/homeassistant/components/smartthings/services.yaml
+@@ -0,0 +1,16 @@
++ocf_post:
++  target:
++    entity:
++      integration: smartthings
++      domain: media_player
++  fields:
++    path:
++      required: true
++      example: "/oci/res"
++      selector:
++        text:
++    params:
++      required: true
++      example: "/config/www/example.txt"
++      selector:
++        object:
