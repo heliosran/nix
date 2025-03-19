@@ -36,12 +36,10 @@
       ];
 
       customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [
-        button-card
         decluttering-card
         lg-webos-remote-control
         universal-remote-card
         valetudo-map-card
-        (pkgs.callPackage ./cards { })
       ];
 
       lovelaceConfig = lib.importJSON (
@@ -93,6 +91,7 @@
         mqtt = lib.importJSON ./kettle.json;
 
         "automation ui" = "!include automations.yaml";
+        "script ui" = "!include scripts.yaml";
 
         shell_command.ding = "${lib.getExe' pkgs.pipewire "pw-play"} ${pkgs.kdePackages.ocean-sound-theme}/share/sounds/ocean/stereo/phone-incoming-call.oga";
       };

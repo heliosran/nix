@@ -66,9 +66,34 @@ views:
                 icon: mdi:speaker
           - type: horizontal-stack
             cards:
-              - type: custom:button-card
+              - show_name: false
+                show_icon: true
+                type: button
+                icon: mdi:account-voice-off
+                tap_action:
+                  action: perform-action
+                  target: {}
+                  perform_action: script.voice_amplifier_off
+                icon_height: 36px
+                hold_action:
+                  action: none
+              - show_name: false
+                show_icon: true
+                type: button
+                icon: mdi:account-voice
+                tap_action:
+                  action: perform-action
+                  target: {}
+                  perform_action: script.voice_amplifier_on
+                icon_height: 36px
+                hold_action:
+                  action: none
+          - type: horizontal-stack
+            cards:
+              - show_name: false
+                show_icon: true
+                type: button
                 icon: mdi:youtube-tv
-                size: 15%
                 tap_action:
                   action: call-service
                   service: media_player.select_source
@@ -76,9 +101,11 @@ views:
                     entity_id: media_player.tv
                   data:
                     source: Google TV
-              - type: custom:button-card
+                icon_height: 36px
+              - show_name: false
+                show_icon: true
+                type: button
                 icon: mdi:monitor
-                size: 15%
                 tap_action:
                   action: call-service
                   service: media_player.select_source
@@ -86,6 +113,7 @@ views:
                     entity_id: media_player.tv
                   data:
                     source: PC
+                icon_height: 36px
       - type: vertical-stack
         cards:
           - type: entities
