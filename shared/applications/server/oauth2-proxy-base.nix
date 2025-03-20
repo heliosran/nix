@@ -1,8 +1,12 @@
+{ pkgs, ... }:
 {
   services = {
-    redis.servers.oauth2_proxy = {
-      enable = true;
-      user = "oauth2-proxy";
+    redis = {
+      package = pkgs.valkey;
+      servers.oauth2_proxy = {
+        enable = true;
+        user = "oauth2-proxy";
+      };
     };
 
     oauth2-proxy = {
