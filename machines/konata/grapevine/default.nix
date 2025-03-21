@@ -30,7 +30,7 @@
         federation.self_test = false;
 
         # needed for schildidroid
-        media.allow_unauthenticated_access = true;
+        serve_media_unauthenticated = true;
       };
     };
 
