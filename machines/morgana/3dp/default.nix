@@ -141,7 +141,7 @@
       enable = true;
       settings = {
         streams.printer = "ffmpeg:device?video=/dev/v4l/by-id/usb-ANYKA_FHD_Camera_12345-video-index0&input_format=h264";
-        ffmpeg.bin = "${lib.getBin pkgs.ffmpeg_6-full}/bin/ffmpeg";
+        ffmpeg.bin = lib.getExe pkgs.ffmpeg;
         webrtc.candidates = [ "100.64.0.11:8555" ];
       };
     };
