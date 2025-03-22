@@ -1,6 +1,45 @@
 views:
   - title: Home
-    badges: []
+    badges:
+      - type: entity
+        show_name: true
+        show_state: true
+        show_icon: true
+        entity: sensor.pet_fountain_water_level
+        name: Water
+      - type: entity
+        show_name: true
+        show_state: true
+        show_icon: true
+        entity: binary_sensor.pet_fountain_problem
+        name: Fountain
+        visibility:
+          - condition: state
+            entity: binary_sensor.pet_fountain_problem
+            state_not: 'off'
+      - type: entity
+        show_name: true
+        show_state: true
+        show_icon: true
+        entity: binary_sensor.pet_feeder_problem
+        show_entity_picture: false
+        visibility:
+          - condition: state
+            entity: binary_sensor.pet_feeder_problem
+            state_not: 'off'
+        state_content: description
+        name: Feeder
+      - type: entity
+        show_name: true
+        show_state: true
+        show_icon: true
+        entity: sensor.stiralka_remaining_time_2
+        name: Washer
+        icon: mdi:washing-machine
+        visibility:
+          - condition: state
+            entity: sensor.stiralka_current_status
+            state_not: power_off
     cards:
       - type: vertical-stack
         cards:
@@ -62,58 +101,38 @@ views:
               - speaker_id: media_player.samsung_soundbar_q950a
           - type: entities
             entities:
-              - entity: media_player.samsung_soundbar_q950a
-                icon: mdi:speaker
-          - type: horizontal-stack
-            cards:
-              - show_name: false
-                show_icon: true
-                type: button
-                icon: mdi:account-voice-off
-                tap_action:
-                  action: perform-action
-                  target: {}
-                  perform_action: script.voice_amplifier_off
-                icon_height: 36px
-                hold_action:
-                  action: none
-              - show_name: false
-                show_icon: true
-                type: button
-                icon: mdi:account-voice
-                tap_action:
-                  action: perform-action
-                  target: {}
-                  perform_action: script.voice_amplifier_on
-                icon_height: 36px
-                hold_action:
-                  action: none
-          - type: horizontal-stack
-            cards:
-              - show_name: false
-                show_icon: true
-                type: button
-                icon: mdi:youtube-tv
-                tap_action:
-                  action: call-service
-                  service: media_player.select_source
-                  target:
-                    entity_id: media_player.tv
-                  data:
-                    source: Google TV
-                icon_height: 36px
-              - show_name: false
-                show_icon: true
-                type: button
-                icon: mdi:monitor
-                tap_action:
-                  action: call-service
-                  service: media_player.select_source
-                  target:
-                    entity_id: media_player.tv
-                  data:
-                    source: PC
-                icon_height: 36px
+              - type: buttons
+                entities:
+                  - entity: media_player.tv
+                    icon: mdi:youtube-tv
+                    name: TV
+                    tap_action:
+                      action: call-service
+                      service: media_player.select_source
+                      service_data:
+                        entity_id: media_player.tv
+                        source: Google TV
+                  - entity: media_player.tv
+                    icon: mdi:desktop-tower-monitor
+                    name: PC
+                    tap_action:
+                      action: call-service
+                      service: media_player.select_source
+                      service_data:
+                        entity_id: media_player.tv
+                        source: PC
+                  - entity: media_player.samsung_soundbar_q950a
+                    icon: mdi:account-voice
+                    name: V+
+                    tap_action:
+                      action: call-service
+                      service: script.voice_amplifier_on
+                  - entity: media_player.samsung_soundbar_q950a
+                    icon: mdi:account-voice-off
+                    name: V-
+                    tap_action:
+                      action: call-service
+                      service: script.voice_amplifier_off
       - type: vertical-stack
         cards:
           - type: entities
@@ -123,31 +142,7 @@ views:
                 secondary_info: last-changed
           - type: custom:valetudo-map-card
             vacuum: valetudo_SlowReflectingVulture
-          - type: entities
-            entities:
-              - entity: sensor.stiralka_current_status
-                name: Status
-              - entity: sensor.stiralka_remaining_time_2
-                name: Remaining
-                secondary_info: none
-              - entity: sensor.stiralka_total_time
-                name: Total
-            state_color: false
-            title: Washer
-          - type: entities
-            entities:
-              - entity: switch.pet_fountain
-                name: Power
-              - entity: select.pet_fountain_mode
-                name: Mode
-                icon: mdi:timer
-              - entity: binary_sensor.pet_fountain_geyser_mode_status
-                name: Geyser status
-              - entity: sensor.pet_fountain_water_level
-                name: Water level
-                icon: mdi:car-coolant-level
-            state_color: false
-            title: Fountain
+            title: null
   - title: Misc
     path: misc
     icon: ''
