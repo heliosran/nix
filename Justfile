@@ -18,7 +18,7 @@ build-all +ARGS="":
     @colmena build {{COLMENA_FLAGS}} {{ARGS}}
 
 push +ARGS="": (build-all ARGS)
-    @cachix push 0uptime .gcroots/*
+    @cachix push 0uptime .gcroots/* .direnv/flake-profile-*
 
 sd TARGET:
     @nom build ".#nixosConfigurations.{{TARGET}}.config.system.build.sdImage" --verbose -j4 --show-trace -L
