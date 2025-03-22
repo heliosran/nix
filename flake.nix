@@ -164,8 +164,6 @@
       host = "gitlab.computer.surgery";
       owner = "matrix";
       repo = "grapevine-fork";
-      # FIXME: unpin after config changes are good
-      rev = "fd2a0ac2abac59cbabb6e39f17fffc9358f6a7ad";
       inputs = {
         attic.follows = "attic";
         nixpkgs.follows = "nixpkgs";

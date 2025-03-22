@@ -383,18 +383,17 @@
       },
       "locked": {
         "host": "gitlab.computer.surgery",
-        "lastModified": 1742311089,
-        "narHash": "sha256-jCCt8AimJ7PJly7B2sCBc4EzJx6gB6GCj1tVaTil4PQ=",
+        "lastModified": 1742600936,
+        "narHash": "sha256-+H3oAiyYkU2zPHKMNaB1JL3Mem4ZVyttSUZBLnQ4QVY=",
         "owner": "matrix",
         "repo": "grapevine-fork",
-        "rev": "fd2a0ac2abac59cbabb6e39f17fffc9358f6a7ad",
+        "rev": "d6475eee6df6de00d3fd631705a13b36c7ce3d42",
         "type": "gitlab"
       },
       "original": {
         "host": "gitlab.computer.surgery",
         "owner": "matrix",
         "repo": "grapevine-fork",
-        "rev": "fd2a0ac2abac59cbabb6e39f17fffc9358f6a7ad",
         "type": "gitlab"
       }
     },
