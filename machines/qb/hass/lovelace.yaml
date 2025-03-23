@@ -17,6 +17,7 @@ views:
           - condition: state
             entity: binary_sensor.pet_fountain_problem
             state_not: 'off'
+        state_content: description
       - type: entity
         show_name: true
         show_state: true
