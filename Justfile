@@ -1,4 +1,4 @@
-COLMENA_FLAGS := "--nix-option max-jobs 4 --nix-option cores 16 --show-trace --verbose --keep-result --experimental-flake-eval"
+COLMENA_FLAGS := "--nix-option max-jobs 4 --nix-option cores 16 --show-trace --verbose --keep-result --experimental-flake-eval --no-gzip"
 
 default: update deploy
 
