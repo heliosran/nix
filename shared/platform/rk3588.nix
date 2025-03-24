@@ -1,8 +1,7 @@
 { pkgsHost, ... }:
 {
   boot = {
-    # FIXME: set back to latest when 6.14 is out
-    kernelPackages = pkgsHost.pkgsCross.aarch64-multiplatform.linuxPackages_testing;
+    kernelPackages = pkgsHost.pkgsCross.aarch64-multiplatform.linuxPackages_latest;
 
     loader = {
       grub.enable = false;

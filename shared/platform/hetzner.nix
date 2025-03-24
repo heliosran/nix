@@ -3,8 +3,7 @@
   imports = [ "${modulesPath}/profiles/qemu-guest.nix" ];
 
   boot = {
-    # FIXME: set back to latest when 6.14 is out
-    kernelPackages = pkgs.linuxPackages_testing;
+    kernelPackages = pkgs.linuxPackages_latest;
 
     loader.grub = {
       enable = true;
