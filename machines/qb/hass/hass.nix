@@ -4,7 +4,7 @@
     home-assistant = {
       enable = true;
 
-      # FIXME: remove when merged
+      # FIXME: remove in 2025.4
       package = pkgs.home-assistant.overrideAttrs (old: {
         patches = old.patches or [ ] ++ [
           ../../../hacks/hass-soundbars.patch
@@ -33,6 +33,15 @@
         midea_ac_lan
         moonraker
         tuya_local
+        (pkgs.runCommand "ocf-escape-hatch"
+          {
+            passthru.isHomeAssistantComponent = true;
+          }
+          ''
+            mkdir -p $out/custom_components
+            cp -R ${./ocf-escape-hatch} $out/custom_components/smartthings_ocf_escape_hatch
+          ''
+        )
       ];
 
       customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [
@@ -94,6 +103,8 @@
         "script ui" = "!include scripts.yaml";
 
         shell_command.ding = "${lib.getExe' pkgs.pipewire "pw-play"} ${pkgs.kdePackages.ocean-sound-theme}/share/sounds/ocean/stereo/phone-incoming-call.oga";
+
+        smartthings_ocf_escape_hatch = { };
       };
     };
 

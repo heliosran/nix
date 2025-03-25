@@ -12,10 +12,10 @@ index b615f76640c..749248d7467 100644
      Platform.SWITCH,
 diff --git a/homeassistant/components/smartthings/media_player.py b/homeassistant/components/smartthings/media_player.py
 new file mode 100644
-index 00000000000..28a4b7124b9
+index 00000000000..66e4991736b
 --- /dev/null
 +++ b/homeassistant/components/smartthings/media_player.py
-@@ -0,0 +1,362 @@
+@@ -0,0 +1,339 @@
 +"""Support for media players through the SmartThings cloud API."""
 +
 +from __future__ import annotations
@@ -32,8 +32,7 @@ index 00000000000..28a4b7124b9
 +    RepeatMode,
 +)
 +from homeassistant.core import HomeAssistant
-+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback, async_get_current_platform
-+import voluptuous as vol
++from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 +
 +from . import FullDevice, SmartThingsConfigEntry
 +from .const import MAIN
@@ -67,9 +66,6 @@ index 00000000000..28a4b7124b9
 +}
 +
 +
-+SERVICE_OCF_POST = "ocf_post"
-+
-+
 +async def async_setup_entry(
 +    hass: HomeAssistant,
 +    entry: SmartThingsConfigEntry,
@@ -88,16 +84,6 @@ index 00000000000..28a4b7124b9
 +    ]
 +    async_add_entities(entities)
 +
-+    platform = async_get_current_platform()
-+
-+    platform.async_register_entity_service(
-+        SERVICE_OCF_POST,
-+        {
-+            vol.Required('path'): str,
-+            vol.Optional('params', default={}): dict,
-+        },
-+        "do_ocf_post",
-+    )
 +
 +class SmartThingsMediaPlayer(SmartThingsEntity, MediaPlayerEntity):
 +    """Define a SmartThings media player."""
@@ -369,37 +355,6 @@ index 00000000000..28a4b7124b9
 +                Capability.MEDIA_PLAYBACK_REPEAT, Attribute.PLAYBACK_REPEAT_MODE
 +            )
 +        return None
-+
-+    async def do_ocf_post(self, path, params):
-+        if self.supports_capability(Capability.EXECUTE):
-+            return await self.execute_device_command(
-+                Capability.EXECUTE,
-+                Command.EXECUTE,
-+                argument=[path, params],
-+            )
-+        return None
-diff --git a/homeassistant/components/smartthings/services.yaml b/homeassistant/components/smartthings/services.yaml
-new file mode 100644
-index 00000000000..092f49f9387
---- /dev/null
-+++ b/homeassistant/components/smartthings/services.yaml
-@@ -0,0 +1,16 @@
-+ocf_post:
-+  target:
-+    entity:
-+      integration: smartthings
-+      domain: media_player
-+  fields:
-+    path:
-+      required: true
-+      example: "/oci/res"
-+      selector:
-+        text:
-+    params:
-+      required: true
-+      example: "/config/www/example.txt"
-+      selector:
-+        object:
 diff --git a/tests/components/smartthings/conftest.py b/tests/components/smartthings/conftest.py
 index 74bb7a84cba..f9a3ed625dc 100644
 --- a/tests/components/smartthings/conftest.py
