@@ -4,6 +4,8 @@
     enable = true;
     pulse.enable = true;
     systemWide = true;
+    # otherwise first pw-play call fails
+    socketActivation = false;
   };
 
   # FIXME: write a real UCM profile for this
