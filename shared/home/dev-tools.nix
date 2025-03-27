@@ -125,6 +125,8 @@
     };
 
     man.enable = true;
+
+    nix-index-database.comma.enable = true;
   };
 
   systemd.user.services = {
