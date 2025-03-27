@@ -53,6 +53,7 @@
     "attic": {
       "inputs": {
         "crane": [
+          "grapevine",
           "crane"
         ],
         "flake-compat": [
@@ -79,7 +80,38 @@
       },
       "original": {
         "owner": "zhaofengli",
+        "ref": "main",
         "repo": "attic",
+        "type": "github"
+      }
+    },
+    "bmm": {
+      "inputs": {
+        "flake-compat": [
+          "flake-compat"
+        ],
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "gitignore": [
+          "gitignore"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1743012130,
+        "narHash": "sha256-ErFlUevy/E0Guh5CHOcnzE8moXmWHxOazZEU4xcZemg=",
+        "owner": "skyline69",
+        "repo": "balatro-mod-manager",
+        "rev": "ef9acb0b099c5465c4d1a71a13840faf97343a2e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "skyline69",
+        "ref": "66-linux-support",
+        "repo": "balatro-mod-manager",
         "type": "github"
       }
     },
@@ -181,8 +213,36 @@
       },
       "original": {
         "owner": "ipetkov",
+        "ref": "master",
         "repo": "crane",
         "type": "github"
+      }
+    },
+    "cross": {
+      "inputs": {
+        "naersk": "naersk",
+        "nixpkgs": [
+          "winhibit",
+          "nixpkgs"
+        ],
+        "pre-commit-hooks": [
+          "winhibit",
+          "pre-commit-hooks"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1741857830,
+        "narHash": "sha256-e7IKIsUIODptyKx1Emz9eMO4B+fdhKHdfm+r/t2+7SQ=",
+        "owner": "K900",
+        "repo": "rust-cross-windows",
+        "rev": "4bb679ad9b813ada93c3b7e3072f75a75655d0b1",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "K900",
+        "repo": "rust-cross-windows",
+        "type": "gitlab"
       }
     },
     "darwin": {
@@ -261,9 +321,7 @@
         "flake-compat": [
           "flake-compat"
         ],
-        "lib-aggregate": [
-          "lib-aggregate"
-        ],
+        "lib-aggregate": "lib-aggregate",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -301,6 +359,7 @@
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
+          "grapevine",
           "attic",
           "nixpkgs"
         ]
@@ -342,7 +401,6 @@
     "gitignore": {
       "inputs": {
         "nixpkgs": [
-          "pre-commit-hooks",
           "nixpkgs"
         ]
       },
@@ -362,12 +420,8 @@
     },
     "grapevine": {
       "inputs": {
-        "attic": [
-          "attic"
-        ],
-        "crane": [
-          "crane"
-        ],
+        "attic": "attic",
+        "crane": "crane",
         "fenix": "fenix",
         "flake-compat": [
           "flake-compat"
@@ -502,7 +556,8 @@
     "naersk": {
       "inputs": {
         "nixpkgs": [
-          "rust-cross-windows",
+          "winhibit",
+          "cross",
           "nixpkgs"
         ]
       },
@@ -690,7 +745,9 @@
         "flake-compat": [
           "flake-compat"
         ],
-        "gitignore": "gitignore",
+        "gitignore": [
+          "gitignore"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -780,19 +837,18 @@
       "inputs": {
         "aagl": "aagl",
         "agenix": "agenix",
-        "attic": "attic",
+        "bmm": "bmm",
         "bootis": "bootis",
         "chinatsu": "chinatsu",
         "colmena": "colmena",
-        "crane": "crane",
         "ecuador": "ecuador",
         "firefox": "firefox",
         "flake-compat": "flake-compat",
         "flake-utils": "flake-utils",
+        "gitignore": "gitignore",
         "grapevine": "grapevine",
         "home-manager": "home-manager",
         "jovian": "jovian",
-        "lib-aggregate": "lib-aggregate",
         "linux-bpi-r4": "linux-bpi-r4",
         "lix": "lix",
         "nix-github-actions": "nix-github-actions",
@@ -801,7 +857,6 @@
         "nixpkgs": "nixpkgs",
         "plasma-manager": "plasma-manager",
         "pre-commit-hooks": "pre-commit-hooks",
-        "rust-cross-windows": "rust-cross-windows",
         "scd4x-exporter": "scd4x-exporter",
         "spicetify-nix": "spicetify-nix",
         "splitbrain": "splitbrain",
@@ -830,35 +885,11 @@
         "type": "github"
       }
     },
-    "rust-cross-windows": {
-      "inputs": {
-        "naersk": "naersk",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "pre-commit-hooks": [
-          "pre-commit-hooks"
-        ],
-        "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1741857830,
-        "narHash": "sha256-e7IKIsUIODptyKx1Emz9eMO4B+fdhKHdfm+r/t2+7SQ=",
-        "owner": "K900",
-        "repo": "rust-cross-windows",
-        "rev": "4bb679ad9b813ada93c3b7e3072f75a75655d0b1",
-        "type": "gitlab"
-      },
-      "original": {
-        "owner": "K900",
-        "repo": "rust-cross-windows",
-        "type": "gitlab"
-      }
-    },
     "rust-overlay": {
       "inputs": {
         "nixpkgs": [
-          "rust-cross-windows",
+          "winhibit",
+          "cross",
           "nixpkgs"
         ]
       },
@@ -1026,9 +1057,7 @@
     },
     "winhibit": {
       "inputs": {
-        "cross": [
-          "rust-cross-windows"
-        ],
+        "cross": "cross",
         "nixpkgs": [
           "nixpkgs"
         ],

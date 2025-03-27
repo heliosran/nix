@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+
+    # Just for pinning
     systems.url = "github:nix-systems/default";
 
     flake-utils = {
@@ -15,37 +17,23 @@
       flake = false;
     };
 
-    # FIXME: hack to pin firefox->lib-aggregate->flake-utils
-    lib-aggregate = {
-      url = "github:nix-community/lib-aggregate";
-      inputs.flake-utils.follows = "flake-utils";
-    };
-
-    # FIXME: hack to pin grapevine->attic->{crane,nix-github-actions}
-    attic = {
-      url = "github:zhaofengli/attic";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        nixpkgs-stable.follows = "nixpkgs";
-        crane.follows = "crane";
-        flake-compat.follows = "flake-compat";
-        nix-github-actions.follows = "nix-github-actions";
-      };
+    gitignore = {
+      url = "github:hercules-ci/gitignore.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-github-actions = {
       url = "github:nix-community/nix-github-actions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    crane.url = "github:ipetkov/crane";
+    # End stuff just for pinning
 
     firefox = {
       url = "github:nix-community/flake-firefox-nightly";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
-        lib-aggregate.follows = "lib-aggregate";
+        lib-aggregate.inputs.flake-utils.follows = "flake-utils";
       };
     };
 
@@ -84,20 +72,11 @@
       };
     };
 
-    rust-cross-windows = {
-      url = "gitlab:K900/rust-cross-windows";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        pre-commit-hooks.follows = "pre-commit-hooks";
-      };
-    };
-
     winhibit = {
       url = "gitlab:K900/winhibit";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         pre-commit-hooks.follows = "pre-commit-hooks";
-        cross.follows = "rust-cross-windows";
       };
     };
 
@@ -156,6 +135,7 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
+        gitignore.follows = "gitignore";
       };
     };
 
@@ -165,11 +145,16 @@
       owner = "matrix";
       repo = "grapevine-fork";
       inputs = {
-        attic.follows = "attic";
+        attic.inputs = {
+          crane.follows = "grapevine/crane";
+          flake-compat.follows = "flake-compat";
+          nix-github-actions.follows = "nix-github-actions";
+          nixpkgs.follows = "nixpkgs";
+          nixpkgs-stable.follows = "nixpkgs";
+        };
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         flake-compat.follows = "flake-compat";
-        crane.follows = "crane";
       };
     };
 
@@ -239,6 +224,16 @@
         nix-github-actions.follows = "nix-github-actions";
         flake-compat.follows = "flake-compat";
         flake-utils.follows = "flake-utils";
+      };
+    };
+
+    bmm = {
+      url = "github:skyline69/balatro-mod-manager/66-linux-support";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-compat.follows = "flake-compat";
+        flake-utils.follows = "flake-utils";
+        gitignore.follows = "gitignore";
       };
     };
   };

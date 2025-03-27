@@ -89,6 +89,8 @@
 
     pkgs.maliit-framework
     pkgs.maliit-keyboard
+
+    inputs.bmm.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
