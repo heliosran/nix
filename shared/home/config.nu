@@ -333,7 +333,6 @@ if ("~/.local/bin" | path exists) {
 
 try {
   if ("~/.config/rbw/config.json" | path exists) {
-    systemctl --user start rbw-agent
     rbw unlock
 
     if not (try { ssh-add -l | str contains "stdin" } catch { false }) {
