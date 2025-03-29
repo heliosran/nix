@@ -4,6 +4,12 @@
     enable = true;
     pulse.enable = true;
     systemWide = true;
+    wireplumber.extraConfig."dont-suspend-audio"."monitor.alsa.rules" = [
+      {
+        matches = [ { "node.name" = "alsa_output.platform-sound.*"; } ];
+        actions.update-props."session.suspend-timeout-seconds" = 0;
+      }
+    ];
   };
 
   systemd.services = {
