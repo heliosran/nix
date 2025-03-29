@@ -57,25 +57,20 @@
     };
   };
 
-  environment.variables = {
-    # always use rootful podman
-    CONTAINER_HOST = "unix:///run/podman/podman.sock";
+  environment.variables = rec {
+    # always use rootless podman
+    CONTAINER_HOST = "unix:///run/user/1000/podman/podman.sock";
+    DOCKER_HOST = CONTAINER_HOST;
     # use shared ssh agent
     SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
   };
 
   nix.package = inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-  # allow podman without sudo for minikube
-  security.sudo-rs.extraConfig = ''
-    %podman ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/podman
-  '';
-
   home-manager.users.k900.imports = [ ../home/dev-tools.nix ];
 
   users.users.k900.extraGroups = [
     "adbusers"
-    "podman"
     "wireshark"
   ];
 }
