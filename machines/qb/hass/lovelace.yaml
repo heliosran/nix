@@ -38,9 +38,14 @@ views:
         name: Washer
         icon: mdi:washing-machine
         visibility:
-          - condition: state
-            entity: sensor.stiralka_current_status
-            state_not: power_off
+          - condition: and
+            conditions:
+              - condition: state
+                entity: sensor.stiralka_current_status
+                state_not: power_off
+              - condition: state
+                entity: sensor.stiralka_current_status
+                state_not: unavailable
     cards:
       - type: vertical-stack
         cards:
