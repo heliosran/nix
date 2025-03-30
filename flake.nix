@@ -258,13 +258,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # kio-admin fix
-            (npr 394548 "sha256-0U5XOtZiRvjy+vpj2Od6BMb5iQTy5s1+9uDvDmXkHrs=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
