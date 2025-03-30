@@ -236,6 +236,11 @@
         gitignore.follows = "gitignore";
       };
     };
+
+    galene = {
+      url = "github:jech/galene";
+      flake = false;
+    };
   };
 
   nixConfig = {

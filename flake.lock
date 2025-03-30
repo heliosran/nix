@@ -398,6 +398,22 @@
         "type": "github"
       }
     },
+    "galene": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1742764496,
+        "narHash": "sha256-ErF1WgrZZVWiGFHcpQ3IdgtHB83INE72E4MXcfdNIV0=",
+        "owner": "jech",
+        "repo": "galene",
+        "rev": "c17cca15e937a8400ee9ce9b7a1aa74a2091010b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jech",
+        "repo": "galene",
+        "type": "github"
+      }
+    },
     "gitignore": {
       "inputs": {
         "nixpkgs": [
@@ -845,6 +861,7 @@
         "firefox": "firefox",
         "flake-compat": "flake-compat",
         "flake-utils": "flake-utils",
+        "galene": "galene",
         "gitignore": "gitignore",
         "grapevine": "grapevine",
         "home-manager": "home-manager",

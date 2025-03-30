@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 let
   defaultGroupConfig = {
     public = true;
@@ -6,6 +11,7 @@ let
       "vp8"
       "vp9"
       "h264"
+      "av1"
       "opus"
     ];
     users = {
@@ -51,6 +57,12 @@ in
   services = {
     galene = {
       enable = true;
+
+      package = pkgs.galene.overrideAttrs {
+        src = inputs.galene;
+
+        vendorHash = "sha256-q4V0NaVdhBRa1RhWaITcUjChth+7bFYWdnIPoh0vduY=";
+      };
 
       httpAddress = "127.0.0.1";
       httpPort = 8444;
