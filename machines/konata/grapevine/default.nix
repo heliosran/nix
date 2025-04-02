@@ -2,7 +2,6 @@
 {
   imports = [
     inputs.grapevine.nixosModules.default
-    ./federation-monitoring.nix
     ./heisenbridge.nix
   ];
 

@@ -75,7 +75,20 @@
       logrotate.enable = false;
 
       resolved.enable = true;
+
+      prometheus.exporters.nginx = {
+        enable = true;
+        port = 9004;
+        sslVerify = false;
+      };
     };
+
+    environment.etc."alloy/nginx.alloy".text = ''
+      scrape_url "nginx" {
+        name = "nginx"
+        url  = "localhost:9004"
+      }
+    '';
 
     networking.firewall = {
       allowedTCPPorts = [

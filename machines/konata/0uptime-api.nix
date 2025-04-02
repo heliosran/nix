@@ -32,17 +32,12 @@
         '';
       };
     };
-
-    grafana-agent.settings.metrics.configs = [
-      {
-        name = "zero-uptime-api";
-        scrape_configs = [
-          {
-            job_name = "zero-uptime-api";
-            static_configs = [ { targets = [ "localhost:9006" ]; } ];
-          }
-        ];
-      }
-    ];
   };
+
+  environment.etc."alloy/api.alloy".text = ''
+    scrape_url "zero_uptime_api" {
+      name = "zero-uptime-api"
+      url  = "localhost:9006"
+    }
+  '';
 }

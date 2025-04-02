@@ -24,19 +24,14 @@
       upstreams.miniflux.servers."127.0.0.1:7373" = { };
       virtualHosts."rss.0upti.me".locations."/".proxyPass = "http://miniflux";
     };
-
-    grafana-agent.settings.metrics.configs = [
-      {
-        name = "miniflux";
-        scrape_configs = [
-          {
-            job_name = "miniflux";
-            static_configs = [ { targets = [ "localhost:7373" ]; } ];
-          }
-        ];
-      }
-    ];
   };
+
+  environment.etc."alloy/bitmagnet.alloy".text = ''
+    scrape_url "bitmagnet" {
+      name = "bitmagnet"
+      url  = "localhost:7373"
+    }
+  '';
 
   systemd.services.miniflux.serviceConfig.LoadCredential =
     "client_secret:/run/agenix/miniflux_client_secret";

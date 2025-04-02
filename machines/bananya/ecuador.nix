@@ -4,19 +4,12 @@
     inputs.ecuador.nixosModules.default
   ];
 
-  services = {
-    ecuador.enable = true;
+  services.ecuador.enable = true;
 
-    grafana-agent.settings.metrics.configs = [
-      {
-        name = "ecuador";
-        scrape_configs = [
-          {
-            job_name = "ecuador";
-            static_configs = [ { targets = [ "localhost:9009" ]; } ];
-          }
-        ];
-      }
-    ];
-  };
+  environment.etc."alloy/ecuador.alloy".text = ''
+    scrape_url "ecuador" {
+      name = "ecuador"
+      url  = "localhost:9009"
+    }
+  '';
 }

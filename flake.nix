@@ -272,6 +272,7 @@
           inputs.colmena.packages.x86_64-linux.colmena
           pkgs.cachix
           pkgs.just
+          pkgs.grafana-alloy # for the VSCode plugin
         ];
 
         inherit (inputs.self.checks.x86_64-linux.pre-commit-check) shellHook;

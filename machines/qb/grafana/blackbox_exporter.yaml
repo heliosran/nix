@@ -2,6 +2,9 @@ modules:
   http_2xx:
     prober: http
     timeout: 1s
+    http:
+      preferred_ip_protocol: "ip4"
+      ip_protocol_fallback: true
   icmp_v4:
     prober: icmp
     timeout: 5s
@@ -14,3 +17,10 @@ modules:
     icmp:
       preferred_ip_protocol: "ip6"
       ip_protocol_fallback: false
+  federation:
+    prober: http
+    http:
+      preferred_ip_protocol: "ip4"
+      ip_protocol_fallback: true
+      fail_if_body_not_matches_regexp:
+        - ".*GOOD.*"

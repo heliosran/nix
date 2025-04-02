@@ -1,20 +1,13 @@
 {
-  services.grafana-agent.settings.metrics.configs = [
-    {
-      name = "sayaka";
-      scrape_configs = [
-        {
-          job_name = "sayaka";
-          static_configs = [
-            {
-              targets = [
-                "sayaka-w:9182" # ohmgraphite
-                "sayaka-w:9183" # wmi_exporter
-              ];
-            }
-          ];
+  environment.etc."alloy/sayaka.alloy".text = ''
+        scrape "sayaka" {
+          name = "sayaka"
+          targets = [
+            // ohmgraphite
+    			  {"__address__" = "sayaka-w:9182"},
+            // wmi-exporter
+    			  {"__address__" = "sayaka-w:9183"},
+    		  ]
         }
-      ];
-    }
-  ];
+  '';
 }

@@ -15,7 +15,7 @@
             "model": {
                 "disableTextWrap": false,
                 "editorMode": "builder",
-                "expr": "matrix_homeserver_federation_ok",
+                "expr": "probe_success{job=\"integrations/blackbox/matrix-federation\"}",
                 "fullMetaSearch": false,
                 "includeNullMetadata": true,
                 "instant": true,

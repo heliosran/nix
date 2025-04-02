@@ -9,8 +9,6 @@
     ../../shared/applications/server/postgres.nix
 
     ../../shared/applications/monitoring
-    ../../shared/applications/monitoring/nginx_exporter.nix
-    ../../shared/applications/monitoring/postgres_exporter.nix
 
     ../../shared/applications/tailscale.nix
 
@@ -107,23 +105,16 @@
     ];
   };
 
-  services = {
-    scd4x-exporter = {
-      enable = true;
-      i2cDevice = "/dev/i2c-2";
-      listenAddress = "0.0.0.0:9099";
-    };
-
-    grafana-agent.settings.metrics.configs = [
-      {
-        name = "scd4x";
-        scrape_configs = [
-          {
-            job_name = "scd4x";
-            static_configs = [ { targets = [ "localhost:9099" ]; } ];
-          }
-        ];
-      }
-    ];
+  services.scd4x-exporter = {
+    enable = true;
+    i2cDevice = "/dev/i2c-2";
+    listenAddress = "0.0.0.0:9099";
   };
+
+  environment.etc."alloy/scd4x.alloy".text = ''
+    scrape_url "scd4x" {
+      name = "scd4x"
+      url  = "localhost:9099"
+    }
+  '';
 }

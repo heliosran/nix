@@ -70,5 +70,5 @@
     };
   };
 
-  systemd.services.grafana-agent.after = [ "loki.service" ];
+  systemd.services.alloy.after = [ "loki.service" ];
 }

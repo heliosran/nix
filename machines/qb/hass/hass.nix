@@ -116,24 +116,15 @@
         proxyWebsockets = true;
       };
     };
-
-    grafana-agent.settings.metrics.configs = [
-      {
-        name = "hass";
-        scrape_configs = [
-          {
-            job_name = "hass";
-            metrics_path = "/api/prometheus";
-            static_configs = [
-              {
-                targets = [ "localhost:8123" ];
-              }
-            ];
-          }
-        ];
-      }
-    ];
   };
+
+  environment.etc."alloy/hass.alloy".text = ''
+    scrape_url "hass" {
+      name = "hass"
+      metrics_path = "/api/prometheus"
+      url = "localhost:8123"
+    }
+  '';
 
   users.users.hass.extraGroups = [ "pipewire" ];
 }

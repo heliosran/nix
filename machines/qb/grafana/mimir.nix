@@ -45,6 +45,6 @@
       after = [ "network-online.target" ];
     };
 
-    grafana-agent.after = [ "mimir.service" ];
+    alloy.after = [ "mimir.service" ];
   };
 }

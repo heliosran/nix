@@ -11,19 +11,14 @@
 
       extraConfig = builtins.readFile ./kresd.lua;
     };
-
-    grafana-agent.settings.metrics.configs = [
-      {
-        name = "kresd";
-        scrape_configs = [
-          {
-            job_name = "kresd";
-            static_configs = [ { targets = [ "localhost:8453" ]; } ];
-          }
-        ];
-      }
-    ];
   };
+
+  environment.etc."alloy/kresd.alloy".text = ''
+    scrape_url "kresd" {
+      name = "kresd"
+      url  = "localhost:8453"
+    }
+  '';
 
   networking.firewall.interfaces.br-lan.allowedUDPPorts = [ 53 ];
 }

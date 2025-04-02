@@ -77,19 +77,14 @@
         "http://127.0.0.1:4000"
       ];
     };
-
-    grafana-agent.settings.metrics.configs = [
-      {
-        name = "kea";
-        scrape_configs = [
-          {
-            job_name = "kea";
-            static_configs = [ { targets = [ "localhost:9547" ]; } ];
-          }
-        ];
-      }
-    ];
   };
+
+  environment.etc."alloy/kea.alloy".text = ''
+    scrape_url "kea" {
+      name = "kea"
+      url  = "localhost:9547"
+    }
+  '';
 
   networking.firewall.interfaces.br-lan.allowedUDPPorts = [ 67 ];
 }

@@ -43,8 +43,6 @@ in
   services = {
     # WMI controls
     asusd.enable = true;
-    # don't probe hwmon on dGPU as that causes it to wake up
-    grafana-agent.settings.integrations.node_exporter.disable_collectors = [ "hwmon" ];
     # enable Thunderbolt/USB4
     hardware.bolt.enable = true;
 

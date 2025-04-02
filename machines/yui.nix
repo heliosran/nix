@@ -8,7 +8,6 @@
     ../shared/applications/server/nginx.nix
 
     ../shared/applications/monitoring
-    ../shared/applications/monitoring/nginx_exporter.nix
 
     ../shared/applications/tailscale.nix
   ];
