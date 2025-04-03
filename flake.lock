@@ -101,11 +101,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1743597363,
-        "narHash": "sha256-ioFzRfeh7iG6b96gaG9ndbmjChOOfyeb1CFJGDHQp2Q=",
+        "lastModified": 1743696166,
+        "narHash": "sha256-6Z43g/5BJz8yFywJDirAbfSmAFFNb0/ToxjyWWK+Yh8=",
         "owner": "skyline69",
         "repo": "balatro-mod-manager",
-        "rev": "0f4691d6969c2d02f167a9004f1d217c723cde5e",
+        "rev": "b3db956dc22888a2bf467fe160beeddfc8ae6f80",
         "type": "github"
       },
       "original": {
