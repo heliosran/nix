@@ -258,13 +258,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # fix Plasma notification padding
-            (npr 395673 "sha256-2pKRsNmBy8NPEPamfPniFZZQm8w9eUBIEcjYwiCLRlc=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
