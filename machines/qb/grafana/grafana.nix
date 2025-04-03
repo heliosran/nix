@@ -123,11 +123,11 @@
                   folder = "Alerts";
                   interval = "30s";
                   rules = readRules [
+                    ./rules/alloy_component_unhealthy.json
                     ./rules/node_down.json
                     ./rules/unit_down.json
                     ./rules/network_down.json
                     ./rules/scrape_failed.json
-                    ./rules/no_logs.json
                     ./rules/matrix_federation_down.json
                   ];
                 }
