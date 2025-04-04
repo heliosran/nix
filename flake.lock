@@ -96,7 +96,9 @@
         "gitignore": [
           "gitignore"
         ],
-        "mesa_24_0-pin": "mesa_24_0-pin",
+        "mesa_24_0-pin": [
+          "nixpkgs"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -568,22 +570,6 @@
       "original": {
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
-      }
-    },
-    "mesa_24_0-pin": {
-      "locked": {
-        "lastModified": 1718149104,
-        "narHash": "sha256-Ds1QpobBX2yoUDx9ZruqVGJ/uQPgcXoYuobBguyKEh8=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "e913ae340076bbb73d9f4d3d065c2bca7caafb16",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "e913ae340076bbb73d9f4d3d065c2bca7caafb16",
-        "type": "github"
       }
     },
     "naersk": {

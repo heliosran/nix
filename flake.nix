@@ -234,6 +234,8 @@
         flake-compat.follows = "flake-compat";
         flake-utils.follows = "flake-utils";
         gitignore.follows = "gitignore";
+        # FIXME: yell at upstream
+        mesa_24_0-pin.follows = "nixpkgs";
       };
     };
 
