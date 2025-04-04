@@ -72,7 +72,7 @@
     ],
     "noDataState": "NoData",
     "execErrState": "Error",
-    "for": "0s",
+    "for": "30s",
     "annotations": {
         "summary": "Matrix federation down"
     },

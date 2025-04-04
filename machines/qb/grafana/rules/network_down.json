@@ -117,7 +117,7 @@
     "updated": "2022-09-14T08:56:01Z",
     "noDataState": "NoData",
     "execErrState": "Alerting",
-    "for": "5m",
+    "for": "30s",
     "annotations": {
         "summary": "{{ .Labels.hostname }}"
     }
