@@ -4,15 +4,6 @@
     home-assistant = {
       enable = true;
 
-      # FIXME: remove in 2025.4
-      package = pkgs.home-assistant.overrideAttrs (old: {
-        patches = old.patches or [ ] ++ [
-          ../../../hacks/hass-soundbars.patch
-        ];
-
-        doInstallCheck = false;
-      });
-
       extraComponents = [
         "androidtv"
         "androidtv_remote"
