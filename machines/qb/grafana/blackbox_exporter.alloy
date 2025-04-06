@@ -24,12 +24,6 @@ prometheus.exporter.blackbox "default" {
 	// 	module  = "icmp_v6"
 	// 	address = "google.com"
 	// }
-
-	target {
-		name    = "matrix-federation"
-		module  = "federation"
-		address = "https://federationtester.matrix.org/api/federation-ok?server_name=0upti.me"
-	}
 }
 
 discovery.relabel "blackbox" {
