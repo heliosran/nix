@@ -104,11 +104,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1743938697,
-        "narHash": "sha256-TMYy8511ibFHv5j2+5T0JVsGbM7k4Qc/6yO0aeBdSuQ=",
+        "lastModified": 1743950289,
+        "narHash": "sha256-YQgyGE3x6+0KXHJqXhgOUHev22otqhxUOyXdn3GasVk=",
         "owner": "skyline69",
         "repo": "balatro-mod-manager",
-        "rev": "f049414b39a786e5930288c8def5e4e4803a12be",
+        "rev": "89595151fa1dd365dd6fd1418d662636ac0931e3",
         "type": "github"
       },
       "original": {
@@ -691,11 +691,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1743949063,
-        "narHash": "sha256-KPJGO+eEYfV1vXQqzR6ufIaN2EGkEhJ9b2XRRGZKOwo=",
+        "lastModified": 1743952287,
+        "narHash": "sha256-mqMQpyJaG2AgCzO5R/EKsK6sMNfHtiWSct4OLRjAhig=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "3c1a48fc02e810c2534f799a55edb62b3bca3062",
+        "rev": "295f117d50caaac3d1b4c04650bc18eed09ca9bc",
         "type": "github"
       },
       "original": {
