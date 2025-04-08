@@ -25,5 +25,8 @@
 
   powerManagement.cpuFreqGovernor = "ondemand";
 
-  environment.systemPackages = [ pkgs.wol ];
+  environment.systemPackages = [
+    pkgs.conntrack-tools
+    pkgs.wol
+  ];
 }

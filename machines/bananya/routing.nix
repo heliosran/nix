@@ -23,7 +23,7 @@
 
             chain forward {
               type filter hook forward priority 0; policy accept;
-              meta l4proto { tcp, udp } flow add @f;
+              meta l4proto { tcp, udp } flow offload @f counter;
             }
           '';
         };
@@ -34,14 +34,15 @@
           content = ''
             flowtable f {
               hook ingress priority 0;
-              devices = { "wan" };
+              devices = { "lan-sfp", "wan", "wan-sfp" };
               counter;
               flags offload;
             }
 
             chain forward {
               type filter hook forward priority 0; policy accept;
-              oifname "wan" flow add @f;
+              oifname "wan" flow offload @f counter;
+              iifname "wan" flow offload @f counter;
             }
           '';
         };
@@ -64,7 +65,6 @@
 
     script = ''
       nft add flowtable ip software-offload f { devices = {"br-lan"} \; }
-      nft add flowtable ip hardware-offload f { devices = {"br-lan"} \; }
     '';
   };
 }
