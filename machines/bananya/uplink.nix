@@ -50,7 +50,7 @@
             persistent-keepalive 30 \
             allowed-ips 0.0.0.0/0,::/0
 
-          nft add flowtable ip forward-offload f { devices = {"awg"} \; }
+          nft add flowtable ip software-offload f { devices = {"awg"} \; }
         '';
 
         preStop = ''
