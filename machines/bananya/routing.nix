@@ -10,23 +10,41 @@
       enable = true;
       checkRuleset = false; # doesn't support flowtables
 
-      tables.forward-offload = {
-        name = "forward-offload";
-        family = "ip"; # v4
-        content = ''
-          flowtable f {
-            hook ingress priority 0;
-            devices = { "wan", "wan-sfp" };
-            counter;
-            # FIXME: doesn't work yet
-            # flags offload;
-          }
+      tables = {
+        software-offload = {
+          name = "software-offload";
+          family = "ip"; # v4
+          content = ''
+            flowtable f {
+              hook ingress priority 0;
+              devices = { "wan", "wan-sfp" };
+              counter;
+            }
 
-          chain forward {
-            type filter hook forward priority 0; policy accept;
-            meta l4proto { tcp, udp } flow add @f;
-          }
-        '';
+            chain forward {
+              type filter hook forward priority 0; policy accept;
+              meta l4proto { tcp, udp } flow add @f;
+            }
+          '';
+        };
+
+        hardware-offload = {
+          name = "hardware-offload";
+          family = "ip";
+          content = ''
+            flowtable f {
+              hook ingress priority 0;
+              devices = { "wan" };
+              counter;
+              flags offload;
+            }
+
+            chain forward {
+              type filter hook forward priority 0; policy accept;
+              oifname "wan" flow add @f;
+            }
+          '';
+        };
       };
     };
   };
@@ -45,7 +63,8 @@
     path = [ pkgs.nftables ];
 
     script = ''
-      nft add flowtable ip forward-offload f { devices = {"br-lan"} \; }
+      nft add flowtable ip software-offload f { devices = {"br-lan"} \; }
+      nft add flowtable ip hardware-offload f { devices = {"br-lan"} \; }
     '';
   };
 }
