@@ -104,11 +104,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1743950289,
-        "narHash": "sha256-YQgyGE3x6+0KXHJqXhgOUHev22otqhxUOyXdn3GasVk=",
+        "lastModified": 1744214367,
+        "narHash": "sha256-w77hb72dmuAOQ0SiDoBm5vuoqQA9TbYOzRvPu3v0rCY=",
         "owner": "skyline69",
         "repo": "balatro-mod-manager",
-        "rev": "89595151fa1dd365dd6fd1418d662636ac0931e3",
+        "rev": "cfb127a3b1ae4576e9ce4b1cc4a9ab9a411e860d",
         "type": "github"
       },
       "original": {
@@ -559,11 +559,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1744100513,
-        "narHash": "sha256-eDym7mHXW0AVuqhp5BZ7uBk5b5NcM4slnSXFuoAUadc=",
+        "lastModified": 1744214497,
+        "narHash": "sha256-+ctYb3AJlWAC4of5l97iEKgelX0AnzFxjQoDAk5AMxY=",
         "ref": "refs/heads/main",
-        "rev": "fb0ef6ca6bfea368e594e9ae2714858030f66bc6",
-        "revCount": 17768,
+        "rev": "9c2dba4ee2f54e54f3e8be89e06eeec54f62e31e",
+        "revCount": 17770,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -691,11 +691,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1744201907,
-        "narHash": "sha256-qwv64MCmwdoxNOvU1DbtNuwlr4UKEwQhAqX0CWar9XU=",
+        "lastModified": 1744214655,
+        "narHash": "sha256-BQn0O4iuyJlCogFzXOkfeHYMB3tV7or0dsNt3iAR1Wo=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c41ad742f61da98a4b7e39258a84545add87f690",
+        "rev": "b66e31c26a31eebc4ccf3c25f04046c5d4fa1a86",
         "type": "github"
       },
       "original": {
