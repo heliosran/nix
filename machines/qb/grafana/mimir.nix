@@ -45,6 +45,9 @@
       after = [ "network-online.target" ];
     };
 
-    alloy.after = [ "mimir.service" ];
+    alloy.after = [
+      "mimir.service"
+      "nginx.service"
+    ];
   };
 }

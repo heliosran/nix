@@ -70,5 +70,8 @@
     };
   };
 
-  systemd.services.alloy.after = [ "loki.service" ];
+  systemd.services.alloy.after = [
+    "loki.service"
+    "nginx.service"
+  ];
 }
