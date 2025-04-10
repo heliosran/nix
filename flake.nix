@@ -194,7 +194,7 @@
     };
 
     linux-bpi-r4 = {
-      url = "github:K900/linux/bpi-r4";
+      url = "github:K900/linux/bpi-r4-test";
       flake = false;
     };
 
