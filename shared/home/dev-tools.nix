@@ -117,6 +117,8 @@
     direnv = {
       enable = true;
       nix-direnv.enable = true;
+      # this is to hide most of the logspam
+      config.log_filter = "ignore-everything-forever";
     };
 
     gh = {
@@ -127,6 +129,10 @@
     man.enable = true;
 
     nix-index-database.comma.enable = true;
+
+    # HACK to make rbw not spawn its own agent
+    # if the systemd-managed one hasn't started yet
+    nushell.environmentVariables.RBW_AGENT = "true";
   };
 
   systemd.user.services = {

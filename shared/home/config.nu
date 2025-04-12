@@ -316,16 +316,9 @@ def bump [] {
 alias code = win code
 alias winget = win winget.exe
 
-$env.NIX_PATH = "nixpkgs=flake:nixpkgs";
 $env.NIXPKGS_ALLOW_UNFREE = "1";
 
 $env.EDITOR = 'micro'
-
-# FIXME: hack to make RBW not try to spawn its agent
-$env.RBW_AGENT = "true";
-
-# shut up direnv
-$env.DIRENV_LOG_FORMAT = "";
 
 if ("~/.local/bin" | path exists) {
   $env.PATH = $env.PATH | append "~/.local/bin"
