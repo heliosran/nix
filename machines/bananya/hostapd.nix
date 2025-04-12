@@ -163,7 +163,7 @@ in
             "MU-BEAMFORMEE"
             "RX-ANTENNA-PATTERN"
             "TX-ANTENNA-PATTERN"
-            "SOUDING-DIMENSION-2"
+            "SOUNDING-DIMENSION-2"
             "BF-ANTENNA-3"
           ];
         };
