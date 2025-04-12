@@ -316,10 +316,6 @@ def bump [] {
 alias code = win code
 alias winget = win winget.exe
 
-$env.NIXPKGS_ALLOW_UNFREE = "1";
-
-$env.EDITOR = 'micro'
-
 if ("~/.local/bin" | path exists) {
   $env.PATH = $env.PATH | append "~/.local/bin"
 }

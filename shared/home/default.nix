@@ -35,6 +35,11 @@
         run ${pkgs.systemd}/bin/busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig
       fi
     '';
+
+    sessionVariables = {
+      EDITOR = "micro";
+      NIXPKGS_ALLOW_UNFREE = "1";
+    };
   };
 
   programs = {
