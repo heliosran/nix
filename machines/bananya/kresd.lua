@@ -12,16 +12,18 @@ net.listen('127.0.0.1', 8453, {
 })
 
 function splitoff(name, server)
-    dname = kres.str2dname(name)
-    regex = string.format('^.+%s$', dname)
-    policy.add(policy.pattern(policy.FLAGS({'NO_CACHE'}), regex))
-    policy.add(policy.pattern(policy.STUB(server), regex))
+    names = policy.todnames({name})
+    policy.add(policy.suffix(policy.FLAGS({'NO_CACHE'}), names))
+    policy.add(policy.suffix(policy.STUB(server), names))
 end
 
 splitoff('home', '127.0.0.1@5353')
-splitoff('ts.0upti.me', '100.100.100.100')
+splitoff('nodes.ts.0upti.me', '100.100.100.100')
 
-policy.add(policy.all(policy.STUB('10.11.0.1')))
+policy.add(policy.all(policy.TLS_FORWARD({
+    {'1.1.1.1', hostname='cloudflare-dns.com'},
+    {'1.0.0.1', hostname='cloudflare-dns.com'}
+})))
 
 dnstap.config({
     socket_path = "/run/splitbrain/dnstap",
