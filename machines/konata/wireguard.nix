@@ -123,7 +123,10 @@ in
 
       settings = {
         # proxy to local resolved
-        server = [ "127.0.0.53" ];
+        server = [
+          "1.1.1.1"
+          "1.0.0.1"
+        ];
         interface = [
           "wg0"
           "awg0"
