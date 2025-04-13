@@ -54,13 +54,6 @@ in
         dns = {
           base_domain = "nodes.ts.0upti.me";
 
-          nameservers.global = [
-            "1.1.1.1"
-            "1.0.0.1"
-            "2606:4700:4700::1111"
-            "2606:4700:4700::1001"
-          ];
-
           search_domains = [ "ts.0upti.me" ];
 
           extra_records = mapServices {
