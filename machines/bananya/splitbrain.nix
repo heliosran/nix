@@ -12,12 +12,41 @@
       domains = [
         { name = "bt4gprx.com"; }
         { name = "*.googlevideo.com"; }
-        { name = "*.gamepass.com"; }
-        { name = "*.xboxlive.com"; }
-        { name = "*.xboxservices.com"; }
+        {
+          name = "*.gamepass.com";
+          action = "Clear";
+        }
+        {
+          name = "*.xboxlive.com";
+          action = "Clear";
+        }
+        {
+          name = "*.xboxservices.com";
+          action = "Clear";
+        }
         { name = "*.visualstudio.com"; }
-        { name = "*.msedge.net"; }
+        {
+          name = "*.msedge.net";
+          action = "Clear";
+        }
         { name = "*.microsoft.com"; }
+        { name = "*.licdn.com"; }
+        {
+          name = "*.azureedge.net";
+          action = "Clear";
+        }
+        {
+          name = "*.vscode-cdn.net";
+          action = "Clear";
+        }
+        {
+          name = "*.msn.com";
+          action = "Clear";
+        }
+        {
+          name = "*.bing.com";
+          action = "Clear";
+        }
         {
           name = "warframe.com";
           action = "Clear";
