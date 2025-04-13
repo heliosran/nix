@@ -41,7 +41,6 @@
         }
         {
           name = "*.msn.com";
-          action = "Clear";
         }
         {
           name = "*.bing.com";
