@@ -260,13 +260,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # KF6.13
-            (npr 398306 "sha256-KWExL7F2b2H3xAlWrbqi4ij9eIbKoTKbyIxUaw5HUqQ=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
