@@ -260,13 +260,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # fix paperless
-            (npr 398780 "sha256-R2xYlvQDGwtECLyiyIzHhC3ax3XTLxiOm3ZfFHanbLg=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
