@@ -25,13 +25,12 @@
       colorScheme = "Nord";
 
       enabledCustomApps = with spicePkgs.apps; [
-        lyricsPlus
+        ncsVisualizer
         newReleases
       ];
 
       enabledExtensions = with spicePkgs.extensions; [
-        adblock
-        fullAppDisplayMod
+        beautifulLyrics
         goToSong
         history
       ];
