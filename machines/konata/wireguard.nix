@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
@@ -137,31 +136,27 @@ in
       };
     };
 
-    nginx.virtualHosts."server.vpn.0upti.me" = {
-      listen = lib.flatten (
-        builtins.map
-          (addr: [
-            {
-              inherit addr;
-              port = 80;
-            }
-            {
-              inherit addr;
-              port = 443;
-              ssl = true;
-            }
-          ])
-          [
-            ipv4
-            aipv4
-            "[${ipv6}]"
-            "[${aipv6}]"
-          ]
-      );
+    nginx = {
+      appendHttpConfig = ''
+        map $server_addr $is_vpn_client {
+          "${ipv4}" 1;
+          "${ipv6}" 1;
+          "${aipv4}" 1;
+          "${aipv6}" 1;
+          default 0;
+        }
+      '';
 
-      locations."/check" = {
-        return = "200";
-        extraConfig = "add_header Access-Control-Allow-Origin *;";
+      virtualHosts."server.vpn.0upti.me" = {
+        locations."/check" = {
+          extraConfig = ''
+            add_header Access-Control-Allow-Origin *;
+            if ($is_vpn_client = 1) {
+              return 200;
+            }
+            return 403;
+          '';
+        };
       };
     };
   };
