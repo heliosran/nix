@@ -260,13 +260,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # KDE Gear 25.04
-            (npr 399446 "sha256-ZSEnXCDjZ3ALAaPSpblJKfdEYtZEK7fK+jLaUhWy2/c=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
