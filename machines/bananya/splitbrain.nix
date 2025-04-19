@@ -10,6 +10,7 @@
       bootstrap_dns = "10.11.0.1:53";
 
       domains = [
+        { name = "0upti.me"; }
         { name = "bt4gprx.com"; }
         { name = "*.googlevideo.com"; }
         {
