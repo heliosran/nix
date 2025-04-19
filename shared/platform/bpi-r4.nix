@@ -66,6 +66,17 @@ let
     configfile = "${inputs.linux-bpi-r4}/arch/arm64/configs/mt7988a_bpi-r4_defconfig";
     allowImportFromDerivation = true;
   };
+
+  mtk-openwrt-feeds = pkgs.fetchgit {
+    url = "https://git01.mediatek.com/openwrt/feeds/mtk-openwrt-feeds";
+    rev = "eaad987d9d60bc31a1daca4018e2268826c356fb";
+    hash = "sha256-Yjuxm/B8EAM7FM0T49WhKo87dILVP30nu+3spuF7fwY=";
+  };
+
+  mt7996-firmware = pkgs.runCommand "mt7996-firmware" { } ''
+    mkdir -p $out/lib/firmware/mediatek/
+    cp -r ${mtk-openwrt-feeds}/autobuild/autobuild_5.4_mac80211_release/package/kernel/mt76/src/firmware/mt7996/ $out/lib/firmware/mediatek/
+  '';
 in
 {
   boot = {
@@ -89,7 +100,7 @@ in
   };
 
   hardware = {
-    enableRedistributableFirmware = true;
+    firmware = [ mt7996-firmware ];
 
     deviceTree.overlays = [
       {
