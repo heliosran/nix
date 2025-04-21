@@ -7,6 +7,7 @@ with keys;
     index
     k900
     konata
+    miyuki
     morgana
     yui
     qb

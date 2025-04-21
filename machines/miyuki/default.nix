@@ -4,6 +4,9 @@
     ../../shared/platform/netcup.nix
     ../../shared/server.nix
 
+    ../../shared/applications/server/acme.nix
+    ../../shared/applications/server/nginx.nix
+
     ../../shared/applications/monitoring
 
     ../../shared/applications/tailscale.nix
@@ -54,4 +57,12 @@
       '';
     };
   };
+
+  services.nginx.streamConfig = ''
+    server {
+      listen 51822 udp reuseport;
+      proxy_timeout 120s;
+      proxy_pass konata.0upti.me:51822;
+    }
+  '';
 }
