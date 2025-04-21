@@ -260,15 +260,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # kernel updates
-            (npr 400311 "sha256-CaoxRqNAlefpN5rSCDBhpZ8t+MMVO6pB8HmPCnQQ2pQ=")
-            # universal-remote-card update
-            (npr 400312 "sha256-lEqMfBf6SsjkaJ7b9KRjrf4MxwiQsYYJVr4YpRmOkN0=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
