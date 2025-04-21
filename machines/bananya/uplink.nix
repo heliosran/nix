@@ -5,6 +5,8 @@
     kernelModules = [ "amneziawg" ];
   };
 
+  environment.systemPackages = [ pkgs.amneziawg-tools ];
+
   age.secrets.wg-private.file = ../../secrets/wg-bananya.age;
 
   systemd = {
@@ -47,7 +49,7 @@
           awg set awg \
             peer "4qLu8VJ2Lq/4mTSx9zY8IQwAs02dTvAB0zdySf2mimo=" \
             preshared-key /run/agenix/wg-private \
-            endpoint 95.216.204.176:51822 \
+            endpoint 152.53.250.14:51822 \
             persistent-keepalive 30 \
             allowed-ips 0.0.0.0/0,::/0
 
