@@ -76,6 +76,12 @@
           forwardAgent = true;
         };
 
+        "miyuki" = {
+          hostname = "miyuki.0upti.me";
+          user = "root";
+          forwardAgent = true;
+        };
+
         "yui" = {
           hostname = "yui";
           user = "root";

@@ -342,6 +342,9 @@
         # 0upti.me server
         konata = mkSystem { hostname = "konata"; };
 
+        # other 0upti.me server
+        miyuki = mkSystem { hostname = "miyuki"; };
+
         # Raspberry Pi 4 SBC
         # yui = mkSystem {
         #   hostname = "yui";
