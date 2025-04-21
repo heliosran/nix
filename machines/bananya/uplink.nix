@@ -33,6 +33,7 @@
 
           awg set awg \
             private-key /run/agenix/wg-private \
+            fwmark 0x01 \
             jc 5 \
             jmin 40 \
             jmax 70 \
@@ -104,6 +105,11 @@
           routingPolicyRules = [
             {
               Priority = 1;
+              FirewallMark = "0x01/0xff";
+              Table = "main";
+            }
+            {
+              Priority = 2;
               FirewallMark = "0x0100/0xff00";
               Table = "vpn";
             }
