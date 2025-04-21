@@ -45,6 +45,8 @@
         }
       '';
     };
+
+    firewall.allowedUDPPorts = [ 51822 ];
   };
 
   services.networkd-dispatcher = {
