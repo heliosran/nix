@@ -3,7 +3,6 @@
     builtins.map
       (host: {
         protocol = "ssh-ng";
-        sshUser = "builder";
         hostName = host;
         system = "aarch64-linux";
         maxJobs = 2;
