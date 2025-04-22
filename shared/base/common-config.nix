@@ -75,7 +75,10 @@ in
     distributedBuilds = true;
     daemonCPUSchedPolicy = "batch";
 
-    settings.trusted-users = [ "k900" ];
+    settings.trusted-users = [
+      "k900"
+      "builder"
+    ];
   };
 
   programs.ssh.knownHosts = lib.mapAttrs (_: v: { publicKey = v; }) (import ../../keys.nix);
@@ -98,7 +101,15 @@ in
         openssh.authorizedKeys.keys = [ keys.k900 ];
         description = "Ilya K";
       };
+      builder = {
+        isSystemUser = true;
+        group = "builder";
+        shell = pkgs.bash;
+        openssh.authorizedKeys.keys = [ keys.k900 ];
+      };
     };
+
+    groups.builder = { };
   };
 
   home-manager = {
