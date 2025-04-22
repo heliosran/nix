@@ -159,7 +159,7 @@
     };
 
     lix = {
-      url = "git+https://gerrit.lix.systems/lix";
+      url = "git+https://gerrit.lix.systems/lix?ref=refs/changes/46/3046/2";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         pre-commit-hooks.follows = "pre-commit-hooks";
