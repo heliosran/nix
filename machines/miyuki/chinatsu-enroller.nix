@@ -10,4 +10,10 @@
       configFile = "/run/agenix/chinatsu";
     };
   };
+
+  systemd.timers.chinatsu-enroller = {
+    description = "Sync enrolled devices";
+    wantedBy = [ "timers.target" ];
+    timerConfig.OnUnitActiveSec = "5min";
+  };
 }
