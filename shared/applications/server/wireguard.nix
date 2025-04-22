@@ -111,7 +111,7 @@ in
   };
 
   age.secrets.wireguard = {
-    file = ../../secrets/wireguard.age;
+    file = ../../../secrets/wireguard.age;
     owner = "systemd-network";
   };
 

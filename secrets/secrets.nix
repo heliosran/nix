@@ -17,6 +17,10 @@ with keys;
     k900
     konata
   ];
+  "chinatsu-enroller.age".publicKeys = [
+    k900
+    miyuki
+  ];
   "shadowsocks.age".publicKeys = [
     k900
     konata
@@ -28,6 +32,7 @@ with keys;
   "wireguard.age".publicKeys = [
     k900
     konata
+    miyuki
   ];
   "wireguard-psk.age".publicKeys = [
     k900

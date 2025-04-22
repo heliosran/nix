@@ -12,6 +12,8 @@
 
     ../../shared/applications/tailscale.nix
 
+    ../../shared/applications/server/wireguard.nix
+
     ./kanidm.nix
 
     ./fileserver.nix
@@ -24,7 +26,6 @@
 
     ./headscale.nix
     ./shadowsocks.nix
-    ./wireguard.nix
 
     ./miniflux.nix
 

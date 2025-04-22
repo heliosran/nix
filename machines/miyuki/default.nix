@@ -10,6 +10,9 @@
     ../../shared/applications/monitoring
 
     ../../shared/applications/tailscale.nix
+
+    ../../shared/applications/server/wireguard.nix
+    ./chinatsu-enroller.nix
   ];
 
   networking = {
@@ -45,8 +48,6 @@
         }
       '';
     };
-
-    firewall.allowedUDPPorts = [ 51822 ];
   };
 
   services.networkd-dispatcher = {
@@ -59,12 +60,4 @@
       '';
     };
   };
-
-  services.nginx.streamConfig = ''
-    server {
-      listen 51822 udp reuseport;
-      proxy_timeout 120s;
-      proxy_pass konata.0upti.me:51822;
-    }
-  '';
 }
