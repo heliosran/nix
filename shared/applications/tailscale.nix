@@ -8,4 +8,11 @@
   systemd.network.wait-online.ignoredInterfaces = [ "tailscale0" ];
 
   networking.firewall.allowedUDPPorts = [ config.services.tailscale.port ];
+
+  environment.etc."alloy/tailscale.alloy".text = ''
+    scrape_url "tailscale" {
+      name = "tailscale"
+      url  = "100.100.100.100"
+    }
+  '';
 }
