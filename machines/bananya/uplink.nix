@@ -95,6 +95,10 @@
               Destination = "fdb0:6e09:474c::1/48";
             }
             {
+              # route headscale bootstrap via VPN link always
+              Destination = "95.216.204.176";
+            }
+            {
               Destination = "0.0.0.0/0";
               Table = "vpn";
               Scope = "link";
