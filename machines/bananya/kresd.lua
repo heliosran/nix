@@ -19,23 +19,17 @@ end
 
 splitoff('home', '127.0.0.1@5353')
 
--- needs to be routed via the tunnel explicitly
-policy.add(policy.domains(policy.ANSWER({
-    [kres.type.A] = {
-        rdata = kres.str2ip('10.11.0.1'),
-        ttl = 300
-    }
-}, 1, true), policy.todnames({'ts.0upti.me'})))
+default = policy.TLS_FORWARD({
+    {'1.1.1.1', hostname='cloudflare-dns.com'},
+    {'1.0.0.1', hostname='cloudflare-dns.com'}
+})
 
+-- needs to be explicitly routed as normal to avoid prefix matching the next rule
+-- while tailscale is down
+policy.add(policy.domains(default, policy.todnames({'ts.0upti.me'})))
 splitoff('ts.0upti.me', '100.100.100.100')
 
-policy.add(policy.all(policy.TLS_FORWARD({{
-    '1.1.1.1',
-    hostname = 'cloudflare-dns.com'
-}, {
-    '1.0.0.1',
-    hostname = 'cloudflare-dns.com'
-}})))
+policy.add(policy.all(default))
 
 dnstap.config({
     socket_path = "/run/splitbrain/dnstap",
