@@ -66,7 +66,7 @@
             }
         }
     ],
-    "noDataState": "NoData",
+    "noDataState": "OK",
     "execErrState": "Error",
     "annotations": {
         "summary": "{{ .Labels.controller_id }} on {{ .Labels.hostname }}"
