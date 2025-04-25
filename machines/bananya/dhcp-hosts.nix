@@ -20,6 +20,12 @@
     ip-address = "192.168.1.3";
   }
 
+  {
+    hw-address = "A8:E2:91:52:5F:72";
+    hostname = "mami";
+    ip-address = "192.168.1.4";
+  }
+
   # x.2.0/24: servers
   {
     hw-address = "C0:74:2B:FD:CD:C4";
