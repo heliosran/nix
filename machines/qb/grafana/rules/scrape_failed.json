@@ -17,7 +17,7 @@
             "datasourceUid": "mimir",
             "model": {
                 "editorMode": "code",
-                "expr": "up{job!=\"sayaka\",job!=\"akane\"}",
+                "expr": "up{job!=\"sayaka\",job!=\"akane\",job!=\"mami\"}",
                 "hide": false,
                 "intervalMs": 1000,
                 "maxDataPoints": 43200,
