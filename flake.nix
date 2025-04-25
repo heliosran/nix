@@ -260,13 +260,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # grafana fod fix
-            (npr 401505 "sha256-plV0lySbR6eLmrGypIc44AFnexHLscp7AsXER+9zmrE=")
-          ];
-        };
+      # patches =
+      #   f: with f; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
