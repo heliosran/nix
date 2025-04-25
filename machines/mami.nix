@@ -60,4 +60,13 @@ in
     };
 
   powerManagement.cpuFreqGovernor = "powersave";
+
+  home-manager.users.k900.programs.plasma.input.touchpads = [
+    {
+      vendorId = "2821";
+      productId = "6704";
+      name = "ASUSTeK Computer Inc. GZ302EA-Keyboard Touchpad";
+      naturalScroll = true;
+    }
+  ];
 }
