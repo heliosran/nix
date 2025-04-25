@@ -70,4 +70,9 @@ in
       naturalScroll = true;
     }
   ];
+
+  environment.systemPackages = [
+    pkgs.maliit-framework
+    pkgs.maliit-keyboard
+  ];
 }
