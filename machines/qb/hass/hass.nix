@@ -26,7 +26,10 @@
         tuya_local
         (pkgs.runCommand "ocf-escape-hatch"
           {
-            passthru.isHomeAssistantComponent = true;
+            passthru = {
+              isHomeAssistantComponent = true;
+              domain = "ocf-escape-hatch";
+            };
           }
           ''
             mkdir -p $out/custom_components
