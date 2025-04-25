@@ -332,6 +332,12 @@
           hostname = "akane";
         };
 
+        # Tablet
+        mami = mkSystem {
+          hostname = "mami";
+          allowLocalDeployment = true;
+        };
+
         # Personal laptop (old)
         # yuki = mkSystem { hostname = "yuki"; };
         # yuki-wsl = mkWslSystem { hostname = "yuki"; };
