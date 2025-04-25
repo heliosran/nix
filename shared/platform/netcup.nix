@@ -7,10 +7,7 @@
 
     loader = {
       systemd-boot.enable = true;
-      efi = {
-        canTouchEfiVariables = true;
-        efiSysMountPoint = "/boot/efi";
-      };
+      efi.canTouchEfiVariables = true;
     };
   };
 
@@ -20,7 +17,7 @@
       fsType = "bcachefs";
       options = [ "compression=zstd,version_upgrade=compatible,discard" ];
     };
-    "/boot/efi" = {
+    "/boot" = {
       device = "/dev/disk/by-partlabel/boot";
       fsType = "vfat";
       options = [
