@@ -32,6 +32,7 @@ in
   hardware = {
     cpu.amd.updateMicrocode = true;
     enableRedistributableFirmware = true;
+    sensor.iio.enable = true;
   };
 
   services = {
