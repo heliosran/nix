@@ -49,9 +49,9 @@
       libraries = options.programs.nix-ld.libraries.default ++ [
         pkgs.fontconfig
         pkgs.freetype
+        pkgs.libgbm
         pkgs.libinput
         pkgs.libxkbcommon
-        pkgs.mesa
         pkgs.udev
       ];
     };
