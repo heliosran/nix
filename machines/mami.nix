@@ -50,6 +50,11 @@ in
     asusd.enable = true;
     # enable Thunderbolt/USB4
     hardware.bolt.enable = true;
+
+    # ignore Asus input device thing for tablet mode
+    udev.extraRules = ''
+      SUBSYSTEMS=="usb", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="18c6", TAG+="kwin-ignore-tablet-mode"
+    '';
   };
 
   fileSystems =
