@@ -60,4 +60,11 @@
       '';
     };
   };
+
+  systemd.network.networks.netcup = {
+    address = [ "2a0a:4cc0:c0:a7d3::1/64" ];
+    routes = [
+      { Gateway = "fe80::1"; }
+    ];
+  };
 }

@@ -34,7 +34,7 @@
 
     networks.netcup = {
       name = "ens3";
-      DHCP = "yes";
+      DHCP = "ipv4";
     };
   };
 }
