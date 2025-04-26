@@ -8,6 +8,7 @@ in
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-amd" ];
+    kernelParams = [ "asus_nb_wmi.tablet_mode_sw=1" ];
 
     kernelPatches = [
       {
