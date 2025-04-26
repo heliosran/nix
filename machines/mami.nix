@@ -9,6 +9,16 @@ in
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-amd" ];
 
+    kernelPatches = [
+      {
+        name = "z13-fixes";
+        patch = pkgs.fetchurl {
+          url = "https://lore.kernel.org/platform-driver-x86/20250325184601.10990-1-lkml@antheas.dev/t.mbox.gz";
+          hash = "sha256-xzW57cdXQMs/PSWfJi1Ep8oJXNZKUxtJRi3GU9K9l1s=";
+        };
+      }
+    ];
+
     initrd.availableKernelModules = [
       "nvme"
       "xhci_pci"
@@ -72,6 +82,8 @@ in
   ];
 
   environment.systemPackages = [
+    pkgs.heroic
+
     pkgs.maliit-framework
     pkgs.maliit-keyboard
   ];
