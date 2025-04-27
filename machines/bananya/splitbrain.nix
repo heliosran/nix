@@ -1,8 +1,10 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     inputs.splitbrain.nixosModules.splitbrain
   ];
+
+  environment.systemPackages = [ pkgs.websocat ];
 
   services.splitbrain = {
     enable = true;
@@ -13,6 +15,7 @@
         { name = "0upti.me"; }
         { name = "bt4gprx.com"; }
         { name = "*.googlevideo.com"; }
+        { name = "crates.io"; }
         {
           name = "*.gamepass.com";
           action = "Clear";
@@ -30,7 +33,6 @@
           name = "*.msedge.net";
           action = "Clear";
         }
-        { name = "*.microsoft.com"; }
         { name = "*.licdn.com"; }
         {
           name = "*.azureedge.net";
