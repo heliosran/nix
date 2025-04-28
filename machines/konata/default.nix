@@ -6,7 +6,6 @@
 
     ../../shared/applications/server/acme.nix
     ../../shared/applications/server/nginx.nix
-    ../../shared/applications/server/postgres.nix
 
     ../../shared/applications/monitoring
 
