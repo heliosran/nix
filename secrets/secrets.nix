@@ -19,7 +19,7 @@ with keys;
   ];
   "chinatsu-enroller.age".publicKeys = [
     k900
-    miyuki
+    konata
   ];
   "shadowsocks.age".publicKeys = [
     k900

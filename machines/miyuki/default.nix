@@ -13,7 +13,6 @@
     ../../shared/applications/tailscale.nix
 
     ../../shared/applications/server/wireguard.nix
-    ./chinatsu-enroller.nix
 
     ./akkoma.nix
 

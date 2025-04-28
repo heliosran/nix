@@ -16,6 +16,8 @@
 
     ../../shared/applications/server/shadowsocks.nix
 
+    ./chinatsu-enroller.nix
+
     ./factorio.nix
 
     # ../../utils/upgrade-postgres.nix
