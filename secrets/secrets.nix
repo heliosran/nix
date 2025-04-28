@@ -15,7 +15,7 @@ with keys;
 
   "chinatsu.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
   "chinatsu-enroller.age".publicKeys = [
     k900
@@ -28,7 +28,7 @@ with keys;
   ];
   "vaultwarden.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
   "wireguard.age".publicKeys = [
     k900
@@ -42,32 +42,32 @@ with keys;
 
   "galene-token-key.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
 
   "akkoma/secret_key_base.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
   "akkoma/signing_salt.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
   "akkoma/live_view_signing_salt.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
   "akkoma/vapid_private_key.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
   "akkoma/vapid_public_key.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
   "akkoma/default_signer.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
 
   "grafana_client_secret.age".publicKeys = [
@@ -81,7 +81,7 @@ with keys;
 
   "headscale_client_secret.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
 
   "morgana_oauth2_proxy_secrets.age".publicKeys = [
@@ -135,6 +135,6 @@ with keys;
 
   "miniflux_client_secret.age".publicKeys = [
     k900
-    konata
+    miyuki
   ];
 }

@@ -14,18 +14,7 @@
 
     ../../shared/applications/server/wireguard.nix
 
-    ./akkoma.nix
-    ./lemmy.nix
-    ./vaultwarden.nix
-
-    ./headscale.nix
     ../../shared/applications/server/shadowsocks.nix
-
-    ./miniflux.nix
-
-    ./0uptime-api.nix
-    ./0uptime-ui.nix
-    ./chinatsu.nix
 
     ./factorio.nix
 

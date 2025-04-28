@@ -15,8 +15,19 @@
     ../../shared/applications/server/wireguard.nix
     ./chinatsu-enroller.nix
 
+    ./akkoma.nix
+
     ./grapevine
     ./kanidm.nix
+    ./vaultwarden.nix
+
+    ./lemmy.nix
+
+    ./headscale.nix
+
+    ./miniflux.nix
+
+    ./chinatsu.nix
 
     ./fileserver.nix
     ./murmur.nix
@@ -24,6 +35,9 @@
     ../../shared/applications/server/shadowsocks.nix
 
     ./galene
+
+    ./0uptime-api.nix
+    ./0uptime-ui.nix
   ];
 
   networking = {
