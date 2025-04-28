@@ -50,7 +50,8 @@ in
         };
 
         alertmanager = {
-          sharding_ring.replication_factor = 1;
+          # FIXME: WHAT https://github.com/grafana/mimir/issues/2910
+          sharding_ring.replication_factor = 2;
           fallback_config_file = pkgs.writers.writeYAML "alertmanager.yaml" {
             route = {
               group_by = [ "alertname" ];
@@ -63,6 +64,8 @@ in
                   {
                     bot_token_file = "/run/credentials/mimir.service/bot-token";
                     chat_id = 200667964;
+                    message = "{{ range $i, $a := .Alerts }}<b>{{ $a.Labels.alertname | html }}</b>: {{ $a.Status | html }} - {{ $a.Annotations.summary | html }}\n{{ end }}";
+                    parse_mode = "HTML";
                   }
                 ];
               }
