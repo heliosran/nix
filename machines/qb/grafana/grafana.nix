@@ -1,13 +1,7 @@
 {
-  age.secrets = {
-    grafana_client_secret = {
-      file = ../../../secrets/grafana_client_secret.age;
-      owner = "grafana";
-    };
-    grafana_contact_points = {
-      file = ../../../secrets/grafana_contact_points.age;
-      owner = "grafana";
-    };
+  age.secrets.grafana_client_secret = {
+    file = ../../../secrets/grafana_client_secret.age;
+    owner = "grafana";
   };
 
   services = {
@@ -99,52 +93,6 @@
               url = "http://127.0.0.1:9190/";
             }
           ];
-        };
-
-        alerting = {
-          contactPoints.path = "/run/agenix/grafana_contact_points";
-          rules.settings = {
-            apiVersion = 1;
-
-            groups =
-              let
-                readRule = path: builtins.fromJSON (builtins.readFile path);
-                readRules = builtins.map readRule;
-              in
-              [
-                {
-                  name = "Home";
-                  folder = "Alerts";
-                  interval = "30s";
-                  rules = readRules [ ./rules/co2.json ];
-                }
-                {
-                  name = "Node";
-                  folder = "Alerts";
-                  interval = "30s";
-                  rules = readRules [
-                    ./rules/alloy_component_unhealthy.json
-                    ./rules/node_down.json
-                    ./rules/unit_down.json
-                    ./rules/network_down.json
-                    ./rules/scrape_failed.json
-                    ./rules/matrix_federation_down.json
-                  ];
-                }
-              ];
-          };
-          policies.settings = {
-            apiVersion = 1;
-            policies = [
-              {
-                receiver = "Telegram";
-                group_by = [
-                  "grafana_folder"
-                  "alertname"
-                ];
-              }
-            ];
-          };
         };
       };
     };

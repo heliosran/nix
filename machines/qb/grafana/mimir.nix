@@ -1,9 +1,26 @@
+{ pkgs, ... }:
+let
+  alerts =
+    pkgs.runCommand "mimir-alerts-checked"
+      {
+        src = ./alerts;
+        nativeBuildInputs = with pkgs; [ prometheus.cli ];
+      }
+      ''
+        promtool check rules $src/*
+        mkdir $out
+        cp -R $src $out/anonymous/
+      '';
+in
 {
+  age.secrets.mimir-bot-token.file = ../../../secrets/mimir-bot-token.age;
+
   services = {
     mimir = {
       enable = true;
 
       configuration = {
+        target = "all,alertmanager";
         multitenancy_enabled = false;
 
         common.storage.backend = "filesystem";
@@ -26,6 +43,35 @@
           max_global_series_per_user = 0; # unlimited
           max_label_value_length = 10000; # we have pgscv queries that are LONG
         };
+
+        ruler_storage = {
+          backend = "local";
+          local.directory = alerts;
+        };
+
+        alertmanager = {
+          sharding_ring.replication_factor = 1;
+          fallback_config_file = pkgs.writers.writeYAML "alertmanager.yaml" {
+            route = {
+              group_by = [ "alertname" ];
+              receiver = "telegram";
+            };
+            receivers = [
+              {
+                name = "telegram";
+                telegram_configs = [
+                  {
+                    bot_token_file = "/run/credentials/mimir.service/bot-token";
+                    chat_id = 200667964;
+                  }
+                ];
+              }
+            ];
+          };
+        };
+        alertmanager_storage.backend = "filesystem";
+
+        ruler.alertmanager_url = "http://localhost:9000/alertmanager";
       };
     };
 
@@ -43,6 +89,10 @@
     mimir = {
       wants = [ "network-online.target" ];
       after = [ "network-online.target" ];
+
+      serviceConfig = {
+        LoadCredential = [ "bot-token:/run/agenix/mimir-bot-token" ];
+      };
     };
 
     alloy.after = [

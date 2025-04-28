@@ -41,4 +41,6 @@
     "net.ipv4.udp_rmem_min" = 8192;
     "net.ipv4.udp_wmem_min" = 8192;
   };
+
+  systemd.services.alloy.environment.ALLOY_NODE_KIND = "server";
 }

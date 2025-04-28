@@ -23,6 +23,8 @@
     ratbagd.enable = true;
   };
 
+  systemd.services.alloy.environment.ALLOY_NODE_KIND = "workstation";
+
   hardware.sane = {
     enable = true;
     extraBackends = [ pkgs.sane-airscan ];

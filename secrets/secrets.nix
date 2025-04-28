@@ -133,4 +133,9 @@ with keys;
     k900
     miyuki
   ];
+
+  "mimir-bot-token.age".publicKeys = [
+    k900
+    qb
+  ];
 }
