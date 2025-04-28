@@ -1,6 +1,9 @@
 { inputs, pkgs, ... }:
 {
-  imports = [ ./graphical-base.nix ];
+  imports = [
+    ./graphical-base.nix
+    inputs.spicetify-nix.homeManagerModules.default
+  ];
 
   home = {
     packages = with pkgs; [

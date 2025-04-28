@@ -7,7 +7,6 @@
 {
   imports = [
     inputs.plasma-manager.homeManagerModules.plasma-manager
-    inputs.spicetify-nix.homeManagerModules.default
   ];
 
   home = {
