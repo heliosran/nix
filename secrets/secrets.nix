@@ -35,10 +35,6 @@ with keys;
     konata
     miyuki
   ];
-  "wireguard-psk.age".publicKeys = [
-    k900
-    konata
-  ];
 
   "galene-token-key.age".publicKeys = [
     k900
