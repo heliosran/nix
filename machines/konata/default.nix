@@ -14,8 +14,6 @@
 
     ../../shared/applications/server/wireguard.nix
 
-    ./murmur.nix
-
     ./akkoma.nix
     ./grapevine
     ./lemmy.nix

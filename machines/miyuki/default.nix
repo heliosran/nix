@@ -18,6 +18,7 @@
     ./kanidm.nix
 
     ./fileserver.nix
+    ./murmur.nix
 
     ./galene
   ];
