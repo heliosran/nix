@@ -24,6 +24,7 @@ with keys;
   "shadowsocks.age".publicKeys = [
     k900
     konata
+    miyuki
   ];
   "vaultwarden.age".publicKeys = [
     k900

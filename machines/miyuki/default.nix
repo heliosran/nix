@@ -20,6 +20,8 @@
     ./fileserver.nix
     ./murmur.nix
 
+    ../../shared/applications/server/shadowsocks.nix
+
     ./galene
   ];
 

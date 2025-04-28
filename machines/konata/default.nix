@@ -20,7 +20,7 @@
     ./vaultwarden.nix
 
     ./headscale.nix
-    ./shadowsocks.nix
+    ../../shared/applications/server/shadowsocks.nix
 
     ./miniflux.nix
 

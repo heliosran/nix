@@ -1,5 +1,5 @@
 {
-  age.secrets.shadowsocks.file = ../../secrets/shadowsocks.age;
+  age.secrets.shadowsocks.file = ../../../secrets/shadowsocks.age;
 
   services.shadowsocks = {
     enable = true;
