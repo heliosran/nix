@@ -13,6 +13,8 @@
 
     ../../shared/applications/server/wireguard.nix
     ./chinatsu-enroller.nix
+
+    ./galene
   ];
 
   networking = {
