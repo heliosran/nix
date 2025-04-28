@@ -15,7 +15,6 @@
     ../../shared/applications/server/wireguard.nix
 
     ./akkoma.nix
-    ./grapevine
     ./lemmy.nix
     ./vaultwarden.nix
 

@@ -15,6 +15,7 @@
     ../../shared/applications/server/wireguard.nix
     ./chinatsu-enroller.nix
 
+    ./grapevine
     ./kanidm.nix
 
     ./fileserver.nix
