@@ -14,9 +14,6 @@
 
     ../../shared/applications/server/wireguard.nix
 
-    ./kanidm.nix
-
-    ./fileserver.nix
     ./murmur.nix
 
     ./akkoma.nix

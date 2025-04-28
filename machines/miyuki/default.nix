@@ -6,6 +6,7 @@
 
     ../../shared/applications/server/acme.nix
     ../../shared/applications/server/nginx.nix
+    ../../shared/applications/server/postgres.nix
 
     ../../shared/applications/monitoring
 
@@ -13,6 +14,10 @@
 
     ../../shared/applications/server/wireguard.nix
     ./chinatsu-enroller.nix
+
+    ./kanidm.nix
+
+    ./fileserver.nix
 
     ./galene
   ];
