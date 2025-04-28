@@ -24,6 +24,11 @@ in
       electron_33 = final.electron_33-bin;
       electron_34 = final.electron_34-bin;
     })
+
+    # FIXME: horrible hack for staging-next
+    (final: prev: {
+      pandoc = if final.stdenv.isi686 then pkgs.pandoc else prev.pandoc;
+    })
   ];
 
   boot = {
