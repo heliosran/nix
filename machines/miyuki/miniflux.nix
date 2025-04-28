@@ -26,9 +26,9 @@
     };
   };
 
-  environment.etc."alloy/bitmagnet.alloy".text = ''
-    scrape_url "bitmagnet" {
-      name = "bitmagnet"
+  environment.etc."alloy/miniflux.alloy".text = ''
+    scrape_url "miniflux" {
+      name = "miniflux"
       url  = "localhost:7373"
     }
   '';
