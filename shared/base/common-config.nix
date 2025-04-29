@@ -21,8 +21,8 @@ in
   # avoid very slow rebuilds
   nixpkgs.overlays = [
     (final: _: {
-      electron_33 = final.electron_33-bin;
       electron_34 = final.electron_34-bin;
+      electron_35 = final.electron_35-bin;
     })
 
     # FIXME: horrible hack for staging-next
