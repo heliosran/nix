@@ -3,7 +3,10 @@ let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
 in
 {
-  imports = [ ../shared/desktop.nix ];
+  imports = [
+    ../shared/desktop.nix
+    ../hacks/rfkill-kill.nix
+  ];
 
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
