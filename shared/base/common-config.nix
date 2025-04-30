@@ -18,8 +18,8 @@ in
     ../../shared/magic-gc/nixos.nix
   ];
 
-  # avoid very slow rebuilds
   nixpkgs.overlays = [
+    # avoid very slow rebuilds
     (final: _: {
       electron_34 = final.electron_34-bin;
       electron_35 = final.electron_35-bin;
@@ -28,6 +28,12 @@ in
     # FIXME: horrible hack for staging-next
     (final: prev: {
       pandoc = if final.stdenv.isi686 then pkgs.pandoc else prev.pandoc;
+    })
+
+    (final: _: {
+      plasma-keyboard = final.kdePackages.callPackage ../../hacks/plasma-keyboard.nix {
+        src = inputs.plasma-keyboard;
+      };
     })
   ];
 

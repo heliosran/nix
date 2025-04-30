@@ -243,6 +243,14 @@
       url = "github:jech/galene";
       flake = false;
     };
+
+    plasma-keyboard = {
+      type = "gitlab";
+      host = "invent.kde.org";
+      owner = "plasma";
+      repo = "plasma-keyboard";
+      flake = false;
+    };
   };
 
   nixConfig = {

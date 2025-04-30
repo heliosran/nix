@@ -95,5 +95,7 @@ in
 
     pkgs.maliit-framework
     pkgs.maliit-keyboard
+
+    pkgs.plasma-keyboard
   ];
 }
