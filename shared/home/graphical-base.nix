@@ -87,7 +87,6 @@
 
         # kzones stuff
         kwinrc = {
-          Plugins.kzonesEnabled = true;
           Script-kzones = {
             layoutsJson = builtins.toJSON [
               {
