@@ -134,6 +134,7 @@
 
     man.enable = true;
 
+    nix-index.enable = true;
     nix-index-database.comma.enable = true;
 
     # HACK to make rbw not spawn its own agent
