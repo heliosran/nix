@@ -1,13 +1,13 @@
 {
   services.factorio = {
-    enable = false;
+    enable = true;
 
     openFirewall = true;
 
-    game-name = "IPT";
+    game-name = "Bredsky";
     description = "Go away.";
 
-    game-password = "iloveinplattech";
+    game-password = "beepboop";
     requireUserVerification = false;
   };
 }
