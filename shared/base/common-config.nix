@@ -25,11 +25,6 @@ in
       electron_35 = final.electron_35-bin;
     })
 
-    # FIXME: horrible hack for staging-next
-    (final: prev: {
-      pandoc = if final.stdenv.isi686 then pkgs.pandoc else prev.pandoc;
-    })
-
     (final: _: {
       plasma-keyboard = final.kdePackages.callPackage ../../hacks/plasma-keyboard.nix {
         src = inputs.plasma-keyboard;
