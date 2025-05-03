@@ -7,6 +7,7 @@
 {
   imports = [
     ../shared/desktop-base.nix
+    ../shared/touch.nix
     "${inputs.jovian}/modules"
     inputs.aagl.nixosModules.default
   ];
@@ -86,11 +87,6 @@
     pkgs.protontricks
 
     pkgs.jellyfin-media-player
-
-    pkgs.maliit-framework
-    pkgs.maliit-keyboard
-
-    pkgs.plasma-keyboard
 
     inputs.bmm.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];

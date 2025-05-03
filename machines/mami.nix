@@ -5,6 +5,7 @@ in
 {
   imports = [
     ../shared/desktop.nix
+    ../shared/touch.nix
     ../hacks/rfkill-kill.nix
   ];
 
@@ -92,10 +93,5 @@ in
 
   environment.systemPackages = [
     pkgs.heroic
-
-    pkgs.maliit-framework
-    pkgs.maliit-keyboard
-
-    pkgs.plasma-keyboard
   ];
 }
