@@ -231,6 +231,8 @@
       "mimeapps.list".force = true;
       "autostart/org.kde.yakuake.desktop".source =
         "${pkgs.kdePackages.yakuake}/share/applications/org.kde.yakuake.desktop";
+      "autostart/org.fkoehler.KTailctl.desktop".source =
+        "${pkgs.ktailctl}/share/applications/org.fkoehler.KTailctl.desktop";
     };
   };
 
