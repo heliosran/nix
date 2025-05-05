@@ -181,7 +181,7 @@
           "Desktop Entry".DefaultProfile = "default.profile";
           Dialogs.FirstRun = false;
           Window = {
-            Height = 80;
+            Height = 60;
             KeepOpen = false;
           };
         };
