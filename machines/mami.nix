@@ -62,8 +62,6 @@ in
     '';
   };
 
-  virtualisation.waydroid.enable = true;
-
   fileSystems =
     {
       "/" = {
