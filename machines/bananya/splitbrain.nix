@@ -60,13 +60,22 @@
       ];
 
       address_lists = [
-        { url = "https://antifilter.network/download/ip.lst"; }
+        {
+          url = "https://reestr.rublacklist.net/api/v3/ips/";
+          jsonpath = "$[*]";
+        }
         { url = "https://community.antifilter.download/list/community.lst"; }
       ];
 
       domain_lists = [
         {
-          url = "https://antifilter.download/list/domains.lst";
+          url = "https://reestr.rublacklist.net/api/v3/domains/";
+          jsonpath = "$[*]";
+        }
+        {
+          url = "https://reestr.rublacklist.net/api/v3/dpi/";
+          jsonpath = "$[*].domains[*]";
+          preload = true;
         }
         {
           url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/community.lst";
