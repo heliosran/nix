@@ -11,7 +11,7 @@ let
 
   uboot = crossPkgs.buildUBoot {
     src = inputs.uboot-bpi-r4;
-    version = "2024.10-mtk";
+    version = "2025.04-bpi";
     defconfig = "mt7988a_bananapi_bpi-r4-bootstd_defconfig";
     filesToInstall = [ "u-boot.bin" ];
   };
@@ -37,8 +37,8 @@ let
     src = pkgsHost.fetchFromGitHub {
       owner = "mtk-openwrt";
       repo = "arm-trusted-firmware";
-      rev = "bacca82a8cac369470df052a9d801a0ceb9b74ca";
-      hash = "sha256-n5D3styntdoKpVH+vpAfDkCciRJjCZf9ivrI9eEdyqw=";
+      rev = "e090770684e775711a624e68e0b28112227a4c38";
+      hash = "sha256-VI5OB2nWdXUjkSuUXl/0yQN+/aJp9Jkt+hy7DlL+PMg=";
     };
     nativeBuildInputs =
       old.nativeBuildInputs
