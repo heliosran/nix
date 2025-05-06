@@ -99,6 +99,7 @@ in
               "paperless"
 
               # Sync
+              "opencloud"
               "syncthing"
             ];
           };

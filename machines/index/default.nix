@@ -30,6 +30,7 @@
     ./media/transmission.nix
     ./media/yggdrasil.nix
 
+    ./opencloud.nix
     ./paperless.nix
     ./syncthing.nix
 

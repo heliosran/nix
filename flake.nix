@@ -270,11 +270,12 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   f: with f; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        f: with f; {
+          nixpkgs = [
+            ./hacks/opencloud.patch
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
