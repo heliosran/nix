@@ -156,6 +156,7 @@
     systemPackages = with pkgs.kdePackages; [
       karousel
       kzones
+      pkgs.opencloud-desktop-shell-integration-dolphin
     ];
 
     plasma6.excludePackages = with pkgs.kdePackages; [

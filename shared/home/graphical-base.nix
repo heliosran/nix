@@ -19,6 +19,7 @@
       arc-kde-theme # for yakuake
 
       ktailctl
+      opencloud-desktop
       syncthingtray
 
       piper
