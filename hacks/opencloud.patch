@@ -698,65 +698,6 @@ index 000000000000..8acaa8e4234a
 +    platforms = lib.platforms.all;
 +  };
 +}
-diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
-new file mode 100644
-index 000000000000..3bbb4127d4af
---- /dev/null
-+++ b/pkgs/by-name/op/opencloud-desktop/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  cmake,
-+  kdePackages,
-+  fetchFromGitHub,
-+  libre-graph-api-cpp-qt-client,
-+  kdsingleapplication,
-+  nix-update-script,
-+  versionCheckHook,
-+  stdenv,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "opencloud-desktop";
-+  version = "1.0.0";
-+  src = fetchFromGitHub {
-+    owner = "opencloud-eu";
-+    repo = "desktop";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sGbjFPidPncCu9LqaeClrXoKQUzhbR1XbX8RoLuz+N8=";
-+  };
-+
-+  buildInputs = [
-+    kdePackages.extra-cmake-modules
-+    kdePackages.qtbase
-+    kdePackages.qtdeclarative
-+    kdePackages.qttools
-+    kdePackages.qtkeychain
-+    libre-graph-api-cpp-qt-client
-+    kdsingleapplication
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    kdePackages.wrapQtAppsHook
-+  ];
-+
-+  strictDeps = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/opencloudcmd";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/opencloud-eu/desktop/releases/tag/v${finalAttrs.version}";
-+    description = "Desktop Application for OpenCloud";
-+    downloadPage = "https://github.com/opencloud-eu/desktop";
-+    homepage = "https://opencloud.eu/en";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = [ lib.maintainers.FKouhai ];
-+  };
-+})
 diff --git a/pkgs/by-name/op/opencloud/idp-web.nix b/pkgs/by-name/op/opencloud/idp-web.nix
 new file mode 100644
 index 000000000000..44ee59e6ce75
