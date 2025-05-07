@@ -271,7 +271,9 @@
       patches =
         f: with f; {
           nixpkgs = [
-            ./hacks/opencloud.patch
+            # opencloud
+            (npr 404890 "sha256-TvM9SxqK/nXz6QxGfnk1ihjsh3b3ZhsQu/UzvmRhWd4=")
+            (npr 404891 "sha256-6GEwn88gX1cbGbJ4ReVEYFt83WnZ7xaaaNlIhUj5aWc=")
           ];
         };
     }; {
