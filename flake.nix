@@ -271,6 +271,8 @@
       patches =
         f: with f; {
           nixpkgs = [
+            # plasma 6.3.5
+            (npr 404888 "sha256-P+VYy1OUa2fvjySv/W6wAnIc742QLU0vthQnWpAyA2o=")
             # opencloud
             (npr 404890 "sha256-TvM9SxqK/nXz6QxGfnk1ihjsh3b3ZhsQu/UzvmRhWd4=")
             (npr 404891 "sha256-6GEwn88gX1cbGbJ4ReVEYFt83WnZ7xaaaNlIhUj5aWc=")
