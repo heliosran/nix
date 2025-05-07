@@ -137,9 +137,14 @@
     nix-index.enable = true;
     nix-index-database.comma.enable = true;
 
-    # HACK to make rbw not spawn its own agent
-    # if the systemd-managed one hasn't started yet
-    nushell.environmentVariables.RBW_AGENT = "true";
+    nushell.environmentVariables = rec {
+      # HACK to make rbw not spawn its own agent
+      # if the systemd-managed one hasn't started yet
+      RBW_AGENT = "true";
+      # always use rootless podman
+      CONTAINER_HOST = "unix:///run/user/1000/podman/podman.sock";
+      DOCKER_HOST = CONTAINER_HOST;
+    };
   };
 
   systemd.user.services = {

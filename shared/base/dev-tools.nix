@@ -57,13 +57,7 @@
     };
   };
 
-  environment.variables = rec {
-    # always use rootless podman
-    CONTAINER_HOST = "unix:///run/user/1000/podman/podman.sock";
-    DOCKER_HOST = CONTAINER_HOST;
-    # use shared ssh agent
-    SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
-  };
+  environment.variables.SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
 
   nix.package = inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
