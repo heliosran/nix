@@ -37,7 +37,9 @@ in
     (_: prev: {
       opencloud-desktop = prev.opencloud-desktop.overrideAttrs {
         postPatch = ''
-          substituteInPlace src/libsync/theme.cpp --replace-fail "OpenCloudDesktop" "opencloud"
+          substituteInPlace src/libsync/theme.cpp \
+            --replace-fail "OpenCloudDesktop" "opencloud" \
+            --replace-fail "openid offline_access email profile" "openid email profile groups"
         '';
       };
     })
