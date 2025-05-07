@@ -18,6 +18,7 @@
         PROXY_AUTOPROVISION_ACCOUNTS = "true";
         PROXY_ROLE_ASSIGNMENT_DRIVER = "oidc";
         PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM = "groups";
+        PROXY_AUTOPROVISION_CLAIM_GROUPS = "not-a-real-claim";
         PROXY_CSP_CONFIG_FILE_LOCATION = builtins.toString (
           pkgs.writers.writeYAML "csp.yaml" {
             directives = {
