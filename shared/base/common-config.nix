@@ -30,6 +30,17 @@ in
         src = inputs.plasma-keyboard;
       };
     })
+
+    # FIXME: horrible hack for
+    # - https://github.com/kanidm/kanidm/issues/3597
+    # - https://github.com/opencloud-eu/desktop/issues/246
+    (_: prev: {
+      opencloud-desktop = prev.opencloud-desktop.overrideAttrs {
+        postPatch = ''
+          substituteInPlace src/libsync/theme.cpp --replace-fail "OpenCloudDesktop" "opencloud"
+        '';
+      };
+    })
   ];
 
   boot = {
