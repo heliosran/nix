@@ -81,9 +81,6 @@
       virtualHosts."opencloud.ts.0upti.me".locations."/" = {
         proxyPass = "http://opencloud";
         proxyWebsockets = true;
-        extraConfig = ''
-          add_header Access-Control-Allow-Origin auth.0upti.me;
-        '';
       };
     };
   };
