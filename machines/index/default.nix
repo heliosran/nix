@@ -16,8 +16,7 @@
 
     ./media/bazarr.nix
     ./media/bitmagnet.nix
-    # FIXME: horked, see https://github.com/NixOS/nixpkgs/issues/332776
-    # ./media/flaresolverr.nix
+    ./media/flaresolverr.nix
     ./media/group.nix
     ./media/i2p.nix
     ./media/jellyfin.nix

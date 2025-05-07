@@ -144,8 +144,6 @@
       host = "gitlab.computer.surgery";
       owner = "matrix";
       repo = "grapevine-fork";
-      # FIXME: unpin
-      rev = "48ecf50973b759eb6ca1940650e074f2b2a925f3";
       inputs = {
         attic.inputs = {
           crane.follows = "grapevine/crane";

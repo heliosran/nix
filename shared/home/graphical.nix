@@ -10,8 +10,7 @@
       anytype
 
       telegram-desktop
-      # FIXME: figure this out
-      # libreoffice-qt6-fresh
+      libreoffice-qt6-fresh
 
       qbittorrent
       yt-dlp
