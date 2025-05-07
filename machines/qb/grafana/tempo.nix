@@ -14,6 +14,23 @@
         wal.path = "/var/lib/tempo/wal";
         local.path = "/var/lib/tempo/blocks";
       };
+      metrics_generator = {
+        storage = {
+          path = "/var/lib/tempo/generator/wal";
+          remote_write = [
+            {
+              url = "http://localhost:9090/api/v1/write";
+            }
+          ];
+        };
+        traces_storage.path = "/var/lib/tempo/generator/traces";
+        processor.local_blocks.flush_to_storage = true;
+      };
+      overrides.metrics_generator_processors = [
+        "local-blocks"
+        "service-graphs"
+        "span-metrics"
+      ];
     };
   };
 
