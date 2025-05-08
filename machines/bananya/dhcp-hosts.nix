@@ -34,7 +34,7 @@
   }
 
   {
-    hw-address = "DA:42:BF:0F:9D:1C";
+    hw-address = "50:A0:30:03:AE:40";
     hostname = "morgana";
     ip-address = "192.168.2.2";
   }
