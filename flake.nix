@@ -271,12 +271,9 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # Gear 24.05.1
-            (npr 405214 "sha256-cW9MVXiJvDG1e+VKZP0J8LcnJAp6v0c6IRwQ+j3boLw=")
             # Mesa 24.1
             (npr 399388 "sha256-/lcDctuGu9GfaSTKNIEkRMSRscfZxHc2FMmGE7q0G2o=")
             # opencloud
-            (npr 404890 "sha256-TvM9SxqK/nXz6QxGfnk1ihjsh3b3ZhsQu/UzvmRhWd4=")
             (npr 404891 "sha256-6GEwn88gX1cbGbJ4ReVEYFt83WnZ7xaaaNlIhUj5aWc=")
             # grafana 12
             (npr 404897 "sha256-iVyUkNWq/zbpuJCmXhaxGVwr2SdsNNVwuYyMOdOjkL8=")
