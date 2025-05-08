@@ -21,6 +21,7 @@
 
   systemd.network = {
     enable = true;
+    wait-online.anyInterface = true;
 
     networks.wired = {
       name = "en*";
