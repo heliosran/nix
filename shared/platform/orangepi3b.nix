@@ -9,10 +9,17 @@
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
 
+    # Needed to fit NVMe buffers
+    kernelParams = [ "cma=128M" ];
+
     loader = {
       grub.enable = false;
       generic-extlinux-compatible.enable = true;
     };
+
+    initrd.kernelModules = [
+      "phy_rockchip_naneng_combphy"
+    ];
 
     consoleLogLevel = 7;
   };
