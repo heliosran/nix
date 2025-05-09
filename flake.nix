@@ -275,6 +275,8 @@
             (npr 399388 "sha256-/lcDctuGu9GfaSTKNIEkRMSRscfZxHc2FMmGE7q0G2o=")
             # opencloud
             (npr 404891 "sha256-6GEwn88gX1cbGbJ4ReVEYFt83WnZ7xaaaNlIhUj5aWc=")
+            # libreoffice updates
+            (npr 405504 "sha256-asJyHUUs83cYK32mR3AW2s8qKcUKh3M89724kKl2/T0=")
           ];
         };
     }; {
