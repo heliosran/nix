@@ -275,8 +275,6 @@
             (npr 399388 "sha256-/lcDctuGu9GfaSTKNIEkRMSRscfZxHc2FMmGE7q0G2o=")
             # opencloud
             (npr 404891 "sha256-6GEwn88gX1cbGbJ4ReVEYFt83WnZ7xaaaNlIhUj5aWc=")
-            # grafana 12
-            (npr 404897 "sha256-iVyUkNWq/zbpuJCmXhaxGVwr2SdsNNVwuYyMOdOjkL8=")
           ];
         };
     }; {
