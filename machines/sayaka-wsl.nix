@@ -23,5 +23,8 @@
     ];
   };
 
-  systemd.oomd.enable = lib.mkForce true;
+  systemd = {
+    oomd.enable = lib.mkForce true;
+    timers.magic-gc.enable = false;
+  };
 }
