@@ -275,10 +275,8 @@
             (npr 399388 "sha256-/lcDctuGu9GfaSTKNIEkRMSRscfZxHc2FMmGE7q0G2o=")
             # opencloud
             (npr 404891 "sha256-6GEwn88gX1cbGbJ4ReVEYFt83WnZ7xaaaNlIhUj5aWc=")
-            # libreoffice updates
-            (npr 405504 "sha256-asJyHUUs83cYK32mR3AW2s8qKcUKh3M89724kKl2/T0=")
-            # kernel updates
-            (npr 405510 "sha256-y1avmHIrcDMUHmcDb9h9dQv3JiCeC5RlXYUF2804K7A=")
+            # poppler + libreoffice updates
+            (npr 405646 "sha256-LoAkH0ilCE1SCe6hL+Z7ZNmGHQQj2fDWCP9/0SoGmeM=")
           ];
         };
     }; {
