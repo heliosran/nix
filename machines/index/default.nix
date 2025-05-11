@@ -16,7 +16,7 @@
 
     ./media/bazarr.nix
     ./media/bitmagnet.nix
-    ./media/flaresolverr.nix
+    # ./media/flaresolverr.nix
     ./media/group.nix
     ./media/i2p.nix
     ./media/jellyfin.nix
