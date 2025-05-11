@@ -22,6 +22,13 @@ in
           hash = "sha256-xzW57cdXQMs/PSWfJi1Ep8oJXNZKUxtJRi3GU9K9l1s=";
         };
       }
+      {
+        name = "mt7925-mdns";
+        patch = pkgs.fetchurl {
+          url = "https://lore.kernel.org/linux-mediatek/20250509010421.403022-1-mingyen.hsieh@mediatek.com/raw";
+          hash = "sha256-pYVGXwGQFurlGs5qU1n66AGVA0zu3/mH0eWW6O6M0oA=";
+        };
+      }
     ];
 
     initrd.availableKernelModules = [
