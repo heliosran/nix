@@ -163,6 +163,9 @@
       karousel
       kzones
       pkgs.opencloud-desktop-shell-integration-dolphin
+
+      pkgs.hunspellDicts.en_US
+      pkgs.hunspellDicts.ru_RU
     ];
 
     plasma6.excludePackages = with pkgs.kdePackages; [
