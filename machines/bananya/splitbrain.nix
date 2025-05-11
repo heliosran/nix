@@ -15,7 +15,7 @@
         { name = "0upti.me"; }
         { name = "bt4gprx.com"; }
         { name = "*.googlevideo.com"; }
-        { name = "crates.io"; }
+        { name = "*.crates.io"; }
         {
           name = "*.gamepass.com";
           action = "Clear";
