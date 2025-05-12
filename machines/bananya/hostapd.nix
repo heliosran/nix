@@ -298,6 +298,14 @@ in
           #
           # [134 means 6GHz, 160MHz channel width.]
           op_class = 134;
+
+          # Unsolicited broadcast Probe Response transmission settings
+          # This is for the 6 GHz band only. If the interval is set to a non-zero value,
+          # the AP schedules unsolicited broadcast Probe Response frames to be
+          # transmitted for in-band discovery. Refer to
+          # IEEE P802.11ax/D8.0 26.17.2.3.2, AP behavior for fast passive scanning.
+          # Valid range: 0..20 TUs; default is 0 (disabled)
+          unsol_bcast_probe_resp_interval = 20;
         };
 
         networks.wl6g = {
