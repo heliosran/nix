@@ -16,6 +16,11 @@ let
     wds_sta = 1;
     bridge = "br-lan";
 
+    # Disassociate stations based on excessive transmission failures or other
+    # indications of connection loss. This depends on the driver capabilities and
+    # may not be available with all drivers.
+    disassoc_low_ack = 1;
+
     # Indoor environment only
     country3 = "0x49";
 
@@ -29,6 +34,61 @@ let
     # Allow PMK cache to be shared opportunistically among configured interfaces
     # and BSSes (i.e., all configurations within a single hostapd process).
     okc = 1;
+
+    # Chosen by fair dice roll. Guaranteed to be random.
+    he_bss_color = 4;
+
+    # Enable reduced neighbor reporting (RNR)
+    rnr = 1;
+
+    # -----------------------------------
+    # Magic OpenWRT numbers from here on
+    # -----------------------------------
+
+    # BSS Load update period (in BUs)
+    # This field is used to enable and configure adding a BSS Load element into
+    # Beacon and Probe Response frames.
+    bss_load_update_period = 60;
+
+    # Channel utilization averaging period (in BUs)
+    # This field is used to enable and configure channel utilization average
+    # calculation with bss_load_update_period. This should be in multiples of
+    # bss_load_update_period for more accurate calculation.
+    chan_util_avg_period = 600;
+
+    # WMM-PS Unscheduled Automatic Power Save Delivery [U-APSD]
+    # Enable this flag if U-APSD supported outside hostapd (eg., Firmware/driver)
+    uapsd_advertisement_enabled = 1;
+
+    he_default_pe_duration = 4;
+    he_mu_edca_ac_be_aci = 0;
+    he_mu_edca_ac_be_aifsn = 8;
+    he_mu_edca_ac_be_ecwmax = 10;
+    he_mu_edca_ac_be_ecwmin = 9;
+    he_mu_edca_ac_be_timer = 255;
+    he_mu_edca_ac_bk_aci = 1;
+    he_mu_edca_ac_bk_aifsn = 15;
+    he_mu_edca_ac_bk_ecwmax = 10;
+    he_mu_edca_ac_bk_ecwmin = 9;
+    he_mu_edca_ac_bk_timer = 255;
+    he_mu_edca_ac_vi_aci = 2;
+    he_mu_edca_ac_vi_aifsn = 5;
+    he_mu_edca_ac_vi_ecwmax = 7;
+    he_mu_edca_ac_vi_ecwmin = 5;
+    he_mu_edca_ac_vi_timer = 255;
+    he_mu_edca_ac_vo_aci = 3;
+    he_mu_edca_ac_vo_aifsn = 5;
+    he_mu_edca_ac_vo_ecwmax = 7;
+    he_mu_edca_ac_vo_ecwmin = 5;
+    he_mu_edca_ac_vo_timer = 255;
+    he_mu_edca_qos_info_param_count = 0;
+    he_mu_edca_qos_info_q_ack = 0;
+    he_mu_edca_qos_info_queue_request = 0;
+    he_mu_edca_qos_info_txop_request = 0;
+    he_rts_threshold = 1023;
+    he_spr_sr_control = 3;
+    qos_map_set = "0,0,2,16,1,1,255,255,18,22,24,38,40,40,44,46,48,56";
+    tx_queue_data2_burst = "2.0";
   };
 
   countryCode = "RU";
@@ -163,8 +223,8 @@ in
             "MU-BEAMFORMEE"
             "RX-ANTENNA-PATTERN"
             "TX-ANTENNA-PATTERN"
-            "SOUNDING-DIMENSION-2"
-            "BF-ANTENNA-3"
+            "SOUNDING-DIMENSION-3"
+            "BF-ANTENNA-4"
           ];
         };
 
@@ -190,10 +250,7 @@ in
           authentication = authSettings // {
             mode = "wpa3-sae-transition";
           };
-          settings = bssSettings // {
-            # enable RNR to advertise our 6GHz BSS on the 5GHz band
-            rnr = 1;
-          };
+          settings = bssSettings;
         };
       };
 
@@ -216,6 +273,7 @@ in
 
         wifi7 = {
           enable = true;
+          # 320 not allowed in RU regdomain
           operatingChannelWidth = "160";
           singleUserBeamformee = true;
           singleUserBeamformer = true;
@@ -238,9 +296,7 @@ in
           # configured with the channel parameter. channel and op_class together can
           # uniquely identify channels across different bands, including the 6 GHz band.
           #
-          # [This is, for some reason, required, even though hostapd has all the information
-          # to figure it out. The failure mode is it looks like it works, but nothing happens.
-          # 134 means 6GHz, 160MHz channel width.]
+          # [134 means 6GHz, 160MHz channel width.]
           op_class = 134;
         };
 
