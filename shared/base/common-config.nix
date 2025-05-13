@@ -64,11 +64,7 @@ in
 
   i18n.defaultLocale = "en_US.UTF-8";
 
-  zramSwap = {
-    enable = true;
-    swapDevices = 1;
-    algorithm = "zstd";
-  };
+  zramSwap.enable = true;
 
   services = {
     openssh = {
