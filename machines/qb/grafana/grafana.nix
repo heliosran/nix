@@ -77,6 +77,10 @@
               access = "proxy";
               url = "http://127.0.0.1:9000/prometheus";
               isDefault = true;
+              jsonData = {
+                prometheusType = "Mimir";
+                timeInterval = "1m"; # Scrape interval configured in Prometheus
+              };
             }
             {
               name = "Loki";
@@ -91,6 +95,17 @@
               uid = "tempo";
               access = "proxy";
               url = "http://127.0.0.1:9190/";
+            }
+            {
+              name = "Mimir Alertmanager";
+              type = "alertmanager";
+              uid = "mimir-alertmanager";
+              access = "proxy";
+              url = "http://127.0.0.1:9000/";
+              jsonData = {
+                handleGrafanaManagedAlerts = true;
+                implementation = "mimir";
+              };
             }
           ];
         };
