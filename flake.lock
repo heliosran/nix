@@ -404,11 +404,11 @@
     "galene": {
       "flake": false,
       "locked": {
-        "lastModified": 1746384264,
-        "narHash": "sha256-Eg6ufuYLFHQQITJdry1tNs8klWg5hR8ZphrsMTmzGfk=",
+        "lastModified": 1747327387,
+        "narHash": "sha256-aYiOP7hRv3umvdno26nY5wXfMvTApTCEJHTMcKT+5pU=",
         "owner": "jech",
         "repo": "galene",
-        "rev": "094eb94784b1af02bc0b7456ffd04c07e5fe0672",
+        "rev": "37710a1994a6d87612290d6f7d5a5fd17f39cc8f",
         "type": "github"
       },
       "original": {
@@ -691,11 +691,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1747321907,
-        "narHash": "sha256-OG53+KzsP9PU/jt7N5zHyD1f3YlafjoQKqcOcUOJFUY=",
+        "lastModified": 1747326604,
+        "narHash": "sha256-aeTH9TQLpP7f55sYp+jy3PzDv7OpLS7CQVegSOHg/Uw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1e0b920b4cc883237bf2bb1b1d22db7451bee188",
+        "rev": "f5ff6a9f15938c9135e57f2e40f1801c206ff177",
         "type": "github"
       },
       "original": {
