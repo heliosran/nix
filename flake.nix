@@ -272,9 +272,9 @@
         f: with f; {
           nixpkgs = [
             # Mesa 24.1
-            (npr 399388 "sha256-/lcDctuGu9GfaSTKNIEkRMSRscfZxHc2FMmGE7q0G2o=")
+            (npr 399388 "sha256-PiJWjme8pei5Pb6lyYFyFyyjMowd2yhVjQu3UyZN8+I=")
             # opencloud
-            (npr 404891 "sha256-6GEwn88gX1cbGbJ4ReVEYFt83WnZ7xaaaNlIhUj5aWc=")
+            (npr 404891 "sha256-58FoYGrduBfusEWfJ20hip0/DM4ODb+gHQNqzY6zChk=")
           ];
         };
     }; {
