@@ -61,7 +61,7 @@ in
       package = pkgs.galene.overrideAttrs {
         src = inputs.galene;
 
-        vendorHash = "sha256-q4V0NaVdhBRa1RhWaITcUjChth+7bFYWdnIPoh0vduY=";
+        vendorHash = "sha256-Kfn22BggUP0eLAgHILKZjZFk7/DHg4qAsdv6D4aEm94=";
       };
 
       httpAddress = "127.0.0.1";
