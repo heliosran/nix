@@ -275,6 +275,8 @@
             (npr 399388 "sha256-PiJWjme8pei5Pb6lyYFyFyyjMowd2yhVjQu3UyZN8+I=")
             # opencloud
             (npr 404891 "sha256-58FoYGrduBfusEWfJ20hip0/DM4ODb+gHQNqzY6zChk=")
+            # Plasma 6.4
+            (npr 407400 "sha256-J/oFgT9h+RsZfFMP5c44JDYFgAUTutOzTwuWKYEia5Q=")
           ];
         };
     }; {
