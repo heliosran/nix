@@ -100,7 +100,6 @@ in
 
               # Sync
               "opencloud"
-              "syncthing"
             ];
           };
         };

@@ -20,7 +20,6 @@
 
       ktailctl
       opencloud-desktop
-      syncthingtray
 
       piper
     ];
@@ -266,6 +265,4 @@
       gtk-decoration-layout = "icon:minimize,maximize,close";
     };
   };
-
-  services.syncthing.enable = true;
 }

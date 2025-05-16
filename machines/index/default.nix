@@ -31,7 +31,6 @@
 
     ./opencloud.nix
     ./paperless.nix
-    ./syncthing.nix
 
     # ../../utils/upgrade-postgres.nix
   ];

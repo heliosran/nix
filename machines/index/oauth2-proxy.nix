@@ -20,7 +20,6 @@
         "lidarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
         "bazarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
         "bitmagnet.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
-        "syncthing.ts.0upti.me".allowed_groups = [ "sync_users@auth.0upti.me" ];
       };
     };
   };
