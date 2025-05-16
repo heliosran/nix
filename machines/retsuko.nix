@@ -26,6 +26,7 @@
   hardware = {
     cpu.intel.updateMicrocode = true;
     enableRedistributableFirmware = true;
+    graphics.extraPackages = [ pkgs.intel-media-driver ];
   };
 
   services = {
@@ -49,4 +50,13 @@
   };
 
   powerManagement.cpuFreqGovernor = "powersave";
+
+  home-manager.users.k900.programs.plasma.input.touchpads = [
+    {
+      vendorId = "1267";
+      productId = "12926";
+      name = "ELAN06FA:00 04F3:327E Touchpad";
+      naturalScroll = true;
+    }
+  ];
 }
