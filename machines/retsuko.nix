@@ -34,6 +34,12 @@
     hardware.bolt.enable = true;
     # enable fingerprint auth
     fprintd.enable = true;
+
+    # xruns
+    pipewire.extraConfig = {
+      pipewire."99-quantum"."context.properties"."default.clock.min-quantum" = 1024;
+      pipewire-pulse."99-quantum"."pulse.properties"."pulse.min.quantum" = "1024/48000";
+    };
   };
 
   fileSystems = {
