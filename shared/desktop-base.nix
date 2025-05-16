@@ -70,7 +70,7 @@
   networking = {
     networkmanager = {
       enable = true;
-      plugins = lib.mkForce [ ];
+      plugins = lib.mkOverride 99 [ ];
       wifi.backend = "iwd";
       connectionConfig."connection.mdns" = 2; # enabled
     };

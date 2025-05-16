@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [ ../shared/desktop.nix ];
 
@@ -21,13 +21,19 @@
     };
   };
 
+  networking.networkmanager.plugins = lib.mkForce [ pkgs.networkmanager-openvpn ];
+
   hardware = {
     cpu.intel.updateMicrocode = true;
     enableRedistributableFirmware = true;
   };
 
-  # enable Thunderbolt/USB4
-  services.hardware.bolt.enable = true;
+  services = {
+    # enable Thunderbolt/USB4
+    hardware.bolt.enable = true;
+    # enable fingerprint auth
+    fprintd.enable = true;
+  };
 
   fileSystems = {
     "/" = {

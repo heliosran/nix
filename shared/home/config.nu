@@ -313,6 +313,10 @@ def bump [] {
   if (".git" | path exists) { git ci -m "chore: bump" }
 }
 
+def dcvpn () {
+  $"vpn.secrets.password:(rbw totp 'Avito VPN')" | sudo nmcli c up id dc passwd-file /dev/stdin
+}
+
 alias code = win code
 alias winget = win winget.exe
 
