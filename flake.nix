@@ -352,6 +352,12 @@
           allowLocalDeployment = true;
         };
 
+        # Work laptop
+        retsuko = mkSystem {
+          hostname = "retsuko";
+          allowLocalDeployment = true;
+        };
+
         # Personal laptop (old)
         # yuki = mkSystem { hostname = "yuki"; };
         # yuki-wsl = mkWslSystem { hostname = "yuki"; };
