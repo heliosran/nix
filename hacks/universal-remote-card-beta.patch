@@ -1,0 +1,26 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+index 12d7b3f63520..d59797976b3e 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+@@ -6,18 +6,18 @@
+ 
+ buildNpmPackage rec {
+   pname = "universal-remote-card";
+-  version = "4.4.4";
++  version = "4.5.0-beta.002";
+ 
+   src = fetchFromGitHub {
+     owner = "Nerwyn";
+     repo = "android-tv-card";
+     rev = version;
+-    hash = "sha256-+FBNhN1sW4tjwWxGXAnKIPDR5gZtKoekh/N8mioXo+8=";
++    hash = "sha256-WEI2LN9rsamiAcjTge3iWS3HlPWUgSJ4Oo9cAqRJwME=";
+   };
+ 
+   patches = [ ./dont-call-git.patch ];
+ 
+-  npmDepsHash = "sha256-KzxcEItSMTAeARjYRCmGjEIGuMLrdFjs+3AfcLr6AHc=";
++  npmDepsHash = "sha256-YUYwEWO72iRIs1GLJep26NvhjYRWvkogUm+MEdKV02k=";
+ 
+   installPhase = ''
+     runHook preInstall

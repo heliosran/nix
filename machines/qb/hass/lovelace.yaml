@@ -186,7 +186,7 @@ decluttering_templates:
       rows:
         - - power
         - - touchpad
-          - navigation_buttons
+          - circlepad
           - slider
         - - back
           - home
