@@ -74,6 +74,7 @@
       wifi.backend = "iwd";
       connectionConfig."connection.mdns" = 2; # enabled
     };
+    wireless.iwd.settings.General.Country = "RU";
     firewall.enable = false;
   };
 
