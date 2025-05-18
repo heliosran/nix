@@ -199,44 +199,6 @@ decluttering_templates:
           - fast_forward
           - null
       custom_actions:
-        - type: circlepad
-          name: circlepad
-          tap_action:
-            action: key
-            key: DPAD_CENTER
-            remote_id: '[[remote_id]]'
-          up:
-            icon: mdi:chevron-up
-            tap_action:
-              action: key
-              key: DPAD_UP
-              remote_id: '[[remote_id]]'
-            hold_action:
-              action: repeat
-          down:
-            icon: mdi:chevron-down
-            tap_action:
-              action: key
-              key: DPAD_DOWN
-              remote_id: '[[remote_id]]'
-            hold_action:
-              action: repeat
-          left:
-            icon: mdi:chevron-left
-            tap_action:
-              action: key
-              key: DPAD_LEFT
-              remote_id: '[[remote_id]]'
-            hold_action:
-              action: repeat
-          right:
-            icon: mdi:chevron-right
-            tap_action:
-              action: key
-              key: DPAD_RIGHT
-              remote_id: '[[remote_id]]'
-            hold_action:
-              action: repeat
         - type: button
           name: power
           icon: mdi:power
@@ -252,6 +214,7 @@ decluttering_templates:
         - type: button
           name: back
           icon: mdi:keyboard-backspace
+          keypress: Backspace
           tap_action:
             action: key
             key: BACK
