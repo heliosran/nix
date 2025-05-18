@@ -19,8 +19,6 @@
     ./grafana/mimir.nix
     ./grafana/tempo.nix
 
-    ./grafana/blackbox_exporter.nix
-
     ./grafana/scrape_akane.nix
     ./grafana/scrape_sayaka.nix
 

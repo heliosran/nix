@@ -19,6 +19,12 @@ prometheus.exporter.blackbox "default" {
 		address = "google.com"
 	}
 
+	target {
+		name    = "ipv4-vpn"
+		module  = "icmp_v4"
+		address = "10.11.0.1"
+	}
+	
 	// target {
 	// 	name    = "ipv6"
 	// 	module  = "icmp_v6"

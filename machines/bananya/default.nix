@@ -8,6 +8,7 @@
 
     ../../shared/applications/tailscale.nix
 
+    ./blackbox_exporter.nix
     ./ddns.nix
     ./dhcp.nix
     ./dns.nix
