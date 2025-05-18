@@ -1,11 +1,11 @@
 groups:
 - name: Home
   rules:
-  - alert: NetworkDown
-    expr: probe_success{instance="google.com"} < 1
-    for: 30s
-    annotations:
-      summary: Home network is down
+  # - alert: NetworkDown
+  #   expr: probe_success{instance="google.com"} < 1
+  #   for: 30s
+  #   annotations:
+  #     summary: Home network is down
   - alert: TooMuchCO2
     expr: scd4x_co2 > 1000
     for: 30s
