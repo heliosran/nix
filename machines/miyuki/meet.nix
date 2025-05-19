@@ -29,6 +29,7 @@
       LOGOUT_REDIRECT_URL = "https://meet.0upti.me/";
       LIVEKIT_API_URL = "https://meet.0upti.me/livekit";
       LIVEKIT_API_KEY = "meet";
+      FRONTEND_IS_SILENT_LOGING_ENABLED = "0";
     };
 
     environmentFile = "/run/agenix/meet";
