@@ -138,4 +138,14 @@ with keys;
     k900
     qb
   ];
+
+  "meet.age".publicKeys = [
+    k900
+    miyuki
+  ];
+
+  "meet-livekit.age".publicKeys = [
+    k900
+    miyuki
+  ];
 }

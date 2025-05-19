@@ -275,6 +275,8 @@
             (npr 399388 "sha256-PiJWjme8pei5Pb6lyYFyFyyjMowd2yhVjQu3UyZN8+I=")
             # opencloud
             (npr 404891 "sha256-58FoYGrduBfusEWfJ20hip0/DM4ODb+gHQNqzY6zChk=")
+            # lasuite meet
+            (npr 407742 "sha256-lcZWBrAsH/YIGqDK3rc6wanFrCSyLwyc3oIgdTpUh9w=")
             # Plasma 6.4
             (npr 407400 "sha256-m3Gh4+0fsvJijgg5N0xZznhkFVeTNN7QEJbMkZYVBj4=")
           ];

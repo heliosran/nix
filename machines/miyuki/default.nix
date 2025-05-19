@@ -34,6 +34,7 @@
     ../../shared/applications/server/shadowsocks.nix
 
     ./galene
+    ./meet.nix
 
     ./0uptime-api.nix
     ./0uptime-ui.nix
