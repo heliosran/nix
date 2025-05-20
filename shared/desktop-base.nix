@@ -115,6 +115,7 @@
 
     resolved.enable = true;
     fstrim.enable = true;
+    fwupd.enable = true;
   };
 
   security = {
