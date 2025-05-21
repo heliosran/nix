@@ -276,7 +276,8 @@
             # opencloud
             (npr 404891 "sha256-4diDlJEv2a70xhIPKCFebF/Jd+GSJ4bo5E38D0s8m/o=")
             # lasuite meet
-            (npr 407742 "sha256-YbQYfkg9htN5Ok/xxJiD0tBLqgu1bovqeJd2xgS0foU=")
+            # (npr 407742 "sha256-YbQYfkg9htN5Ok/xxJiD0tBLqgu1bovqeJd2xgS0foU=")
+            ./hacks/lasuite-meet.patch
             # Plasma 6.4
             (npr 407400 "sha256-9Hkc/qn0W3hlYZ5LDExDCah222o1HwLQ9x30wIziL38=")
           ];

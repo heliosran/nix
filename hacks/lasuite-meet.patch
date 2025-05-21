@@ -1,0 +1,1584 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index dbc62a4edb36..c994663ca72c 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -70,6 +70,8 @@ Alongside many enhancements to NixOS modules and general system improvements, th
+ 
+ - [Yggdrasil-Jumper](https://github.com/one-d-wide/yggdrasil-jumper) is an independent project that aims to transparently reduce latency of a connection over Yggdrasil network, utilizing NAT traversal to automatically bypass intermediary nodes.
+ 
++- [SuiteNumérique meet](https://github.com/suitenumerique/meet) is an open source alternative to Google Meet and Zoom powered by LiveKit: HD video calls, screen sharing, and chat features. Built with Django and React.
++
+ - [xpad-noone](https://github.com/medusalix/xpad-noone) is the original upstream xpad driver from the Linux kernel with support for Xbox One controllers removed， especially useful for people who want to use an XBox One controller under the xone driver and an Xbox 360 controller under the xpad driver at the same time. Available as [hardware.xpad-noone](options.html#hardware.xpad-noone).
+ 
+ - [uMurmur](https://umurmur.net), minimalistic Mumble server primarily targeted to run on embedded computers. Available as [services.umurmur](options.html#opt-services.umurmur).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a0889ddc18b5..a28193e9e5bb 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1579,6 +1579,7 @@
+   ./services/web-apps/kimai.nix
+   ./services/web-apps/komga.nix
+   ./services/web-apps/lanraragi.nix
++  ./services/web-apps/lasuite-meet.nix
+   ./services/web-apps/lemmy.nix
+   ./services/web-apps/limesurvey.nix
+   ./services/web-apps/mainsail.nix
+diff --git a/nixos/modules/services/web-apps/lasuite-meet.nix b/nixos/modules/services/web-apps/lasuite-meet.nix
+new file mode 100644
+index 000000000000..eb188cd41ce9
+--- /dev/null
++++ b/nixos/modules/services/web-apps/lasuite-meet.nix
+@@ -0,0 +1,444 @@
++{
++  config,
++  lib,
++  pkgs,
++  utils,
++  ...
++}:
++let
++  inherit (lib)
++    getExe
++    mapAttrs
++    mkEnableOption
++    mkIf
++    mkPackageOption
++    mkOption
++    types
++    optional
++    optionalString
++    ;
++
++  cfg = config.services.lasuite-meet;
++
++  pythonEnvironment = mapAttrs (
++    _: value:
++    if value == null then
++      "None"
++    else if value == true then
++      "True"
++    else if value == false then
++      "False"
++    else
++      toString value
++  ) cfg.settings;
++
++  commonServiceConfig = {
++    RuntimeDirectory = "lasuite-meet";
++    StateDirectory = "lasuite-meet";
++    WorkingDirectory = "/var/lib/lasuite-meet";
++
++    User = "lasuite-meet";
++    DynamicUser = true;
++    SupplementaryGroups = mkIf cfg.redis.createLocally [
++      config.services.redis.servers.lasuite-meet.group
++    ];
++    # hardening
++    AmbientCapabilities = "";
++    CapabilityBoundingSet = [ "" ];
++    DevicePolicy = "closed";
++    LockPersonality = true;
++    NoNewPrivileges = true;
++    PrivateDevices = true;
++    PrivateTmp = true;
++    PrivateUsers = true;
++    ProcSubset = "pid";
++    ProtectClock = true;
++    ProtectControlGroups = true;
++    ProtectHome = true;
++    ProtectHostname = true;
++    ProtectKernelLogs = true;
++    ProtectKernelModules = true;
++    ProtectKernelTunables = true;
++    ProtectProc = "invisible";
++    ProtectSystem = "strict";
++    RemoveIPC = true;
++    RestrictAddressFamilies = [
++      "AF_INET"
++      "AF_INET6"
++      "AF_UNIX"
++    ];
++    RestrictNamespaces = true;
++    RestrictRealtime = true;
++    RestrictSUIDSGID = true;
++    SystemCallArchitectures = "native";
++    MemoryDenyWriteExecute = true;
++    EnvironmentFile = optional (cfg.environmentFile != null) cfg.environmentFile;
++    UMask = "0077";
++  };
++in
++{
++  options.services.lasuite-meet = {
++    enable = mkEnableOption "SuiteNumérique Meet";
++
++    backendPackage = mkPackageOption pkgs "lasuite-meet" { };
++
++    frontendPackage = mkPackageOption pkgs "lasuite-meet-frontend" { };
++
++    bind = mkOption {
++      type = types.str;
++      default = "unix:/run/lasuite-meet/gunicorn.sock";
++      example = "127.0.0.1:8000";
++      description = ''
++        The path, host/port or file descriptior to bind the gunicorn socket to.
++
++        See  <https://docs.gunicorn.org/en/stable/settings.html#bind> for possible options.
++      '';
++    };
++
++    enableNginx = mkEnableOption "enable and configure Nginx for reverse proxying" // {
++      default = true;
++    };
++
++    secretKeyPath = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = ''
++        Path to the Django secret key.
++
++        The key can be generated using:
++        ```
++        python3 -c 'import secrets; print(secrets.token_hex())'
++        ```
++
++        If not set, the secret key will be automatically generated.
++      '';
++    };
++
++    postgresql = {
++      createLocally = mkEnableOption "Configure local PostgreSQL database server for meet";
++    };
++
++    redis = {
++      createLocally = mkEnableOption "Configure local Redis cache server for meet";
++    };
++
++    livekit = {
++      enable = mkEnableOption "Configure local livekit server" // {
++        default = true;
++      };
++
++      openFirewall = mkEnableOption "Open firewall ports for livekit";
++
++      keyFile = mkOption {
++        type = lib.types.path;
++        description = ''
++          LiveKit key file holding one or multiple application secrets.
++          Use `livekit-server generate-keys` to generate a random key name and secret.
++
++          The file should have the YAML format `<keyname>: <secret>`.
++          Example:
++          `lasuite-meet: f6lQGaHtM5HfgZjIcec3cOCRfiDqIine4CpZZnqdT5cE`
++
++          Individual key/secret pairs need to be passed to clients to connect to this instance.
++        '';
++
++      };
++
++      settings = mkOption {
++        type = types.attrs;
++        default = { };
++        description = ''
++          Settings to pass to the livekit server.
++
++          See `services.livekit.settings` for more details.
++        '';
++      };
++    };
++
++    gunicorn = {
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [
++          "--name=meet"
++          "--workers=3"
++        ];
++        description = ''
++          Extra arguments to pass to the gunicorn process.
++        '';
++      };
++    };
++
++    celery = {
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = ''
++          Extra arguments to pass to the celery process.
++        '';
++      };
++    };
++
++    domain = mkOption {
++      type = types.str;
++      description = ''
++        Domain name of the meet instance.
++      '';
++    };
++
++    settings = mkOption {
++      type = types.submodule {
++        freeformType = types.attrsOf (
++          types.nullOr (
++            types.oneOf [
++              types.str
++              types.bool
++              types.path
++              types.int
++            ]
++          )
++        );
++
++        options = {
++          DJANGO_CONFIGURATION = mkOption {
++            type = types.str;
++            internal = true;
++            default = "Production";
++            description = "The configuration that Django will use";
++          };
++
++          DJANGO_SETTINGS_MODULE = mkOption {
++            type = types.str;
++            internal = true;
++            default = "meet.settings";
++            description = "The configuration module that Django will use";
++          };
++
++          DJANGO_SECRET_KEY_FILE = mkOption {
++            type = types.path;
++            default =
++              if cfg.secretKeyPath == null then "/var/lib/lasuite-meet/django_secret_key" else cfg.secretKeyPath;
++            description = "The path to the file containing Django's secret key";
++          };
++
++          DATA_DIR = mkOption {
++            type = types.path;
++            default = "/var/lib/lasuite-meet";
++            description = "Path to the data directory";
++          };
++
++          DJANGO_ALLOWED_HOSTS = mkOption {
++            type = types.str;
++            default = if cfg.enableNginx then "localhost,127.0.0.1,${cfg.domain}" else "";
++            defaultText = lib.literalExpression ''
++              if cfg.enableNginx then "localhost,127.0.0.1,$${cfg.domain}" else ""
++            '';
++            description = "Comma-separated list of hosts that are able to connect to the server";
++          };
++
++          DB_NAME = mkOption {
++            type = types.str;
++            default = "lasuite-meet";
++            description = "Name of the database";
++          };
++
++          DB_USER = mkOption {
++            type = types.str;
++            default = "lasuite-meet";
++            description = "User of the database";
++          };
++
++          DB_HOST = mkOption {
++            type = types.nullOr types.str;
++            default = if cfg.postgresql.createLocally then "/run/postgresql" else null;
++            description = "Host of the database";
++          };
++
++          REDIS_URL = mkOption {
++            type = types.nullOr types.str;
++            default =
++              if cfg.redis.createLocally then
++                "unix://${config.services.redis.servers.lasuite-meet.unixSocket}?db=0"
++              else
++                null;
++            description = "URL of the redis backend";
++          };
++
++          CELERY_BROKER_URL = mkOption {
++            type = types.nullOr types.str;
++            default =
++              if cfg.redis.createLocally then
++                "redis+socket://${config.services.redis.servers.lasuite-meet.unixSocket}?db=1"
++              else
++                null;
++            description = "URL of the redis backend for celery";
++          };
++
++          LIVEKIT_API_URL = mkOption {
++            type = types.nullOr types.str;
++            default = if cfg.enableNginx && cfg.livekit.enable then "http://${cfg.domain}/livekit" else null;
++            defaultText = lib.literalExpression ''
++              if cfg.enableNginx && cfg.livekit.enable then
++                "http://$${cfg.domain}/livekit"
++              else
++                null
++            '';
++            description = "URL to the livekit server";
++          };
++        };
++      };
++
++      default = { };
++      example = ''
++        {
++          DJANGO_ALLOWED_HOSTS = "*";
++        }
++      '';
++      description = ''
++        Configuration options of meet.
++        See https://github.com/suitenumerique/meet/blob/v${cfg.backendPackage.version}/docs/env.md
++        `REDIS_URL` and `CELERY_BROKER_URL` are set if `services.lasuite-meet.redis.createLocally` is true.
++        `DB_NAME` `DB_USER` and `DB_HOST` are set if `services.lasuite-meet.postgresql.createLocally` is true.
++      '';
++    };
++
++    environmentFile = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = ''
++        Path to environment file.
++
++        This can be useful to pass secrets to meet via tools like `agenix` or `sops`.
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services.lasuite-meet = {
++      description = "Meet from SuiteNumérique";
++      after =
++        [ "network.target" ]
++        ++ (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-meet.service");
++
++      wants =
++        (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-meet.service");
++
++      wantedBy = [ "multi-user.target" ];
++
++      preStart = ''
++        ln -sfT ${cfg.backendPackage}/share/static /var/lib/lasuite-meet/static
++
++        if [ ! -f .version ]; then
++          touch .version
++        fi
++
++        if [ "${cfg.backendPackage.version}" != "$(cat .version)" ]; then
++          ${getExe cfg.backendPackage} migrate
++          echo -n "${cfg.backendPackage.version}" > .version
++        fi
++        ${optionalString (cfg.secretKeyPath == null) ''
++          if [[ ! -f /var/lib/lasuite-meet/django_secret_key ]]; then
++            (
++              umask 0377
++              tr -dc A-Za-z0-9 < /dev/urandom | head -c64 | ${pkgs.moreutils}/bin/sponge /var/lib/lasuite-meet/django_secret_key
++            )
++          fi
++        ''}
++      '';
++
++      environment = pythonEnvironment;
++
++      serviceConfig = {
++        ExecStart = utils.escapeSystemdExecArgs (
++          [
++            (lib.getExe' cfg.backendPackage "gunicorn")
++            "--bind=${cfg.bind}"
++          ]
++          ++ cfg.gunicorn.extraArgs
++          ++ [ "meet.wsgi:application" ]
++        );
++      } // commonServiceConfig;
++    };
++
++    systemd.services.lasuite-meet-celery = {
++      description = "Meet Celery broker from SuiteNumérique";
++      after =
++        [ "network.target" ]
++        ++ (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-meet.service");
++
++      wants =
++        (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-meet.service");
++
++      wantedBy = [ "multi-user.target" ];
++
++      environment = pythonEnvironment;
++
++      serviceConfig = {
++        ExecStart = utils.escapeSystemdExecArgs (
++          [ (lib.getExe' cfg.backendPackage "celery") ]
++          ++ cfg.celery.extraArgs
++          ++ [
++            "--app=meet.celery_app"
++            "worker"
++          ]
++        );
++      } // commonServiceConfig;
++    };
++
++    services.postgresql = mkIf cfg.postgresql.createLocally {
++      enable = true;
++      ensureDatabases = [ "lasuite-meet" ];
++      ensureUsers = [
++        {
++          name = "lasuite-meet";
++          ensureDBOwnership = true;
++        }
++      ];
++    };
++
++    services.redis.servers.lasuite-meet = mkIf cfg.redis.createLocally { enable = true; };
++
++    services.livekit = mkIf cfg.livekit.enable {
++      inherit (cfg.livekit)
++        enable
++        settings
++        keyFile
++        openFirewall
++        ;
++    };
++
++    services.nginx = mkIf cfg.enableNginx {
++      enable = true;
++
++      virtualHosts.${cfg.domain} = {
++        root = cfg.frontendPackage;
++
++        extraConfig = ''
++          error_page 404 = /index.html;
++        '';
++
++        locations."/api" = {
++          proxyPass = "http://${cfg.bind}";
++          recommendedProxySettings = true;
++        };
++
++        locations."/admin" = {
++          proxyPass = "http://${cfg.bind}";
++          recommendedProxySettings = true;
++        };
++
++        locations."/livekit" = mkIf cfg.livekit.enable {
++          proxyPass = "http://localhost:${toString config.services.livekit.settings.port}";
++          recommendedProxySettings = true;
++          proxyWebsockets = true;
++          extraConfig = ''
++            rewrite ^/livekit/(.*)$ /$1 break;
++          '';
++        };
++      };
++    };
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 03a736fdd7dc..82d738f01ef7 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -710,6 +710,7 @@ in
+   ladybird = handleTest ./ladybird.nix { };
+   languagetool = handleTest ./languagetool.nix { };
+   lanraragi = handleTest ./lanraragi.nix { };
++  lasuite-meet = runTest ./web-apps/lasuite-meet.nix;
+   latestKernel.login = handleTest ./login.nix { latestKernel = true; };
+   lavalink = runTest ./lavalink.nix;
+   leaps = handleTest ./leaps.nix { };
+diff --git a/nixos/tests/web-apps/lasuite-meet.nix b/nixos/tests/web-apps/lasuite-meet.nix
+new file mode 100644
+index 000000000000..617cb807bdb3
+--- /dev/null
++++ b/nixos/tests/web-apps/lasuite-meet.nix
+@@ -0,0 +1,145 @@
++{ lib, ... }:
++let
++  domain = "meet.local";
++  oidcDomain = "127.0.0.1:8080";
++in
++
++{
++  name = "lasuite-meet";
++  meta.maintainers = with lib.maintainers; [
++    soyouzpanda
++  ];
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      virtualisation.memorySize = 4 * 1024;
++
++      networking.hosts."127.0.0.1" = [ domain ];
++
++      environment.systemPackages = with pkgs; [
++        jq
++      ];
++
++      services.lasuite-meet = {
++        enable = true;
++        enableNginx = true;
++        livekit = {
++          enable = true;
++          keyFile = pkgs.writeText "lasuite-meet-livekit-keys" ''
++            lasuite-meet: ca50qKzxEXVIu61wHshAyJNzlWw8vlIwUuzxQbUK1rG
++          '';
++        };
++        redis.createLocally = true;
++        postgresql.createLocally = true;
++
++        inherit domain;
++
++        settings = {
++          DJANGO_SECRET_KEY_FILE = pkgs.writeText "django-secret-file" ''
++            8540db59c03943d48c3ed1a0f96ce3b560e0f45274f120f7ee4dace3cc366a6b
++          '';
++
++          OIDC_OP_JWKS_ENDPOINT = "http://${oidcDomain}/dex/keys";
++          OIDC_OP_AUTHORIZATION_ENDPOINT = "http://${oidcDomain}/dex/auth/mock";
++          OIDC_OP_TOKEN_ENDPOINT = "http://${oidcDomain}/dex/token";
++          OIDC_OP_USER_ENDPOINT = "http://${oidcDomain}/dex/userinfo";
++          OIDC_RP_CLIENT_ID = "lasuite-meet";
++          OIDC_RP_SIGN_ALGO = "RS256";
++          OIDC_RP_SCOPES = "openid email";
++          OIDC_RP_CLIENT_SECRET = "lasuitemeetclientsecret";
++
++          LOGIN_REDIRECT_URL = "http://${domain}";
++          LOGIN_REDIRECT_URL_FAILURE = "http://${domain}";
++          LOGOUT_REDIRECT_URL = "http://${domain}";
++
++          LIVEKIT_API_KEY = "lasuite-meet";
++          LIVEKIT_API_SECRET = "ca50qKzxEXVIu61wHshAyJNzlWw8vlIwUuzxQbUK1rG";
++
++          # Disable HTTPS feature in tests because we're running on a HTTP connection
++          DJANGO_SECURE_PROXY_SSL_HEADER = "";
++          DJANGO_SECURE_SSL_REDIRECT = false;
++          DJANGO_CSRF_COOKIE_SECURE = false;
++          DJANGO_SESSION_COOKIE_SECURE = false;
++          DJANGO_CSRF_TRUSTED_ORIGINS = "http://*";
++        };
++      };
++
++      services.dex = {
++        enable = true;
++        settings = {
++          issuer = "http://${oidcDomain}/dex";
++          storage = {
++            type = "postgres";
++            config.host = "/var/run/postgresql";
++          };
++          web.http = "127.0.0.1:8080";
++          oauth2.skipApprovalScreen = true;
++          staticClients = [
++            {
++              id = "lasuite-meet";
++              name = "Meet";
++              redirectURIs = [ "http://${domain}/api/v1.0/callback/" ];
++              secretFile = "/etc/dex/lasuite-meet";
++            }
++          ];
++          connectors = [
++            {
++              type = "mockPassword";
++              id = "mock";
++              name = "Example";
++              config = {
++                username = "admin";
++                password = "password";
++              };
++            }
++          ];
++        };
++      };
++
++      environment.etc."dex/lasuite-meet" = {
++        mode = "0400";
++        user = "dex";
++        text = "lasuitemeetclientsecret";
++      };
++
++      services.postgresql = {
++        enable = true;
++        ensureDatabases = [ "dex" ];
++        ensureUsers = [
++          {
++            name = "dex";
++            ensureDBOwnership = true;
++          }
++        ];
++      };
++    };
++
++  testScript = ''
++    with subtest("Wait for units to start"):
++      machine.wait_for_unit("dex.service")
++      machine.wait_for_unit("lasuite-meet.service")
++      machine.wait_for_unit("lasuite-meet-celery.service")
++
++    with subtest("Wait for web servers to start"):
++      machine.wait_until_succeeds("curl -fs 'http://${domain}/api/v1.0/authenticate/'", timeout=120)
++      machine.wait_until_succeeds("curl -fs '${oidcDomain}/dex/auth/mock?client_id=lasuite-meet&response_type=code&redirect_uri=http://${domain}/api/v1.0/callback/&scope=openid'", timeout=120)
++
++    with subtest("Login"):
++      state, nonce = machine.succeed("curl -fs -c cjar 'http://${domain}/api/v1.0/authenticate/' -w '%{redirect_url}' | sed -n 's/.*state=\\(.*\\)&nonce=\\(.*\\)/\\1 \\2/p'").strip().split(' ')
++
++      oidc_state = machine.succeed(f"curl -fs '${oidcDomain}/dex/auth/mock?client_id=lasuite-meet&response_type=code&redirect_uri=http://${domain}/api/v1.0/callback/&scope=openid+email&state={state}&nonce={nonce}' | sed -n 's/.*state=\\(.*\\)\">.*/\\1/p'").strip()
++
++      code = machine.succeed(f"curl -fs '${oidcDomain}/dex/auth/mock/login?back=&state={oidc_state}' -d 'login=admin&password=password' -w '%{{redirect_url}}' | sed -n 's/.*code=\\(.*\\)&.*/\\1/p'").strip()
++      print(f"Got approval code {code}")
++
++      machine.succeed(f"curl -fs -c cjar -b cjar 'http://${domain}/api/v1.0/callback/?code={code}&state={state}'")
++
++    with subtest("Create a document"):
++      csrf_token = machine.succeed("grep csrftoken cjar | cut -f 7 | tr -d '\n'")
++
++      room_id = machine.succeed(f"curl -fs -c cjar -b cjar 'http://${domain}/api/v1.0/rooms/' -X POST -H 'Content-Type: application/json' -H 'X-CSRFToken: {csrf_token}' -H 'Referer: http://${domain}' -d '{{\"name\": \"aaa-bbbb-ccc\"}}' | jq .id -r").strip()
++
++      print(f"Created room with id {room_id}")
++  '';
++}
+diff --git a/pkgs/by-name/la/lasuite-meet-frontend/package.nix b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
+new file mode 100644
+index 000000000000..066dc84be625
+--- /dev/null
++++ b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  buildNpmPackage,
++}:
++
++buildNpmPackage rec {
++  pname = "lasuite-meet-frontend";
++  version = "0.1.22";
++
++  src = fetchFromGitHub {
++    owner = "suitenumerique";
++    repo = "meet";
++    tag = "v${version}";
++    hash = "sha256-RrvYSN3fe1U2yPRDiWO4FnWkKrrIl++xVF2YGYej0lE=";
++  };
++
++  sourceRoot = "source/src/frontend";
++
++  npmDeps = fetchNpmDeps {
++    inherit version src;
++    sourceRoot = "source/src/frontend";
++    hash = "sha256-D0Pxd++vbT56mLbBU5j6HBrbYGGa6Iz25zVJMDudsCY=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    npm run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r dist $out
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Open source alternative to Google Meet and Zoom powered by LiveKit: HD video calls, screen sharing, and chat features. Built with Django and React";
++    homepage = "https://github.com/suitenumerique/meet";
++    changelog = "https://github.com/suitenumerique/meet/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ soyouzpanda ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/by-name/la/lasuite-meet/environment_variables.patch b/pkgs/by-name/la/lasuite-meet/environment_variables.patch
+new file mode 100644
+index 000000000000..5c2e1cdb71c2
+--- /dev/null
++++ b/pkgs/by-name/la/lasuite-meet/environment_variables.patch
+@@ -0,0 +1,114 @@
++From bc6bea6b2f26d219163979a9f3eb540f2c9f9ec6 Mon Sep 17 00:00:00 2001
++From: soyouzpanda <soyouzpanda@soyouzpanda.fr>
++Date: Fri, 16 May 2025 23:46:36 +0200
++Subject: [PATCH 2/2] =?UTF-8?q?=F0=9F=94=A7(backend)=20support=20`=5FFILE`?=
++ =?UTF-8?q?=20for=20secret=20environment=20variables?=
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++---
++ meet/settings.py | 43 +++++++++++++++++++++++++++++-------
++ 1 file changed, 35 insertions(+), 8 deletions(-)
++
++diff --git a/meet/settings.py b/meet/settings.py
++index 9c67986..da9819c 100755
++--- a/meet/settings.py
+++++ b/meet/settings.py
++@@ -24,6 +24,33 @@ from sentry_sdk.integrations.logging import ignore_logger
++ # Build paths inside the project like this: BASE_DIR / 'subdir'.
++ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++ 
+++class SecretFileValue(values.Value):
+++    file_suffix = 'FILE'
+++
+++    def setup(self, name):
+++        value = self.default
+++        if self.environ:
+++            full_environ_name = self.full_environ_name(name)
+++            full_environ_name_file = f'{full_environ_name}_{self.file_suffix}'
+++            if full_environ_name_file in os.environ:
+++                filename = os.environ[full_environ_name_file]
+++                if not os.path.exists(filename):
+++                    raise ValueError('Path {0!r} does not exist.'.format(filename))
+++                try:
+++                    file = open(filename, 'r')
+++                    value = self.to_python(file.read().removesuffix("\n"))
+++                    file.close()
+++                except:
+++                    raise ValueError('Path {0!r} cannot be read.'.format(filename))
+++            elif full_environ_name in os.environ:
+++                value = self.to_python(os.environ[full_environ_name])
+++            elif self.environ_required:
+++                raise ValueError('Value {0!r} is required to be set as the '
+++                                 'environment variable {1!r} or {2!r}'
+++                                 .format(name, full_environ_name_file, full_environ_name))
+++        self.value = value
+++        return value
+++
++ 
++ def get_release():
++     """
++@@ -73,7 +100,7 @@ class Base(Configuration):
++ 
++     # Security
++     ALLOWED_HOSTS = values.ListValue([])
++-    SECRET_KEY = values.Value(None)
+++    SECRET_KEY = SecretFileValue(None)
++     SILENCED_SYSTEM_CHECKS = values.ListValue([])
++     ALLOW_UNSECURE_USER_LISTING = values.BooleanValue(
++         False, environ_name="ALLOW_UNSECURE_USER_LISTING", environ_prefix=None
++@@ -128,10 +155,10 @@ class Base(Configuration):
++     AWS_S3_ENDPOINT_URL = values.Value(
++         environ_name="AWS_S3_ENDPOINT_URL", environ_prefix=None
++     )
++-    AWS_S3_ACCESS_KEY_ID = values.Value(
+++    AWS_S3_ACCESS_KEY_ID = SecretFileValue(
++         environ_name="AWS_S3_ACCESS_KEY_ID", environ_prefix=None
++     )
++-    AWS_S3_SECRET_ACCESS_KEY = values.Value(
+++    AWS_S3_SECRET_ACCESS_KEY = SecretFileValue(
++         environ_name="AWS_S3_SECRET_ACCESS_KEY", environ_prefix=None
++     )
++     AWS_S3_REGION_NAME = values.Value(
++@@ -325,7 +352,7 @@ class Base(Configuration):
++     EMAIL_BACKEND = values.Value("django.core.mail.backends.smtp.EmailBackend")
++     EMAIL_HOST = values.Value(None)
++     EMAIL_HOST_USER = values.Value(None)
++-    EMAIL_HOST_PASSWORD = values.Value(None)
+++    EMAIL_HOST_PASSWORD = SecretFileValue(None)
++     EMAIL_PORT = values.PositiveIntegerValue(None)
++     EMAIL_USE_TLS = values.BooleanValue(False)
++     EMAIL_USE_SSL = values.BooleanValue(False)
++@@ -381,7 +408,7 @@ class Base(Configuration):
++     OIDC_RP_CLIENT_ID = values.Value(
++         "meet", environ_name="OIDC_RP_CLIENT_ID", environ_prefix=None
++     )
++-    OIDC_RP_CLIENT_SECRET = values.Value(
+++    OIDC_RP_CLIENT_SECRET = SecretFileValue(
++         None,
++         environ_name="OIDC_RP_CLIENT_SECRET",
++         environ_prefix=None,
++@@ -455,8 +482,8 @@ class Base(Configuration):
++ 
++     # Video conference configuration
++     LIVEKIT_CONFIGURATION = {
++-        "api_key": values.Value(environ_name="LIVEKIT_API_KEY", environ_prefix=None),
++-        "api_secret": values.Value(
+++        "api_key": SecretFileValue(environ_name="LIVEKIT_API_KEY", environ_prefix=None),
+++        "api_secret": SecretFileValue(
++             environ_name="LIVEKIT_API_SECRET", environ_prefix=None
++         ),
++         "url": values.Value(environ_name="LIVEKIT_API_URL", environ_prefix=None),
++@@ -526,7 +553,7 @@ class Base(Configuration):
++         environ_name="MARKETING_SERVICE_CLASS",
++         environ_prefix=None,
++     )
++-    BREVO_API_KEY = values.Value(
+++    BREVO_API_KEY = SecretFileValue(
++         None, environ_name="BREVO_API_KEY", environ_prefix=None
++     )
++     BREVO_API_CONTACT_LIST_IDS = values.ListValue(
++-- 
++2.47.2
++
+diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
+new file mode 100644
+index 000000000000..d8c04cbf772e
+--- /dev/null
++++ b/pkgs/by-name/la/lasuite-meet/package.nix
+@@ -0,0 +1,120 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  nixosTests,
++}:
++let
++  python = python3.override {
++    self = python3;
++    packageOverrides = (self: super: { django = super.django_5_2; });
++  };
++in
++
++python.pkgs.buildPythonApplication rec {
++  pname = "lasuite-meet";
++  version = "0.1.22";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "suitenumerique";
++    repo = "meet";
++    tag = "v${version}";
++    hash = "sha256-RrvYSN3fe1U2yPRDiWO4FnWkKrrIl++xVF2YGYej0lE=";
++  };
++
++  sourceRoot = "source/src/backend";
++
++  patches = [
++    # Support for $ENVIRONMENT_vARIABLE_FILE to be able to pass secret files
++    ./environment_variables.patch
++    # Support configuration throught environment variables for SECURE_*
++    ./secure_settings.patch
++  ];
++
++  build-system = with python.pkgs; [ setuptools ];
++
++  dependencies = with python.pkgs; [
++    aiohttp
++    boto3
++    brevo-python
++    brotli
++    celery
++    django
++    django-configurations
++    django-cors-headers
++    django-countries
++    django-extensions
++    django-lasuite
++    django-parler
++    django-redis
++    django-storages
++    django-timezone-field
++    djangorestframework
++    dockerflow
++    drf-spectacular
++    drf-spectacular-sidecar
++    easy-thumbnails
++    factory-boy
++    gunicorn
++    jsonschema
++    june-analytics-python
++    livekit-api
++    markdown
++    mozilla-django-oidc
++    nested-multipart-parser
++    psycopg
++    pyjwt
++    pyopenssl
++    python-frontmatter
++    redis
++    requests
++    sentry-sdk
++    whitenoise
++  ];
++
++  pythonRelaxDeps = true;
++
++  prePatch = ''
++    substituteInPlace meet/settings.py \
++      --replace-fail "DATA_DIR = " "DATA_DIR = os.getenv('DATA_DIR') #"
++  '';
++
++  postBuild = ''
++    export DATA_DIR=$(pwd)/data
++    ${python.pythonOnBuildForHost.interpreter} manage.py collectstatic --noinput --clear
++  '';
++
++  postInstall =
++    let
++      pythonPath = python.pkgs.makePythonPath dependencies;
++    in
++    ''
++      mkdir -p $out/{bin,share}
++
++      cp ./manage.py $out/bin/.manage.py
++      cp -r data/static $out/share
++      chmod +x $out/bin/.manage.py
++
++      makeWrapper $out/bin/.manage.py $out/bin/meet \
++        --prefix PYTHONPATH : "${pythonPath}"
++      makeWrapper ${lib.getExe python.pkgs.celery} $out/bin/celery \
++        --prefix PYTHONPATH : "${pythonPath}:$out/${python.sitePackages}"
++      makeWrapper ${lib.getExe python.pkgs.gunicorn} $out/bin/gunicorn \
++        --prefix PYTHONPATH : "${pythonPath}:$out/${python.sitePackages}"
++    '';
++
++  passthru.tests = {
++    login-and-create-room = nixosTests.lasuite-meet;
++  };
++
++  meta = {
++    description = "Open source alternative to Google Meet and Zoom powered by LiveKit: HD video calls, screen sharing, and chat features. Built with Django and React";
++    homepage = "https://github.com/suitenumerique/meet";
++    changelog = "https://github.com/suitenumerique/meet/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ soyouzpanda ];
++    mainProgram = "meet";
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/by-name/la/lasuite-meet/secure_settings.patch b/pkgs/by-name/la/lasuite-meet/secure_settings.patch
+new file mode 100644
+index 000000000000..f1f9caac3385
+--- /dev/null
++++ b/pkgs/by-name/la/lasuite-meet/secure_settings.patch
+@@ -0,0 +1,52 @@
++From d7bbf24df5eecb61caebdf55b0d26da60a9d9609 Mon Sep 17 00:00:00 2001
++From: soyouzpanda <soyouzpanda@soyouzpanda.fr>
++Date: Fri, 16 May 2025 23:41:12 +0200
++Subject: [PATCH 1/2] =?UTF-8?q?=F0=9F=94=A7(backend)=20allow=20SECURE=20en?=
++ =?UTF-8?q?vironment=20variables=20to=20be=20configured?=
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++---
++ meet/settings.py | 19 ++++++++++++-------
++ 1 file changed, 12 insertions(+), 7 deletions(-)
++
++diff --git a/meet/settings.py b/meet/settings.py
++index ebb0837..9c67986 100755
++--- a/meet/settings.py
+++++ b/meet/settings.py
++@@ -755,19 +755,24 @@ class Production(Base):
++     # - Your proxy sets the X-Forwarded-Proto header and sends it to Django
++     #
++     # In other cases, you should comment the following line to avoid security issues.
++-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
++-    SECURE_HSTS_SECONDS = 60
++-    SECURE_HSTS_PRELOAD = True
++-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
++-    SECURE_SSL_REDIRECT = True
+++    SECURE_PROXY_SSL_HEADER = values.TupleValue(("HTTP_X_FORWARDED_PROTO", "https"),
+++                                                environ_name="SECURE_PROXY_SSL_HEADER")
+++    SECURE_HSTS_SECONDS = values.IntegerValue(
+++        60, environ_name="SECURE_HSTS_SECONDS")
+++    SECURE_HSTS_PRELOAD = values.BooleanValue(
+++        True, environ_name="SECURE_HSTS_PRELOAD")
+++    SECURE_HSTS_INCLUDE_SUBDOMAINS = values.BooleanValue(
+++        True, environ_name="SECURE_HSTS_INCLUDE_SUBDOMAINS")
+++    SECURE_SSL_REDIRECT = values.BooleanValue(
+++        True, environ_name="SECURE_SSL_REDIRECT")
++     SECURE_REDIRECT_EXEMPT = [
++         "^__lbheartbeat__",
++         "^__heartbeat__",
++     ]
++ 
++     # Modern browsers require to have the `secure` attribute on cookies with `Samesite=none`
++-    CSRF_COOKIE_SECURE = True
++-    SESSION_COOKIE_SECURE = True
+++    CSRF_COOKIE_SECURE = values.BooleanValue(True, environ_name="CSRF_COOKIE_SECURE")
+++    SESSION_COOKIE_SECURE = values.BooleanValue(True, environ_name="SESSION_COOKIE_SECURE")
++ 
++     # Privacy
++     SECURE_REFERRER_POLICY = "same-origin"
++-- 
++2.47.2
++
+diff --git a/pkgs/development/python-modules/django-lasuite/default.nix b/pkgs/development/python-modules/django-lasuite/default.nix
+new file mode 100644
+index 000000000000..bd8942ae50dc
+--- /dev/null
++++ b/pkgs/development/python-modules/django-lasuite/default.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  django,
++  django-configurations,
++  djangorestframework,
++  joserfc,
++  mozilla-django-oidc,
++  pyjwt,
++  requests,
++  requests-toolbelt,
++  factory-boy,
++  pytest-django,
++  responses,
++  celery,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "django-lasuite";
++  version = "0.0.9";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "suitenumerique";
++    repo = "django-lasuite";
++    tag = "v${version}";
++    hash = "sha256-vUtWBR9uRc99jTe0Gg7k4EZZAkqHct5+GCOHp1mTIkA=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    django
++    django-configurations
++    djangorestframework
++    joserfc
++    mozilla-django-oidc
++    pyjwt
++    requests
++    requests-toolbelt
++  ];
++
++  pythonRelaxDeps = true;
++
++  nativeCheckInputs = [
++    celery
++    pytestCheckHook
++    pytest-django
++    factory-boy
++    responses
++  ];
++
++  preCheck = ''
++    export PYTHONPATH=tests:$PYTHONPATH
++    export DJANGO_SETTINGS_MODULE=test_project.settings
++  '';
++
++  pythonImportsCheck = [ "lasuite" ];
++
++  meta = {
++    description = "The common library for La Suite Django projects and Proconnected Django projects";
++    homepage = "https://github.com/suitenumerique/django-lasuite";
++    changelog = "https://github.com/suitenumerique/django-lasuite/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ soyouzpanda ];
++    broken = lib.versionOlder django.version "5";
++  };
++}
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+deleted file mode 100644
+index e65c39cf0549..000000000000
+--- a/pkgs/development/python-modules/django/5.nix
++++ /dev/null
+@@ -1,157 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  pythonOlder,
+-  replaceVars,
+-
+-  # build-system
+-  setuptools,
+-
+-  # patched in
+-  geos,
+-  gdal,
+-  withGdal ? false,
+-
+-  # dependencies
+-  asgiref,
+-  sqlparse,
+-
+-  # optional-dependencies
+-  argon2-cffi,
+-  bcrypt,
+-
+-  # tests
+-  aiosmtpd,
+-  docutils,
+-  geoip2,
+-  jinja2,
+-  numpy,
+-  pillow,
+-  pylibmc,
+-  pymemcache,
+-  python,
+-  pywatchman,
+-  pyyaml,
+-  pytz,
+-  redis,
+-  selenium,
+-  tblib,
+-  tzdata,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "django";
+-  version = "5.1.9";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "django";
+-    repo = "django";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-uBP6MoVjPUtNu6KxLjaYmKTN42JIUCTJSuSnQWSxyQU=";
+-  };
+-
+-  patches =
+-    [
+-      (replaceVars ./django_5_set_zoneinfo_dir.patch {
+-        zoneinfo = tzdata + "/share/zoneinfo";
+-      })
+-      # prevent tests from messing with our pythonpath
+-      ./django_5_tests_pythonpath.patch
+-      # disable test that expects timezone issues
+-      ./django_5_disable_failing_tests.patch
+-
+-      # fix filename length limit tests on bcachefs
+-      # FIXME: remove in 5.2
+-      (fetchpatch {
+-        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
+-        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
+-      })
+-    ]
+-    ++ lib.optionals withGdal [
+-      (replaceVars ./django_5_set_geos_gdal_lib.patch {
+-        geos = geos;
+-        gdal = gdal;
+-        extension = stdenv.hostPlatform.extensions.sharedLibrary;
+-      })
+-    ];
+-
+-  postPatch = ''
+-    substituteInPlace tests/utils_tests/test_autoreload.py \
+-      --replace-fail "/usr/bin/python" "${python.interpreter}"
+-  '';
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    asgiref
+-    sqlparse
+-  ];
+-
+-  optional-dependencies = {
+-    argon2 = [ argon2-cffi ];
+-    bcrypt = [ bcrypt ];
+-  };
+-
+-  nativeCheckInputs = [
+-    # tests/requirements/py3.txt
+-    aiosmtpd
+-    docutils
+-    geoip2
+-    jinja2
+-    numpy
+-    pillow
+-    pylibmc
+-    pymemcache
+-    pywatchman
+-    pyyaml
+-    pytz
+-    redis
+-    selenium
+-    tblib
+-    tzdata
+-  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+-
+-  doCheck =
+-    !stdenv.hostPlatform.isDarwin
+-    # pywatchman depends on folly which does not support 32bits
+-    && !stdenv.hostPlatform.is32bit;
+-
+-  preCheck = ''
+-    # make sure the installed library gets imported
+-    rm -rf django
+-
+-    # fails to import github_links from docs/_ext/github_links.py
+-    rm tests/sphinx/test_github_links.py
+-
+-    # provide timezone data, works only on linux
+-    export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
+-
+-    export PYTHONPATH=$PWD/docs/_ext:$PYTHONPATH
+-  '';
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    pushd tests
+-    ${python.interpreter} runtests.py --settings=test_sqlite
+-    popd
+-
+-    runHook postCheck
+-  '';
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  meta = with lib; {
+-    changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor version}/releases/${version}/";
+-    description = "High-level Python Web framework that encourages rapid development and clean, pragmatic design";
+-    homepage = "https://www.djangoproject.com";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ hexa ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/django/5_1.nix b/pkgs/development/python-modules/django/5_1.nix
+new file mode 100644
+index 000000000000..e65c39cf0549
+--- /dev/null
++++ b/pkgs/development/python-modules/django/5_1.nix
+@@ -0,0 +1,157 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++  pythonOlder,
++  replaceVars,
++
++  # build-system
++  setuptools,
++
++  # patched in
++  geos,
++  gdal,
++  withGdal ? false,
++
++  # dependencies
++  asgiref,
++  sqlparse,
++
++  # optional-dependencies
++  argon2-cffi,
++  bcrypt,
++
++  # tests
++  aiosmtpd,
++  docutils,
++  geoip2,
++  jinja2,
++  numpy,
++  pillow,
++  pylibmc,
++  pymemcache,
++  python,
++  pywatchman,
++  pyyaml,
++  pytz,
++  redis,
++  selenium,
++  tblib,
++  tzdata,
++}:
++
++buildPythonPackage rec {
++  pname = "django";
++  version = "5.1.9";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "django";
++    repo = "django";
++    rev = "refs/tags/${version}";
++    hash = "sha256-uBP6MoVjPUtNu6KxLjaYmKTN42JIUCTJSuSnQWSxyQU=";
++  };
++
++  patches =
++    [
++      (replaceVars ./django_5_set_zoneinfo_dir.patch {
++        zoneinfo = tzdata + "/share/zoneinfo";
++      })
++      # prevent tests from messing with our pythonpath
++      ./django_5_tests_pythonpath.patch
++      # disable test that expects timezone issues
++      ./django_5_disable_failing_tests.patch
++
++      # fix filename length limit tests on bcachefs
++      # FIXME: remove in 5.2
++      (fetchpatch {
++        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
++        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
++      })
++    ]
++    ++ lib.optionals withGdal [
++      (replaceVars ./django_5_set_geos_gdal_lib.patch {
++        geos = geos;
++        gdal = gdal;
++        extension = stdenv.hostPlatform.extensions.sharedLibrary;
++      })
++    ];
++
++  postPatch = ''
++    substituteInPlace tests/utils_tests/test_autoreload.py \
++      --replace-fail "/usr/bin/python" "${python.interpreter}"
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    asgiref
++    sqlparse
++  ];
++
++  optional-dependencies = {
++    argon2 = [ argon2-cffi ];
++    bcrypt = [ bcrypt ];
++  };
++
++  nativeCheckInputs = [
++    # tests/requirements/py3.txt
++    aiosmtpd
++    docutils
++    geoip2
++    jinja2
++    numpy
++    pillow
++    pylibmc
++    pymemcache
++    pywatchman
++    pyyaml
++    pytz
++    redis
++    selenium
++    tblib
++    tzdata
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
++
++  doCheck =
++    !stdenv.hostPlatform.isDarwin
++    # pywatchman depends on folly which does not support 32bits
++    && !stdenv.hostPlatform.is32bit;
++
++  preCheck = ''
++    # make sure the installed library gets imported
++    rm -rf django
++
++    # fails to import github_links from docs/_ext/github_links.py
++    rm tests/sphinx/test_github_links.py
++
++    # provide timezone data, works only on linux
++    export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
++
++    export PYTHONPATH=$PWD/docs/_ext:$PYTHONPATH
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++
++    pushd tests
++    ${python.interpreter} runtests.py --settings=test_sqlite
++    popd
++
++    runHook postCheck
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = with lib; {
++    changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor version}/releases/${version}/";
++    description = "High-level Python Web framework that encourages rapid development and clean, pragmatic design";
++    homepage = "https://www.djangoproject.com";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/development/python-modules/django/5_2.nix b/pkgs/development/python-modules/django/5_2.nix
+new file mode 100644
+index 000000000000..384a7040ea95
+--- /dev/null
++++ b/pkgs/development/python-modules/django/5_2.nix
+@@ -0,0 +1,150 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++  pythonOlder,
++  replaceVars,
++
++  # build-system
++  setuptools,
++
++  # patched in
++  geos,
++  gdal,
++  withGdal ? false,
++
++  # dependencies
++  asgiref,
++  sqlparse,
++
++  # optional-dependencies
++  argon2-cffi,
++  bcrypt,
++
++  # tests
++  aiosmtpd,
++  docutils,
++  geoip2,
++  jinja2,
++  numpy,
++  pillow,
++  pylibmc,
++  pymemcache,
++  python,
++  pywatchman,
++  pyyaml,
++  pytz,
++  redis,
++  selenium,
++  tblib,
++  tzdata,
++}:
++
++buildPythonPackage rec {
++  pname = "django";
++  version = "5.2.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "django";
++    repo = "django";
++    rev = "refs/tags/${version}";
++    hash = "sha256-JmO2IEWrpA7/FXOwESLvIIuHmi2HQgvg28LVNmBXgLA=";
++  };
++
++  patches =
++    [
++      (replaceVars ./django_5_set_zoneinfo_dir.patch {
++        zoneinfo = tzdata + "/share/zoneinfo";
++      })
++      # prevent tests from messing with our pythonpath
++      ./django_5_tests_pythonpath.patch
++      # disable test that expects timezone issues
++      ./django_5_disable_failing_tests.patch
++    ]
++    ++ lib.optionals withGdal [
++      (replaceVars ./django_5_set_geos_gdal_lib.patch {
++        geos = geos;
++        gdal = gdal;
++        extension = stdenv.hostPlatform.extensions.sharedLibrary;
++      })
++    ];
++
++  postPatch = ''
++    substituteInPlace tests/utils_tests/test_autoreload.py \
++      --replace-fail "/usr/bin/python" "${python.interpreter}"
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    asgiref
++    sqlparse
++  ];
++
++  optional-dependencies = {
++    argon2 = [ argon2-cffi ];
++    bcrypt = [ bcrypt ];
++  };
++
++  nativeCheckInputs = [
++    # tests/requirements/py3.txt
++    aiosmtpd
++    docutils
++    geoip2
++    jinja2
++    numpy
++    pillow
++    pylibmc
++    pymemcache
++    pywatchman
++    pyyaml
++    pytz
++    redis
++    selenium
++    tblib
++    tzdata
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
++
++  doCheck =
++    !stdenv.hostPlatform.isDarwin
++    # pywatchman depends on folly which does not support 32bits
++    && !stdenv.hostPlatform.is32bit;
++
++  preCheck = ''
++    # make sure the installed library gets imported
++    rm -rf django
++
++    # fails to import github_links from docs/_ext/github_links.py
++    rm tests/sphinx/test_github_links.py
++
++    # provide timezone data, works only on linux
++    export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
++
++    export PYTHONPATH=$PWD/docs/_ext:$PYTHONPATH
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++
++    pushd tests
++    ${python.interpreter} runtests.py --settings=test_sqlite
++    popd
++
++    runHook postCheck
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = with lib; {
++    changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor version}/releases/${version}/";
++    description = "High-level Python Web framework that encourages rapid development and clean, pragmatic design";
++    homepage = "https://www.djangoproject.com";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 52952d3da035..90beb5aaefe6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3787,6 +3787,8 @@ self: super: with self; {
+ 
+   django-json-widget = callPackage ../development/python-modules/django-json-widget { };
+ 
++  django-lasuite = callPackage ../development/python-modules/django-lasuite { };
++
+   django-leaflet = callPackage ../development/python-modules/django-leaflet { };
+ 
+   django-libsass = callPackage ../development/python-modules/django-libsass { };
+@@ -3959,7 +3961,11 @@ self: super: with self; {
+   django_4 = callPackage ../development/python-modules/django/4.nix { };
+ 
+   # Pre-release
+-  django_5 = callPackage ../development/python-modules/django/5.nix { };
++  django_5 = self.django_5_1;
++
++  django_5_1 = callPackage ../development/python-modules/django/5_1.nix { };
++
++  django_5_2 = callPackage ../development/python-modules/django/5_2.nix { };
+ 
+   djangocms-admin-style = callPackage ../development/python-modules/djangocms-admin-style { };
+ 
