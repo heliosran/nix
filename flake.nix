@@ -272,7 +272,7 @@
         f: with f; {
           nixpkgs = [
             # Mesa 24.1
-            (npr 399388 "sha256-PiJWjme8pei5Pb6lyYFyFyyjMowd2yhVjQu3UyZN8+I=")
+            (npr 399388 "sha256-auxOBuiJaoKoo3/bd2cx8BE4+eQznWvI+P4LP1s4a4E=")
             # opencloud
             (npr 404891 "sha256-cvYU+3DFtNNAnCumBMATSqPvLUh/5fzyva60woJb6uY=")
             # lasuite meet
