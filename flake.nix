@@ -274,11 +274,11 @@
             # Mesa 24.1
             (npr 399388 "sha256-auxOBuiJaoKoo3/bd2cx8BE4+eQznWvI+P4LP1s4a4E=")
             # opencloud
-            (npr 404891 "sha256-cvYU+3DFtNNAnCumBMATSqPvLUh/5fzyva60woJb6uY=")
+            (npr 404891 "sha256-4diDlJEv2a70xhIPKCFebF/Jd+GSJ4bo5E38D0s8m/o=")
             # lasuite meet
-            (npr 407742 "sha256-lcZWBrAsH/YIGqDK3rc6wanFrCSyLwyc3oIgdTpUh9w=")
+            (npr 407742 "sha256-YbQYfkg9htN5Ok/xxJiD0tBLqgu1bovqeJd2xgS0foU=")
             # Plasma 6.4
-            (npr 407400 "sha256-m3Gh4+0fsvJijgg5N0xZznhkFVeTNN7QEJbMkZYVBj4=")
+            (npr 407400 "sha256-9Hkc/qn0W3hlYZ5LDExDCah222o1HwLQ9x30wIziL38=")
           ];
         };
     }; {
