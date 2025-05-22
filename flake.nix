@@ -272,8 +272,7 @@
         f: with f; {
           nixpkgs = [
             # lasuite meet
-            # (npr 407742 "sha256-YbQYfkg9htN5Ok/xxJiD0tBLqgu1bovqeJd2xgS0foU=")
-            ./hacks/lasuite-meet.patch
+            (npr 407742 "sha256-12Tnir6SaQELj/n6IzqiwwwtFaAPvNuxEUMnWWp1r08=")
             # Plasma 6.4
             (npr 407400 "sha256-9Hkc/qn0W3hlYZ5LDExDCah222o1HwLQ9x30wIziL38=")
           ];
