@@ -68,7 +68,6 @@
       enable = true;
       allowSystemControl = true;
       analysis.enable = true;
-      address = "0.0.0.0"; # FIXME: breaks klipper-estimator detection upstream
 
       settings = {
         octoprint_compat = { };
