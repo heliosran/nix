@@ -2,6 +2,7 @@
   age.secrets = {
     meet.file = ../../secrets/meet.age;
     meet-livekit.file = ../../secrets/meet-livekit.age;
+    meet-livekit-ingress.file = ../../secrets/meet-livekit-ingress.age;
   };
 
   services = {
@@ -20,7 +21,10 @@
       livekit = {
         openFirewall = true;
         keyFile = "/run/agenix/meet-livekit";
-        settings.redis.address = "localhost:6379";
+        settings = {
+          redis.address = "localhost:6379";
+          ingress.whip_base_url = "https://meet.0upti.me/whip";
+        };
       };
 
       settings = {
@@ -40,6 +44,27 @@
       };
 
       environmentFile = "/run/agenix/meet";
+    };
+
+    livekit.ingress = {
+      enable = true;
+      openFirewall.rtc = true;
+      settings = {
+        api_key = "ingress";
+        ws_url = "ws://localhost:7880/";
+        whip_port = 7882;
+        redis.address = "localhost:6379";
+      };
+      environmentFile = "/run/agenix/meet-livekit-ingress";
+    };
+
+    nginx.virtualHosts."meet.0upti.me".locations."/whip" = {
+      proxyPass = "http://localhost:7882/";
+      recommendedProxySettings = true;
+      proxyWebsockets = true;
+      extraConfig = ''
+        rewrite ^/whip/(.*)$ /$1 break;
+      '';
     };
   };
 }

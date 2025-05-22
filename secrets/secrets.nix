@@ -148,4 +148,9 @@ with keys;
     k900
     miyuki
   ];
+
+  "meet-livekit-ingress.age".publicKeys = [
+    k900
+    miyuki
+  ];
 }
