@@ -7,8 +7,7 @@
 {
   home = {
     # DO NOT try this at home
-    # FIXME: unpin
-    stateVersion = "25.05";
+    stateVersion = lib.trivial.release;
 
     # shut up prezto
     file.".zlogout".text = lib.mkForce "";
