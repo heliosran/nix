@@ -53,7 +53,7 @@ in
     };
   };
 
-  # HACK: don't probe dgpu, makes it wake up
+  # don't probe dgpu, makes it wake up
   systemd.services.alloy.environment.ALLOY_HWMON_EXCLUDE = "03:00_0";
 
   fileSystems =
