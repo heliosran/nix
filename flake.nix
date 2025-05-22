@@ -272,11 +272,11 @@
         f: with f; {
           nixpkgs = [
             # lasuite meet
-            (npr 407742 "sha256-12Tnir6SaQELj/n6IzqiwwwtFaAPvNuxEUMnWWp1r08=")
+            (npr 407742 "sha256-SfeUfrCUKplyKwVE6+bsX/JNXzQnYhouRBk7Z17RqMk=")
             # livekit ingress
             (npr 409757 "sha256-Gl7wGNBgzfkd/0WRzXXsrEIyIvpliiyYiLmb3LcgjsA=")
             # Plasma 6.4
-            (npr 407400 "sha256-9Hkc/qn0W3hlYZ5LDExDCah222o1HwLQ9x30wIziL38=")
+            (npr 407400 "sha256-6nR7UqQi+Kdnz6Z9OXey8emm3dbFX2O6HZpTr4CYzRY=")
           ];
         };
     }; {
