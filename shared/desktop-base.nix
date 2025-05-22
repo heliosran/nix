@@ -174,6 +174,7 @@
       elisa
       kate
       khelpcenter
+      kwin-x11
     ];
   };
 
