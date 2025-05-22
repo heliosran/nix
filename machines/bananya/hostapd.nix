@@ -255,7 +255,6 @@ in
       };
 
       wl6g = {
-        # FIXME: isn't detected, investigate
         band = "5g";
         channel = 0;
         inherit countryCode;
