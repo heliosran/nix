@@ -271,10 +271,6 @@
       patches =
         f: with f; {
           nixpkgs = [
-            # Mesa 24.1
-            (npr 399388 "sha256-auxOBuiJaoKoo3/bd2cx8BE4+eQznWvI+P4LP1s4a4E=")
-            # opencloud
-            (npr 404891 "sha256-4diDlJEv2a70xhIPKCFebF/Jd+GSJ4bo5E38D0s8m/o=")
             # lasuite meet
             # (npr 407742 "sha256-YbQYfkg9htN5Ok/xxJiD0tBLqgu1bovqeJd2xgS0foU=")
             ./hacks/lasuite-meet.patch
