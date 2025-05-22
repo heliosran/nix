@@ -255,7 +255,7 @@ in
       };
 
       wl6g = {
-        band = "5g";
+        band = "6g";
         channel = 0;
         inherit countryCode;
 
