@@ -3,7 +3,7 @@ scrape_url "pgscv" {
 	url  = "localhost:9890"
 }
 
-// FIXME: Can't use the build-in postgres_exporter
+// FIXME: Can't use the built-in postgres_exporter
 // See: https://github.com/grafana/alloy/issues/3181
 scrape_url "postgres" {
 	name = "postgres"
