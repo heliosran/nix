@@ -74,7 +74,7 @@
             Bandwidth = "1G";
             NAT = true;
             PriorityQueueingPreset = "diffserv4";
-            OverheadBytes = 24;
+            OverheadBytes = 44; # FIXME: GPON???
             FlowIsolationMode = "triple";
           };
         };
