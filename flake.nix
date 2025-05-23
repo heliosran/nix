@@ -274,7 +274,7 @@
             # lasuite meet
             (npr 407742 "sha256-01/9cDUwI2vbNgdCwgymbFZrY3ZOEqm5fod3bAKf1QE=")
             # livekit ingress
-            (npr 409757 "sha256-Gl7wGNBgzfkd/0WRzXXsrEIyIvpliiyYiLmb3LcgjsA=")
+            (npr 409757 "sha256-6rip2Z8BJeCht9dQbBrit4aIT9awYRCSKR3c6QrG9nY=")
             # Plasma 6.4
             (npr 407400 "sha256-6nR7UqQi+Kdnz6Z9OXey8emm3dbFX2O6HZpTr4CYzRY=")
           ];
