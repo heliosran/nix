@@ -14,6 +14,10 @@
 
       domains = [
         { name = "0upti.me"; }
+        { name = "*.gitlab.com"; }
+        { name = "*.nixos.org"; }
+        { name = "invent.kde.org"; }
+        { name = "gitlab.freedesktop.org"; }
         { name = "bt4gprx.com"; }
         { name = "*.googlevideo.com"; }
         { name = "*.crates.io"; }
