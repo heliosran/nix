@@ -19,6 +19,15 @@
         networkConfig = {
           Address = "192.168.0.1/16";
           ConfigureWithoutCarrier = true;
+          IPv6SendRA = true;
+          DHCPPrefixDelegation = true;
+        };
+
+        ipv6SendRAConfig.Managed = true;
+
+        dhcpPrefixDelegationConfig = {
+          Announce = true;
+          Assign = true;
         };
       };
     };

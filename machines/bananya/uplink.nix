@@ -70,6 +70,8 @@
 
           linkConfig.RequiredForOnline = false;
 
+          dhcpV6Config.WithoutRA = "solicit";
+
           cakeConfig = {
             Bandwidth = "1G";
             NAT = true;
