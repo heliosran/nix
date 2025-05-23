@@ -4,6 +4,10 @@ pkgs.lib.mapAttrs' (
   pkgs.lib.nameValuePair "/mnt/${name}" {
     device = "/dev/disk/by-label/${value}";
     fsType = "ntfs3";
-    options = [ "nofail,uid=1000,gid=1000" ];
+    options = [
+      "nofail"
+      "uid=1000"
+      "gid=1000"
+    ];
   }
 )

@@ -38,7 +38,16 @@
   fileSystems."/media" = {
     device = "/dev/disk/by-label/data";
     fsType = "bcachefs";
-    options = [ "compression=zstd,version_upgrade=compatible,discard,errors=fix_safe" ];
+    options = [
+      "compression=zstd"
+      "version_upgrade=compatible"
+      "discard"
+      "errors=fix_safe"
+      "x-systemd.wants=/dev/disk/by-id/nvme-WD_Green_SN350_2TB_234258800423"
+      "x-systemd.wants=/dev/disk/by-id/nvme-WD_Green_SN350_2TB_234258802035"
+      "x-systemd.wants=/dev/disk/by-id/nvme-WD_Green_SN350_2TB_234258804069"
+      "x-systemd.wants=/dev/disk/by-id/nvme-WD_Green_SN350_2TB_234258804095"
+    ];
   };
 
   networking = {

@@ -15,7 +15,11 @@
     "/" = {
       device = "/dev/disk/by-partlabel/root";
       fsType = "bcachefs";
-      options = [ "compression=zstd,version_upgrade=compatible,discard" ];
+      options = [
+        "compression=zstd"
+        "version_upgrade=compatible"
+        "discard"
+      ];
     };
     "/boot" = {
       device = "/dev/disk/by-partlabel/boot";
