@@ -10,6 +10,7 @@
     enable = true;
     settings = {
       bootstrap_dns = "10.11.0.1:53";
+      bootstrap_interface = "awg";
 
       domains = [
         { name = "0upti.me"; }
