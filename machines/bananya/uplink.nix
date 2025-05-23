@@ -66,7 +66,7 @@
       networks = {
         upstream = {
           name = "wan";
-          DHCP = "ipv4";
+          DHCP = "yes";
 
           linkConfig.RequiredForOnline = false;
 
