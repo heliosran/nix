@@ -185,8 +185,7 @@ decluttering_templates:
       keyboard_id: '[[adb_id]]'
       rows:
         - - power
-        - - touchpad
-          - circlepad
+        - - circlepad
           - slider
         - - back
           - home
@@ -321,25 +320,6 @@ decluttering_templates:
           align-items: start;
           justify-content: start;
           margin-bottom: -22px;
-        }
-
-        remote-touchpad {
-          @media (hover: hover) {
-            display: none;
-          }
-        }
-
-        #row-5 #column-1 {
-          @media (hover: none) {
-            display: none;
-          }
-        }
-
-        remote-slider {
-          @media (hover: none) {
-            max-width: 32px;
-            flex-grow: 0;
-          }
         }
 
         #row-6 {
