@@ -15,47 +15,46 @@
       domains = [
         { name = "0upti.me"; }
         { name = "gitlab.com"; }
-        { name = "*.gitlab.com"; }
-        { name = "*.nixos.org"; }
+        { name = "nixos.org"; }
         { name = "invent.kde.org"; }
         { name = "gitlab.freedesktop.org"; }
         { name = "bt4gprx.com"; }
-        { name = "*.googlevideo.com"; }
-        { name = "*.crates.io"; }
+        { name = "googlevideo.com"; }
+        { name = "crates.io"; }
         { name = "gog.com"; }
         { name = "git.ryujinx.app"; }
-        { name = "*.starrails.com"; }
+        { name = "starrails.com"; }
         {
-          name = "*.gamepass.com";
+          name = "gamepass.com";
           action = "Clear";
         }
         {
-          name = "*.xboxlive.com";
+          name = "xboxlive.com";
           action = "Clear";
         }
         {
-          name = "*.xboxservices.com";
+          name = "xboxservices.com";
           action = "Clear";
         }
-        { name = "*.visualstudio.com"; }
+        { name = "visualstudio.com"; }
         {
-          name = "*.msedge.net";
+          name = "msedge.net";
           action = "Clear";
         }
-        { name = "*.licdn.com"; }
+        { name = "licdn.com"; }
         {
-          name = "*.azureedge.net";
-          action = "Clear";
-        }
-        {
-          name = "*.vscode-cdn.net";
+          name = "azureedge.net";
           action = "Clear";
         }
         {
-          name = "*.msn.com";
+          name = "vscode-cdn.net";
+          action = "Clear";
         }
         {
-          name = "*.bing.com";
+          name = "msn.com";
+        }
+        {
+          name = "bing.com";
           action = "Clear";
         }
         {

@@ -1008,11 +1008,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1747999785,
-        "narHash": "sha256-pyt8lrR/a6Dz+VD0I5DgZ6XpKUaVKPC/nea/M2777K0=",
+        "lastModified": 1748080025,
+        "narHash": "sha256-lIc0Tazh2OcgOGtggNLaSJwv38WQ9/02zh8PgiS/fgQ=",
         "owner": "K900",
         "repo": "splitbrain",
-        "rev": "7f8ea33905f9a60221fe8b094564fa8457ffaf6d",
+        "rev": "b55e59dffb5759758e6988ed6950685bddee2c59",
         "type": "gitlab"
       },
       "original": {
