@@ -89,6 +89,7 @@
             "fdb0:6e09:474c:4e::/64"
           ];
           routes = [
+            # route VPN subnet to VPN always
             {
               Destination = "10.11.0.0/16";
               Scope = "link";
@@ -96,10 +97,7 @@
             {
               Destination = "fdb0:6e09:474c::1/48";
             }
-            {
-              # route headscale bootstrap via VPN link always
-              Destination = "95.216.204.176";
-            }
+            # table for splitbrain
             {
               Destination = "0.0.0.0/0";
               Table = "vpn";
@@ -108,6 +106,16 @@
             {
               Destination = "::/0";
               Table = "vpn";
+            }
+            # fallback for normal table
+            {
+              Destination = "0.0.0.0/0";
+              Metric = 9999;
+              Scope = "link";
+            }
+            {
+              Destination = "::/0";
+              Metric = 9999;
             }
           ];
           routingPolicyRules = [

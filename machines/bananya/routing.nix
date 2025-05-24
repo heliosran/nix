@@ -13,7 +13,7 @@
       tables = {
         software-offload = {
           name = "software-offload";
-          family = "ip"; # v4
+          family = "inet";
           content = ''
             flowtable f {
               hook ingress priority 0;
@@ -30,7 +30,7 @@
 
         hardware-offload = {
           name = "hardware-offload";
-          family = "ip";
+          family = "inet";
           content = ''
             flowtable f {
               hook ingress priority 0;
