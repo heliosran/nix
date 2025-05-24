@@ -1,16 +1,23 @@
 { pkgs, utils, ... }:
 {
   networking = {
-    nat = {
-      enable = true;
-      internalIPs = [ "192.168.0.0/16" ];
-    };
-
     nftables = {
       enable = true;
       checkRuleset = false; # doesn't support flowtables
 
       tables = {
+        nat = {
+          name = "nat";
+          family = "inet";
+          content = ''
+            chain nat {
+              type nat hook postrouting priority srcnat; policy accept;
+              iifname "br-lan" meta nfproto ipv4 counter masquerade;
+              iifname "br-lan" oifname "awg" meta nfproto ipv6 counter snat to fdb0:6e09:474c::4e;
+            }
+          '';
+        };
+
         software-offload = {
           name = "software-offload";
           family = "inet";
