@@ -24,6 +24,7 @@
         { name = "*.crates.io"; }
         { name = "gog.com"; }
         { name = "git.ryujinx.app"; }
+        { name = "*.starrails.com"; }
         {
           name = "*.gamepass.com";
           action = "Clear";
