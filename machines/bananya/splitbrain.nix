@@ -22,6 +22,8 @@
         { name = "bt4gprx.com"; }
         { name = "*.googlevideo.com"; }
         { name = "*.crates.io"; }
+        { name = "gog.com"; }
+        { name = "git.ryujinx.app"; }
         {
           name = "*.gamepass.com";
           action = "Clear";
@@ -62,9 +64,6 @@
         {
           name = "cache.nixos.org";
           action = "Clear";
-        }
-        {
-          name = "gog.com";
         }
       ];
 
