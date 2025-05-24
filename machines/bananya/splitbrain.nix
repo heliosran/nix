@@ -63,6 +63,9 @@
           name = "cache.nixos.org";
           action = "Clear";
         }
+        {
+          name = "gog.com";
+        }
       ];
 
       address_lists = [
