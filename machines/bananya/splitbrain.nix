@@ -104,4 +104,11 @@
       wants = [ "amneziawg.service" ];
     };
   };
+
+  environment.etc."alloy/splitbrain.alloy".text = ''
+    scrape_url "splitbrain" {
+      name = "splitbrain"
+      url  = "localhost:53535"
+    }
+  '';
 }
