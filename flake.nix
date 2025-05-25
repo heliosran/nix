@@ -272,7 +272,7 @@
         f: with f; {
           nixpkgs = [
             # lasuite meet
-            (npr 407742 "sha256-SfeUfrCUKplyKwVE6+bsX/JNXzQnYhouRBk7Z17RqMk=")
+            (npr 407742 "sha256-01/9cDUwI2vbNgdCwgymbFZrY3ZOEqm5fod3bAKf1QE=")
             # livekit ingress
             (npr 409757 "sha256-Gl7wGNBgzfkd/0WRzXXsrEIyIvpliiyYiLmb3LcgjsA=")
             # Plasma 6.4
