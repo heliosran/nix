@@ -24,6 +24,7 @@
         settings = {
           redis.address = "localhost:6379";
           ingress.whip_base_url = "https://meet.0upti.me/whip";
+          prometheus_port = 7883;
         };
       };
 
@@ -53,6 +54,7 @@
         api_key = "ingress";
         ws_url = "ws://localhost:7880/";
         whip_port = 7882;
+        prometheus_port = 7884;
         redis.address = "localhost:6379";
       };
       environmentFile = "/run/agenix/meet-livekit-ingress";
@@ -67,4 +69,16 @@
       '';
     };
   };
+
+  environment.etc."alloy/livekit.alloy".text = ''
+    scrape_url "livekit" {
+      name = "livekit"
+      url  = "localhost:7883"
+    }
+
+    scrape_url "livekit_ingress" {
+      name = "livekit_ingress"
+      url  = "localhost:7884"
+    }
+  '';
 }
