@@ -6,6 +6,7 @@
     kresd = {
       enable = true;
       package = pkgs.knot-resolver.override { extraFeatures = true; };
+      instances = 4;
 
       listenPlain = [ "53" ];
 
