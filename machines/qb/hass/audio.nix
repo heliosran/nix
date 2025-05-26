@@ -21,7 +21,8 @@
       path = [ pkgs.alsa-utils ];
 
       script = ''
-        amixer sset "Output 1" 36
+        amixer -c Analog sset "PCM" 100%
+        amixer -c Analog sset "Output 1" 100%
       '';
 
       serviceConfig.Type = "oneshot";
