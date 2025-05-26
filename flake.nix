@@ -277,6 +277,8 @@
             (npr 409757 "sha256-enOFOMNBhK5DJ1R1OgeDNcabYWfFfME/zVbxF/nY6Qo=")
             # Plasma 6.4
             (npr 407400 "sha256-tL68zW68ysDAEyFXkTwlZ+b2CkIQrJYmS1gSdwyyLdk=")
+            # kernel 6.15
+            (npr 411046 "sha256-7WJvrJzVDKg9/V+mBwwRCXbJSfnW3+GUwFbo0dGDQHk=")
           ];
         };
     }; {
