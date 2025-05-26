@@ -13,7 +13,6 @@
       bootstrap_interface = "awg";
 
       domains = [
-        { name = "0upti.me"; }
         { name = "gitlab.com"; }
         { name = "nixos.org"; }
         { name = "invent.kde.org"; }
