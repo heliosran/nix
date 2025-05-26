@@ -13,7 +13,7 @@
             chain nat {
               type nat hook postrouting priority srcnat; policy accept;
               iifname "br-lan" meta nfproto ipv4 counter masquerade;
-              iifname "br-lan" oifname "awg" meta nfproto ipv6 counter snat to fdb0:6e09:474c::4e;
+              iifname "br-lan" oifname "awg" meta nfproto ipv6 counter masquerade;
             }
           '';
         };
