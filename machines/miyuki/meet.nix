@@ -6,11 +6,6 @@
   };
 
   services = {
-    redis.servers.livekit = {
-      enable = true;
-      port = 6379;
-    };
-
     lasuite-meet = {
       enable = true;
       domain = "meet.0upti.me";
@@ -22,7 +17,6 @@
         openFirewall = true;
         keyFile = "/run/agenix/meet-livekit";
         settings = {
-          redis.address = "localhost:6379";
           ingress.whip_base_url = "https://meet.0upti.me/whip";
           prometheus_port = 7883;
         };
@@ -47,17 +41,19 @@
       environmentFile = "/run/agenix/meet";
     };
 
-    livekit.ingress = {
-      enable = true;
-      openFirewall.rtc = true;
-      settings = {
-        api_key = "ingress";
-        ws_url = "ws://localhost:7880/";
-        whip_port = 7882;
-        prometheus_port = 7884;
-        redis.address = "localhost:6379";
+    livekit = {
+      redis.port = 6379;
+      ingress = {
+        enable = true;
+        openFirewall.rtc = true;
+        settings = {
+          api_key = "ingress";
+          ws_url = "ws://localhost:7880/";
+          whip_port = 7882;
+          prometheus_port = 7884;
+        };
+        environmentFile = "/run/agenix/meet-livekit-ingress";
       };
-      environmentFile = "/run/agenix/meet-livekit-ingress";
     };
 
     nginx.virtualHosts."meet.0upti.me".locations."/whip" = {
