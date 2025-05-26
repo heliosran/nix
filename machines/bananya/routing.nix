@@ -71,7 +71,7 @@
     path = [ pkgs.nftables ];
 
     script = ''
-      nft add flowtable ip software-offload f { devices = {"br-lan"} \; }
+      nft add flowtable inet software-offload f { devices = {"br-lan"} \; }
     '';
   };
 }
