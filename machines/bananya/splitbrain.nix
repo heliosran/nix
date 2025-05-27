@@ -23,6 +23,7 @@
         { name = "gog.com"; }
         { name = "git.ryujinx.app"; }
         { name = "starrails.com"; }
+        { name = "8bitdo.com"; }
         {
           name = "gamepass.com";
           action = "Clear";
