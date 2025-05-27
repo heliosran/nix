@@ -15,56 +15,18 @@
       domains = [
         { name = "gitlab.com"; }
         { name = "nixos.org"; }
+        {
+          name = "cache.nixos.org";
+          action = "Clear";
+        }
         { name = "invent.kde.org"; }
         { name = "gitlab.freedesktop.org"; }
         { name = "bt4gprx.com"; }
-        { name = "googlevideo.com"; }
         { name = "crates.io"; }
         { name = "gog.com"; }
         { name = "git.ryujinx.app"; }
         { name = "starrails.com"; }
         { name = "8bitdo.com"; }
-        {
-          name = "gamepass.com";
-          action = "Clear";
-        }
-        {
-          name = "xboxlive.com";
-          action = "Clear";
-        }
-        {
-          name = "xboxservices.com";
-          action = "Clear";
-        }
-        { name = "visualstudio.com"; }
-        {
-          name = "msedge.net";
-          action = "Clear";
-        }
-        { name = "licdn.com"; }
-        {
-          name = "azureedge.net";
-          action = "Clear";
-        }
-        {
-          name = "vscode-cdn.net";
-          action = "Clear";
-        }
-        {
-          name = "msn.com";
-        }
-        {
-          name = "bing.com";
-          action = "Clear";
-        }
-        {
-          name = "warframe.com";
-          action = "Clear";
-        }
-        {
-          name = "cache.nixos.org";
-          action = "Clear";
-        }
       ];
 
       address_lists = [
