@@ -37,6 +37,10 @@ in
   hardware = {
     cpu.amd.updateMicrocode = true;
     enableRedistributableFirmware = true;
+    amdgpu.overdrive = {
+      enable = true;
+      ppfeaturemask = "0xffffffff";
+    };
   };
 
   services = {
@@ -77,11 +81,5 @@ in
     pkgs.prusa-slicer
   ];
 
-  programs.corectrl = {
-    enable = true;
-    gpuOverclock = {
-      ppfeaturemask = "0xffffffff";
-      enable = true;
-    };
-  };
+  programs.corectrl.enable = true;
 }
