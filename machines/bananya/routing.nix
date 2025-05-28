@@ -58,8 +58,8 @@
   };
 
   boot.kernel.sysctl = {
-    nf_conntrack_buckets = "262144";
-    nf_conntrack_max = "1048576";
+    "net.nf_conntrack_buckets" = "262144";
+    "net.nf_conntrack_max" = "1048576";
   };
 
   systemd.services.offload-bridge = rec {
