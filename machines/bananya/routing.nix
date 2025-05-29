@@ -62,8 +62,6 @@
           content = ''
             chain zapret {
               type filter hook postrouting priority srcnat + 1; policy accept;
-              oifname "wan" meta mark & 0x400000ff == 0 tcp dport {80, 443} counter ct original packets 1-6 queue num 200 bypass;
-              oifname "wan" meta mark & 0x400000ff == 0 udp dport 443 counter ct original packets 1-6 queue num 200 bypass;
               oifname "wan" meta mark & 0x400000ff == 0x1 tcp dport {80, 443} counter ct original packets 1-6 queue num 200 bypass;
               oifname "wan" meta mark & 0x400000ff == 0x1 udp dport 443 counter ct original packets 1-6 queue num 200 bypass;
             }

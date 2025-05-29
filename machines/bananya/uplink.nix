@@ -121,7 +121,7 @@
           routingPolicyRules = [
             {
               Priority = 1;
-              FirewallMark = "0x0200/0xff00";
+              FirewallMark = "0x02/0xff";
               Table = "vpn";
               Family = "both";
             }
