@@ -5,7 +5,11 @@
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
 
-    kernelModules = [ "kvm-intel" ];
+    kernelModules = [
+      "kvm-intel"
+      # for iwd 802.1x
+      "pkcs8_key_parser"
+    ];
     initrd.availableKernelModules = [
       "xhci_pci"
       "thunderbolt"
