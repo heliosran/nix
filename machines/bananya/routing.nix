@@ -30,7 +30,8 @@
 
             chain forward {
               type filter hook forward priority 0; policy accept;
-              meta l4proto { tcp, udp } flow offload @f counter;
+              oifname "wan" meta l4proto { tcp, udp } flow offload @f counter;
+              counter;
             }
           '';
         };
@@ -49,7 +50,20 @@
             chain forward {
               type filter hook forward priority 0; policy accept;
               oifname "wan" flow offload @f counter;
-              iifname "wan" flow offload @f counter;
+              counter;
+            }
+          '';
+        };
+
+        zapret = {
+          name = "zapret";
+          family = "inet";
+
+          content = ''
+            chain zapret {
+              type filter hook postrouting priority srcnat + 1; policy accept;
+              oifname "wan" meta mark & 0x4000ff00 == 0x0100 tcp dport {80, 443} counter ct original packets 1-6 queue num 200 bypass;
+              oifname "wan" meta mark & 0x4000ff00 == 0x0100 udp dport 443 counter ct original packets 1-6 queue num 200 bypass;
             }
           '';
         };
@@ -60,6 +74,24 @@
   boot.kernel.sysctl = {
     "net.nf_conntrack_buckets" = "262144";
     "net.nf_conntrack_max" = "1048576";
+  };
+
+  services.zapret = {
+    enable = true;
+    configureFirewall = false;
+    params = [
+      "--dpi-desync-any-protocol=1"
+      "--new"
+      "--filter-l3=ipv4"
+      "--dpi-desync=fake,multisplit"
+      "--dpi-desync-ttl=3"
+      "--dpi-desync-split-pos=1,midsld"
+      "--new"
+      "--filter-l3=ipv6"
+      "--dpi-desync=fake,multisplit"
+      "--dpi-desync-ttl=1"
+      "--dpi-desync-split-pos=1"
+    ];
   };
 
   systemd.services.offload-bridge = rec {

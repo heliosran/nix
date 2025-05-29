@@ -27,6 +27,10 @@
         { name = "git.ryujinx.app"; }
         { name = "starrails.com"; }
         { name = "8bitdo.com"; }
+        {
+          name = "notion.so";
+          action = "Vpn";
+        }
       ];
 
       address_lists = [
