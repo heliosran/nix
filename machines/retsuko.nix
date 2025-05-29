@@ -69,4 +69,16 @@
       naturalScroll = true;
     }
   ];
+
+  # for avito-cli
+  environment = {
+    etc.hosts.mode = "0644";
+
+    systemPackages = [
+      pkgs.file
+      pkgs.go
+      pkgs.socat
+      pkgs.qemu_kvm
+    ];
+  };
 }
