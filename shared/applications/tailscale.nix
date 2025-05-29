@@ -5,7 +5,11 @@
     useRoutingFeatures = "both";
   };
 
-  systemd.network.wait-online.ignoredInterfaces = [ "tailscale0" ];
+  systemd = {
+    network.wait-online.ignoredInterfaces = [ "tailscale0" ];
+    # FIXME: figure out why autodetect is broken
+    services.tailscaled.environment.TS_DEBUG_FIREWALL_MODE = "nftables";
+  };
 
   networking.firewall.allowedUDPPorts = [ config.services.tailscale.port ];
 
