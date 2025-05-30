@@ -42,13 +42,21 @@
       ];
 
       domain_lists = [
+        # {
+        #   url = "https://reestr.rublacklist.net/api/v3/domains/";
+        #   jsonpath = "$[*]";
+        # }
         {
-          url = "https://reestr.rublacklist.net/api/v3/domains/";
+          url = "https://reestr.rublacklist.net/api/v3/ct-domains/";
           jsonpath = "$[*]";
         }
         {
           url = "https://reestr.rublacklist.net/api/v3/dpi/";
           jsonpath = "$[*].domains[*]";
+          preload = true;
+        }
+        {
+          url = "https://community.antifilter.download/list/domains.lst";
           preload = true;
         }
         {
