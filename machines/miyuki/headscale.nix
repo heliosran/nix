@@ -52,6 +52,8 @@ in
         };
 
         dns = {
+          override_local_dns = false;
+
           base_domain = "nodes.ts.0upti.me";
 
           search_domains = [ "ts.0upti.me" ];
