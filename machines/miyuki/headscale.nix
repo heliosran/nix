@@ -114,7 +114,6 @@ in
             "profile"
             "email"
           ];
-          strip_email_domain = true;
           pkce.enabled = true;
         };
 
