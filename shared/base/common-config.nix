@@ -21,8 +21,7 @@ in
   nixpkgs.overlays = [
     # avoid very slow rebuilds
     (final: _: {
-      electron_34 = final.electron_34-bin;
-      electron_35 = final.electron_35-bin;
+      electron_36 = final.electron_36-bin;
     })
 
     (final: _: {
