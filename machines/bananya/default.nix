@@ -28,6 +28,8 @@
 
   environment.systemPackages = [
     pkgs.conntrack-tools
+    pkgs.ethtool
+    pkgs.i2c-tools
     pkgs.wol
   ];
 }
