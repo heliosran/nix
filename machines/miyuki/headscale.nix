@@ -119,11 +119,11 @@ in
 
         derp.server = {
           enabled = true;
-          region_code = "fi";
-          region_name = "0upti.me - Finland";
+          region_code = "de";
+          region_name = "0upti.me";
           stun_listen_addr = "0.0.0.0:3478";
-          ipv4 = "95.216.204.176";
-          ipv6 = "2a01:4f9:c010:45c2::1";
+          ipv4 = "152.53.250.14";
+          ipv6 = "2a0a:4cc0:c0:a7d3::1";
         };
       };
     };
