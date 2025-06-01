@@ -280,7 +280,7 @@
             "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "rate(node_network_transmit_bytes_total{hostname=\"bananya\", device=~\"awg|wan\"}[$__rate_interval]) != 0 ",
+          "expr": "rate(node_network_transmit_bytes_total{hostname=\"bananya\", device=~\"awg|wan|wan-sfp\"}[$__rate_interval]) != 0 ",
           "legendFormat": "{{device}}",
           "range": true,
           "refId": "A"
@@ -291,7 +291,7 @@
             "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "rate(node_network_receive_bytes_total{hostname=\"bananya\", device=~\"awg|wan\"}[$__rate_interval]) != 0 ",
+          "expr": "rate(node_network_receive_bytes_total{hostname=\"bananya\", device=~\"awg|wan|wan-sfp\"}[$__rate_interval]) != 0 ",
           "hide": false,
           "legendFormat": "{{device}}",
           "range": true,
