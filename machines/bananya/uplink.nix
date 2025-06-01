@@ -14,10 +14,10 @@
       amneziawg = {
         after = [
           "nftables.service"
-          "systemd-networkd-wait-online@wan.service"
+          "systemd-networkd-wait-online@wan-sfp.service"
         ];
         wantedBy = [ "network.target" ];
-        wants = [ "systemd-networkd-wait-online@wan.service" ];
+        wants = [ "systemd-networkd-wait-online@wan-sfp.service" ];
 
         serviceConfig = {
           Type = "oneshot";
@@ -65,7 +65,7 @@
     network = {
       networks = {
         upstream = {
-          name = "wan";
+          name = "wan-sfp";
           DHCP = "yes";
 
           linkConfig.RequiredForOnline = false;
