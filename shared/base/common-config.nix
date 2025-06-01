@@ -19,6 +19,8 @@ in
   ];
 
   nixpkgs.overlays = [
+    inputs.firefox.overlays.default
+
     # avoid very slow rebuilds
     (final: _: {
       electron_36 = final.electron_36-bin;

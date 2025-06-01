@@ -28,7 +28,7 @@
   programs = {
     firefox = {
       enable = true;
-      package = inputs.firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin;
+      package = pkgs.firefox-nightly-bin;
       nativeMessagingHosts = [ pkgs.kdePackages.plasma-browser-integration ];
     };
 
