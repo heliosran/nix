@@ -72,6 +72,8 @@
 
           dhcpV6Config.WithoutRA = "solicit";
 
+          networkConfig.Address = [ "172.16.0.254/24" ];
+
           cakeConfig = {
             Bandwidth = "1G";
             NAT = true;
