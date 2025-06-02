@@ -94,8 +94,32 @@ in
         ];
       }
       {
-        name = "asus-firmware";
-        url = "https://rog.asus.com/support/webapi/product/GetPDBIOS?website=global&model=rog-zephyrus-g14-2022&pdid=0&m1id=20279&cpu=GA402RJ&LevelTagId=140049&systemCode=rog";
+        name = "g14-firmware";
+        url = "https://rog.asus.com/support/webapi/ProductV2/GetPDBIOS?website=global&model=rog-zephyrus-g14-2022&pdid=0&m1id=20279&cpu=GA402RJ&LevelTagId=140049&systemCode=rog";
+        filter = [ "format-json" ];
+      }
+      {
+        name = "g14-usb4-firmware";
+        url = "https://www.asus.com/support/faq/1054277/";
+        filter = [
+          { css = "div.main-inner"; }
+          "html2text"
+          "strip"
+        ];
+      }
+      {
+        name = "g14-drivers";
+        url = "https://rog.asus.com/support/webapi/ProductV2/GetPDDrivers?website=global&model=rog-zephyrus-g14-2022&pdid=0&m1id=20279&mode=&cpu=GA402RJ&osid=52&active=&LevelTagId=140049&systemCode=rog";
+        filter = [ "format-json" ];
+      }
+      {
+        name = "z13-drivers";
+        url = "https://rog.asus.com/support/webapi/ProductV2/GetPDDrivers?website=global&model=rog-flow-z13-2025&pdid=0&m1id=30858&mode=&cpu=&osid=52&active=&LevelTagId=236319&systemCode=rog";
+        filter = [ "format-json" ];
+      }
+      {
+        name = "z13-firmware";
+        url = "https://rog.asus.com/support/webapi/ProductV2/GetPDBIOS?website=global&model=rog-flow-z13-2025&pdid=0&m1id=30858&cpu=GZ302EA&LevelTagId=236319&systemCode=rog";
         filter = [ "format-json" ];
       }
     ];
