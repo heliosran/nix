@@ -76,7 +76,10 @@ in
   boot = {
     kernelPackages = crossPkgs.linuxPackagesFor kernel;
 
-    kernelParams = [ "console=ttyS0,115200n1" ];
+    kernelParams = [
+      "console=ttyS0,115200n1"
+      ''dyndbg="file drivers/net/phy/* +p"''
+    ];
     consoleLogLevel = 7;
 
     initrd = {
