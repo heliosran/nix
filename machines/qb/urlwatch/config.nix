@@ -102,7 +102,7 @@ in
         name = "g14-usb4-firmware";
         url = "https://www.asus.com/support/faq/1054277/";
         filter = [
-          { css = "div.main-inner"; }
+          { css = "div.main-content"; }
           "html2text"
           "strip"
         ];
