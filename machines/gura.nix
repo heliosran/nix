@@ -85,6 +85,7 @@
 
     pkgs.heroic
     pkgs.protontricks
+    pkgs.protonup-qt
 
     pkgs.jellyfin-media-player
 
