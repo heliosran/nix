@@ -32,8 +32,6 @@
 
     ./urlwatch/config.nix
 
-    ./catwatch.nix
-
     # ../../utils/upgrade-postgres.nix
   ];
 

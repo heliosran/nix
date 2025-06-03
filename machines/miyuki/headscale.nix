@@ -79,8 +79,6 @@ in
               "hass"
               "succ"
               "z2m"
-
-              "catwatch"
             ];
 
             # index
