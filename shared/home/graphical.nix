@@ -8,7 +8,7 @@
   home = {
     packages = with pkgs; [
       telegram-desktop
-      libreoffice-qt6-fresh
+      #libreoffice-qt6-fresh
 
       qbittorrent
       yt-dlp
