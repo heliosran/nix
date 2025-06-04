@@ -74,6 +74,7 @@
   boot.kernel.sysctl = {
     "net.nf_conntrack_buckets" = "262144";
     "net.nf_conntrack_max" = "1048576";
+    "net.ipv4.ip_forward_use_pmtu" = "1";
   };
 
   services.zapret = {
