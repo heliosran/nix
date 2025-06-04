@@ -13,24 +13,31 @@
       bootstrap_interface = "awg";
 
       domains = [
-        { name = "gitlab.com"; }
-        { name = "nixos.org"; }
         {
           name = "cache.nixos.org";
           action = "Clear";
         }
-        { name = "invent.kde.org"; }
-        { name = "gitlab.freedesktop.org"; }
+        { name = "8bitdo.com"; }
+        { name = "azureedge.net"; }
+        { name = "battle.net"; }
+        { name = "blizzard.com"; }
         { name = "bt4gprx.com"; }
         { name = "crates.io"; }
-        { name = "gog.com"; }
+        { name = "gamepass.com"; }
+        { name = "gamepass.com"; }
         { name = "git.ryujinx.app"; }
+        { name = "gitlab.com"; }
+        { name = "gitlab.freedesktop.org"; }
+        { name = "gog.com"; }
+        { name = "invent.kde.org"; }
+        { name = "live.com"; }
+        { name = "msn.com"; }
+        { name = "nixos.org"; }
+        { name = "notion.so"; }
+        { name = "office.com"; }
         { name = "starrails.com"; }
-        { name = "8bitdo.com"; }
-        {
-          name = "notion.so";
-          action = "Vpn";
-        }
+        { name = "xboxlive.com"; }
+        { name = "xboxservices.com"; }
       ];
 
       address_lists = [
