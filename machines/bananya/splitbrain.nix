@@ -22,6 +22,7 @@
         { name = "battle.net"; }
         { name = "blizzard.com"; }
         { name = "bt4gprx.com"; }
+        { name = "cdn.winget.microsoft.com"; }
         { name = "crates.io"; }
         { name = "gamepass.com"; }
         { name = "gamepass.com"; }
