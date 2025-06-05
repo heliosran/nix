@@ -12,7 +12,11 @@ in
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = [ "kvm-amd" ];
-    kernelParams = [ "asus_nb_wmi.tablet_mode_sw=1" ];
+    kernelParams = [
+      "asus_nb_wmi.tablet_mode_sw=1"
+      # workaround for https://gitlab.freedesktop.org/drm/amd/-/issues/4193
+      "amdgpu.dcdebugmask=0x400"
+    ];
 
     kernelPatches = [
       {
