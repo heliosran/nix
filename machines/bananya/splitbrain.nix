@@ -32,12 +32,14 @@
         { name = "gog.com"; }
         { name = "invent.kde.org"; }
         { name = "live.com"; }
+        { name = "msedge.net"; }
         { name = "msn.com"; }
         { name = "mtgarena.com"; }
         { name = "nixos.org"; }
         { name = "notion.so"; }
         { name = "office.com"; }
         { name = "starrails.com"; }
+        { name = "update.code.visualstudio.com"; }
         { name = "wizards.com"; }
         { name = "xboxlive.com"; }
         { name = "xboxservices.com"; }
