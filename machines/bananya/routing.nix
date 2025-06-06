@@ -1,6 +1,11 @@
 { pkgs, utils, ... }:
 {
   networking = {
+    # enable MSS clamping
+    firewall.extraForwardRules = ''
+      tcp flags syn tcp option maxseg size set rt mtu
+    '';
+
     nftables = {
       enable = true;
       checkRuleset = false; # doesn't support flowtables
