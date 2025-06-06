@@ -39,6 +39,7 @@
         { name = "notion.so"; }
         { name = "office.com"; }
         { name = "starrails.com"; }
+        { name = "storeedgefd.dsx.mp.microsoft.com"; }
         { name = "update.code.visualstudio.com"; }
         { name = "wizards.com"; }
         { name = "xboxlive.com"; }
