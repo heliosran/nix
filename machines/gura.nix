@@ -33,7 +33,7 @@
   };
 
   # FIXME: hack for https://gitlab.steamos.cloud/holo/steamos-manager/-/issues/1
-  systemd.user.services.steamos-manager.serviceConfig.ExecStartPre = "${pkgs.coreutils}/bin/sleep 10";
+  systemd.services.steamos-manager.wantedBy = [ "multi-user.target" ];
 
   services = {
     displayManager.sddm.enable = lib.mkForce false;
