@@ -39,6 +39,7 @@
       config = {
         hwdec = "auto";
         ytdl-format = "bestvideo+bestaudio/best";
+        ytdl-raw-options = "cookies-from-browser=firefox";
       };
     };
 
