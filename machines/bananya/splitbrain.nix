@@ -38,6 +38,7 @@
         { name = "nixos.org"; }
         { name = "notion.so"; }
         { name = "office.com"; }
+        { name = "proxy.golang.org"; }
         { name = "starrails.com"; }
         { name = "storeedgefd.dsx.mp.microsoft.com"; }
         { name = "update.code.visualstudio.com"; }
