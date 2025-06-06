@@ -38,7 +38,7 @@
       scripts = [ pkgs.mpvScripts.uosc ];
       config = {
         hwdec = "auto";
-        ytdl-format = "bestvideo+bestaudio";
+        ytdl-format = "bestvideo+bestaudio/best";
       };
     };
 
