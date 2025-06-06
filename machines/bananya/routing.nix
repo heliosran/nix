@@ -1,11 +1,6 @@
 { pkgs, utils, ... }:
 {
   networking = {
-    # enable MSS clamping
-    firewall.extraForwardRules = ''
-      tcp flags syn tcp option maxseg size set rt mtu
-    '';
-
     nftables = {
       enable = true;
       checkRuleset = false; # doesn't support flowtables
@@ -19,6 +14,17 @@
               type nat hook postrouting priority srcnat; policy accept;
               iifname "br-lan" meta nfproto ipv4 counter masquerade;
               iifname "br-lan" oifname "awg" meta nfproto ipv6 counter masquerade;
+            }
+          '';
+        };
+
+        mss-clamp = {
+          name = "mss-clamp";
+          family = "inet";
+          content = ''
+            chain mss-clamp {
+              type filter hook forward priority filter; policy accept;
+              tcp flags syn tcp option maxseg size set rt mtu;
             }
           '';
         };

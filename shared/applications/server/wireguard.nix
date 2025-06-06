@@ -32,11 +32,6 @@ in
     };
 
     firewall = {
-      # enable MSS clamping
-      extraForwardRules = ''
-        tcp flags syn tcp option maxseg size set rt mtu
-      '';
-
       allowedUDPPorts = [
         51820
         51822
