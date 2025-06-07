@@ -32,9 +32,6 @@
     };
   };
 
-  # FIXME: hack for https://gitlab.steamos.cloud/holo/steamos-manager/-/issues/1
-  systemd.services.steamos-manager.wantedBy = [ "multi-user.target" ];
-
   services = {
     displayManager.sddm.enable = lib.mkForce false;
     flatpak.enable = true;
