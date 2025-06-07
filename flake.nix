@@ -143,7 +143,8 @@
       type = "gitlab";
       host = "gitlab.computer.surgery";
       owner = "matrix";
-      repo = "grapevine-fork";
+      repo = "grapevine";
+      ref = "lambda/sss";
       inputs = {
         attic.inputs = {
           crane.follows = "grapevine/crane";
