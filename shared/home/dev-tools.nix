@@ -41,6 +41,8 @@
       wcurl
 
       ast-grep
+
+      docker-compose
     ];
   };
 
