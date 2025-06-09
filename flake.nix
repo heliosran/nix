@@ -288,7 +288,9 @@
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
         packages = [
           inputs.agenix.packages.x86_64-linux.agenix
-          inputs.colmena.packages.x86_64-linux.colmena
+          (inputs.colmena.packages.x86_64-linux.colmena.override {
+            inherit (inputs.lix.packages.x86_64-linux) nix-eval-jobs;
+          })
           pkgs.cachix
           pkgs.just
           pkgs.grafana-alloy # for the VSCode plugin
