@@ -1,3 +1,5 @@
+log_level("info")
+
 cache.size = 10 * MB
 
 modules = {"policy", "serve_stale < cache", "stats", "predict", "http", "dnstap"}
