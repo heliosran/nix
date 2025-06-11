@@ -1,8 +1,8 @@
 log_level("info")
 
-cache.size = 10 * MB
+cache.size = 256 * MB
 
-modules = {"policy", "serve_stale < cache", "stats", "predict", "http", "dnstap"}
+modules = {"policy", "serve_stale < cache", "stats", "http", "dnstap"}
 
 http.config({
     tls = false
