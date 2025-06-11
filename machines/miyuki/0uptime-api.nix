@@ -2,16 +2,27 @@
 {
   imports = [ inputs.zero-uptime-api.nixosModules.default ];
 
-  age.secrets.galene-token-key = {
-    file = ../../secrets/galene-token-key.age;
+  age.secrets.zero-uptime-api = {
+    file = ../../secrets/zero-uptime-api.age;
     owner = "zero-uptime-api";
   };
 
   services = {
     zero-uptime-api = {
       enable = true;
-      listenAddress = "127.0.0.1:8000";
-      galeneKeyFile = "/run/agenix/galene-token-key";
+      settings = {
+        listen = "127.0.0.1:8000";
+        meet = {
+          livekit_host = "http://localhost:7880/";
+          livekit_api_key = "meet";
+          rooms = {
+            "aaa-aaaa-aaa" = "General";
+            "bbb-bbbb-bbb" = "Deep Rock Galactic";
+            "ddd-nnnn-ddd" = "Tabletop & role playing";
+          };
+        };
+      };
+      environmentFile = "/run/agenix/zero-uptime-api";
     };
 
     zero-uptime-exporter = {

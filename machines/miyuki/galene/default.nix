@@ -23,16 +23,6 @@ let
         permissions = "op";
       };
     };
-    authKeys = [
-      {
-        kty = "EC";
-        crv = "P-256";
-        alg = "ES256";
-        x = "Wcz-GbjD5I0kM7wI7dR--Z-fS5XcfcZuBqmbnJcZ3Ms";
-        y = "ZX0pX4tO1kCUiSMDN33wcQInsnZEbXOPd447-pNa6GA";
-      }
-    ];
-    authPortal = "https://0upti.me";
     wildcard-user = {
       password = {
         type = "wildcard";
@@ -81,17 +71,9 @@ in
     nginx = {
       upstreams.galene.servers."127.0.0.1:8444" = { };
 
-      virtualHosts."chat.0upti.me".locations = {
-        "/" = {
-          proxyPass = "http://galene";
-          proxyWebsockets = true;
-        };
-
-        "/public-groups.json" = {
-          proxyPass = "http://galene";
-          proxyWebsockets = true;
-          extraConfig = "add_header Access-Control-Allow-Origin *;";
-        };
+      virtualHosts."chat.0upti.me".locations."/" = {
+        proxyPass = "http://galene";
+        proxyWebsockets = true;
       };
     };
   };

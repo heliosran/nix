@@ -153,4 +153,9 @@ with keys;
     k900
     miyuki
   ];
+
+  "zero-uptime-api.age".publicKeys = [
+    k900
+    miyuki
+  ];
 }
