@@ -35,6 +35,7 @@
         { name = "msedge.net"; }
         { name = "msn.com"; }
         { name = "mtgarena.com"; }
+        { name = "nexusmods.com"; }
         { name = "nixos.org"; }
         { name = "notion.so"; }
         { name = "office.com"; }
