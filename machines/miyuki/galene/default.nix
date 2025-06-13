@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   pkgs,
   ...
@@ -47,12 +46,6 @@ in
   services = {
     galene = {
       enable = true;
-
-      package = pkgs.galene.overrideAttrs {
-        src = inputs.galene;
-
-        vendorHash = "sha256-ps7o9VuaTKYs44FS6g4j/rfqfFSxN2dY9J5d4xAJ4JQ=";
-      };
 
       httpAddress = "127.0.0.1";
       httpPort = 8444;

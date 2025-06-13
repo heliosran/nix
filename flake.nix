@@ -240,11 +240,6 @@
       };
     };
 
-    galene = {
-      url = "github:jech/galene";
-      flake = false;
-    };
-
     plasma-keyboard = {
       type = "gitlab";
       host = "invent.kde.org";
