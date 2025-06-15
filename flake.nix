@@ -29,7 +29,8 @@
     # End stuff just for pinning
 
     firefox = {
-      url = "github:nix-community/flake-firefox-nightly";
+      # FIXME: unpin
+      url = "github:K900/flake-firefox-nightly/vendor-package-expression";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
