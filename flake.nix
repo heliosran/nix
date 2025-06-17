@@ -272,8 +272,6 @@
             (npr 407742 "sha256-cJ5hEs76O6fG5sm4dW81N2e2obTKtPhZW701LQ1IAoo=")
             # livekit ingress
             (npr 409757 "sha256-AGdQVEMuoaYpC1Asg5iKAfu0k1VquRKmqPseYN1NqnY=")
-            # Plasma 6.4 + Frameworks 6.15
-            (npr 407400 "sha256-MAhKnpyMpAMkOPtxmUC+mKA0Kzub5hCelzcTh4kn9Ps=")
           ];
         };
     }; {
