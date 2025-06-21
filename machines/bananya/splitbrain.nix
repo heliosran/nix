@@ -42,6 +42,7 @@
         { name = "proxy.golang.org"; }
         { name = "starrails.com"; }
         { name = "storeedgefd.dsx.mp.microsoft.com"; }
+        { name = "theaudiodb.com"; }
         { name = "thetvdb.com"; }
         { name = "update.code.visualstudio.com"; }
         { name = "wizards.com"; }
