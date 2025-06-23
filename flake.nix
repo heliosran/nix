@@ -274,10 +274,6 @@
             (npr 409757 "sha256-AGdQVEMuoaYpC1Asg5iKAfu0k1VquRKmqPseYN1NqnY=")
             # dbus-broker 37
             (npr 417365 "sha256-o3RYD4w257i1PCoHMQPBkB5qjb1pgnIoAwVT8+PjT7A=")
-            # linux-firmware update
-            (npr 418764 "sha256-1TfvJh3+ZKzx4uOEPWEIFjy6Wxu6xVmRw2alfgDjI6k=")
-            # presage: drop
-            (npr 418258 "sha256-bn4sa7kFbIcLsVk8Xb+apOJjHUzZp0msOUPMgHnrFMM=")
           ];
         };
     }; {
