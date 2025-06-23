@@ -269,11 +269,9 @@
         f: with f; {
           nixpkgs = [
             # lasuite meet
-            (npr 407742 "sha256-cJ5hEs76O6fG5sm4dW81N2e2obTKtPhZW701LQ1IAoo=")
+            (npr 419228 "sha256-cTo5Z5VT4usBZiOoQQF44CiWFjLC5a4JIyFDgIIpV9s=")
             # livekit ingress
             (npr 409757 "sha256-AGdQVEMuoaYpC1Asg5iKAfu0k1VquRKmqPseYN1NqnY=")
-            # dbus-broker 37
-            (npr 417365 "sha256-o3RYD4w257i1PCoHMQPBkB5qjb1pgnIoAwVT8+PjT7A=")
           ];
         };
     }; {
