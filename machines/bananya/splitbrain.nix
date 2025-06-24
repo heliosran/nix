@@ -44,6 +44,7 @@
         { name = "storeedgefd.dsx.mp.microsoft.com"; }
         { name = "theaudiodb.com"; }
         { name = "thetvdb.com"; }
+        { name = "twitch.tv"; }
         { name = "update.code.visualstudio.com"; }
         { name = "wizards.com"; }
         { name = "xboxlive.com"; }
