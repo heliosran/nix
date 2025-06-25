@@ -270,7 +270,7 @@
             # lasuite meet
             (npr 407742 "sha256-cTo5Z5VT4usBZiOoQQF44CiWFjLC5a4JIyFDgIIpV9s=")
             # livekit ingress
-            (npr 409757 "sha256-lr8w9B6a2DE/eG7ifqtHNJ9MP5+AhD644FwQNVzlnEA=")
+            (npr 409757 "sha256-IpXAzFKJtQFqCPjzQeiQ6PeAUsieBcZKttkcAx+FxSQ=")
           ];
         };
     }; {
