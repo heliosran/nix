@@ -35,4 +35,7 @@
   systemd.services.nix-daemon.serviceConfig.MemoryMax = "95%";
 
   time.timeZone = "Europe/Moscow";
+
+  # FIXME: hack
+  nix.settings.pasta-path = "";
 }
