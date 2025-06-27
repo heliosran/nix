@@ -269,8 +269,6 @@
           nixpkgs = [
             # lasuite meet
             (npr 407742 "sha256-cTo5Z5VT4usBZiOoQQF44CiWFjLC5a4JIyFDgIIpV9s=")
-            # livekit ingress
-            (npr 409757 "sha256-IpXAzFKJtQFqCPjzQeiQ6PeAUsieBcZKttkcAx+FxSQ=")
           ];
         };
     }; {
