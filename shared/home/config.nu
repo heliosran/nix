@@ -12,42 +12,6 @@ def --wrapped nix (...args) {
   nix-your-shell nu ...$maybe_nom nix -- ...$args
 }
 
-# https://www.nushell.sh/cookbook/external_completers.html#fish-completer
-let fish_completer = {|spans|
-    fish -i --command $'complete "--do-complete=($spans | str join " ")"'
-    | from tsv --flexible --noheaders --no-infer
-    | rename value description
-}
-
-let carapace_completer = {|spans: list<string>|
-    carapace $spans.0 nushell ...$spans
-    | from json
-    | if ($in | default [] | where value =~ '^-.*ERR$' | is-empty) { $in } else { null }
-}
-
-let zoxide_completer = {|spans|
-    $spans | skip 1 | zoxide query -l ...$in | lines | where {|x| $x != $env.PWD}
-}
-
-let external_completer = {|spans|
-    # if the current command is an alias, get it's expansion
-    let expanded_alias = (scope aliases | where name == $spans.0 | get -i 0 | get -i expansion)
-
-    # overwrite
-    let spans = (if $expanded_alias != null  {
-        # put the first word of the expanded alias first in the span
-        $spans | skip 1 | prepend ($expanded_alias | split words)
-    } else { $spans })
-
-    match $spans.0 {
-        # fish completes commits and branch names in a nicer way
-        git => $fish_completer
-        # use zoxide completions for zoxide commands
-        __zoxide_z | __zoxide_zi => $zoxide_completer
-        _ => $carapace_completer
-    } | do $in $spans
-}
-
 def "history fzf" [] {
   try {
     commandline edit (
@@ -82,10 +46,6 @@ def "pwd short" [] {
 $env.config = {
   completions: {
     algorithm: "fuzzy"
-    external: {
-      enable: true,
-      completer: $external_completer
-    }
   }
   show_banner: false
   color_config: {

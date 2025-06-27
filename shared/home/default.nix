@@ -9,9 +9,6 @@
     # DO NOT try this at home
     stateVersion = lib.trivial.release;
 
-    # shut up prezto
-    file.".zlogout".text = lib.mkForce "";
-
     packages = with pkgs; [
       # used by micro
       editorconfig-core-c
@@ -277,13 +274,11 @@
     # for nushell wrapper to pick up HM things
     bash.enable = true;
     fish.enable = true; # only for nushell completions really
-    carapace = {
-      enable = true;
-      enableNushellIntegration = false; # use smarter dispatch completer
-    };
+    carapace.enable = true;
     nushell = {
       enable = true;
       configFile.source = ./config.nu;
+      environmentVariables.CARAPACE_BRIDGES = "fish,bash";
     };
 
     fzf = {
