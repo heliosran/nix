@@ -269,6 +269,8 @@
           nixpkgs = [
             # lasuite meet
             (npr 407742 "sha256-cTo5Z5VT4usBZiOoQQF44CiWFjLC5a4JIyFDgIIpV9s=")
+            # kernel updates
+            (npr 420502 "sha256-D65GomL/JEizeNUEQ68FI17mbUFFqV/CzMGxOz3nHNk=")
           ];
         };
     }; {
