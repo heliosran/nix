@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
 in
@@ -10,22 +10,19 @@ in
   ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackagesFor (
+      pkgs.buildLinux {
+        version = "6.15.4";
+        modDirVersion = "6.15.4";
+        src = inputs.linux-z13;
+      }
+    );
+
     kernelModules = [ "kvm-amd" ];
     kernelParams = [
       "asus_nb_wmi.tablet_mode_sw=1"
       # workaround for https://gitlab.freedesktop.org/drm/amd/-/issues/4193
       "amdgpu.dcdebugmask=0x400"
-    ];
-
-    kernelPatches = [
-      {
-        name = "z13-fixes";
-        patch = pkgs.fetchurl {
-          url = "https://lore.kernel.org/platform-driver-x86/20250325184601.10990-1-lkml@antheas.dev/t.mbox.gz";
-          hash = "sha256-xzW57cdXQMs/PSWfJi1Ep8oJXNZKUxtJRi3GU9K9l1s=";
-        };
-      }
     ];
 
     initrd.availableKernelModules = [

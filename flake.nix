@@ -199,6 +199,11 @@
       flake = false;
     };
 
+    linux-z13 = {
+      url = "github:K900/linux/z13-test";
+      flake = false;
+    };
+
     splitbrain = {
       url = "gitlab:K900/splitbrain";
       inputs = {

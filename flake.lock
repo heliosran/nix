@@ -529,6 +529,23 @@
         "type": "github"
       }
     },
+    "linux-z13": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1751026634,
+        "narHash": "sha256-zfiIJYOqJGFU1yVS4M2aVCQzc9oWPxYh/cSEe+MacFM=",
+        "owner": "K900",
+        "repo": "linux",
+        "rev": "bfcf68a16698f0697edc608fc39f32ea8c2a799b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "K900",
+        "ref": "z13-test",
+        "repo": "linux",
+        "type": "github"
+      }
+    },
     "lix": {
       "inputs": {
         "flake-compat": [
@@ -933,6 +950,7 @@
         "home-manager": "home-manager",
         "jovian": "jovian",
         "linux-bpi-r4": "linux-bpi-r4",
+        "linux-z13": "linux-z13",
         "lix": "lix",
         "nix-github-actions": "nix-github-actions",
         "nix-index-database": "nix-index-database",
