@@ -273,7 +273,7 @@
         f: with f; {
           nixpkgs = [
             # lasuite meet
-            (npr 407742 "sha256-cTo5Z5VT4usBZiOoQQF44CiWFjLC5a4JIyFDgIIpV9s=")
+            (npr 407742 "sha256-vLs/II7Lw5mBNuiGrAnuAd0/IEohIEK4XWBoLb3C4RI=")
           ];
         };
     }; {
