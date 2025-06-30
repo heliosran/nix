@@ -60,8 +60,8 @@ let
   '';
 
   kernel = crossPkgs.linuxManualConfig {
-    version = "6.16.0-rc3";
-    modDirVersion = "6.16.0-rc3-bpi-r4";
+    version = "6.16.0-rc4";
+    modDirVersion = "6.16.0-rc4-bpi-r4";
     src = inputs.linux-bpi-r4;
     configfile = "${inputs.linux-bpi-r4}/arch/arm64/configs/mt7988a_bpi-r4_defconfig";
     allowImportFromDerivation = true;
