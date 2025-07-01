@@ -21,6 +21,10 @@
       virtualHosts."paperless.ts.0upti.me".locations."/" = {
         proxyPass = "http://paperless";
         proxyWebsockets = true;
+
+        extraConfig = ''
+          client_max_body_size 512m;
+        '';
       };
     };
   };
