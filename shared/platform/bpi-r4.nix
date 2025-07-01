@@ -59,12 +59,21 @@ let
     mv uboot.img $out/
   '';
 
-  kernel = crossPkgs.linuxManualConfig {
+  kernel = crossPkgs.buildLinux {
     version = "6.16.0-rc4";
-    modDirVersion = "6.16.0-rc4-bpi-r4";
+    modDirVersion = "6.16.0-rc4";
     src = inputs.linux-bpi-r4;
-    configfile = "${inputs.linux-bpi-r4}/arch/arm64/configs/mt7988a_bpi-r4_defconfig";
-    allowImportFromDerivation = true;
+
+    kernelPatches = [
+      {
+        name = "fix-build-with-phylink-builtin";
+        patch = null;
+        extraStructuredConfig = {
+          FWNODE_PCS = lib.kernel.yes;
+          PCS_MTK_USXGMII = lib.kernel.yes;
+        };
+      }
+    ];
   };
 
   mt7996-firmware = pkgs.runCommand "mt7996-firmware" { } ''
@@ -79,14 +88,15 @@ in
     kernelParams = [
       "console=ttyS0,115200n1"
       ''dyndbg="file drivers/net/phy/* +p"''
+      "clk_ignore_unused" # FIXME: fix the clock tree ffs
     ];
     consoleLogLevel = 7;
 
-    initrd = {
-      kernelModules = [ "mmc_block" ];
-      includeDefaultModules = false;
-      systemd.tpm2.enable = false;
-    };
+    initrd.kernelModules = [
+      "mmc_block"
+      "pcie-mediatek-gen3"
+      "nvme"
+    ];
 
     loader = {
       grub.enable = false;
