@@ -330,11 +330,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1751632698,
-        "narHash": "sha256-BusegLIpyOmc11z/EnfUjVFJKeeXfL7Wh5FpE+Xs5YY=",
+        "lastModified": 1751656779,
+        "narHash": "sha256-lH9ZY8428vw2AoeTSnLVpIwKguSRdK9pAgMlf9tRSKA=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "6fc1af13c7a9a7ec09073a676736503faa098f56",
+        "rev": "f735f94b6994da8b094ad06f8a796b902bd49cf0",
         "type": "github"
       },
       "original": {
@@ -462,11 +462,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1751589297,
-        "narHash": "sha256-3q35cq6BPuwIRL3IoVKYPc72r3OleeuRyf4YAPjEqzA=",
+        "lastModified": 1751638848,
+        "narHash": "sha256-7HiC6w4ROEbMmKtj5pilnLOJej9HkkfU9wEd5QSTyNo=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "83f978812c37511ef2ffaf75ffa72160483f738a",
+        "rev": "7d9e3c35f0d46f82bac791d76260f15f53d83529",
         "type": "github"
       },
       "original": {
@@ -515,11 +515,11 @@
     "linux-bpi-r4": {
       "flake": false,
       "locked": {
-        "lastModified": 1751391172,
-        "narHash": "sha256-1xNz4HG7zSPehZ4wrWethSM3UTd1/W7t8hx6JNi+HBU=",
+        "lastModified": 1751656912,
+        "narHash": "sha256-VK+wKtNo3lovgoNZE3hBfp4JLy1+gKSzLbaQylCFtl0=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "b5217b708613c01ce4ecadb22570d30356f34c1d",
+        "rev": "af37e05f7d02522aad514fb4b719f3bad06054d7",
         "type": "github"
       },
       "original": {
@@ -562,11 +562,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1751575060,
-        "narHash": "sha256-nDlS4deJqTbLAulAr8bwE5lt/AVnBhVMrFlYZr78ToY=",
+        "lastModified": 1751631393,
+        "narHash": "sha256-4CVRbeYExqIDpFH+QMZb5IeUGkP6kA/zHSuExYoZygk=",
         "ref": "refs/heads/main",
-        "rev": "897f87e76ac051b50b8438d2355463b95f6cd805",
-        "revCount": 18112,
+        "rev": "362bfd827f522b57062e4ebcb465bb51941632a4",
+        "revCount": 18119,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
