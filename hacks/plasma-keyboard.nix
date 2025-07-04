@@ -36,6 +36,11 @@ stdenv.mkDerivation {
     wayland-protocols
   ];
 
+  qtWrapperArgs = [
+    # FIXME: fix this upstream
+    "--set QT_VIRTUALKEYBOARD_HUNSPELL_DATA_PATH /run/current-system/sw/share/hunspell/"
+  ];
+
   cmakeFlags = [
     "-DQtWaylandScanner_EXECUTABLE=${qtwayland}/libexec/qtwaylandscanner"
   ];
