@@ -86,8 +86,6 @@ in
     kernelPackages = crossPkgs.linuxPackagesFor kernel;
 
     kernelParams = [
-      "console=ttyS0,115200n1"
-      ''dyndbg="file drivers/net/phy/* +p"''
       "clk_ignore_unused" # FIXME: fix the clock tree ffs
     ];
     consoleLogLevel = 7;
