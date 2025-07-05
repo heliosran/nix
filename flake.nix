@@ -268,14 +268,6 @@
     with import ./utils/mk-config.nix {
       hostSystem = "x86_64-linux";
       inherit inputs;
-
-      patches =
-        f: with f; {
-          nixpkgs = [
-            # lasuite meet
-            (npr 407742 "sha256-0/6Zm3qT/SYJ8OleWMqWI41RtTW514CfjzX13nP8WVQ=")
-          ];
-        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
