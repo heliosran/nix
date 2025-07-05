@@ -38,8 +38,6 @@
 
       linuxPackages_latest.perf
 
-      wcurl
-
       ast-grep
 
       docker-compose
