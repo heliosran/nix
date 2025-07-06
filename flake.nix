@@ -165,6 +165,7 @@
         nixpkgs.follows = "nixpkgs";
         pre-commit-hooks.follows = "pre-commit-hooks";
         flake-compat.follows = "flake-compat";
+        nix_2_18.inputs.nixpkgs.follows = "nixpkgs";
       };
     };
 
