@@ -17,7 +17,6 @@
       doggo
       erdtree
       fd
-      isd
       jq
       lurk
       rsync
