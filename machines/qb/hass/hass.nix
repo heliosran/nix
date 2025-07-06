@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  pkgsHost,
+  ...
+}:
 {
   services = {
     home-assistant = {
@@ -46,7 +51,7 @@
       ];
 
       lovelaceConfig = lib.importJSON (
-        pkgs.runCommand "lovelace.json" { nativeBuildInputs = [ pkgs.yq ]; } ''
+        pkgsHost.runCommand "lovelace.json" { nativeBuildInputs = [ pkgsHost.yq ]; } ''
           yq . < ${./lovelace.yaml} > $out
         ''
       );
