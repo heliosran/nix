@@ -87,7 +87,7 @@ in
 
     kernelParams = [
       "clk_ignore_unused" # FIXME: fix the clock tree ffs
-      "cma=128M" # Needed to fit NVMe buffers
+      "cma=256M" # Needed to fit NVMe buffers
     ];
     consoleLogLevel = 7;
 

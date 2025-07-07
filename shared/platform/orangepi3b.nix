@@ -10,7 +10,7 @@
     kernelPackages = pkgs.linuxPackages_latest;
 
     # Needed to fit NVMe buffers
-    kernelParams = [ "cma=128M" ];
+    kernelParams = [ "cma=256M" ];
 
     loader = {
       grub.enable = false;
