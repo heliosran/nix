@@ -11,7 +11,7 @@ let
 
   uboot = crossPkgs.buildUBoot {
     src = inputs.uboot-bpi-r4;
-    version = "2025.04-bpi";
+    version = "2025.07-bpi";
     defconfig = "mt7988a_bananapi_bpi-r4-bootstd_defconfig";
     filesToInstall = [ "u-boot.bin" ];
   };

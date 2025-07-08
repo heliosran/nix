@@ -1104,11 +1104,11 @@
     "uboot-bpi-r4": {
       "flake": false,
       "locked": {
-        "lastModified": 1746525152,
-        "narHash": "sha256-214/u9KG/OrjqHG1J5Sxi8WDUaV5jfxMJU6drBiMQoY=",
+        "lastModified": 1751975713,
+        "narHash": "sha256-TXMmXBo+0jOQClrcjBPiXh8cWV2c47EDQdwBslmUDro=",
         "owner": "K900",
         "repo": "u-boot",
-        "rev": "581d7819eedbcab49c7c899fbcccda3966d34b6e",
+        "rev": "edf28fba63af6a97222f57551ae6d5b7a8e75527",
         "type": "github"
       },
       "original": {
