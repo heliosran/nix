@@ -13,15 +13,12 @@
       bootstrap_interface = "awg";
 
       domains = [
-        {
-          name = "cache.nixos.org";
-          action = "Clear";
-        }
         { name = "8bitdo.com"; }
         { name = "azureedge.net"; }
         { name = "battle.net"; }
         { name = "blizzard.com"; }
         { name = "bt4gprx.com"; }
+        { name = "cachix.org"; }
         { name = "cdn.winget.microsoft.com"; }
         { name = "crates.io"; }
         { name = "gamepass.com"; }
