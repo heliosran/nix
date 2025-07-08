@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   age.secrets = {
     meet.file = ../../secrets/meet.age;
@@ -64,6 +65,8 @@
         rewrite ^/whip/(.*)$ /$1 break;
       '';
     };
+
+    redis.package = pkgs.valkey;
   };
 
   environment.etc."alloy/livekit.alloy".text = ''
