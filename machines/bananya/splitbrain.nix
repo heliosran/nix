@@ -38,6 +38,7 @@
         { name = "office.com"; }
         { name = "proxy.golang.org"; }
         { name = "starrails.com"; }
+        { name = "steamdb.info"; }
         { name = "storeedgefd.dsx.mp.microsoft.com"; }
         { name = "theaudiodb.com"; }
         { name = "thetvdb.com"; }
