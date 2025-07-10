@@ -6,6 +6,7 @@ let
       inherit name;
       value = v;
     }) value;
+
   renderService =
     { name, value }:
     {
@@ -13,13 +14,73 @@ let
       type = "A";
       value = name;
     };
-  mapServices =
+
+  toRecords =
     x:
     lib.pipe x [
       lib.attrsToList
       (map unfoldAttrs)
       lib.flatten
       (map renderService)
+    ];
+
+  services = {
+    # morgana
+    "100.64.0.3" = [
+      "morgana-auth"
+      "fluidd"
+      "go2rtc"
+    ];
+
+    # qb
+    "100.64.0.4" = [
+      "qb-auth"
+
+      # Monitoring
+      "grafana"
+      "loki"
+      "mimir"
+
+      # Home stuff
+      "hass"
+      "succ"
+      "z2m"
+    ];
+
+    # index
+    "100.64.0.14" = [
+      "index-auth"
+
+      # Media
+      "jellyfin"
+
+      # Ahoy
+      "bt"
+      "prowlarr"
+      "sonarr"
+      "radarr"
+      "lidarr"
+      "bazarr"
+      "bitmagnet"
+
+      # Doc storage
+      "paperless"
+
+      # Sync
+      "opencloud"
+    ];
+  };
+
+  toSplitConfig =
+    x:
+    lib.pipe x [
+      builtins.attrValues
+      lib.flatten
+      (map (x: {
+        name = "${x}.ts.0upti.me";
+        value = "100.100.100.100";
+      }))
+      lib.listToAttrs
     ];
 in
 {
@@ -53,57 +114,12 @@ in
 
         dns = {
           override_local_dns = false;
-
           base_domain = "nodes.ts.0upti.me";
 
-          search_domains = [ "ts.0upti.me" ];
+          # workaround tailscale split DNS nonsense
+          nameservers.split = toSplitConfig services;
 
-          extra_records = mapServices {
-            # morgana
-            "100.64.0.3" = [
-              "morgana-auth"
-              "fluidd"
-              "go2rtc"
-            ];
-
-            # qb
-            "100.64.0.4" = [
-              "qb-auth"
-
-              # Monitoring
-              "grafana"
-              "loki"
-              "mimir"
-
-              # Home stuff
-              "hass"
-              "succ"
-              "z2m"
-            ];
-
-            # index
-            "100.64.0.14" = [
-              "index-auth"
-
-              # Media
-              "jellyfin"
-
-              # Ahoy
-              "bt"
-              "prowlarr"
-              "sonarr"
-              "radarr"
-              "lidarr"
-              "bazarr"
-              "bitmagnet"
-
-              # Doc storage
-              "paperless"
-
-              # Sync
-              "opencloud"
-            ];
-          };
+          extra_records = toRecords services;
         };
 
         oidc = {
