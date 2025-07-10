@@ -36,6 +36,7 @@
         { name = "nixos.org"; }
         { name = "notion.so"; }
         { name = "office.com"; }
+        { name = "prod.do.dsp.mp.microsoft.com"; }
         { name = "proxy.golang.org"; }
         { name = "starrails.com"; }
         { name = "steamdb.info"; }
