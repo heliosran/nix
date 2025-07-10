@@ -270,13 +270,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        p: with p; {
-          nixpkgs = [
-            # uboot update
-            (npr 423469 "sha256-HYsNfPIWhGp8G7IkCsRXixsTk1MCzNr3Z0f9GMTq31w=")
-          ];
-        };
+      # patches =
+      #   p: with p; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
