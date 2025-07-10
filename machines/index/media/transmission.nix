@@ -16,6 +16,8 @@
       openPeerPorts = true;
       openRPCPort = false;
 
+      webHome = pkgs.trgui-ng-web;
+
       settings = {
         download-dir = "/media/Torrents";
         incomplete-dir-enabled = false;
