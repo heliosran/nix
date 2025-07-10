@@ -10,6 +10,7 @@
           adapter = "ember";
           rtscts = false;
         };
+        availability.enabled = true;
         frontend.enabled = true;
       };
     };
