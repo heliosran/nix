@@ -12,8 +12,8 @@ in
   boot = {
     kernelPackages = pkgs.linuxPackagesFor (
       pkgs.buildLinux {
-        version = "6.15.5";
-        modDirVersion = "6.15.5";
+        version = "6.15.6";
+        modDirVersion = "6.15.6";
         src = inputs.linux-z13;
       }
     );

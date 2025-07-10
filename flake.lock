@@ -532,11 +532,11 @@
     "linux-z13": {
       "flake": false,
       "locked": {
-        "lastModified": 1751803581,
-        "narHash": "sha256-yGqCEGbjzK9ns4vjd8Ma5d5/5GE8cmurrupmQwrbugU=",
+        "lastModified": 1752172103,
+        "narHash": "sha256-byuGb8X6j5VxCz81+/5ooIYwpQ9YssZlcbgpaO2EYWs=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "bd68fea1b1de66a1736eff1bd7f9a1c3b5b8230d",
+        "rev": "3b9791540bfc0bbf0de1453cf160683fbf64665e",
         "type": "github"
       },
       "original": {
