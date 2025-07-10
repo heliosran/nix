@@ -8,6 +8,8 @@
   qtbase,
   qtvirtualkeyboard,
   qtwayland,
+  kcmutils,
+  kconfig,
   kcoreaddons,
   ki18n,
   wayland,
@@ -30,6 +32,8 @@ stdenv.mkDerivation {
     qtbase
     qtvirtualkeyboard
     qtwayland
+    kcmutils
+    kconfig
     kcoreaddons
     ki18n
     wayland
