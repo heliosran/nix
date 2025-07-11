@@ -270,11 +270,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   p: with p; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # electron reverts
+            (npr 424408 "sha256-zSHIPup87a48BJ71ZSuQ33RI3e8Yl4e57hGVws6dGFc=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
