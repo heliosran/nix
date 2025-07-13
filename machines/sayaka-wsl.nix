@@ -26,5 +26,11 @@
   systemd = {
     oomd.enable = lib.mkForce true;
     timers.magic-gc.enable = false;
+
+    # FIXME: hack for https://github.com/microsoft/WSL/issues/13249
+    network.links."50-ethernet" = {
+      matchConfig.MACAddress = "d8:43:ae:5d:47:c1";
+      linkConfig.TCP6SegmentationOffload = false;
+    };
   };
 }
