@@ -31,6 +31,7 @@
         OIDC_RP_CLIENT_ID = "meet";
         OIDC_RP_SIGN_ALGO = "ES256";
         OIDC_RP_SCOPES = "openid email profile";
+        OIDC_USE_PKCE = "true";
         LOGIN_REDIRECT_URL = "https://meet.0upti.me/";
         LOGIN_REDIRECT_URL_FAILURE = "https://meet.0upti.me/";
         LOGOUT_REDIRECT_URL = "https://meet.0upti.me/";

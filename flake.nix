@@ -270,11 +270,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   p: with p; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # lasuite-meet update
+            (npr 425123 "sha256-7pSCs/zYxd23m29dvoOqWJ7VBSx3hpe4cPUQm/HGVhU=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
