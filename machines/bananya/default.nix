@@ -26,6 +26,8 @@
 
   powerManagement.cpuFreqGovernor = "ondemand";
 
+  services.irqbalance.enable = true;
+
   environment.systemPackages = [
     pkgs.conntrack-tools
     pkgs.ethtool
