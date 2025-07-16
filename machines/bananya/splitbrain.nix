@@ -23,7 +23,6 @@
         { name = "crates.io"; }
         { name = "gamepass.com"; }
         { name = "gamepass.com"; }
-        { name = "git.ryujinx.app"; }
         { name = "gitlab.com"; }
         { name = "gitlab.freedesktop.org"; }
         { name = "gog.com"; }
@@ -38,6 +37,7 @@
         { name = "office.com"; }
         { name = "prod.do.dsp.mp.microsoft.com"; }
         { name = "proxy.golang.org"; }
+        { name = "ryujinx.app"; }
         { name = "starrails.com"; }
         { name = "steamdb.info"; }
         { name = "storeedgefd.dsx.mp.microsoft.com"; }
