@@ -330,11 +330,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1752543089,
-        "narHash": "sha256-DNS1FI0hf7fB8VMhtv3d7lnNI6x73frdTTv4TlAd0NM=",
+        "lastModified": 1752629306,
+        "narHash": "sha256-dfvGCIO5ZhTHVMYrDQj+qMMx12/++Z6U+AjH56pt4NE=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "33664ea4af4a2ace99ddc4a6e62674b5d467a159",
+        "rev": "c3e255b6c75bfec7f1f226c27f6ac84e85c25b9a",
         "type": "github"
       },
       "original": {
@@ -462,11 +462,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1752467539,
-        "narHash": "sha256-4kaR+xmng9YPASckfvIgl5flF/1nAZOplM+Wp9I5SMI=",
+        "lastModified": 1752603129,
+        "narHash": "sha256-S+wmHhwNQ5Ru689L2Gu8n1OD6s9eU9n9mD827JNR+kw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "1e54837569e0b80797c47be4720fab19e0db1616",
+        "rev": "e8c19a3cec2814c754f031ab3ae7316b64da085b",
         "type": "github"
       },
       "original": {
@@ -478,11 +478,11 @@
     "jovian": {
       "flake": false,
       "locked": {
-        "lastModified": 1752523120,
-        "narHash": "sha256-mocAPvVJlq7AC7oLX8agLlj5N9y8ECLIr8P+CXLtlMs=",
+        "lastModified": 1752575610,
+        "narHash": "sha256-FIanVccBXTSeCR0YQ29R3zlt8XJ72iBoAYMYM8WKmxM=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "2a934b17f0ca35cb6aa89ccf592a746bdd116c0e",
+        "rev": "591d18c05101aa99f612206db7a471a7734c5f1b",
         "type": "github"
       },
       "original": {
@@ -562,11 +562,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1752542447,
-        "narHash": "sha256-ScJapbIV3lJa6NdCE2VtATMPtBvga6QDQ8f8jtTBVBs=",
+        "lastModified": 1752604410,
+        "narHash": "sha256-KfVX8BoLErQGqSJjmX6+Tb3E8zLGc2i3PqUei9E7JNM=",
         "ref": "refs/heads/main",
-        "rev": "f4a11d0336478cc90802dae757267b85af587457",
-        "revCount": 18156,
+        "rev": "8f325fe436d890c5c88a7206301ab61ef0071c62",
+        "revCount": 18164,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -789,11 +789,11 @@
       "flake": false,
       "locked": {
         "host": "invent.kde.org",
-        "lastModified": 1752544081,
-        "narHash": "sha256-Z2mZc72e4EPrvUykGckatfjewCA/4B0Sa4sDTR1f6WU=",
+        "lastModified": 1752629658,
+        "narHash": "sha256-9/GGZsqloKaTqnxWZwEzbFvIz4ZvV9FJNESTvHH7qEo=",
         "owner": "plasma",
         "repo": "plasma-keyboard",
-        "rev": "a31fba74344b4dfdb15afe5f1d4c9db382393e0e",
+        "rev": "e13754f23c22e115ad45e0fcc86b3b06b71b01ef",
         "type": "gitlab"
       },
       "original": {
@@ -1088,11 +1088,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1752530822,
-        "narHash": "sha256-NAF+KIY1L+Zb3SZFknU/6xR+Ns++vjlCVbZ+xfqdfuE=",
+        "lastModified": 1752617218,
+        "narHash": "sha256-Z5wU4tzyk6bcFgp8r2e97tCSigzfJFqztJo7UpThNXs=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "4f57b75d4f63ffb754f641af3d108d82be7e3e2f",
+        "rev": "038fcfdcb2fb9fe1495c51646f973abcf0a08c3b",
         "type": "github"
       },
       "original": {
