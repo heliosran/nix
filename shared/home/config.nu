@@ -265,6 +265,7 @@ def bump [] {
   if ("poetry.lock" | path exists) { poetry update -vvv --lock }
   if ("uv.lock" | path exists) { uv lock --refresh --upgrade }
   if ("yarn.lock" | path exists) { yarn upgrade }
+  if ("package-lock.json" | path exists) { npm update --latest }
   if (".envrc" | path exists) { direnv reload }
   if ((".pre-commit-config.yaml" | path exists) and (".pre-commit-config.yaml" | path type) != symlink) {
     pre-commit install
