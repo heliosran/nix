@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ pkgs, ... }:
 let
   mapNtfs = import ../utils/map-ntfs.nix pkgs;
 in
@@ -10,13 +10,12 @@ in
   ];
 
   boot = {
-    kernelPackages = pkgs.linuxPackagesFor (
-      pkgs.buildLinux {
-        version = "6.15.6";
-        modDirVersion = "6.15.6";
-        src = inputs.linux-z13;
+    kernelPatches = [
+      {
+        name = "z13-fixes";
+        patch = ../hacks/z13.patch;
       }
-    );
+    ];
 
     kernelModules = [ "kvm-amd" ];
     kernelParams = [
