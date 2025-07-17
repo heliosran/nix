@@ -160,11 +160,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1752766660,
-        "narHash": "sha256-gYf14UgF3QL58CBCuvx7MHzIuoWZvIFju0ivPzItyoE=",
+        "lastModified": 1752767995,
+        "narHash": "sha256-GDXL78PqgrFaFJxcCj3HZSuP9yrMrT41jQIlvugeQo4=",
         "owner": "0upti.me",
         "repo": "chinatsu",
-        "rev": "caa6c86a9798328b749bb23c53cfdceb90edd3b8",
+        "rev": "c2f867796eb49e7db37da4f7758fb03e8dad2d0b",
         "type": "gitlab"
       },
       "original": {
@@ -462,11 +462,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1752603129,
-        "narHash": "sha256-S+wmHhwNQ5Ru689L2Gu8n1OD6s9eU9n9mD827JNR+kw=",
+        "lastModified": 1752767945,
+        "narHash": "sha256-C7l88gwS48gjLxGqsJvQkVvvi7e99CdsdEVKiZTKEj8=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e8c19a3cec2814c754f031ab3ae7316b64da085b",
+        "rev": "460f1e9af95b081fb7e2022485b6c22b92085936",
         "type": "github"
       },
       "original": {
@@ -1180,11 +1180,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1752767040,
-        "narHash": "sha256-CVw2jcCFjEKsGEzQkzKv8qEggQD+xy7WqirfKbojPAI=",
+        "lastModified": 1752767508,
+        "narHash": "sha256-qBB5GZNzdsYAk7UtWrUDgquenQYgm4AvgqpGsBloGdA=",
         "owner": "0upti.me",
         "repo": "api",
-        "rev": "f0775ff20d9cc094084fe5b3669a100712cc32a6",
+        "rev": "5f96c061103c9d304e37ebd6dcb353202339c8f6",
         "type": "gitlab"
       },
       "original": {
@@ -1206,11 +1206,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1751813919,
-        "narHash": "sha256-3DstQgnoYrEEQNXsjcLczgUEnCfCACAgsAlb/m+1WDs=",
+        "lastModified": 1752767369,
+        "narHash": "sha256-HTeS4kJVZRX4DG9M2X6lxOalITWmXXr2RGrzcFQQbwc=",
         "owner": "0upti.me",
         "repo": "ui",
-        "rev": "9ceca9da1c8eb34eadb7ac7ee94ebe5dc1872e78",
+        "rev": "cba6b4f841c22238e0c823e40dfd188c5aa3ffc6",
         "type": "gitlab"
       },
       "original": {
