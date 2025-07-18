@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  pkgsHost,
   ...
 }:
 {
@@ -50,11 +49,7 @@
         valetudo-map-card
       ];
 
-      lovelaceConfig = lib.importJSON (
-        pkgsHost.runCommand "lovelace.json" { nativeBuildInputs = [ pkgsHost.yq ]; } ''
-          yq . < ${./lovelace.yaml} > $out
-        ''
-      );
+      lovelaceConfigFile = ./lovelace.yaml;
 
       config = {
         http = {
