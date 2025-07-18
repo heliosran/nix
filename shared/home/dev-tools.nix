@@ -26,7 +26,7 @@
       nix-diff
       nix-init
       nix-tree
-      nixfmt-rfc-style
+      nixfmt
       nix-output-monitor
       hydra-check
 
