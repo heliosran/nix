@@ -208,7 +208,7 @@ $env.config = {
         return null
       }
 
-      let pkgs = (nix-locate $"/bin/($cmd)" --whole-name --at-root --top-level --minimal)
+      let pkgs = (nix-locate $"/bin/($cmd)" --whole-name --at-root --minimal)
       if ($pkgs | is-empty) {
         return null
       }
