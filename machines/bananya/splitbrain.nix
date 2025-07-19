@@ -17,6 +17,7 @@
         { name = "azureedge.net"; }
         { name = "battle.net"; }
         { name = "blizzard.com"; }
+        { name = "bsky.app"; }
         { name = "bt4gprx.com"; }
         { name = "cachix.org"; }
         { name = "cdn.winget.microsoft.com"; }
