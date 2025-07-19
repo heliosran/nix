@@ -748,11 +748,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1752905137,
-        "narHash": "sha256-hICJu+o4VXI5pll9jAZHWvk/qPSH6nKfnLYWiGEbHG0=",
+        "lastModified": 1752915633,
+        "narHash": "sha256-25ucK28DXsdjNd2K7WZrEYgqvNXdL6ANp4f+8Yl72+o=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1888af067eb568b94f9199bb5af3ed5025b0637e",
+        "rev": "08b1c60980fbe0158489d66cfd69d4538e07e51a",
         "type": "github"
       },
       "original": {
@@ -797,11 +797,11 @@
       "flake": false,
       "locked": {
         "host": "invent.kde.org",
-        "lastModified": 1752802381,
-        "narHash": "sha256-qy487OotRf7l6Vp6BypZQLdaqAVn8orxAJqVNzK0Sc0=",
+        "lastModified": 1752905918,
+        "narHash": "sha256-sG8I+J4Ic6ps4Cxoyxs8LE3iMNTw5Vo0Hyz7lApVjcE=",
         "owner": "plasma",
         "repo": "plasma-keyboard",
-        "rev": "eecc0ebd506b52701992a80dda0ac91ca592ad98",
+        "rev": "efc662628a488e9fbf9e437e6eb76efa3ea27f5f",
         "type": "gitlab"
       },
       "original": {
