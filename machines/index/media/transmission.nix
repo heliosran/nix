@@ -2,7 +2,7 @@
 {
   age.secrets.transmission = {
     file = ../../../secrets/transmission.age;
-    owner = "media";
+    owner = "nginx";
   };
 
   services = {
@@ -11,7 +11,6 @@
       package = pkgs.transmission_4;
 
       user = "media";
-      credentialsFile = "/run/agenix/transmission";
 
       openPeerPorts = true;
       openRPCPort = false;
@@ -25,8 +24,7 @@
         rpc-bind-address = "0.0.0.0";
         rpc-port = 8081;
 
-        rpc-authentication-required = true;
-        rpc-username = "transmission";
+        rpc-authentication-required = false;
 
         rpc-host-whitelist-enabled = false;
         rpc-whitelist-enabled = false;
@@ -42,6 +40,12 @@
     virtualHosts."bt.ts.0upti.me".locations."/" = {
       proxyPass = "http://transmission";
       proxyWebsockets = true;
+
+      extraConfig = ''
+        satisfy any;
+        auth_basic "Fallback auth";
+        auth_basic_user_file /run/agenix/transmission;
+      '';
     };
   };
 
