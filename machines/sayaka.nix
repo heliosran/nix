@@ -46,23 +46,7 @@ in
   services = {
     hardware.openrgb = {
       enable = true;
-      package = pkgs.openrgb.overrideAttrs {
-        version = "0.9.0-unstable-2025-06-06";
-
-        src = pkgs.fetchFromGitLab {
-          owner = "CalcProgrammer1";
-          repo = "OpenRGB";
-          rev = "5b1b9b011a929c6167447603dc572c5d2fd7e819";
-          hash = "sha256-o/Eo1oDft9LpAW/kdRDQ3+oOlrWnypY2stWGyX3Kjrs=";
-        };
-
-        postPatch = ''
-          patchShebangs scripts/build-udev-rules.sh
-
-          substituteInPlace scripts/build-udev-rules.sh \
-            --replace-fail "/usr/bin/env chmod" "${pkgs.coreutils}/bin/chmod"
-        '';
-      };
+      package = pkgs.callPackage ../hacks/openrgb-qt6.nix { };
     };
     # udev rules for keyboard
     udev.packages = [
