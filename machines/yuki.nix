@@ -46,24 +46,23 @@ in
     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", ATTR{power/control}="auto", ATTR{remove}="1"
   '';
 
-  fileSystems =
-    {
-      "/" = {
-        device = "/dev/disk/by-label/nixos_root";
-        fsType = "btrfs";
-        options = [ "compress=zstd" ];
-      };
-
-      "/boot" = {
-        device = "/dev/disk/by-label/boot";
-        fsType = "vfat";
-      };
-    }
-    // mapNtfs {
-      "c" = "windows_root";
-      "d" = "data1";
-      "e" = "data2";
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-label/nixos_root";
+      fsType = "btrfs";
+      options = [ "compress=zstd" ];
     };
+
+    "/boot" = {
+      device = "/dev/disk/by-label/boot";
+      fsType = "vfat";
+    };
+  }
+  // mapNtfs {
+    "c" = "windows_root";
+    "d" = "data1";
+    "e" = "data2";
+  };
 
   powerManagement.cpuFreqGovernor = "powersave";
 }

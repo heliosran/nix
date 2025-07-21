@@ -71,29 +71,28 @@ in
     ];
   };
 
-  fileSystems =
-    {
-      "/" = {
-        device = "/dev/disk/by-label/nixos_root";
-        fsType = "btrfs";
-        options = [ "compress=zstd" ];
-      };
-
-      "/boot" = {
-        device = "/dev/disk/by-label/boot";
-        fsType = "vfat";
-      };
-    }
-    // mapNtfs {
-      "c" = "windows_root";
-      "d" = "work";
-      "e" = "backups";
-      "f" = "media";
-      "g" = "games1";
-      "h" = "games2";
-      "i" = "games3";
-      "j" = "games4";
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-label/nixos_root";
+      fsType = "btrfs";
+      options = [ "compress=zstd" ];
     };
+
+    "/boot" = {
+      device = "/dev/disk/by-label/boot";
+      fsType = "vfat";
+    };
+  }
+  // mapNtfs {
+    "c" = "windows_root";
+    "d" = "work";
+    "e" = "backups";
+    "f" = "media";
+    "g" = "games1";
+    "h" = "games2";
+    "i" = "games3";
+    "j" = "games4";
+  };
 
   environment.systemPackages = [
     pkgs.vial

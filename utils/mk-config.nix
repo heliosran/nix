@@ -67,27 +67,26 @@ let
           [ ];
     in
     {
-      imports =
-        [
-          {
-            nixpkgs = {
-              config = {
-                allowAliases = false;
-                allowUnfree = true;
-              };
-              hostPlatform = system;
+      imports = [
+        {
+          nixpkgs = {
+            config = {
+              allowAliases = false;
+              allowUnfree = true;
             };
+            hostPlatform = system;
+          };
 
-            deployment = {
-              inherit allowLocalDeployment;
-              targetHost = hostname;
-            };
+          deployment = {
+            inherit allowLocalDeployment;
+            targetHost = hostname;
+          };
 
-            networking.hostName = hostname;
-          }
-        ]
-        ++ machineSpecificModules
-        ++ extraModules;
+          networking.hostName = hostname;
+        }
+      ]
+      ++ machineSpecificModules
+      ++ extraModules;
     };
   mkWslSystem =
     { hostname }:
@@ -118,7 +117,8 @@ let
             inherit username homeDirectory;
           };
         }
-      ] ++ extraModules;
+      ]
+      ++ extraModules;
       extraSpecialArgs = specialArgs;
     };
 in

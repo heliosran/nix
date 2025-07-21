@@ -56,27 +56,26 @@ in
   # don't probe dgpu, makes it wake up
   systemd.services.alloy.environment.ALLOY_HWMON_EXCLUDE = "03:00_0";
 
-  fileSystems =
-    {
-      "/" = {
-        device = "/dev/disk/by-label/nixos_root";
-        fsType = "bcachefs";
-        options = [
-          "compression=zstd"
-          "version_upgrade=compatible"
-          "discard"
-        ];
-      };
-
-      "/boot" = {
-        device = "/dev/disk/by-label/boot";
-        fsType = "vfat";
-      };
-    }
-    // mapNtfs {
-      "c" = "windows_root";
-      "d" = "data";
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-label/nixos_root";
+      fsType = "bcachefs";
+      options = [
+        "compression=zstd"
+        "version_upgrade=compatible"
+        "discard"
+      ];
     };
+
+    "/boot" = {
+      device = "/dev/disk/by-label/boot";
+      fsType = "vfat";
+    };
+  }
+  // mapNtfs {
+    "c" = "windows_root";
+    "d" = "data";
+  };
 
   powerManagement.cpuFreqGovernor = "powersave";
 

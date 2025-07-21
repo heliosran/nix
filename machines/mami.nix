@@ -62,27 +62,26 @@ in
     '';
   };
 
-  fileSystems =
-    {
-      "/" = {
-        device = "/dev/disk/by-label/nixos_root";
-        fsType = "bcachefs";
-        options = [
-          "compression=zstd"
-          "version_upgrade=compatible"
-          "discard"
-        ];
-      };
-
-      "/boot" = {
-        device = "/dev/disk/by-label/boot";
-        fsType = "vfat";
-      };
-    }
-    // mapNtfs {
-      "c" = "windows_root";
-      "d" = "data";
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-label/nixos_root";
+      fsType = "bcachefs";
+      options = [
+        "compression=zstd"
+        "version_upgrade=compatible"
+        "discard"
+      ];
     };
+
+    "/boot" = {
+      device = "/dev/disk/by-label/boot";
+      fsType = "vfat";
+    };
+  }
+  // mapNtfs {
+    "c" = "windows_root";
+    "d" = "data";
+  };
 
   powerManagement.cpuFreqGovernor = "powersave";
 
