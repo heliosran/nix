@@ -269,7 +269,7 @@
         p: with p; {
           nixpkgs = [
             # mesa 25.2-rc
-            (npr 425843 "sha256-kg7nPXSSS5OWmZGbRhfthoRMBY6pg6CKW/woEb4M/QA=")
+            (npr 425843 "sha256-f1CgfKiry4SOhVUx+szuH6u6UY25P3exGXGzeY1Eqxo=")
           ];
         };
     }; {
