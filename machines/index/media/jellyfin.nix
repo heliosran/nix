@@ -17,4 +17,11 @@
       };
     };
   };
+
+  environment.etc."alloy/jellyfin.alloy".text = ''
+    scrape_url "jellyfin" {
+      name = "jellyfin"
+      url  = "localhost:8096"
+    }
+  '';
 }
