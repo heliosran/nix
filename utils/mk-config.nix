@@ -9,8 +9,8 @@ let
   patchFetchers = rec {
     pr =
       repo: id: hash:
-      pkgsForPatching.fetchpatch2 {
-        url = "https://github.com/${repo}/pull/${builtins.toString id}.diff";
+      pkgsForPatching.fetchurl {
+        url = "https://github.com/${repo}/pull/${builtins.toString id}.diff?full_index=1";
         inherit hash;
       };
     npr = pr "NixOS/nixpkgs";
