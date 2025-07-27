@@ -270,6 +270,8 @@
           nixpkgs = [
             # mesa 25.2-rc
             (npr 425843 "sha256-K3mjrHhkrNcvAckVY5wJK2C4s2bpqHhynt6KyV7Ci8U=")
+            # heroic unwrap
+            (npr 428704 "sha256-i13FbWwwgjAlzClDNokDqkViGznrzfcz2v36WLajD50=")
           ];
         };
     }; {
