@@ -10,11 +10,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1750597689,
-        "narHash": "sha256-3ComII0BkmdohISrshICQiAB6TU+VHHIRnWK0ckA0/s=",
+        "lastModified": 1753630983,
+        "narHash": "sha256-I1dLt+UxKI98w2rMxTS3H8nSq8Tzaxy+T5RvZddrHRg=",
         "owner": "ezKEa",
         "repo": "aagl-gtk-on-nix",
-        "rev": "ec2ec4ec3f908ed9b125ea4afd52627bed60f183",
+        "rev": "d6642fc740f93b5dee5cfde5ff55861322953127",
         "type": "github"
       },
       "original": {
@@ -569,11 +569,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1753573361,
-        "narHash": "sha256-fCaJ29ZqevsIT1yqbpgdKeYr5GHF6sDhHlcXo2m+VuI=",
+        "lastModified": 1753575609,
+        "narHash": "sha256-QiT68dZ9Idxwh/eGoiRwEIt7zrOw4IvArQEJsLUB5g8=",
         "ref": "refs/heads/main",
-        "rev": "ef94901156c0c688ffffaa2c5caf1498119f01d4",
-        "revCount": 18200,
+        "rev": "e854c5364abef3398cc6f840b98f2207276eeea9",
+        "revCount": 18201,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -797,11 +797,11 @@
       "flake": false,
       "locked": {
         "host": "invent.kde.org",
-        "lastModified": 1753234515,
-        "narHash": "sha256-dGK4kvtUmRtCP48Xx8f3eGut7uQgkPUvAARhTs+Yc4Y=",
+        "lastModified": 1753614291,
+        "narHash": "sha256-2exVS7TL4Ev4Dm8Vn1lCK0FBhN/wa/CLxEYgeBT2tlA=",
         "owner": "plasma",
         "repo": "plasma-keyboard",
-        "rev": "cb34dee53a72f42a9e20c7a6aa6090a0bd87e46b",
+        "rev": "d259b0990aa34ff11549cd748ec547b69c20e478",
         "type": "gitlab"
       },
       "original": {
