@@ -1,5 +1,5 @@
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 599c836507ff..f892479ff20a 100644
+index 4b45e31f0bab..d3757d692b70 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
 @@ -30,6 +30,7 @@
@@ -248,7 +248,7 @@ index 599c836507ff..f892479ff20a 100644
  /*
   * We don't care about any other part of the string except the version section.
   * Example strings: FGA80100.RC72LA.312_T01, FGA80100.RC71LS.318_T01
-@@ -627,81 +679,150 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
+@@ -630,81 +682,150 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
  	}
  }
  
@@ -450,7 +450,7 @@ index 599c836507ff..f892479ff20a 100644
  }
  
  /*
-@@ -867,6 +988,10 @@ static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
+@@ -870,6 +991,10 @@ static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
  	struct input_dev *input = hi->input;
  	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
  
@@ -461,7 +461,7 @@ index 599c836507ff..f892479ff20a 100644
  	/* T100CHI uses MULTI_INPUT, bind the touchpad to the mouse hid_input */
  	if (drvdata->quirks & QUIRK_T100CHI &&
  	    hi->report->id != T100CHI_MOUSE_REPORT_ID)
-@@ -920,11 +1045,6 @@ static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
+@@ -923,11 +1048,6 @@ static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
  
  	drvdata->input = input;
  
@@ -473,7 +473,7 @@ index 599c836507ff..f892479ff20a 100644
  	return 0;
  }
  
-@@ -944,6 +1064,10 @@ static int asus_input_mapping(struct hid_device *hdev,
+@@ -947,6 +1067,10 @@ static int asus_input_mapping(struct hid_device *hdev,
  		return -1;
  	}
  
@@ -484,7 +484,7 @@ index 599c836507ff..f892479ff20a 100644
  	/*
  	 * Ignore a bunch of bogus collections in the T100CHI descriptor.
  	 * This avoids a bunch of non-functional hid_input devices getting
-@@ -994,15 +1118,6 @@ static int asus_input_mapping(struct hid_device *hdev,
+@@ -997,15 +1121,6 @@ static int asus_input_mapping(struct hid_device *hdev,
  			return -1;
  		}
  
@@ -500,7 +500,7 @@ index 599c836507ff..f892479ff20a 100644
  		set_bit(EV_REP, hi->input->evbit);
  		return 1;
  	}
-@@ -1095,7 +1210,7 @@ static int __maybe_unused asus_resume(struct hid_device *hdev) {
+@@ -1098,7 +1213,7 @@ static int __maybe_unused asus_resume(struct hid_device *hdev) {
  
  	if (drvdata->kbd_backlight) {
  		const u8 buf[] = { FEATURE_KBD_REPORT_ID, 0xba, 0xc5, 0xc4,
@@ -509,7 +509,7 @@ index 599c836507ff..f892479ff20a 100644
  		ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
  		if (ret < 0) {
  			hid_err(hdev, "Asus failed to set keyboard backlight: %d\n", ret);
-@@ -1119,8 +1234,10 @@ static int __maybe_unused asus_reset_resume(struct hid_device *hdev)
+@@ -1122,8 +1237,10 @@ static int __maybe_unused asus_reset_resume(struct hid_device *hdev)
  
  static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
  {
@@ -521,7 +521,7 @@ index 599c836507ff..f892479ff20a 100644
  
  	drvdata = devm_kzalloc(&hdev->dev, sizeof(*drvdata), GFP_KERNEL);
  	if (drvdata == NULL) {
-@@ -1204,12 +1321,44 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -1207,12 +1324,44 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
  		return ret;
  	}
  
@@ -566,7 +566,7 @@ index 599c836507ff..f892479ff20a 100644
  	if (!drvdata->input) {
  		hid_err(hdev, "Asus input not registered\n");
  		ret = -ENOMEM;
-@@ -1240,6 +1389,8 @@ static void asus_remove(struct hid_device *hdev)
+@@ -1243,6 +1392,8 @@ static void asus_remove(struct hid_device *hdev)
  	unsigned long flags;
  
  	if (drvdata->kbd_backlight) {
@@ -575,7 +575,7 @@ index 599c836507ff..f892479ff20a 100644
  		spin_lock_irqsave(&drvdata->kbd_backlight->lock, flags);
  		drvdata->kbd_backlight->removed = true;
  		spin_unlock_irqrestore(&drvdata->kbd_backlight->lock, flags);
-@@ -1260,6 +1411,10 @@ static const __u8 *asus_report_fixup(struct hid_device *hdev, __u8 *rdesc,
+@@ -1263,6 +1414,10 @@ static const __u8 *asus_report_fixup(struct hid_device *hdev, __u8 *rdesc,
  {
  	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
  
@@ -586,7 +586,7 @@ index 599c836507ff..f892479ff20a 100644
  	if (drvdata->quirks & QUIRK_FIX_NOTEBOOK_REPORT &&
  			*rsize >= 56 && rdesc[54] == 0x25 && rdesc[55] == 0x65) {
  		hid_info(hdev, "Fixing up Asus notebook report descriptor\n");
-@@ -1375,12 +1530,9 @@ static const struct hid_device_id asus_devices[] = {
+@@ -1378,12 +1533,9 @@ static const struct hid_device_id asus_devices[] = {
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
  	    USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD2),
  	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD },
@@ -600,7 +600,7 @@ index 599c836507ff..f892479ff20a 100644
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
  	    USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY),
  	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ROG_ALLY_XPAD},
-@@ -1407,6 +1559,9 @@ static const struct hid_device_id asus_devices[] = {
+@@ -1410,6 +1562,9 @@ static const struct hid_device_id asus_devices[] = {
  	 * Note bind to the HID_GROUP_GENERIC group, so that we only bind to the keyboard
  	 * part, while letting hid-multitouch.c handle the touchpad.
  	 */
@@ -611,10 +611,10 @@ index 599c836507ff..f892479ff20a 100644
  		USB_VENDOR_ID_ASUSTEK, USB_DEVICE_ID_ASUSTEK_T101HA_KEYBOARD) },
  	{ }
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 1062731315a2..bff7aa78257e 100644
+index 33cc5820f2be..9c29cb95fc95 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -219,7 +219,7 @@
+@@ -220,7 +220,7 @@
  #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD3 0x1822
  #define USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD	0x1866
  #define USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD2	0x19b6
@@ -624,10 +624,10 @@ index 1062731315a2..bff7aa78257e 100644
  #define USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY		0x1abe
  #define USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY_X		0x1b4c
 diff --git a/drivers/platform/x86/asus-wmi.c b/drivers/platform/x86/asus-wmi.c
-index 47cc766624d7..76daf394d940 100644
+index f7191fdded14..0a955c276418 100644
 --- a/drivers/platform/x86/asus-wmi.c
 +++ b/drivers/platform/x86/asus-wmi.c
-@@ -254,6 +254,8 @@ struct asus_wmi {
+@@ -258,6 +258,8 @@ struct asus_wmi {
  	int tpd_led_wk;
  	struct led_classdev kbd_led;
  	int kbd_led_wk;
@@ -636,7 +636,7 @@ index 47cc766624d7..76daf394d940 100644
  	struct led_classdev lightbar_led;
  	int lightbar_led_wk;
  	struct led_classdev micmute_led;
-@@ -1488,6 +1490,92 @@ static void asus_wmi_battery_exit(struct asus_wmi *asus)
+@@ -1530,6 +1532,92 @@ static void asus_wmi_battery_exit(struct asus_wmi *asus)
  
  /* LEDs ***********************************************************************/
  
@@ -729,7 +729,7 @@ index 47cc766624d7..76daf394d940 100644
  /*
   * These functions actually update the LED's, and are called from a
   * workqueue. By doing this as separate work rather than when the LED
-@@ -1567,6 +1655,7 @@ static int kbd_led_read(struct asus_wmi *asus, int *level, int *env)
+@@ -1609,6 +1697,7 @@ static int kbd_led_read(struct asus_wmi *asus, int *level, int *env)
  
  static void do_kbd_led_set(struct led_classdev *led_cdev, int value)
  {
@@ -737,7 +737,7 @@ index 47cc766624d7..76daf394d940 100644
  	struct asus_wmi *asus;
  	int max_level;
  
-@@ -1574,25 +1663,39 @@ static void do_kbd_led_set(struct led_classdev *led_cdev, int value)
+@@ -1616,25 +1705,39 @@ static void do_kbd_led_set(struct led_classdev *led_cdev, int value)
  	max_level = asus->kbd_led.max_brightness;
  
  	asus->kbd_led_wk = clamp_val(value, 0, max_level);
@@ -779,7 +779,7 @@ index 47cc766624d7..76daf394d940 100644
  }
  
  static enum led_brightness kbd_led_get(struct led_classdev *led_cdev)
-@@ -1602,6 +1705,9 @@ static enum led_brightness kbd_led_get(struct led_classdev *led_cdev)
+@@ -1644,6 +1747,9 @@ static enum led_brightness kbd_led_get(struct led_classdev *led_cdev)
  
  	asus = container_of(led_cdev, struct asus_wmi, kbd_led);
  
@@ -789,7 +789,7 @@ index 47cc766624d7..76daf394d940 100644
  	retval = kbd_led_read(asus, &value, NULL);
  	if (retval < 0)
  		return retval;
-@@ -1717,7 +1823,14 @@ static int camera_led_set(struct led_classdev *led_cdev,
+@@ -1759,7 +1865,14 @@ static int camera_led_set(struct led_classdev *led_cdev,
  
  static void asus_wmi_led_exit(struct asus_wmi *asus)
  {
@@ -805,7 +805,7 @@ index 47cc766624d7..76daf394d940 100644
  	led_classdev_unregister(&asus->tpd_led);
  	led_classdev_unregister(&asus->wlan_led);
  	led_classdev_unregister(&asus->lightbar_led);
-@@ -1731,6 +1844,8 @@ static void asus_wmi_led_exit(struct asus_wmi *asus)
+@@ -1773,6 +1886,8 @@ static void asus_wmi_led_exit(struct asus_wmi *asus)
  static int asus_wmi_led_init(struct asus_wmi *asus)
  {
  	int rv = 0, num_rgb_groups = 0, led_val;
@@ -814,7 +814,7 @@ index 47cc766624d7..76daf394d940 100644
  
  	if (asus->kbd_rgb_dev)
  		kbd_rgb_mode_groups[num_rgb_groups++] = &kbd_rgb_mode_group;
-@@ -1755,24 +1870,37 @@ static int asus_wmi_led_init(struct asus_wmi *asus)
+@@ -1797,24 +1912,37 @@ static int asus_wmi_led_init(struct asus_wmi *asus)
  			goto error;
  	}
  
@@ -862,12 +862,12 @@ index 47cc766624d7..76daf394d940 100644
  			&& (asus->driver->quirks->wapf > 0)) {
  		INIT_WORK(&asus->wlan_led_work, wlan_led_update);
 diff --git a/include/linux/platform_data/x86/asus-wmi.h b/include/linux/platform_data/x86/asus-wmi.h
-index 783e2a336861..9adbe8abef09 100644
+index 8a515179113d..30b52f25b992 100644
 --- a/include/linux/platform_data/x86/asus-wmi.h
 +++ b/include/linux/platform_data/x86/asus-wmi.h
-@@ -157,54 +157,41 @@
- #define ASUS_WMI_DSTS_MAX_BRIGTH_MASK	0x0000FF00
- #define ASUS_WMI_DSTS_LIGHTBAR_MASK	0x0000000F
+@@ -163,11 +163,25 @@ enum asus_ally_mcu_hack {
+ 	ASUS_WMI_ALLY_MCU_HACK_DISABLED,
+ };
  
 +struct asus_hid_listener {
 +	struct list_head list;
@@ -881,14 +881,17 @@ index 783e2a336861..9adbe8abef09 100644
 +};
 +
  #if IS_REACHABLE(CONFIG_ASUS_WMI)
+ void set_ally_mcu_hack(enum asus_ally_mcu_hack status);
+ void set_ally_mcu_powersave(bool enabled);
+ int asus_wmi_set_devstate(u32 dev_id, u32 ctrl_param, u32 *retval);
  int asus_wmi_evaluate_method(u32 method_id, u32 arg0, u32 arg1, u32 *retval);
-+
 +int asus_hid_register_listener(struct asus_hid_listener *cdev);
 +void asus_hid_unregister_listener(struct asus_hid_listener *cdev);
 +int asus_hid_event(enum asus_hid_event event);
  #else
- static inline int asus_wmi_evaluate_method(u32 method_id, u32 arg0, u32 arg1,
- 					   u32 *retval)
+ static inline void set_ally_mcu_hack(enum asus_ally_mcu_hack status)
+ {
+@@ -184,46 +198,17 @@ static inline int asus_wmi_evaluate_method(u32 method_id, u32 arg0, u32 arg1,
  {
  	return -ENODEV;
  }
@@ -905,7 +908,7 @@ index 783e2a336861..9adbe8abef09 100644
 +	return -ENODEV;
 +}
  #endif
- 
+-
 -/* To be used by both hid-asus and asus-wmi to determine which controls kbd_brightness */
 -static const struct dmi_system_id asus_use_hid_led_dmi_ids[] = {
 -	{
