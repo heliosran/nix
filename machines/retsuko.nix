@@ -5,6 +5,13 @@
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
 
+    kernelPatches = [
+      {
+        name = "fix-touchpad";
+        patch = ../hacks/revert-acpi.patch;
+      }
+    ];
+
     kernelModules = [
       "kvm-intel"
       # for iwd 802.1x
