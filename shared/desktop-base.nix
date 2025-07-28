@@ -51,12 +51,6 @@
     };
   };
 
-  # HACK for flash of TTY on boot
-  systemd.services = {
-    "getty@tty1".enable = false;
-    "autovt@tty1".enable = false;
-  };
-
   hardware = {
     bluetooth = {
       enable = true;
