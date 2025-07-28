@@ -272,6 +272,8 @@
             (npr 425843 "sha256-rtuW2SxIt7QkV6JfbzLCL7qy4T/W2twvcFOJ8TxgqfE=")
             # heroic/umu fixes
             (npr 428815 "sha256-SWMkWPVWhU1R3XeiRGnfOqWJOVJwYEYNucituSgQ/2w=")
+            # VT1 fix
+            (npr 428972 "sha256-50AzoH4qTQvJtCAOJO/6jdPWzmXR9kCjXRfRrGgNM8M=")
           ];
         };
     }; {
