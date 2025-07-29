@@ -270,8 +270,6 @@
           nixpkgs = [
             # mesa 25.2-rc
             (npr 425843 "sha256-rtuW2SxIt7QkV6JfbzLCL7qy4T/W2twvcFOJ8TxgqfE=")
-            # VT1 fix
-            (npr 428972 "sha256-50AzoH4qTQvJtCAOJO/6jdPWzmXR9kCjXRfRrGgNM8M=")
           ];
         };
     }; {
