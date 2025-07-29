@@ -30,8 +30,31 @@
           # prefetch expiring cache entries
           prefetch = true;
 
+          # log why we SERVFAILed
+          log-servfail = true;
+
           # allow querying knotd on localhost for .home
           do-not-query-localhost = false;
+
+          # rice
+          # https://unbound.docs.nlnetlabs.nl/en/latest/topics/core/performance.html
+          num-threads = 4;
+
+          so-reuseport = true;
+
+          msg-cache-slabs = 4;
+          rrset-cache-slabs = 4;
+          infra-cache-slabs = 4;
+          key-cache-slabs = 4;
+
+          rrset-cache-size = "100m";
+          msg-cache-size = "50m";
+
+          outgoing-range = 8192;
+          num-queries-per-thread = 4096;
+
+          so-rcvbuf = "8m";
+          so-sndbuf = "8m";
         };
 
         remote-control.control-enable = true;
