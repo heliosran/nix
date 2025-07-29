@@ -87,10 +87,7 @@
   };
 
   systemd.services = {
-    "kresd@" = {
-      after = [ "splitbrain.service" ];
-      overrideStrategy = "asDropin";
-    };
+    unbound.after = [ "splitbrain.service" ];
 
     splitbrain = {
       after = [ "amneziawg.service" ];

@@ -3,21 +3,83 @@
   services = {
     resolved.enable = false;
 
-    kresd = {
+    unbound = {
       enable = true;
-      package = pkgs.knot-resolver.override { extraFeatures = true; };
-      instances = 4;
+      package = pkgs.unbound-full;
 
-      listenPlain = [ "53" ];
+      localControlSocketPath = "/run/unbound/control";
+      resolveLocalQueries = true;
 
-      extraConfig = builtins.readFile ./kresd.lua;
+      settings = {
+        server = {
+          interface = [
+            "lo"
+            "br-lan"
+          ];
+          interface-action = [
+            "lo allow"
+            "br-lan allow"
+          ];
+
+          # private domains, don't DNSSEC
+          domain-insecure = [
+            "ts.0upti.me."
+            "home."
+          ];
+
+          # prefetch expiring cache entries
+          prefetch = true;
+
+          # allow querying knotd on localhost for .home
+          do-not-query-localhost = false;
+        };
+
+        remote-control.control-enable = true;
+
+        forward-zone = [
+          {
+            name = ".";
+            forward-addr = [
+              "9.9.9.9"
+              "149.112.112.112"
+              "2620:fe::fe"
+              "2620:fe::9"
+            ];
+          }
+        ];
+
+        stub-zone = [
+          {
+            name = "ts.0upti.me.";
+            stub-addr = "100.100.100.100";
+            # fall back to global DNS for ts.0upti.me
+            stub-first = true;
+          }
+          {
+            name = "home.";
+            stub-addr = "127.0.0.1@5353";
+          }
+        ];
+
+        dnstap = {
+          dnstap-enable = true;
+          dnstap-socket-path = "/run/splitbrain/dnstap";
+          dnstap-log-client-response-messages = true;
+        };
+      };
+    };
+
+    prometheus.exporters.unbound = {
+      enable = true;
+      group = "unbound";
+      unbound.host = "unix:///run/unbound/control";
     };
   };
 
-  environment.etc."alloy/kresd.alloy".text = ''
-    scrape_url "kresd" {
-      name = "kresd"
-      url  = "localhost:8453"
+  environment.etc."alloy/unbound.alloy".text = ''
+    scrape_url "unbound" {
+      name = "unbound"
+      url  = "localhost:9167"
     }
   '';
 
