@@ -270,12 +270,8 @@
           nixpkgs = [
             # mesa 25.2-rc
             (npr 425843 "sha256-rtuW2SxIt7QkV6JfbzLCL7qy4T/W2twvcFOJ8TxgqfE=")
-            # heroic/umu fixes
-            (npr 428815 "sha256-SWMkWPVWhU1R3XeiRGnfOqWJOVJwYEYNucituSgQ/2w=")
             # VT1 fix
             (npr 428972 "sha256-50AzoH4qTQvJtCAOJO/6jdPWzmXR9kCjXRfRrGgNM8M=")
-            # kernel 6.16
-            (npr 428988 "sha256-3JgT+du7gk4iyW3NPEuZ2RRGn9/fXfOOw8/D5fLovGk=")
           ];
         };
     }; {
