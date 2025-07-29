@@ -12,7 +12,7 @@ groups:
     annotations:
       summary: Too much CO2
   - alert: SplitbrainConnectionDown
-    expr: splitbrain_dnstap_connections < 4
+    expr: splitbrain_dnstap_connections < 1
     for: 30s
     annotations:
       summary: DNS server fell off splitbrain
