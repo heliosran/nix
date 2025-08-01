@@ -275,7 +275,7 @@ def bump [] {
 }
 
 def dcvpn () {
-  $"vpn.secrets.password:(rbw totp 'Avito VPN')" | sudo nmcli c up id dc passwd-file /dev/stdin
+  $"vpn.secrets.password:(rbw totp 'Avito VPN')" | nmcli c up id dc passwd-file /dev/stdin
 }
 
 alias code = win code
