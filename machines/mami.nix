@@ -19,7 +19,6 @@ in
 
     kernelModules = [ "kvm-amd" ];
     kernelParams = [
-      "asus_nb_wmi.tablet_mode_sw=1"
       # workaround for https://gitlab.freedesktop.org/drm/amd/-/issues/4193
       "amdgpu.dcdebugmask=0x400"
     ];
