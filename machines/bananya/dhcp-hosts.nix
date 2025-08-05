@@ -131,6 +131,12 @@
     ip-address = "192.168.4.9";
   }
 
+  {
+    hw-address = "A4:E8:8D:BF:8A:16";
+    hostname = "kobra";
+    ip-address = "192.168.4.10";
+  }
+
   # x.254.0/24: management ports
   {
     hw-address = "8C:A6:82:70:27:C0";
