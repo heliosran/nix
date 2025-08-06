@@ -68,7 +68,7 @@ let
       {
         name = "fix-build-with-phylink-builtin";
         patch = null;
-        extraStructuredConfig = {
+        structuredExtraConfig = {
           FWNODE_PCS = lib.kernel.yes;
           PCS_MTK_USXGMII = lib.kernel.yes;
         };
