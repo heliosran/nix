@@ -6,7 +6,6 @@ in
   imports = [
     ../shared/desktop.nix
     ../shared/touch.nix
-    ../hacks/rfkill-kill.nix
   ];
 
   boot = {
