@@ -36,6 +36,9 @@
           # allow querying knotd on localhost for .home
           do-not-query-localhost = false;
 
+          # disable negative caching
+          neg-cache-size = 0;
+
           # rice
           # https://unbound.docs.nlnetlabs.nl/en/latest/topics/core/performance.html
           num-threads = 4;
