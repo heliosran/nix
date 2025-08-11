@@ -39,6 +39,9 @@
           # disable negative caching
           neg-cache-size = 0;
 
+          # disable negative caching but more?
+          cache-max-negative-ttl = 0;
+
           # rice
           # https://unbound.docs.nlnetlabs.nl/en/latest/topics/core/performance.html
           num-threads = 4;
