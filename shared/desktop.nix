@@ -29,4 +29,8 @@
     enable = true;
     extraBackends = [ pkgs.sane-airscan ];
   };
+
+  environment.systemPackages = [
+    pkgs.kdePackages.krdc
+  ];
 }
