@@ -13,11 +13,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1754711681,
-        "narHash": "sha256-cYsUwcr7dQ/enDG+sHVqGopwgbPRajhVXi+dTt8OQ2c=",
+        "lastModified": 1755009138,
+        "narHash": "sha256-x3RuvUCTzl7hcXaeoosq70fbfu5P9wnGaM/ukn5DzLI=",
         "owner": "ezKEa",
         "repo": "aagl-gtk-on-nix",
-        "rev": "7a6e7cce4c9c8bfc5bf25a96d66ede2c0379a6f1",
+        "rev": "f5046cbd97b0de9aeee737b88dcdf500dd17462b",
         "type": "github"
       },
       "original": {
@@ -333,11 +333,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1754961631,
-        "narHash": "sha256-GcBwPegojybXDbtUM5nU757mOulLOhwncNtPKIhIGLY=",
+        "lastModified": 1755002218,
+        "narHash": "sha256-sAvfAh6N3qD2gc3PsLmzj9wmBQ8igHHDumaqbAykr8U=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "f8b14e4254d522b8381dcbb4cb6f8e114e7e8c45",
+        "rev": "7cd778b2282ba311d5e471db7679a4932b79cfaf",
         "type": "github"
       },
       "original": {
@@ -716,11 +716,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1754956416,
-        "narHash": "sha256-qNI5QusItaVf50ErZv6y/qIp8oujTSbMTz8BleZ2Qew=",
+        "lastModified": 1755005103,
+        "narHash": "sha256-MF4HwvQZ9MvTy1mU0s0+elAKEsr0IQAHNnlit6Ris8k=",
         "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "9b618a36ef6e51a689ea941b53e312ddc4c835a9",
+        "rev": "e360448aef72254fb80cb014f0405659443a8283",
         "type": "github"
       },
       "original": {
@@ -731,11 +731,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1754980437,
-        "narHash": "sha256-TkeFTt3cVRfYjXuIcOYNvdncxQkRLZQFpYwj5pizr3c=",
+        "lastModified": 1755021957,
+        "narHash": "sha256-nPuVl+urV4p05E1UifR1ZL18LrHD9Xohd7t03+bP+ac=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "191c82ac467c6833b836795b51ba02ce82066986",
+        "rev": "f7470c530e13c38d5b80c5602ab4266c2a33d33b",
         "type": "github"
       },
       "original": {
@@ -780,11 +780,11 @@
       "flake": false,
       "locked": {
         "host": "invent.kde.org",
-        "lastModified": 1754963225,
-        "narHash": "sha256-RBEpu8qSBe8ZIouqgoF3nRxSzUJ0AmGmiWLBtV7aSmI=",
+        "lastModified": 1755005670,
+        "narHash": "sha256-KygaXQNySS6i5Fp31nqIMzmZtinqnQkRHzIhf7GJt8I=",
         "owner": "plasma",
         "repo": "plasma-keyboard",
-        "rev": "34057158f7e36e16e3e01373e96d141bf6c3ec82",
+        "rev": "7e8f93ac9f4e530f053c14a740bab90b83cefb3f",
         "type": "gitlab"
       },
       "original": {
