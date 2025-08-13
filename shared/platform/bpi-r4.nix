@@ -60,8 +60,8 @@ let
   '';
 
   kernel = crossPkgs.buildLinux {
-    version = "6.16.0";
-    modDirVersion = "6.16.0";
+    version = "6.17.0-rc1";
+    modDirVersion = "6.17.0-rc1";
     src = inputs.linux-bpi-r4;
 
     kernelPatches = [
@@ -71,6 +71,7 @@ let
         structuredExtraConfig = {
           FWNODE_PCS = lib.kernel.yes;
           PCS_MTK_USXGMII = lib.kernel.yes;
+          IP_NF_TARGET_REDIRECT = lib.mkForce (lib.kernel.option lib.kernel.yes);
         };
       }
     ];
