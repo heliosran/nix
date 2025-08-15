@@ -71,7 +71,6 @@ let
         structuredExtraConfig = {
           FWNODE_PCS = lib.kernel.yes;
           PCS_MTK_USXGMII = lib.kernel.yes;
-          IP_NF_TARGET_REDIRECT = lib.mkForce (lib.kernel.option lib.kernel.yes);
         };
       }
     ];
