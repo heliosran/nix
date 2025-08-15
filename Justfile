@@ -2,7 +2,7 @@ COLMENA_FLAGS := "--nix-option max-jobs 4 --nix-option cores 16 --show-trace --v
 
 default: update deploy
 
-deploy TARGETS="konata,miyuki,morgana,qb,index,bananya" +ARGS="":
+deploy TARGETS="konata,miyuki,qb,index,bananya" +ARGS="":
     @colmena apply --on {{TARGETS}} {{COLMENA_FLAGS}} {{ARGS}}
 
 update:

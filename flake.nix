@@ -401,10 +401,10 @@
         };
 
         # Orange Pi 3B SBC
-        morgana = mkSystem {
-          hostname = "morgana";
-          system = "aarch64-linux";
-        };
+        # morgana = mkSystem {
+        #   hostname = "morgana";
+        #   system = "aarch64-linux";
+        # };
 
         # Banana Pi R4 router
         bananya = mkSystem {
