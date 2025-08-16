@@ -134,11 +134,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1755349852,
-        "narHash": "sha256-6b32HwFlgfzOubhhLIUxOW9kqNGrrq2Dyq7q42kPWVw=",
+        "lastModified": 1755353494,
+        "narHash": "sha256-AX5lBEco6QKLjWgj3FuMvWs8yIg+DnkM807iaY4bLt8=",
         "owner": "K900",
         "repo": "bootis",
-        "rev": "c0f7a457e98a4f9fa85d55d486704c475c28e830",
+        "rev": "8ef3efd094b35d866af7ccbec78e06ab7f3704b0",
         "type": "gitlab"
       },
       "original": {
@@ -1021,11 +1021,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1755213943,
-        "narHash": "sha256-ssLRCiwcdkioOg9swgU2+PIhTR5SABnJxjTtaqbzPLo=",
+        "lastModified": 1755352474,
+        "narHash": "sha256-1BIcmlXJhG8cm8cBY9RAWBTzuxKrbmWF7jh2H/xswcc=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "7d103eb173df0937a0a02f40692c018297cfb241",
+        "rev": "c916a1119ea2cfd9905c852998a7d41322bdbcc9",
         "type": "github"
       },
       "original": {
