@@ -16,11 +16,11 @@
         # iptv
         {
           name = "mts.ru";
-          route = "Clear";
+          action = "Clear";
         }
         {
           name = "kion.ru";
-          route = "Clear";
+          action = "Clear";
         }
 
         # blocked things
