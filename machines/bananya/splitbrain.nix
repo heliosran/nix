@@ -13,6 +13,17 @@
       bootstrap_interface = "awg";
 
       domains = [
+        # iptv
+        {
+          name = "mts.ru";
+          route = "Clear";
+        }
+        {
+          name = "kion.ru";
+          route = "Clear";
+        }
+
+        # blocked things
         { name = "8bitdo.com"; }
         { name = "azureedge.net"; }
         { name = "battle.net"; }
@@ -23,7 +34,6 @@
         { name = "cdn.winget.microsoft.com"; }
         { name = "crates.io"; }
         { name = "forkos.org"; }
-        { name = "gamepass.com"; }
         { name = "gamepass.com"; }
         { name = "gitlab.com"; }
         { name = "gitlab.freedesktop.org"; }
