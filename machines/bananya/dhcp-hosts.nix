@@ -59,7 +59,7 @@
   }
 
   {
-    hw-address = "D4:CF:F9:C7:2E:02";
+    hw-address = "B8:13:32:FA:9D:9A";
     hostname = "yyj";
     ip-address = "192.168.3.3";
   }
