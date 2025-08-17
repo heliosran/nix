@@ -157,6 +157,16 @@ views:
       - type: vertical-stack
         cards:
           - type: gauge
+            entity: sensor.kobra_progress
+            name: Progress
+            needle: false
+          - type: entities
+            entities:
+              - entity: sensor.kobra_slicer_print_time_left_estimate
+                name: Time left
+      - type: vertical-stack
+        cards:
+          - type: gauge
             entity: sensor.morgana_progress
             name: Progress
             needle: false
