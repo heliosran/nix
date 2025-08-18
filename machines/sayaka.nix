@@ -26,6 +26,8 @@ in
 
     loader.bootis = {
       extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
+      # MSI pls :(
+      installAsFallback = true;
 
       refind.theme.regular = {
         size = "m";
