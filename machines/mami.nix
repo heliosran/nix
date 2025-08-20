@@ -94,16 +94,7 @@ in
     }
   ];
 
-  environment = {
-    systemPackages = [
-      pkgs.heroic
-    ];
-
-    etc."libinput/local-overrides.quirks".text = ''
-      [Asus ROG Flow Z13 2025 volume buttons]
-      MatchName=AT Translated Set 2 keyboard
-      MatchDMIModalias=dmi:*svnASUSTeKCOMPUTERINC.:pnROGFlowZ13GZ302EA_GZ302EA:*
-      ModelTabletModeNoSuspend=1
-    '';
-  };
+  environment.systemPackages = [
+    pkgs.heroic
+  ];
 }
