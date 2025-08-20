@@ -9,6 +9,8 @@ in
   ];
 
   boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
+
     kernelPatches = [
       {
         name = "z13-fixes";
