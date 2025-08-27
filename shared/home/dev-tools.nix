@@ -63,6 +63,9 @@
 
     ssh = {
       enable = true;
+      # to be deprecated
+      enableDefaultConfig = false;
+
       matchBlocks = {
         "r0" = {
           hostname = "0upti.me";
