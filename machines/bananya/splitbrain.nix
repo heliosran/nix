@@ -25,6 +25,7 @@
 
         # blocked things
         { name = "8bitdo.com"; }
+        { name = "anker.com"; }
         { name = "azureedge.net"; }
         { name = "battle.net"; }
         { name = "blizzard.com"; }
