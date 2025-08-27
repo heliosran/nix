@@ -333,11 +333,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1756301218,
-        "narHash": "sha256-vZec5mUwJl0jJzKrQFdIqG/pXoR551ZDF0YbpmP81Do=",
+        "lastModified": 1756314942,
+        "narHash": "sha256-mwL1Fq3TYa7PDs0715ibdYBNVJE5UYGeOoWB+2w/lho=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "792cd75513af8d534b215402e03b62275b01b5fc",
+        "rev": "c44f7778e5aaaef0e0054d0480b98cabd4f8eb02",
         "type": "github"
       },
       "original": {
@@ -550,11 +550,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1756155615,
-        "narHash": "sha256-waWrKQL8z6sGNteQyPQr1hfQCHtSFDSnKxlEXRWvBhs=",
+        "lastModified": 1756265386,
+        "narHash": "sha256-AGzXkcbafClvd31K/C/Nb9MByIws+WV0lYKQ1JzvVQA=",
         "ref": "refs/heads/main",
-        "rev": "d5970d8a8bf78a3efbf072c4f85ea5cfde6d94d6",
-        "revCount": 18325,
+        "rev": "fe6395cd4d7aa1ffd415cb2267ff431b5c66152f",
+        "revCount": 18326,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
