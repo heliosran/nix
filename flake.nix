@@ -264,6 +264,11 @@
       repo = "plasma-keyboard";
       flake = false;
     };
+
+    i2csfp = {
+      url = "github:ericwoud/i2csfp";
+      flake = false;
+    };
   };
 
   nixConfig = {

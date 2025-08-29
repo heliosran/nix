@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     ../../shared/platform/bpi-r4.nix
@@ -33,5 +33,7 @@
     pkgs.ethtool
     pkgs.i2c-tools
     pkgs.wol
+
+    (pkgs.callPackage ../../hacks/i2csfp.nix { src = inputs.i2csfp; })
   ];
 }
