@@ -36,11 +36,8 @@
           # allow querying knotd on localhost for .home
           do-not-query-localhost = false;
 
-          # disable negative caching
-          neg-cache-size = 0;
-
-          # disable negative caching but more?
-          cache-max-negative-ttl = 0;
+          # don't cache servfail if network is down
+          infra-keep-probing = true;
 
           # rice
           # https://unbound.docs.nlnetlabs.nl/en/latest/topics/core/performance.html
