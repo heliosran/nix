@@ -3,6 +3,19 @@ let
   msiScraper = pkgs.writers.writePython3Bin "msi-scrape" {
     libraries = [ pkgs.python3Packages.httpx ];
   } (builtins.readFile ./msi.py);
+
+  # to figure out IDs:
+  # (0..120) | each { curl -X POST -H $'Type: ($in)' -H 'Beta: 1' http://dl.8bitdo.com:8080/firmware/select --silent | jq .list[0].fileName -r } | enumerate | to json
+  mk8bitdoJob = name: type: {
+    name = "${name}-firmware";
+    url = "http://dl.8bitdo.com:8080/firmware/select#${name}";
+    method = "POST";
+    headers = {
+      Beta = "1";
+      Type = toString type;
+    };
+    filter = [ "format-json" ];
+  };
 in
 {
   imports = [ ./default.nix ];
@@ -75,25 +88,6 @@ in
         max_tries = 5;
       }
       {
-        name = "8bitdo-firmware";
-        url = "https://tempfiles.8bitdo.com/PKPK/";
-        filter = [
-          { css = "a"; }
-          "html2text"
-          "strip"
-          { grep = "^(Pro2V|UltimatePC)"; }
-        ];
-      }
-      {
-        name = "8bitdo-receiver-firmware";
-        url = "https://tempfiles.8bitdo.com/SPSP/";
-        filter = [
-          { css = "a"; }
-          "html2text"
-          "strip"
-        ];
-      }
-      {
         name = "g14-firmware";
         url = "https://rog.asus.com/support/webapi/ProductV2/GetPDBIOS?website=global&model=rog-zephyrus-g14-2022&pdid=0&m1id=20279&cpu=GA402RJ&LevelTagId=140049&systemCode=rog";
         filter = [ "format-json" ];
@@ -122,6 +116,12 @@ in
         url = "https://rog.asus.com/support/webapi/ProductV2/GetPDBIOS?website=global&model=rog-flow-z13-2025&pdid=0&m1id=30858&cpu=GZ302EA&LevelTagId=236319&systemCode=rog";
         filter = [ "format-json" ];
       }
+
+      (mk8bitdoJob "pro2" 33)
+      (mk8bitdoJob "ultimate" 41)
+      (mk8bitdoJob "ultimate-receiver" 42)
+      (mk8bitdoJob "ultimate-2" 94)
+      (mk8bitdoJob "ultimate-2-receiver" 95)
     ];
   };
 
