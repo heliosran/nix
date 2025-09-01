@@ -15,7 +15,7 @@ let
       Type = toString type;
     };
     filter = [
-      { jq = ".list | { date: .date, version: .version, readme: .readme_en }"; }
+      { jq = ".list | map({ date, version, readme_en })"; }
       "format-json"
     ];
   };
