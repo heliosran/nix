@@ -306,6 +306,7 @@
           "ssh://git@gitlab.com/".insteadOf = "gl:";
           "ssh://git@invent.kde.org/".insteadOf = "kde:";
           "ssh://git@git.lix.systems/".insteadOf = "lix:";
+          "ssh://git@git.afnix.fr/".insteadOf = "afnix:";
           "ssh://git@stash.msk.avito.ru:7999/".insteadOf = "avito:";
         };
 
