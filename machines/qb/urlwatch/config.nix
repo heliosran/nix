@@ -14,7 +14,10 @@ let
       Beta = "1";
       Type = toString type;
     };
-    filter = [ "format-json" ];
+    filter = [
+      { jq = ".list | { date: .date, version: .version, readme: .readme_en }"; }
+      "format-json"
+    ];
   };
 in
 {
