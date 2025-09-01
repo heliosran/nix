@@ -7,8 +7,8 @@
   services = {
     paperless = {
       enable = true;
+      domain = "paperless.ts.0upti.me";
       settings = {
-        PAPERLESS_URL = "https://paperless.ts.0upti.me";
         PAPERLESS_OCR_LANGUAGE = "rus+eng";
         PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";
         PAPERLESS_DISABLE_REGULAR_LOGIN = true;
