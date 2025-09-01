@@ -17,11 +17,6 @@
       flake = false;
     };
 
-    gitignore = {
-      url = "github:hercules-ci/gitignore.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-github-actions = {
       url = "github:nix-community/nix-github-actions";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -149,7 +144,6 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
-        gitignore.follows = "gitignore";
       };
     };
 
@@ -242,18 +236,6 @@
         nix-github-actions.follows = "nix-github-actions";
         flake-compat.follows = "flake-compat";
         flake-utils.follows = "flake-utils";
-      };
-    };
-
-    bmm = {
-      url = "github:skyline69/balatro-mod-manager/66-linux-support";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-compat.follows = "flake-compat";
-        flake-utils.follows = "flake-utils";
-        gitignore.follows = "gitignore";
-        # FIXME: yell at upstream
-        mesa_24_0-pin.follows = "nixpkgs";
       };
     };
 

@@ -88,39 +88,6 @@
         "type": "github"
       }
     },
-    "bmm": {
-      "inputs": {
-        "flake-compat": [
-          "flake-compat"
-        ],
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "gitignore": [
-          "gitignore"
-        ],
-        "mesa_24_0-pin": [
-          "nixpkgs"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1746641022,
-        "narHash": "sha256-ppBylXl/udyxByeMTjicW8QBjQQFhdNv6mu1FN1Ljok=",
-        "owner": "skyline69",
-        "repo": "balatro-mod-manager",
-        "rev": "61b9c4a5cb181ff4e55073900ba792d137841d82",
-        "type": "github"
-      },
-      "original": {
-        "owner": "skyline69",
-        "ref": "66-linux-support",
-        "repo": "balatro-mod-manager",
-        "type": "github"
-      }
-    },
     "bootis": {
       "inputs": {
         "flake-utils": [
@@ -407,6 +374,7 @@
     "gitignore": {
       "inputs": {
         "nixpkgs": [
+          "pre-commit-hooks",
           "nixpkgs"
         ]
       },
@@ -838,9 +806,7 @@
         "flake-compat": [
           "flake-compat"
         ],
-        "gitignore": [
-          "gitignore"
-        ],
+        "gitignore": "gitignore",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -930,7 +896,6 @@
       "inputs": {
         "aagl": "aagl",
         "agenix": "agenix",
-        "bmm": "bmm",
         "bootis": "bootis",
         "chinatsu": "chinatsu",
         "colmena": "colmena",
@@ -939,7 +904,6 @@
         "firefox": "firefox",
         "flake-compat": "flake-compat",
         "flake-utils": "flake-utils",
-        "gitignore": "gitignore",
         "grapevine": "grapevine",
         "home-manager": "home-manager",
         "i2csfp": "i2csfp",

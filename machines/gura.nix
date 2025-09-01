@@ -93,7 +93,7 @@
 
     pkgs.jellyfin-media-player
 
-    inputs.bmm.packages.${pkgs.stdenv.hostPlatform.system}.default
+    pkgs.gale
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
