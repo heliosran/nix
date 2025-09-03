@@ -46,7 +46,7 @@ let
       Type = toString type;
     };
     filter = [
-      { jq = "[ .list | { date, version, readme_en } ]"; }
+      { jq = "[ .list[] | { date, version, readme_en } ]"; }
       "format-json"
     ];
   };
