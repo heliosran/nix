@@ -1,8 +1,39 @@
 { lib, pkgs, ... }:
 let
+  mkValveJob = name: url: {
+    inherit name url;
+    filter = [
+      { css = "td.link"; }
+      "html2text"
+      "strip"
+    ];
+  };
+
   msiScraper = pkgs.writers.writePython3Bin "msi-scrape" {
     libraries = [ pkgs.python3Packages.httpx ];
   } (builtins.readFile ./msi.py);
+
+  mkMsiJob = name: filters: {
+    name = "msi-${name}";
+    command = "${lib.getExe msiScraper} '${filters}'";
+    filter = [ "format-json" ];
+    max_tries = 5;
+  };
+
+  mkAsusJob = name: url: {
+    name = "asus-${name}";
+    url = "https://rog.asus.com/support/webapi/ProductV2/${url}";
+    filter = [
+      { jq = "[ .Result.Obj[].Files[] | { Version, Title, Description } ]"; }
+      "format-json"
+    ];
+  };
+
+  mkAsusFirmwareJob = name: filters: mkAsusJob name "GetPDBIOS?website=global&${filters}";
+  mkAsusDriversJob = name: filters: mkAsusJob name "GetPDDrivers?website=global&osid=52&${filters}";
+
+  g14filters = "model=rog-zephyrus-g14-2022&m1id=20279&cpu=GA402RJ";
+  z13filters = "model=rog-flow-z13-2025&m1id=30858&cpu=GZ302EA";
 
   # to figure out IDs:
   # (0..120) | each { curl -X POST -H $'Type: ($in)' -H 'Beta: 1' http://dl.8bitdo.com:8080/firmware/select --silent | jq .list[0].fileName -r } | enumerate | to json
@@ -15,7 +46,7 @@ let
       Type = toString type;
     };
     filter = [
-      { jq = ".list | map({ date, version, readme_en })"; }
+      { jq = "[ .list | { date, version, readme_en } ]"; }
       "format-json"
     ];
   };
@@ -42,59 +73,19 @@ in
           { grepi = "next"; }
         ];
       }
-      {
-        name = "linux-firmware";
-        url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/refs/";
-        filter = [
-          { css = "table.list td:nth-child(1)"; }
-          "html2text"
-          "strip"
-        ];
-      }
-      {
-        name = "steamdeck";
-        url = "https://steamdeck-images.steamos.cloud/steamdeck/";
-        filter = [
-          { css = "td.link"; }
-          "html2text"
-          "strip"
-        ];
-      }
-      {
-        name = "steamdeck-packages";
-        url = "https://steamdeck-packages.steamos.cloud/archlinux-mirror/sources/jupiter-main/";
-        filter = [
-          { css = "td.link"; }
-          "html2text"
-          "strip"
-        ];
-      }
-      {
-        name = "steamdeck-packages-holo";
-        url = "https://steamdeck-packages.steamos.cloud/archlinux-mirror/sources/holo-main/";
-        filter = [
-          { css = "td.link"; }
-          "html2text"
-          "strip"
-        ];
-      }
-      {
-        name = "msi-drivers";
-        command = "${lib.getExe msiScraper} 'product=MPG-X670E-CARBON-WIFI&type=driver&os=Win11 64'";
-        filter = [ "format-json" ];
-        max_tries = 5;
-      }
-      {
-        name = "msi-bios";
-        command = "${lib.getExe msiScraper} 'product=MPG-X670E-CARBON-WIFI&type=bios'";
-        filter = [ "format-json" ];
-        max_tries = 5;
-      }
-      {
-        name = "g14-firmware";
-        url = "https://rog.asus.com/support/webapi/ProductV2/GetPDBIOS?website=global&model=rog-zephyrus-g14-2022&pdid=0&m1id=20279&cpu=GA402RJ&LevelTagId=140049&systemCode=rog";
-        filter = [ "format-json" ];
-      }
+
+      (mkValveJob "steamdeck-images" "https://steamdeck-images.steamos.cloud/steamdeck/")
+      (mkValveJob "steamdeck-packages" "https://steamdeck-packages.steamos.cloud/archlinux-mirror/sources/jupiter-main/")
+      (mkValveJob "steamdeck-packages-holo" "https://steamdeck-packages.steamos.cloud/archlinux-mirror/sources/holo-main/")
+
+      (mkMsiJob "x670-carbon-drivers" "product=MPG-X670E-CARBON-WIFI&type=driver&os=Win11 64")
+      (mkMsiJob "x670-carbon-bios" "product=MPG-X670E-CARBON-WIFI&type=bios")
+
+      (mkAsusFirmwareJob "g14-firmware" g14filters)
+      (mkAsusDriversJob "g14-drivers" g14filters)
+      (mkAsusFirmwareJob "z13-firmware" z13filters)
+      (mkAsusDriversJob "z13-drivers" z13filters)
+
       {
         name = "g14-usb4-firmware";
         url = "https://www.asus.com/support/faq/1054277/";
@@ -103,21 +94,6 @@ in
           "html2text"
           "strip"
         ];
-      }
-      {
-        name = "g14-drivers";
-        url = "https://rog.asus.com/support/webapi/ProductV2/GetPDDrivers?website=global&model=rog-zephyrus-g14-2022&pdid=0&m1id=20279&mode=&cpu=GA402RJ&osid=52&active=&LevelTagId=140049&systemCode=rog";
-        filter = [ "format-json" ];
-      }
-      {
-        name = "z13-drivers";
-        url = "https://rog.asus.com/support/webapi/ProductV2/GetPDDrivers?website=global&model=rog-flow-z13-2025&pdid=0&m1id=30858&mode=&cpu=&osid=52&active=&LevelTagId=236319&systemCode=rog";
-        filter = [ "format-json" ];
-      }
-      {
-        name = "z13-firmware";
-        url = "https://rog.asus.com/support/webapi/ProductV2/GetPDBIOS?website=global&model=rog-flow-z13-2025&pdid=0&m1id=30858&cpu=GZ302EA&LevelTagId=236319&systemCode=rog";
-        filter = [ "format-json" ];
       }
 
       (mk8bitdoJob "pro2" 33)
