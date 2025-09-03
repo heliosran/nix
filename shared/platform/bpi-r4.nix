@@ -81,8 +81,8 @@ let
       mt76-owrt = pkgs.fetchFromGitHub {
         owner = "openwrt";
         repo = "mt76";
-        rev = "32ca2b6db354db090eb306e9f5b85651e92dfa8b";
-        hash = "sha256-X2FfiCkRVSzBWTltGKprIPJha+qV9Kg8+41l56NCGbs=";
+        rev = "d30faac3b645bf9c84a94e1dc9129926e9feb2e7";
+        hash = "sha256-P2ihl37f/fEpv/+0QMApPsqLQe/X82dv7Aj7b5yEhfo=";
       };
     in
     pkgs.runCommand "mt7996-firmware" { } ''
