@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   age.secrets = {
     meet.file = ../../secrets/meet.age;
@@ -56,6 +56,19 @@
         };
         environmentFile = "/run/agenix/meet-livekit-ingress";
       };
+
+      settings.turn =
+        let
+          certsDirectory = config.security.acme.certs."turn.0upti.me".directory;
+        in
+        {
+          enabled = true;
+          domain = "turn.0upti.me";
+          tls_port = 5349;
+          udp_port = 3479;
+          cert_file = "${certsDirectory}/cert.pem";
+          key_file = "${certsDirectory}/key.pem";
+        };
     };
 
     nginx.virtualHosts."meet.0upti.me".locations."/whip" = {
@@ -70,6 +83,13 @@
     redis.package = pkgs.valkey;
   };
 
+  security.acme.certs."turn.0upti.me".reloadServices = [ "livekit.service" ];
+
+  systemd.services.livekit = {
+    after = [ "acme-turn.0upti.me.service" ];
+    serviceConfig.SupplementaryGroups = [ "acme" ];
+  };
+
   environment.etc."alloy/livekit.alloy".text = ''
     scrape_url "livekit" {
       name = "livekit"
@@ -81,4 +101,9 @@
       url  = "localhost:7884"
     }
   '';
+
+  networking.firewall = {
+    allowedTCPPorts = [ 5349 ];
+    allowedUDPPorts = [ 3479 ];
+  };
 }
