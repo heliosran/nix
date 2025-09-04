@@ -3,7 +3,7 @@
     builtins.map
       (host: {
         protocol = "ssh-ng";
-        hostName = host;
+        hostName = "${host}?remote-store=daemon";
         system = "aarch64-linux";
         maxJobs = 2;
         speedFactor = 3;
