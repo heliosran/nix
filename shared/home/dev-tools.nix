@@ -36,7 +36,7 @@
       git-absorb
       git-gr
 
-      linuxPackages_latest.perf
+      perf
 
       ast-grep
 
