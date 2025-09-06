@@ -44,7 +44,7 @@ let
   # (0..120) | each { curl -X POST -H $'Type: ($in)' -H 'Beta: 1' http://dl.8bitdo.com:8080/firmware/select --silent | jq .list[0].fileName -r } | enumerate | to json
   mk8bitdoJob = name: type: {
     name = "${name}-firmware";
-    url = "http://dl.8bitdo.com:8080/firmware/select#${name}";
+    url = "http://beta.8bitdo.com:8080/firmware/select#${name}";
     method = "POST";
     headers = {
       Beta = "1";
