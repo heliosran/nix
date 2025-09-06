@@ -30,6 +30,8 @@
         { name = "battle.net"; }
         { name = "blizzard.com"; }
         { name = "bsky.app"; }
+        { name = "bsky.network"; }
+        { name = "bsky.social"; }
         { name = "bt4gprx.com"; }
         { name = "cachix.org"; }
         { name = "cdn.winget.microsoft.com"; }
