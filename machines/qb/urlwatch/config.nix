@@ -16,7 +16,12 @@ let
   mkMsiJob = name: filters: {
     name = "msi-${name}";
     command = "${lib.getExe msiScraper} '${filters}'";
-    filter = [ "format-json" ];
+    filter = [
+      {
+        jq = ".result.downloads | del (.type_title, .os) | flatten | map({ download_title, download_version, download_release })";
+      }
+      "format-json"
+    ];
     max_tries = 5;
   };
 
