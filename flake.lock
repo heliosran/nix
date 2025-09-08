@@ -276,11 +276,11 @@
         "rust-analyzer-src": "rust-analyzer-src"
       },
       "locked": {
-        "lastModified": 1757226853,
-        "narHash": "sha256-6w7SrX+3zibodEx9QQoCHPbR7fg40nnRxxlKMQ4vZJE=",
+        "lastModified": 1757313768,
+        "narHash": "sha256-HWd3/TgXubNWsGB9EgDocxSy2VR7k1kh97c3eAw/GDw=",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "d6d0c2bec4f339f86f44e597dd8179c6c5cd5f26",
+        "rev": "7a988bb002e235030492c94666f46737d583fad1",
         "type": "github"
       },
       "original": {
@@ -504,11 +504,11 @@
     "linux-bpi-r4": {
       "flake": false,
       "locked": {
-        "lastModified": 1757309823,
-        "narHash": "sha256-BxoZQK/ZVpKA11PP2p00+q3Hw0dPfvLVkJeFNcU7vdg=",
+        "lastModified": 1757313591,
+        "narHash": "sha256-dZ5DW2Tilx4jjIYviEunIql2eU22XwxfCv5d5aB12e8=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "132a93b5242cbe967fe7f3e6d26df5d64f20b91e",
+        "rev": "201fe228abadbfe2fbeb488aa0916428ad6e1159",
         "type": "github"
       },
       "original": {
@@ -715,11 +715,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1757310193,
-        "narHash": "sha256-fTS9iGvXPcCqZGYmYE0g9GVVT0HZ4xVVxclqggN9j8g=",
+        "lastModified": 1757312175,
+        "narHash": "sha256-ixpH/ADXSSrYU3BAkFCez/HITLYg3drc8oIwsLYaZjI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e84ec1a23cdb2494ca871eebc0edf34a00c351da",
+        "rev": "fb72f0312f798eb2bd96249836fc6ebee3650709",
         "type": "github"
       },
       "original": {
