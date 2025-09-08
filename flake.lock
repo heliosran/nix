@@ -504,11 +504,11 @@
     "linux-bpi-r4": {
       "flake": false,
       "locked": {
-        "lastModified": 1757313591,
-        "narHash": "sha256-dZ5DW2Tilx4jjIYviEunIql2eU22XwxfCv5d5aB12e8=",
+        "lastModified": 1757320066,
+        "narHash": "sha256-f87q/VBZLz/V5OmNZodQKMAel7tsUonZPMs4JxkW0vw=",
         "owner": "K900",
         "repo": "linux",
-        "rev": "201fe228abadbfe2fbeb488aa0916428ad6e1159",
+        "rev": "15406149c6e45de3884f1ccdafa1920da37d1bfc",
         "type": "github"
       },
       "original": {
