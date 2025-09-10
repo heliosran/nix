@@ -674,7 +674,7 @@ index a752c667fbcaa..e9605f0a48cf8 100644
  #define USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY		0x1abe
  #define USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY_X		0x1b4c
 diff --git a/drivers/platform/x86/asus-nb-wmi.c b/drivers/platform/x86/asus-nb-wmi.c
-index f84c3d03c1de7..6928bb6ae0f3c 100644
+index e6726be5890e7..6928bb6ae0f3c 100644
 --- a/drivers/platform/x86/asus-nb-wmi.c
 +++ b/drivers/platform/x86/asus-nb-wmi.c
 @@ -147,7 +147,12 @@ static struct quirk_entry quirk_asus_ignore_fan = {
@@ -715,12 +715,10 @@ index f84c3d03c1de7..6928bb6ae0f3c 100644
  	{ KE_END, 0},
  };
  
-@@ -655,11 +670,9 @@ static void asus_nb_wmi_key_filter(struct asus_wmi_driver *asus_wmi, int *code,
+@@ -655,9 +670,9 @@ static void asus_nb_wmi_key_filter(struct asus_wmi_driver *asus_wmi, int *code,
  		if (atkbd_reports_vol_keys)
  			*code = ASUS_WMI_KEY_IGNORE;
  		break;
--	case 0x5D: /* Wireless console Toggle */
--	case 0x5E: /* Wireless console Enable */
 -	case 0x5F: /* Wireless console Disable */
 -		if (quirks->ignore_key_wlan)
 -			*code = ASUS_WMI_KEY_IGNORE;
@@ -731,7 +729,7 @@ index f84c3d03c1de7..6928bb6ae0f3c 100644
  	}
  }
 diff --git a/drivers/platform/x86/asus-wmi.c b/drivers/platform/x86/asus-wmi.c
-index f7191fdded14d..1203adea89351 100644
+index e72a2b5d158e9..58407a3b6d41a 100644
 --- a/drivers/platform/x86/asus-wmi.c
 +++ b/drivers/platform/x86/asus-wmi.c
 @@ -258,6 +258,8 @@ struct asus_wmi {
