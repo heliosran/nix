@@ -78,16 +78,15 @@ let
 
   mt7996-firmware =
     let
-      mt76-owrt = pkgs.fetchFromGitHub {
-        owner = "openwrt";
-        repo = "mt76";
-        rev = "d30faac3b645bf9c84a94e1dc9129926e9feb2e7";
-        hash = "sha256-P2ihl37f/fEpv/+0QMApPsqLQe/X82dv7Aj7b5yEhfo=";
+      mtk-feed = pkgs.fetchFromGitiles {
+        url = "https://git01.mediatek.com/plugins/gitiles/openwrt/feeds/mtk-openwrt-feeds/";
+        rev = "f871412c04be6b382ff7cb58dc7ef434249e03d1";
+        hash = "sha256-2a5/02ZLOoSehdzfIvX5uTncZMKW7HaqqiOk1kX8Jjo=";
       };
     in
     pkgs.runCommand "mt7996-firmware" { } ''
       mkdir -p $out/lib/firmware/mediatek/
-      cp -r ${mt76-owrt}/firmware/mt7996/ $out/lib/firmware/mediatek/
+      cp -r ${mtk-feed}/autobuild/unified/filogic/mac80211/24.10/files/package/kernel/mt76/src/firmware/mt7996/ $out/lib/firmware/mediatek/
     '';
 in
 {
