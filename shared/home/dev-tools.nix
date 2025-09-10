@@ -41,6 +41,7 @@
       ast-grep
 
       docker-compose
+      kubectl
     ];
   };
 
