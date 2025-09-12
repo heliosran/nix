@@ -31,6 +31,16 @@
 
   networking.firewall.enable = false;
 
+  # https://github.com/microsoft/WSL/blob/2eac1dafeca0d88320ff2260c5d5fe5dbb09cd33/src/linux/init/main.cpp#L3796
+  services.chrony = {
+    enable = true;
+    extraConfig = ''
+      makestep 1.0 3
+      leapsectz right/UTC
+      refclock PHC /dev/ptp0 poll 3 dpoll -2 offset 0
+    '';
+  };
+
   # very shitty OOM killer, to make up for WSL not having PSI
   systemd.services.nix-daemon.serviceConfig.MemoryMax = "95%";
 
