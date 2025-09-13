@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   options,
   pkgs,
   ...
@@ -58,8 +57,6 @@
   };
 
   environment.variables.SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
-
-  nix.package = inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   home-manager.users.k900.imports = [ ../home/dev-tools.nix ];
 

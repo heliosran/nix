@@ -109,8 +109,6 @@ in
   };
   time.timeZone = lib.mkForce "Europe/Samara";
 
-  nix.package = lib.mkForce pkgs.lixPackageSets.latest.lix;
-
   system = {
     autoUpgrade = {
       enable = true;
