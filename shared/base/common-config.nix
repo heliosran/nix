@@ -84,7 +84,7 @@ in
   };
 
   nix = {
-    package = inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package = lib.mkDefault pkgs.lixPackageSets.latest.lix;
 
     nixPath = [ "nixpkgs=flake:nixpkgs" ];
 
