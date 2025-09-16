@@ -300,11 +300,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1757766564,
-        "narHash": "sha256-UGNnwv218eWuJ1I6ETtff3ACC75J2Z17sZspjE0NSPw=",
+        "lastModified": 1757991312,
+        "narHash": "sha256-tPvAZdw/4Cb3fqkHdb719EpqA83tB10+nOhzrgM9k4o=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "7e167fa61b9dddb4a95bee74d7d31d8d810dc3bf",
+        "rev": "f63cc1481aa3a4e8c91c07a4965930bc4eb3f046",
         "type": "github"
       },
       "original": {
@@ -435,11 +435,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1757920978,
-        "narHash": "sha256-Mv16aegXLulgyDunijP6SPFJNm8lSXb2w3Q0X+vZ9TY=",
+        "lastModified": 1757997814,
+        "narHash": "sha256-F+1aoG+3NH4jDDEmhnDUReISyq6kQBBuktTUqCUWSiw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "11cc5449c50e0e5b785be3dfcb88245232633eb8",
+        "rev": "5820376beb804de9acf07debaaff1ac84728b708",
         "type": "github"
       },
       "original": {
@@ -534,11 +534,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1757791852,
-        "narHash": "sha256-G7QPn4gnKeXuecVfiglVSUqxufgB4Z4dlO/1zygXsBA=",
+        "lastModified": 1757953081,
+        "narHash": "sha256-p+ghcqdstZ8faqImeR6bhrAOSxcUzanYGTp8LIuPRYI=",
         "ref": "refs/heads/main",
-        "rev": "8981fb5a18ae15f664b27fde437dce3e17030874",
-        "revCount": 18341,
+        "rev": "812f466e0db207dbd9a3ea7882173943ee3bc44c",
+        "revCount": 18342,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -764,11 +764,11 @@
       "flake": false,
       "locked": {
         "host": "invent.kde.org",
-        "lastModified": 1757728253,
-        "narHash": "sha256-LcWwHk/sLXGCWeDA/EiG3HfziBBQ9RfqQnJwrt+S1o8=",
+        "lastModified": 1757987204,
+        "narHash": "sha256-WTnI8Ylx48My1Yt+yGzOW4teI6ehQfQSr0zbZ0ysNbQ=",
         "owner": "plasma",
         "repo": "plasma-keyboard",
-        "rev": "84827b7c8d7eccd0f4abe643927cbd88dfd6376d",
+        "rev": "33cc875823cfb57c9cef8b43c65537543f0eec19",
         "type": "gitlab"
       },
       "original": {
@@ -812,11 +812,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1757588530,
-        "narHash": "sha256-tJ7A8mID3ct69n9WCvZ3PzIIl3rXTdptn/lZmqSS95U=",
+        "lastModified": 1757974173,
+        "narHash": "sha256-4DpXmct/2rcLgScT1CXOLr0TUeIlrBB1rnFqCOf5MUw=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "b084b2c2b6bc23e83bbfe583b03664eb0b18c411",
+        "rev": "302af509428169db34f268324162712d10559f74",
         "type": "github"
       },
       "original": {
@@ -953,11 +953,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1757930296,
-        "narHash": "sha256-Z9u5VszKs8rfEvg2AsFucWEjl7wMtAln9l1b78cfBh4=",
+        "lastModified": 1757989933,
+        "narHash": "sha256-9cpKYWWPCFhgwQTww8S94rTXgg8Q8ydFv9fXM6I8xQM=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "09442765a05c2ca617c20ed68d9613da92a2d96b",
+        "rev": "8249aa3442fb9b45e615a35f39eca2fe5510d7c3",
         "type": "github"
       },
       "original": {
@@ -1059,11 +1059,11 @@
     "trackerlist": {
       "flake": false,
       "locked": {
-        "lastModified": 1757887682,
-        "narHash": "sha256-ZU6TR7MOiGQ4sTj+greXafw07BD1VKlz9YhRCyB1a7Y=",
+        "lastModified": 1757974066,
+        "narHash": "sha256-CYgY4BA7iRimnXKQ7SNWfOdE7qVUwcIvG3ttWs/vbFw=",
         "owner": "ngosang",
         "repo": "trackerslist",
-        "rev": "7a41b5b6720921990875eb1b34dee7cb567c8b95",
+        "rev": "550336a604798202259e85d7914e9b3fdc416a47",
         "type": "github"
       },
       "original": {
