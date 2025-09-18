@@ -268,11 +268,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   p: with p; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # Plasma 6.5 beta
+            (npr 444055 "sha256-yyR16YdTB3UK/9roJ3fCs0lv4bVJbbkpfO6g5cnjNn8=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
