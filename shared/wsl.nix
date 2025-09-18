@@ -24,10 +24,16 @@
     wslConf.network.hostname = config.networking.hostName;
   };
 
-  environment.systemPackages = [
-    inputs.winhibit.packages."${pkgs.stdenv.hostPlatform.system}".winhibit
-    pkgs.wslu
-  ];
+  environment = {
+    etc."modules-load.d/wsl.conf".text = ''
+      zram
+    '';
+
+    systemPackages = [
+      inputs.winhibit.packages."${pkgs.stdenv.hostPlatform.system}".winhibit
+      pkgs.wslu
+    ];
+  };
 
   networking.firewall.enable = false;
 
