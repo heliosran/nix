@@ -90,6 +90,7 @@ in
       (mkAsusDriversJob "g14-drivers" g14filters)
       (mkAsusFirmwareJob "z13-firmware" z13filters)
       (mkAsusDriversJob "z13-drivers" z13filters)
+      (mkAsusFirmwareJob "xg32ucwmg-firmware" "model=rog-strix-oled-xg32ucwmg&m1id=32325&cpu=")
 
       {
         name = "g14-usb4-firmware";
