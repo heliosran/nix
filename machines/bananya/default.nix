@@ -21,6 +21,18 @@
     ./uplink.nix
   ];
 
+  boot = {
+    initrd.kernelModules = [ "pstore_blk" ];
+    kernelParams = [
+      "pstore_blk.blkdev=/dev/mmcblk0"
+      "pstore_blk.kmsg_size=64"
+      "pstore_blk.pmsg_size=64"
+      "pstore_blk.console_size=64"
+      "pstore_blk.max_reason=2"
+      "pstore_blk.best_effort=1"
+    ];
+  };
+
   networking.useDHCP = false;
   systemd.network.enable = true;
 
