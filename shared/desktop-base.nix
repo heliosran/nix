@@ -179,6 +179,11 @@
     steam.enable = true;
   };
 
+  systemd.user.services.tailscale-systray = {
+    wantedBy = [ "default.target" ];
+    script = "${lib.getExe pkgs.tailscale} systray";
+  };
+
   users.users.k900.extraGroups = [ "pipewire" ];
   home-manager.users.k900.imports = [ ./home/graphical-base.nix ];
 
