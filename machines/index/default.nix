@@ -1,4 +1,7 @@
-{ config, ... }:
+{ config, pkgsHost, ... }:
+let
+  crossPkgs = pkgsHost.pkgsCross.aarch64-multiplatform;
+in
 {
   imports = [
     ../../shared/platform/cm3588-nas.nix
@@ -75,4 +78,8 @@
   services.postgresql.dataDir = "/media/postgresql/${config.services.postgresql.package.psqlSchema}";
 
   hardware.enableRedistributableFirmware = true;
+
+  system.build.uboot = crossPkgs.ubootCM3588NAS.overrideAttrs (old: {
+    patches = old.patches or [ ] ++ [ ../../hacks/cm3588-uart6.patch ];
+  });
 }

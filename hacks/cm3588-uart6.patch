@@ -1,0 +1,40 @@
+diff --git a/arch/arm/dts/rk3588-friendlyelec-cm3588-nas-u-boot.dtsi b/arch/arm/dts/rk3588-friendlyelec-cm3588-nas-u-boot.dtsi
+index 2e60f2dce8f..4986f7cb3ad 100644
+--- a/arch/arm/dts/rk3588-friendlyelec-cm3588-nas-u-boot.dtsi
++++ b/arch/arm/dts/rk3588-friendlyelec-cm3588-nas-u-boot.dtsi
+@@ -2,7 +2,22 @@
+ 
+ #include "rk3588-u-boot.dtsi"
+ 
++/ {
++	chosen {
++		stdout-path = "serial6:1500000n8";
++	};
++};
++
+ &sdhci {
+ 	cap-mmc-highspeed;
+ 	mmc-hs200-1_8v;
+ };
++
++&uart6 {
++	bootph-all;
++	clock-frequency = <24000000>;
++};
++
++&uart6m1_xfer {
++	bootph-all;
++};
+diff --git a/configs/cm3588-nas-rk3588_defconfig b/configs/cm3588-nas-rk3588_defconfig
+index e09451b2490..52a107bec8c 100644
+--- a/configs/cm3588-nas-rk3588_defconfig
++++ b/configs/cm3588-nas-rk3588_defconfig
+@@ -8,7 +8,7 @@ CONFIG_ROCKCHIP_RK3588=y
+ CONFIG_SPL_SERIAL=y
+ CONFIG_TARGET_CM3588_NAS_RK3588=y
+ CONFIG_SYS_LOAD_ADDR=0xc00800
+-CONFIG_DEBUG_UART_BASE=0xFEB50000
++CONFIG_DEBUG_UART_BASE=0xFEB90000
+ CONFIG_DEBUG_UART_CLOCK=24000000
+ CONFIG_PCI=y
+ CONFIG_DEBUG_UART=y
