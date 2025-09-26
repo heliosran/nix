@@ -39,7 +39,6 @@
     device = "/dev/disk/by-label/data";
     fsType = "bcachefs";
     options = [
-      "compression=zstd"
       "version_upgrade=compatible"
       "discard"
       "errors=fix_safe"
