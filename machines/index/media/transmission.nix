@@ -34,6 +34,8 @@
     };
   };
 
+  systemd.services.transmission.serviceConfig.LimitNOFILE = 524288;
+
   services.nginx = {
     upstreams.transmission.servers."127.0.0.1:8081" = { };
 
