@@ -14,10 +14,14 @@
       amneziawg = {
         after = [
           "nftables.service"
+          "systemd-networkd-wait-online@wan.service"
           "systemd-networkd-wait-online@wan-sfp.service"
         ];
         wantedBy = [ "network.target" ];
-        wants = [ "systemd-networkd-wait-online@wan-sfp.service" ];
+        wants = [
+          "systemd-networkd-wait-online@wan.service"
+          "systemd-networkd-wait-online@wan-sfp.service"
+        ];
 
         serviceConfig = {
           Type = "oneshot";
@@ -63,75 +67,90 @@
     };
 
     network = {
-      networks = {
-        upstream = {
-          name = "wan-sfp";
-          DHCP = "yes";
+      networks =
+        let
+          mkPonCfg =
+            { name, mgmtAddress }:
+            {
+              inherit name;
 
-          linkConfig.RequiredForOnline = false;
+              DHCP = "yes";
 
-          dhcpV6Config.WithoutRA = "solicit";
+              linkConfig.RequiredForOnline = false;
 
-          networkConfig.Address = [ "172.16.0.254/24" ];
+              dhcpV6Config.WithoutRA = "solicit";
 
-          cakeConfig = {
-            Bandwidth = "1G";
-            NAT = true;
-            PriorityQueueingPreset = "diffserv4";
-            OverheadBytes = 44; # FIXME: GPON???
-            FlowIsolationMode = "triple";
+              networkConfig.Address = [ mgmtAddress ];
+
+              cakeConfig = {
+                Bandwidth = "1G";
+                NAT = true;
+                PriorityQueueingPreset = "diffserv4";
+                OverheadBytes = 44; # FIXME: GPON???
+                FlowIsolationMode = "triple";
+              };
+            };
+        in
+        {
+          upstream-eth = mkPonCfg {
+            name = "wan";
+            mgmtAddress = "172.16.1.254/24";
+          };
+
+          upstream-sfp = mkPonCfg {
+            name = "wan-sfp";
+            mgmtAddress = "172.16.0.254/24";
+          };
+
+          amnezia = {
+            name = "awg";
+            address = [
+              "10.11.0.78/32"
+              "fdb0:6e09:474c::4e/128"
+              "fdb0:6e09:474c:4e::/64"
+            ];
+            routes = [
+              # route VPN subnet to VPN always
+              {
+                Destination = "10.11.0.0/16";
+                Scope = "link";
+              }
+              {
+                Destination = "fdb0:6e09:474c::1/48";
+              }
+              # table for splitbrain
+              {
+                Destination = "0.0.0.0/0";
+                Table = "vpn";
+                Scope = "link";
+              }
+              {
+                Destination = "::/0";
+                Table = "vpn";
+              }
+              # fallback for normal table
+              {
+                Destination = "0.0.0.0/0";
+                Metric = 9999;
+                Scope = "link";
+              }
+              {
+                Destination = "::/0";
+                Metric = 9999;
+              }
+            ];
+            routingPolicyRules = [
+              {
+                Priority = 1;
+                FirewallMark = "0x02/0xff";
+                Table = "vpn";
+                Family = "both";
+              }
+            ];
+
+            linkConfig.RequiredForOnline = false;
           };
         };
-
-        amnezia = {
-          name = "awg";
-          address = [
-            "10.11.0.78/32"
-            "fdb0:6e09:474c::4e/128"
-            "fdb0:6e09:474c:4e::/64"
-          ];
-          routes = [
-            # route VPN subnet to VPN always
-            {
-              Destination = "10.11.0.0/16";
-              Scope = "link";
-            }
-            {
-              Destination = "fdb0:6e09:474c::1/48";
-            }
-            # table for splitbrain
-            {
-              Destination = "0.0.0.0/0";
-              Table = "vpn";
-              Scope = "link";
-            }
-            {
-              Destination = "::/0";
-              Table = "vpn";
-            }
-            # fallback for normal table
-            {
-              Destination = "0.0.0.0/0";
-              Metric = 9999;
-              Scope = "link";
-            }
-            {
-              Destination = "::/0";
-              Metric = 9999;
-            }
-          ];
-          routingPolicyRules = [
-            {
-              Priority = 1;
-              FirewallMark = "0x02/0xff";
-              Table = "vpn";
-              Family = "both";
-            }
-          ];
-
-          linkConfig.RequiredForOnline = false;
-        };
-      };
 
       wait-online.ignoredInterfaces = [ "awg" ];
 
