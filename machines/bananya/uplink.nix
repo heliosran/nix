@@ -11,17 +11,21 @@
 
   systemd = {
     services = {
+      any-uplink = {
+        serviceConfig.Type = "oneshot";
+
+        script = ''
+          ${pkgs.systemd}/lib/systemd/systemd-networkd-wait-online \
+            --interface=wan \
+            --interface=wan-sfp \
+            --operational-state=routable \
+            --any
+        '';
+      };
+
       amneziawg = {
-        after = [
-          "nftables.service"
-          "systemd-networkd-wait-online@wan.service"
-          "systemd-networkd-wait-online@wan-sfp.service"
-        ];
+        after = [ "nftables.service" ];
         wantedBy = [ "network.target" ];
-        wants = [
-          "systemd-networkd-wait-online@wan.service"
-          "systemd-networkd-wait-online@wan-sfp.service"
-        ];
 
         serviceConfig = {
           Type = "oneshot";

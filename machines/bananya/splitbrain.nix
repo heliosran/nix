@@ -103,8 +103,14 @@
     unbound.after = [ "splitbrain.service" ];
 
     splitbrain = {
-      after = [ "amneziawg.service" ];
-      wants = [ "amneziawg.service" ];
+      after = [
+        "amneziawg.service"
+        "any-uplink.service"
+      ];
+      wants = [
+        "amneziawg.service"
+        "any-uplink.service"
+      ];
     };
   };
 
