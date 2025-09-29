@@ -80,7 +80,12 @@
 
               dhcpV6Config.WithoutRA = "solicit";
 
-              networkConfig.Address = [ mgmtAddress ];
+              addresses = [
+                {
+                  Address = mgmtAddress;
+                  Scope = "link";
+                }
+              ];
 
               cakeConfig = {
                 Bandwidth = "1G";
