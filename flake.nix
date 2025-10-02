@@ -272,7 +272,7 @@
         p: with p; {
           nixpkgs = [
             # Plasma 6.5 beta
-            (npr 444055 "sha256-V2AaC5ubTdBYa0lV64v+re4KP/lqJjnYj+XECAd7iJE=")
+            (npr 444055 "sha256-+Sqn/h+m9Aw3LPXj0vrxwmU9fY8JutsruJr8zg3XaAY=")
           ];
         };
     }; {
