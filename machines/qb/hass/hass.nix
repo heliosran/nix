@@ -40,6 +40,27 @@
             cp -R ${./ocf-escape-hatch} $out/custom_components/smartthings_ocf_escape_hatch
           ''
         )
+        (
+          let
+            src = pkgs.fetchFromGitHub {
+              owner = "samoswall";
+              repo = "polaris-mqtt";
+              tag = "v1.0.10";
+              hash = "sha256-GxNGZISV/YjMLH2hpoyuyKGvRDiZ3ejI2eJ7o00dqK8=";
+            };
+          in
+          pkgs.runCommand "polaris-mqtt"
+            {
+              passthru = {
+                isHomeAssistantComponent = true;
+                domain = "polaris";
+              };
+            }
+            ''
+              mkdir -p $out
+              cp -R ${src}/custom_components $out/
+            ''
+        )
       ];
 
       customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [
@@ -90,8 +111,6 @@
           requires_auth = false;
         };
         sun = { };
-
-        mqtt = lib.importJSON ./kettle.json;
 
         "automation ui" = "!include automations.yaml";
         "script ui" = "!include scripts.yaml";
