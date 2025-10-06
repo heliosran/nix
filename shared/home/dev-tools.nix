@@ -48,8 +48,10 @@
   programs = {
     git.difftastic = {
       enable = true;
-      background = "dark";
-      display = "inline";
+      options = {
+        background = "dark";
+        display = "inline";
+      };
     };
 
     rbw = {
