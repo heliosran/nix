@@ -48,6 +48,8 @@
   };
 
   boot.loader.bootis = {
+    enable = true;
+
     extraEntries."SteamOS" = {
       volume = "a869a310-14c3-f048-9ebb-5a20102478ac";
       loader = "/EFI/steamos/steamcl.efi";

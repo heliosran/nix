@@ -25,6 +25,7 @@ in
     kernelParams = [ "amd_pstate=active" ];
 
     loader.bootis = {
+      enable = true;
       extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
       # MSI pls :(
       installAsFallback = true;

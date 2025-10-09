@@ -35,6 +35,7 @@ in
     ];
 
     loader.bootis = {
+      enable = true;
       extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
 
       refind.theme.regular = {

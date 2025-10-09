@@ -18,6 +18,8 @@ in
     ];
 
     loader.bootis = {
+      enable = true;
+
       refind.theme.regular = {
         size = "m";
         font.size = 28;

@@ -14,6 +14,8 @@
     inputs.bootis.nixosModules.default
     inputs.bootis.nixosModules.theme-regular
 
+    inputs.lanzaboote.nixosModules.lanzaboote
+
     ../hacks/kwallet-fdo.nix
   ];
 
@@ -22,9 +24,12 @@
     consoleLogLevel = 3;
     kernelParams = [ "quiet" ];
 
-    loader.bootis = {
-      enable = true;
+    lanzaboote = {
+      configurationLimit = 5;
+      pkiBundle = "/var/lib/sbctl";
+    };
 
+    loader.bootis = {
       extraEntryConfig.graphics = "on";
 
       extraConfig = {

@@ -19,10 +19,7 @@
       "rtsx_pci_sdmmc"
     ];
 
-    loader.bootis.refind.theme.regular = {
-      size = "m";
-      font.size = 28;
-    };
+    lanzaboote.enable = true;
   };
 
   networking.networkmanager.plugins = lib.mkForce [ pkgs.networkmanager-openvpn ];

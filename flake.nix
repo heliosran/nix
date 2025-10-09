@@ -17,6 +17,11 @@
       flake = false;
     };
 
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+
     nix-github-actions = {
       url = "github:nix-community/nix-github-actions";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,6 +36,8 @@
       url = "github:nix-community/fenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    crane.url = "github:ipetkov/crane";
     # End stuff just for pinning
 
     firefox = {
@@ -130,6 +137,18 @@
       };
     };
 
+    lanzaboote = {
+      url = "git+https://git.afnix.fr/lanzaboote/lanzaboote.git";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        pre-commit-hooks-nix.follows = "pre-commit-hooks";
+        crane.follows = "crane";
+        flake-parts.follows = "flake-parts";
+        rust-overlay.follows = "rust-overlay";
+        flake-compat.follows = "flake-compat";
+      };
+    };
+
     scd4x-exporter = {
       url = "gitlab:K900/scd4x-exporter";
       inputs = {
@@ -155,12 +174,14 @@
       ref = "lambda/sss";
       inputs = {
         attic.inputs = {
-          crane.follows = "grapevine/crane";
+          crane.follows = "crane";
           flake-compat.follows = "flake-compat";
+          flake-parts.follows = "flake-parts";
           nix-github-actions.follows = "nix-github-actions";
           nixpkgs.follows = "nixpkgs";
           nixpkgs-stable.follows = "nixpkgs";
         };
+        crane.follows = "crane";
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
         flake-compat.follows = "flake-compat";

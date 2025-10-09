@@ -56,13 +56,14 @@
     "attic": {
       "inputs": {
         "crane": [
-          "grapevine",
           "crane"
         ],
         "flake-compat": [
           "flake-compat"
         ],
-        "flake-parts": "flake-parts",
+        "flake-parts": [
+          "flake-parts"
+        ],
         "nix-github-actions": [
           "nix-github-actions"
         ],
@@ -177,16 +178,15 @@
     },
     "crane": {
       "locked": {
-        "lastModified": 1752946753,
-        "narHash": "sha256-g5uP3jIj+STUcfTJDKYopxnSijs2agRg13H0SGL5iE4=",
+        "lastModified": 1759893430,
+        "narHash": "sha256-yAy4otLYm9iZ+NtQwTMEbqHwswSFUbhn7x826RR6djw=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "544d09fecc8c2338542c57f3f742f1a0c8c71e13",
+        "rev": "1979a2524cb8c801520bd94c38bb3d5692419d93",
         "type": "github"
       },
       "original": {
         "owner": "ipetkov",
-        "ref": "master",
         "repo": "crane",
         "type": "github"
       }
@@ -332,17 +332,15 @@
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
-          "grapevine",
-          "attic",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1751413152,
-        "narHash": "sha256-Tyw1RjYEsp5scoigs1384gIg6e0GoBVjms4aXFfRssQ=",
+        "lastModified": 1759362264,
+        "narHash": "sha256-wfG0S7pltlYyZTM+qqlhJ7GMw2fTF4mLKCIVhLii/4M=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "77826244401ea9de6e3bac47c2db46005e1f30b5",
+        "rev": "758cf7296bee11f1706a574c77d072b8a7baa881",
         "type": "github"
       },
       "original": {
@@ -395,7 +393,9 @@
     "grapevine": {
       "inputs": {
         "attic": "attic",
-        "crane": "crane",
+        "crane": [
+          "crane"
+        ],
         "fenix": [
           "fenix"
         ],
@@ -478,6 +478,41 @@
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
         "type": "github"
+      }
+    },
+    "lanzaboote": {
+      "inputs": {
+        "crane": [
+          "crane"
+        ],
+        "flake-compat": [
+          "flake-compat"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pre-commit-hooks-nix": [
+          "pre-commit-hooks"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ]
+      },
+      "locked": {
+        "lastModified": 1756744479,
+        "narHash": "sha256-EyZXusK/wRD3V9vDh00W2Re3Eg8UQ+LjVBQrrH9dq1U=",
+        "ref": "refs/heads/master",
+        "rev": "747b7912f49e2885090c83364d88cf853a020ac1",
+        "revCount": 847,
+        "type": "git",
+        "url": "https://git.afnix.fr/lanzaboote/lanzaboote.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.afnix.fr/lanzaboote/lanzaboote.git"
       }
     },
     "lib-aggregate": {
@@ -899,15 +934,18 @@
         "bootis": "bootis",
         "chinatsu": "chinatsu",
         "colmena": "colmena",
+        "crane": "crane",
         "ecuador": "ecuador",
         "fenix": "fenix",
         "firefox": "firefox",
         "flake-compat": "flake-compat",
+        "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
         "grapevine": "grapevine",
         "home-manager": "home-manager",
         "i2csfp": "i2csfp",
         "jovian": "jovian",
+        "lanzaboote": "lanzaboote",
         "linux-bpi-r4": "linux-bpi-r4",
         "lix": "lix",
         "nix-github-actions": "nix-github-actions",
