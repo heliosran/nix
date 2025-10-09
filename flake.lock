@@ -300,11 +300,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1759972566,
-        "narHash": "sha256-dB1Z9UKKhNvW06b/JKnCIwYnMxBMk+LltAle6GlIah4=",
+        "lastModified": 1760008482,
+        "narHash": "sha256-iBi+YJZ6JTYsP5J/bWRrmvntTPiRoZZelE49RsdkSmA=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "ff9c5449db3889dd36419d128b13d2ca748d32c3",
+        "rev": "75cde7446575a3d40f7d92dc47f5696cc9ce0733",
         "type": "github"
       },
       "original": {
@@ -435,11 +435,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1759853171,
-        "narHash": "sha256-uqbhyXtqMbYIiMqVqUhNdSuh9AEEkiasoK3mIPIVRhk=",
+        "lastModified": 1760005512,
+        "narHash": "sha256-xJ/pn6d9aYa9Eco+zjX7OoxSmaFf82q22u1Rjii9Bp0=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "1a09eb84fa9e33748432a5253102d01251f72d6d",
+        "rev": "685d8d85d051820164c809fbbc4c67474ee93d67",
         "type": "github"
       },
       "original": {
@@ -764,11 +764,11 @@
       "flake": false,
       "locked": {
         "host": "invent.kde.org",
-        "lastModified": 1759974481,
-        "narHash": "sha256-O4hOO26AQPNRvQbHb8eSAq/FqWWYNNwe5tHAVf7mDIs=",
+        "lastModified": 1760003749,
+        "narHash": "sha256-mITObIemV1OkGH2CtfDEoXhw12JOX5azMRdWv8mou28=",
         "owner": "plasma",
         "repo": "plasma-keyboard",
-        "rev": "794ef82a144c2840fd87cd35c38bff5059e7379c",
+        "rev": "0c9eed76f5f0f6f7e8f338c66cf9a2987fa3f853",
         "type": "gitlab"
       },
       "original": {
