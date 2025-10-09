@@ -34,15 +34,7 @@ in
       "sdhci_pci"
     ];
 
-    loader.bootis = {
-      enable = true;
-      extraEntries."Windows 11".loader = "/EFI/Microsoft/Boot/bootmgfw.efi";
-
-      refind.theme.regular = {
-        size = "m";
-        font.size = 28;
-      };
-    };
+    lanzaboote.enable = true;
   };
 
   hardware = {
