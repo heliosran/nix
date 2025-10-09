@@ -56,6 +56,10 @@
     "/boot" = {
       device = "/dev/disk/by-label/boot";
       fsType = "vfat";
+      options = [
+        "fmask=0077"
+        "umask=0077"
+      ];
     };
   };
 

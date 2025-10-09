@@ -75,6 +75,10 @@
     "/boot" = {
       device = "/dev/disk/by-label/NIXOS-ESP";
       fsType = "vfat";
+      options = [
+        "fmask=0077"
+        "umask=0077"
+      ];
     };
 
     "/mnt/games" = {
