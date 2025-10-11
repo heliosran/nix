@@ -27,7 +27,6 @@ in
     ./media/lidarr.nix
     ./media/prowlarr.nix
     ./media/radarr.nix
-    ./media/shadowsocks.nix
     ./media/sonarr.nix
     ./media/transmission.nix
     ./media/yggdrasil.nix

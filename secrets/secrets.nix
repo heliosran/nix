@@ -21,11 +21,6 @@ with keys;
     k900
     konata
   ];
-  "shadowsocks.age".publicKeys = [
-    k900
-    konata
-    miyuki
-  ];
   "vaultwarden.age".publicKeys = [
     k900
     miyuki
@@ -103,11 +98,6 @@ with keys;
   "qb_oauth2_proxy_secrets.age".publicKeys = [
     k900
     qb
-  ];
-
-  "shadowsocks-client.age".publicKeys = [
-    index
-    k900
   ];
 
   "urlwatch.age".publicKeys = [

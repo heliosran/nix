@@ -13,8 +13,6 @@
 
     ../../shared/applications/server/wireguard.nix
 
-    ../../shared/applications/server/shadowsocks.nix
-
     ./chinatsu-enroller.nix
 
     ./factorio.nix

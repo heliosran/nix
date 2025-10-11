@@ -30,8 +30,6 @@
 
     ./fileserver.nix
 
-    ../../shared/applications/server/shadowsocks.nix
-
     ./meet.nix
 
     ./0uptime-api.nix
