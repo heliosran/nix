@@ -799,11 +799,11 @@
       "flake": false,
       "locked": {
         "host": "invent.kde.org",
-        "lastModified": 1760173704,
-        "narHash": "sha256-MfglLBe9TtwVYMBXal4ffHfv/J008KEbAh0ZqiC61lU=",
+        "lastModified": 1760178670,
+        "narHash": "sha256-st03ABhHVd98g7dREWXqf7EysjIMdzw1kFmm16pLua8=",
         "owner": "plasma",
         "repo": "plasma-keyboard",
-        "rev": "3ad4cdfbac891051a0520c763a8277f4f152723a",
+        "rev": "efdf216e0e3096dfd4ae2ccec55c43b3c6859833",
         "type": "gitlab"
       },
       "original": {
