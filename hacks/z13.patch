@@ -1,5 +1,5 @@
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index 43859fc757470..a59b166eaa4b2 100644
+index b934523593d95..e5920dd4662c4 100644
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
 @@ -178,6 +178,7 @@ config HID_APPLETB_KBD
@@ -11,7 +11,7 @@ index 43859fc757470..a59b166eaa4b2 100644
  	depends on ASUS_WMI || ASUS_WMI=n
  	select POWER_SUPPLY
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index d27dcfb2b9e4e..137a37f654b55 100644
+index 8db9d4e7c3b0b..ffe92059ee632 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
 @@ -23,6 +23,7 @@
@@ -36,25 +36,23 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  #define INPUT_REPORT_ID 0x5d
 +#define HID_USAGE_PAGE_VENDOR 0xff310000
  #define FEATURE_KBD_REPORT_ID 0x5a
--#define FEATURE_KBD_REPORT_SIZE 16
-+#define FEATURE_KBD_REPORT_SIZE 64
+ #define FEATURE_KBD_REPORT_SIZE 16
  #define FEATURE_KBD_LED_REPORT_ID1 0x5d
  #define FEATURE_KBD_LED_REPORT_ID2 0x5e
 +#define FEATURE_KBD_LED_REPORT_SIZE 7
  
  #define ROG_ALLY_REPORT_SIZE 64
  #define ROG_ALLY_X_MIN_MCU 313
-@@ -89,6 +93,9 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+@@ -89,6 +93,8 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
  #define QUIRK_ROG_NKEY_KEYBOARD		BIT(11)
  #define QUIRK_ROG_CLAYMORE_II_KEYBOARD BIT(12)
  #define QUIRK_ROG_ALLY_XPAD		BIT(13)
 +#define QUIRK_HANDLE_GENERIC		BIT(14)
 +#define QUIRK_ROG_NKEY_RGB		BIT(15)
-+#define QUIRK_ROG_NKEY_LEGACY		BIT(16)
  
  #define I2C_KEYBOARD_QUIRKS			(QUIRK_FIX_NOTEBOOK_REPORT | \
  						 QUIRK_NO_INIT_REPORTS | \
-@@ -100,10 +107,16 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+@@ -100,10 +106,16 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
  #define TRKID_SGN       ((TRKID_MAX + 1) >> 1)
  
  struct asus_kbd_leds {
@@ -72,7 +70,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	spinlock_t lock;
  	bool removed;
  };
-@@ -125,7 +138,6 @@ struct asus_drvdata {
+@@ -125,7 +137,6 @@ struct asus_drvdata {
  	struct input_dev *tp_kbd_input;
  	struct asus_kbd_leds *kbd_backlight;
  	const struct asus_touchpad_info *tp;
@@ -80,7 +78,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	struct power_supply *battery;
  	struct power_supply_desc battery_desc;
  	int battery_capacity;
-@@ -316,13 +328,24 @@ static int asus_e1239t_event(struct asus_drvdata *drvdat, u8 *data, int size)
+@@ -316,13 +327,24 @@ static int asus_e1239t_event(struct asus_drvdata *drvdat, u8 *data, int size)
  static int asus_event(struct hid_device *hdev, struct hid_field *field,
  		      struct hid_usage *usage, __s32 value)
  {
@@ -106,7 +104,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	return 0;
  }
  
-@@ -331,6 +354,10 @@ static int asus_raw_event(struct hid_device *hdev,
+@@ -331,6 +353,10 @@ static int asus_raw_event(struct hid_device *hdev,
  {
  	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
  
@@ -117,58 +115,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	if (drvdata->battery && data[0] == BATTERY_REPORT_ID)
  		return asus_report_battery(drvdata, data, size);
  
-@@ -393,14 +420,37 @@ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t bu
- 
- static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
- {
--	const u8 buf[] = { report_id, 0x41, 0x53, 0x55, 0x53, 0x20, 0x54,
--		     0x65, 0x63, 0x68, 0x2e, 0x49, 0x6e, 0x63, 0x2e, 0x00 };
-+	/*
-+	 * The handshake is first sent as a set_report, then retrieved
-+	 * from a get_report. They should be equal.
-+	 */
-+	const u8 buf[] = { report_id, 0x41, 0x53, 0x55, 0x53, 0x20,
-+		0x54, 0x65, 0x63, 0x68, 0x2e, 0x49, 0x6e, 0x63, 0x2e, 0x00 };
-+	u8 *readbuf;
- 	int ret;
- 
- 	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
--	if (ret < 0)
--		hid_err(hdev, "Asus failed to send init command: %d\n", ret);
-+	if (ret < 0) {
-+		hid_err(hdev, "Asus failed to send handshake: %d\n", ret);
-+		return ret;
-+	}
- 
-+	readbuf = kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERNEL);
-+	if (!readbuf)
-+		return -ENOMEM;
-+
-+	ret = hid_hw_raw_request(hdev, report_id, readbuf,
-+				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
-+				 HID_REQ_GET_REPORT);
-+	if (ret < 0) {
-+		hid_err(hdev, "Asus failed to receive handshake ack: %d\n", ret);
-+	} else if (memcmp(readbuf, buf, sizeof(buf)) != 0) {
-+		hid_warn(hdev, "Asus handshake returned invalid response: %*ph\n",
-+			FEATURE_KBD_REPORT_SIZE, readbuf);
-+		// Do not return error if handshake is wrong to avoid regressions
-+	}
-+
-+	kfree(readbuf);
- 	return ret;
- }
- 
-@@ -422,7 +472,7 @@ static int asus_kbd_get_functions(struct hid_device *hdev,
- 	if (!readbuf)
- 		return -ENOMEM;
- 
--	ret = hid_hw_raw_request(hdev, FEATURE_KBD_REPORT_ID, readbuf,
-+	ret = hid_hw_raw_request(hdev, report_id, readbuf,
- 				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
- 				 HID_REQ_GET_REPORT);
- 	if (ret < 0) {
-@@ -467,11 +517,8 @@ static void asus_schedule_work(struct asus_kbd_leds *led)
+@@ -467,11 +493,8 @@ static void asus_schedule_work(struct asus_kbd_leds *led)
  	spin_unlock_irqrestore(&led->lock, flags);
  }
  
@@ -181,7 +128,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	unsigned long flags;
  
  	spin_lock_irqsave(&led->lock, flags);
-@@ -481,13 +528,47 @@ static void asus_kbd_backlight_set(struct led_classdev *led_cdev,
+@@ -481,13 +504,47 @@ static void asus_kbd_backlight_set(struct led_classdev *led_cdev,
  	asus_schedule_work(led);
  }
  
@@ -232,7 +179,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	spin_lock_irqsave(&led->lock, flags);
  	brightness = led->brightness;
  	spin_unlock_irqrestore(&led->lock, flags);
-@@ -495,9 +576,8 @@ static enum led_brightness asus_kbd_backlight_get(struct led_classdev *led_cdev)
+@@ -495,9 +552,8 @@ static enum led_brightness asus_kbd_backlight_get(struct led_classdev *led_cdev)
  	return brightness;
  }
  
@@ -243,7 +190,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	u8 buf[] = { FEATURE_KBD_REPORT_ID, 0xba, 0xc5, 0xc4, 0x00 };
  	int ret;
  	unsigned long flags;
-@@ -511,34 +591,6 @@ static void asus_kbd_backlight_work(struct work_struct *work)
+@@ -511,34 +567,6 @@ static void asus_kbd_backlight_work(struct work_struct *work)
  		hid_err(led->hdev, "Asus failed to set keyboard backlight: %d\n", ret);
  }
  
@@ -278,7 +225,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  /*
   * We don't care about any other part of the string except the version section.
   * Example strings: FGA80100.RC72LA.312_T01, FGA80100.RC71LS.318_T01
-@@ -630,81 +682,158 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
+@@ -630,12 +658,70 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
  	}
  }
  
@@ -346,87 +293,10 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	struct usb_device *udev;
  	unsigned char kbd_func;
 +	struct asus_kbd_leds *leds;
-+	bool rgb_init = true;
  	int ret;
  
--	if (drvdata->quirks & QUIRK_ROG_NKEY_KEYBOARD) {
--		/* Initialize keyboard */
--		ret = asus_kbd_init(hdev, FEATURE_KBD_REPORT_ID);
--		if (ret < 0)
--			return ret;
-+	ret = asus_kbd_init(hdev, FEATURE_KBD_REPORT_ID);
-+	if (ret < 0)
-+		return ret;
- 
--		/* The LED endpoint is initialised in two HID */
-+	if (drvdata->quirks & QUIRK_ROG_NKEY_LEGACY) {
-+		/*
-+		 * These keyboards might need 0x5d for shortcuts to work.
-+		 * As it has been more than 5 years, it is hard to verify.
-+		 */
- 		ret = asus_kbd_init(hdev, FEATURE_KBD_LED_REPORT_ID1);
- 		if (ret < 0)
- 			return ret;
- 
--		ret = asus_kbd_init(hdev, FEATURE_KBD_LED_REPORT_ID2);
--		if (ret < 0)
--			return ret;
--
--		if (dmi_match(DMI_PRODUCT_FAMILY, "ProArt P16")) {
--			ret = asus_kbd_disable_oobe(hdev);
--			if (ret < 0)
--				return ret;
--		}
--
--		if (drvdata->quirks & QUIRK_ROG_ALLY_XPAD) {
--			intf = to_usb_interface(hdev->dev.parent);
--			udev = interface_to_usbdev(intf);
--			validate_mcu_fw_version(hdev,
--				le16_to_cpu(udev->descriptor.idProduct));
--		}
--
--	} else {
--		/* Initialize keyboard */
--		ret = asus_kbd_init(hdev, FEATURE_KBD_REPORT_ID);
--		if (ret < 0)
--			return ret;
--
--		/* Get keyboard functions */
--		ret = asus_kbd_get_functions(hdev, &kbd_func, FEATURE_KBD_REPORT_ID);
--		if (ret < 0)
--			return ret;
--
--		/* Check for backlight support */
--		if (!(kbd_func & SUPPORT_KBD_BACKLIGHT))
--			return -ENODEV;
-+		rgb_init = false;
- 	}
- 
-+	/* Get keyboard functions */
-+	ret = asus_kbd_get_functions(hdev, &kbd_func, FEATURE_KBD_REPORT_ID);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (dmi_match(DMI_PRODUCT_FAMILY, "ProArt P16")) {
-+		ret = asus_kbd_disable_oobe(hdev);
-+		if (ret < 0)
-+			return ret;
-+	}
-+
-+	if (drvdata->quirks & QUIRK_ROG_ALLY_XPAD) {
-+		intf = to_usb_interface(hdev->dev.parent);
-+		udev = interface_to_usbdev(intf);
-+		validate_mcu_fw_version(
-+			hdev, le16_to_cpu(udev->descriptor.idProduct));
-+	}
-+
-+	/* Check for backlight support */
-+	if (!(kbd_func & SUPPORT_KBD_BACKLIGHT))
-+		return -ENODEV;
-+
- 	drvdata->kbd_backlight = devm_kzalloc(&hdev->dev,
- 					      sizeof(struct asus_kbd_leds),
- 					      GFP_KERNEL);
+ 	if (drvdata->quirks & QUIRK_ROG_NKEY_KEYBOARD) {
+@@ -688,23 +774,47 @@ static int asus_kbd_register_leds(struct hid_device *hdev)
  	if (!drvdata->kbd_backlight)
  		return -ENOMEM;
  
@@ -447,7 +317,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
 +	leds->rgb_colors[0] = 0;
 +	leds->rgb_colors[1] = 0;
 +	leds->rgb_colors[2] = 0;
-+	leds->rgb_init = rgb_init;
++	leds->rgb_init = true;
 +	leds->rgb_set = false;
 +	leds->mc_led.led_cdev.name = devm_kasprintf(&hdev->dev, GFP_KERNEL,
 +					"asus-%s:rgb:peripheral",
@@ -487,7 +357,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  }
  
  /*
-@@ -870,6 +999,10 @@ static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
+@@ -870,6 +980,10 @@ static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
  	struct input_dev *input = hi->input;
  	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
  
@@ -498,7 +368,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	/* T100CHI uses MULTI_INPUT, bind the touchpad to the mouse hid_input */
  	if (drvdata->quirks & QUIRK_T100CHI &&
  	    hi->report->id != T100CHI_MOUSE_REPORT_ID)
-@@ -923,11 +1056,6 @@ static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
+@@ -923,11 +1037,6 @@ static int asus_input_configured(struct hid_device *hdev, struct hid_input *hi)
  
  	drvdata->input = input;
  
@@ -510,7 +380,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	return 0;
  }
  
-@@ -947,6 +1075,10 @@ static int asus_input_mapping(struct hid_device *hdev,
+@@ -947,6 +1056,10 @@ static int asus_input_mapping(struct hid_device *hdev,
  		return -1;
  	}
  
@@ -521,7 +391,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	/*
  	 * Ignore a bunch of bogus collections in the T100CHI descriptor.
  	 * This avoids a bunch of non-functional hid_input devices getting
-@@ -997,15 +1129,6 @@ static int asus_input_mapping(struct hid_device *hdev,
+@@ -1000,15 +1113,6 @@ static int asus_input_mapping(struct hid_device *hdev,
  			return -1;
  		}
  
@@ -537,7 +407,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  		set_bit(EV_REP, hi->input->evbit);
  		return 1;
  	}
-@@ -1098,7 +1221,7 @@ static int __maybe_unused asus_resume(struct hid_device *hdev) {
+@@ -1101,7 +1205,7 @@ static int __maybe_unused asus_resume(struct hid_device *hdev) {
  
  	if (drvdata->kbd_backlight) {
  		const u8 buf[] = { FEATURE_KBD_REPORT_ID, 0xba, 0xc5, 0xc4,
@@ -546,7 +416,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  		ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
  		if (ret < 0) {
  			hid_err(hdev, "Asus failed to set keyboard backlight: %d\n", ret);
-@@ -1122,8 +1245,10 @@ static int __maybe_unused asus_reset_resume(struct hid_device *hdev)
+@@ -1125,8 +1229,10 @@ static int __maybe_unused asus_reset_resume(struct hid_device *hdev)
  
  static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
  {
@@ -558,7 +428,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  
  	drvdata = devm_kzalloc(&hdev->dev, sizeof(*drvdata), GFP_KERNEL);
  	if (drvdata == NULL) {
-@@ -1207,12 +1332,41 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -1210,18 +1316,41 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
  		return ret;
  	}
  
@@ -590,17 +460,21 @@ index d27dcfb2b9e4e..137a37f654b55 100644
 +	    asus_kbd_register_leds(hdev))
 +		hid_warn(hdev, "Failed to initialize backlight.\n");
 +
-+	/*
+ 	/*
+-	 * Check that input registration succeeded. Checking that
+-	 * HID_CLAIMED_INPUT is set prevents a UAF when all input devices
+-	 * were freed during registration due to no usages being mapped,
+-	 * leaving drvdata->input pointing to freed memory.
 +	 * For ROG keyboards, skip rename for consistency and ->input check as
 +	 * some devices do not have inputs.
-+	 */
+ 	 */
 +	if (drvdata->quirks & QUIRK_ROG_NKEY_KEYBOARD)
 +		return 0;
 +
- 	/*
- 	 * Check that input registration succeeded. Checking that
- 	 * HID_CLAIMED_INPUT is set prevents a UAF when all input devices
-@@ -1249,6 +1403,8 @@ static void asus_remove(struct hid_device *hdev)
+ 	if (!drvdata->input || !(hdev->claimed & HID_CLAIMED_INPUT)) {
+ 		hid_err(hdev, "Asus input not registered\n");
+ 		ret = -ENOMEM;
+@@ -1252,6 +1381,8 @@ static void asus_remove(struct hid_device *hdev)
  	unsigned long flags;
  
  	if (drvdata->kbd_backlight) {
@@ -609,7 +483,7 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  		spin_lock_irqsave(&drvdata->kbd_backlight->lock, flags);
  		drvdata->kbd_backlight->removed = true;
  		spin_unlock_irqrestore(&drvdata->kbd_backlight->lock, flags);
-@@ -1269,6 +1425,10 @@ static const __u8 *asus_report_fixup(struct hid_device *hdev, __u8 *rdesc,
+@@ -1272,6 +1403,10 @@ static const __u8 *asus_report_fixup(struct hid_device *hdev, __u8 *rdesc,
  {
  	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
  
@@ -620,37 +494,21 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  	if (drvdata->quirks & QUIRK_FIX_NOTEBOOK_REPORT &&
  			*rsize >= 56 && rdesc[54] == 0x25 && rdesc[55] == 0x65) {
  		hid_info(hdev, "Fixing up Asus notebook report descriptor\n");
-@@ -1380,22 +1540,21 @@ static const struct hid_device_id asus_devices[] = {
- 	  QUIRK_USE_KBD_BACKLIGHT },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
- 	    USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD),
--	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD },
-+	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ROG_NKEY_LEGACY },
+@@ -1387,12 +1522,9 @@ static const struct hid_device_id asus_devices[] = {
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
  	    USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD2),
--	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD },
+ 	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD },
 -	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
 -	    USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD3),
 -	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD },
-+	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ROG_NKEY_LEGACY },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
  	    USB_DEVICE_ID_ASUSTEK_ROG_Z13_LIGHTBAR),
 -	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD },
 +	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ROG_NKEY_RGB },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
  	    USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY),
--	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ROG_ALLY_XPAD},
-+	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD
-+		| QUIRK_ROG_ALLY_XPAD | QUIRK_ROG_NKEY_RGB },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
- 	    USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY_X),
--	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ROG_ALLY_XPAD },
-+	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD
-+		| QUIRK_ROG_ALLY_XPAD | QUIRK_ROG_NKEY_RGB },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
- 	    USB_DEVICE_ID_ASUSTEK_ROG_CLAYMORE_II_KEYBOARD),
- 	  QUIRK_ROG_CLAYMORE_II_KEYBOARD },
-@@ -1416,6 +1575,9 @@ static const struct hid_device_id asus_devices[] = {
+ 	  QUIRK_USE_KBD_BACKLIGHT | QUIRK_ROG_NKEY_KEYBOARD | QUIRK_ROG_ALLY_XPAD},
+@@ -1419,6 +1551,9 @@ static const struct hid_device_id asus_devices[] = {
  	 * Note bind to the HID_GROUP_GENERIC group, so that we only bind to the keyboard
  	 * part, while letting hid-multitouch.c handle the touchpad.
  	 */
@@ -661,10 +519,10 @@ index d27dcfb2b9e4e..137a37f654b55 100644
  		USB_VENDOR_ID_ASUSTEK, USB_DEVICE_ID_ASUSTEK_T101HA_KEYBOARD) },
  	{ }
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index a752c667fbcaa..e9605f0a48cf8 100644
+index 149798754570d..5531e15eda6d7 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -220,7 +220,7 @@
+@@ -223,7 +223,7 @@
  #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD3 0x1822
  #define USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD	0x1866
  #define USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD2	0x19b6
