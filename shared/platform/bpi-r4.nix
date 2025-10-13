@@ -60,8 +60,8 @@ let
   '';
 
   kernel = crossPkgs.buildLinux {
-    version = "6.17.2";
-    modDirVersion = "6.17.2";
+    version = "6.18.0-rc1";
+    modDirVersion = "6.18.0-rc1";
     src = inputs.linux-bpi-r4;
 
     kernelPatches = [
@@ -71,6 +71,18 @@ let
         structuredExtraConfig = {
           FWNODE_PCS = lib.kernel.yes;
           PCS_MTK_USXGMII = lib.kernel.yes;
+        };
+      }
+      {
+        name = "618-kconfig-hacks";
+        patch = null;
+        structuredExtraConfig = {
+          DRM_NOUVEAU_GSP_DEFAULT = lib.mkForce (lib.kernel.option lib.kernel.yes);
+          HID_HAPTIC = lib.kernel.yes;
+          HYPERV = lib.mkForce lib.kernel.yes;
+          EXT3_FS_POSIX_ACL = lib.mkForce (lib.kernel.option lib.kernel.yes);
+          EXT3_FS_SECURITY = lib.mkForce (lib.kernel.option lib.kernel.yes);
+          ZPOOL = lib.mkForce (lib.kernel.option lib.kernel.yes);
         };
       }
     ];

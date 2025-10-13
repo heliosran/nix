@@ -227,7 +227,7 @@
     };
 
     linux-bpi-r4 = {
-      url = "github:K900/linux/bpi-r4-mt76-next";
+      url = "github:K900/linux/bpi-r4-618";
       flake = false;
     };
 
