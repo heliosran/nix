@@ -73,10 +73,6 @@ let
             config = {
               allowAliases = false;
               allowUnfree = true;
-              # for jellyfin-media-player
-              permittedInsecurePackages = [
-                "qtwebengine-5.15.19"
-              ];
             };
             hostPlatform = system;
           };

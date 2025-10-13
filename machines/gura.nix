@@ -98,7 +98,7 @@
     pkgs.protontricks
     pkgs.protonplus
 
-    pkgs.jellyfin-media-player
+    pkgs.switchfin
 
     pkgs.gale
   ];
