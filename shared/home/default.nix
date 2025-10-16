@@ -317,6 +317,17 @@
           smtpserverport = 587;
         };
       };
+
+      includes = [
+        {
+          condition = "hasconfig:remote.*.url:avito:*/**";
+          contents.user = {
+            email = "igkatsnelson@avito.ru";
+            name = "Ilya Katsnelson";
+          };
+        }
+      ];
+
     };
 
     ripgrep = {
