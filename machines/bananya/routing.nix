@@ -110,7 +110,18 @@
     after = [
       "nftables.service"
       (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device")
-    ];
+    ]
+    ++
+      builtins.map
+        (
+          iface:
+          utils.escapeSystemdPath "/sys/devices/platform/soc/11300000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/net/${iface}.device"
+        )
+        [
+          "wl24g"
+          "wl5g"
+          "wl6g"
+        ];
     wants = after;
 
     wantedBy = [ "network.target" ];
@@ -121,6 +132,7 @@
 
     script = ''
       nft add flowtable inet software-offload f { devices = {"br-lan"} \; }
+      nft add flowtable inet hardware-offload f { devices = {"wl24g", "wl5g", "wl6g"} \; flags offload \; }
     '';
   };
 }
