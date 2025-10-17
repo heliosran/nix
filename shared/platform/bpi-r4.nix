@@ -126,7 +126,10 @@ in
   };
 
   hardware = {
-    firmware = [ mt7996-firmware ];
+    firmware = [
+      (lib.hiPrio mt7996-firmware)
+      pkgs.linux-firmware
+    ];
 
     deviceTree.overlays = [
       {
