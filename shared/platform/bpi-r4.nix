@@ -108,6 +108,7 @@ in
     kernelParams = [
       "clk_ignore_unused" # FIXME: fix the clock tree ffs
       "cma=256M" # Needed to fit NVMe buffers
+      "mt7996e.wed_enable=1"
     ];
     consoleLogLevel = 7;
 
