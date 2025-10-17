@@ -16,6 +16,7 @@
     # FIXME: write a real UCM profile for this
     amixer-hack = {
       before = [ "pipewire.service" ];
+      after = [ "sound.target" ];
       wantedBy = [ "multi-user.target" ];
 
       path = [ pkgs.alsa-utils ];
