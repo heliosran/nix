@@ -73,18 +73,6 @@ let
           PCS_MTK_USXGMII = lib.kernel.yes;
         };
       }
-      {
-        name = "618-kconfig-hacks";
-        patch = null;
-        structuredExtraConfig = {
-          DRM_NOUVEAU_GSP_DEFAULT = lib.mkForce (lib.kernel.option lib.kernel.yes);
-          HID_HAPTIC = lib.kernel.yes;
-          HYPERV = lib.mkForce lib.kernel.yes;
-          EXT3_FS_POSIX_ACL = lib.mkForce (lib.kernel.option lib.kernel.yes);
-          EXT3_FS_SECURITY = lib.mkForce (lib.kernel.option lib.kernel.yes);
-          ZPOOL = lib.mkForce (lib.kernel.option lib.kernel.yes);
-        };
-      }
     ];
   };
 
