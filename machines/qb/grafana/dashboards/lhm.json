@@ -21,7 +21,7 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
-  "id": null,
+  "id": 61,
   "links": [],
   "panels": [
     {
@@ -67,7 +67,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "rgba(237, 129, 40, 0.89)",
@@ -116,17 +116,19 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_cpu_load_percent{instance=\"$instance\",sensor=\"CPU Total\"}",
+          "expr": "lhm_cpu_load_percent{instance=\"$instance\",sensor=\"CPU Total\"}",
           "interval": "",
           "legendFormat": "",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -163,7 +165,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "rgba(237, 129, 40, 0.89)",
@@ -212,17 +214,19 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_ram_load_percent{instance=\"$instance\",sensor=\"Memory\"}",
+          "expr": "lhm_memory_load_percent{instance=\"$instance\",sensor=\"Memory\", hardware=\"Total Memory\"}",
           "interval": "",
-          "legendFormat": "",
+          "legendFormat": "__auto",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -259,7 +263,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "rgba(237, 129, 40, 0.89)",
@@ -308,15 +312,16 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "max(ohm_hdd_load_percent{instance=\"$instance\",sensor=\"Total Activity\"})",
+          "expr": "max(lhm_storage_load_percent{instance=\"$instance\",sensor=\"Total Activity\"})",
           "instant": true,
           "interval": "",
           "legendFormat": "",
@@ -368,7 +373,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "rgba(237, 129, 40, 0.89)",
@@ -417,15 +422,16 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": false,
-          "expr": "max(ohm_hdd_load_percent{instance=\"$instance\",sensor=\"Used Space\"})",
+          "expr": "max(lhm_storage_load_percent{instance=\"$instance\",sensor=\"Used Space\"})",
           "instant": true,
           "interval": "",
           "legendFormat": "",
@@ -464,7 +470,7 @@
             "steps": [
               {
                 "color": "purple",
-                "value": null
+                "value": 0
               }
             ]
           },
@@ -497,18 +503,20 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(increase(ohm_hdd_bytes{instance=\"$instance\", sensor=\"Data Read\"}[$__range]))",
+          "expr": "sum(increase(lhm_storage_data_bytes{instance=\"$instance\", sensor=\"Data Read\"}[$__range]))",
           "hide": false,
           "interval": "",
           "legendFormat": "{{sensor}}",
+          "range": true,
           "refId": "B"
         }
       ],
@@ -532,7 +540,7 @@
             "steps": [
               {
                 "color": "purple",
-                "value": null
+                "value": 0
               }
             ]
           },
@@ -565,18 +573,20 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(increase(ohm_hdd_bytes{instance=\"$instance\", sensor=\"Data Written\"}[$__range]))",
+          "expr": "sum(increase(lhm_storage_data_bytes{instance=\"$instance\", sensor=\"Data Written\"}[$__range]))",
           "hide": false,
           "interval": "",
           "legendFormat": "{{sensor}}",
+          "range": true,
           "refId": "B"
         }
       ],
@@ -600,7 +610,7 @@
             "steps": [
               {
                 "color": "purple",
-                "value": null
+                "value": 0
               }
             ]
           },
@@ -633,15 +643,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(ohm_nic_bytes_per_second{instance=\"$instance\"})",
+          "expr": "sum(lhm_network_throughput_bytes_per_second{instance=\"$instance\"})",
           "instant": false,
           "interval": "",
           "legendFormat": "{{sensor}}",
@@ -667,6 +678,9 @@
               "type": "auto"
             },
             "filterable": false,
+            "footer": {
+              "reducers": []
+            },
             "inspect": false
           },
           "mappings": [],
@@ -675,7 +689,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "red",
@@ -706,7 +720,7 @@
                   "steps": [
                     {
                       "color": "green",
-                      "value": null
+                      "value": 0
                     },
                     {
                       "color": "#EAB839",
@@ -739,7 +753,7 @@
             },
             "properties": [
               {
-                "id": "custom.hidden",
+                "id": "custom.hideFrom.viz",
                 "value": true
               }
             ]
@@ -769,20 +783,12 @@
       "id": 77,
       "options": {
         "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "enablePagination": false,
-          "fields": "",
-          "reducer": [
-            "sum"
-          ],
-          "show": false
-        },
+        "enablePagination": false,
         "frameIndex": 0,
         "showHeader": true,
         "sortBy": []
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -791,7 +797,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "label_replace(label_replace(label_join({instance=\"$instance\",__name__=~\"ohm_.*_celsius\"}, \"Hardware\", \" \", \"hardware\", \"sensor\"), \"__SensorGroup\", \"$1$2\", \"sensor\", \"(.*)#[0-9]*(.*)\"), \"__SensorID\", \"$2\", \"sensor\", \"(.*#)([0-9]*)(.*)\")",
+          "expr": "label_replace(label_replace(label_join({instance=\"$instance\",__name__=~\"lhm_.*_celsius\"}, \"Hardware\", \" \", \"hardware\", \"sensor\"), \"__SensorGroup\", \"$1$2\", \"sensor\", \"(.*)#[0-9]*(.*)\"), \"__SensorID\", \"$2\", \"sensor\", \"(.*#)([0-9]*)(.*)\")",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -824,12 +830,18 @@
               "Time": true,
               "Value": false,
               "__name__": true,
+              "family": true,
               "hardware": false,
+              "host": true,
+              "hostname": true,
               "hw_instance": true,
+              "id": true,
               "instance": true,
               "job": true,
+              "node_kind": true,
               "sensor": true
             },
+            "includeByName": {},
             "indexByName": {
               "Hardware": 3,
               "Time": 0,
@@ -933,7 +945,7 @@
             "steps": [
               {
                 "color": "purple",
-                "value": null
+                "value": 0
               }
             ]
           },
@@ -966,17 +978,19 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(increase(ohm_nic_bytes{instance=\"$instance\",sensor=\"Data Downloaded\"}[$__range]))",
+          "expr": "sum(increase(lhm_network_data_bytes{instance=\"$instance\",sensor=\"Data Downloaded\"}[$__range]))",
           "interval": "",
           "legendFormat": "{{sensor}}",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -1000,7 +1014,7 @@
             "steps": [
               {
                 "color": "purple",
-                "value": null
+                "value": 0
               }
             ]
           },
@@ -1033,17 +1047,19 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(increase(ohm_nic_bytes{instance=\"$instance\",sensor=\"Data Uploaded\"}[$__range]))",
+          "expr": "sum(increase(lhm_network_data_bytes{instance=\"$instance\",sensor=\"Data Uploaded\"}[$__range]))",
           "interval": "",
           "legendFormat": "{{sensor}}",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -1067,7 +1083,7 @@
             "steps": [
               {
                 "color": "purple",
-                "value": null
+                "value": 0
               }
             ]
           },
@@ -1100,15 +1116,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(ohm_hdd_bytes_per_second{instance=\"$instance\"})",
+          "expr": "sum(lhm_storage_throughput_bytes_per_second{instance=\"$instance\"})",
           "instant": false,
           "interval": "",
           "legendFormat": "{{sensor}}",
@@ -1148,7 +1165,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "rgba(237, 129, 40, 0.89)",
@@ -1197,7 +1214,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -1206,9 +1223,9 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_gpunvidia_load_percent{instance=\"$instance\",sensor=\"GPU Core\"} or ohm_gpuati_load_percent{instance=\"$instance\",sensor=\"GPU Core\"}",
+          "expr": "lhm_gpuamd_load_percent {instance=\"$instance\",sensor=\"GPU Core\"}",
           "interval": "",
-          "legendFormat": "",
+          "legendFormat": "{{hardware}}",
           "range": true,
           "refId": "A"
         }
@@ -1246,7 +1263,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "rgba(237, 129, 40, 0.89)",
@@ -1295,7 +1312,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -1304,7 +1321,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_gpunvidia_bytes{instance=\"$instance\",sensor=\"GPU Memory Used\"} * 100 / ignoring(sensor) ohm_gpunvidia_bytes{instance=\"$instance\",sensor=\"GPU Memory Total\"} or ohm_gpuati_bytes{instance=\"$instance\",sensor=\"GPU Memory Used\"} * 100 / ignoring(sensor) ohm_gpuati_bytes{instance=\"$instance\",sensor=\"GPU Memory Total\"}",
+          "expr": "lhm_gpuamd_load_percent{instance=\"$instance\", sensor=\"GPU Memory\"}",
           "interval": "",
           "legendFormat": "",
           "range": true,
@@ -1344,7 +1361,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "rgba(237, 129, 40, 0.89)",
@@ -1393,17 +1410,19 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "max(ohm_nic_load_percent{instance=\"$instance\"})",
+          "expr": "max(lhm_network_load_percent{instance=\"$instance\"})",
           "interval": "",
           "legendFormat": "",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -1440,7 +1459,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "rgba(237, 129, 40, 0.89)",
@@ -1489,15 +1508,16 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": false,
-          "expr": "max({__name__=~\"ohm_.*_control_percent\",instance=\"$instance\"})",
+          "expr": "max({__name__=~\"lhm_.*_control_percent\",instance=\"$instance\"})",
           "instant": true,
           "interval": "",
           "legendFormat": "",
@@ -1548,6 +1568,7 @@
               "type": "linear"
             },
             "showPoints": "always",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -1565,7 +1586,7 @@
             "steps": [
               {
                 "color": "purple",
-                "value": null
+                "value": 0
               }
             ]
           },
@@ -1591,11 +1612,12 @@
           "showLegend": false
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -1603,7 +1625,7 @@
             "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "ohm_cpu_watts{instance=\"$instance\", sensor=~\".*Package\"} + ignoring(sensor, hw_instance, hardware) (ohm_gpunvidia_watts{instance=\"$instance\"} or ohm_gpuati_watts{instance=\"$instance\"})",
+          "expr": "lhm_cpu_power_watts{instance=\"$instance\", sensor=~\".*Package\"} + on(instance) lhm_gpuamd_power_watts{instance=\"$instance\", sensor=~\".*Package\"}",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -1628,7 +1650,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "red",
@@ -1665,17 +1687,19 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(ohm_hdd_factor{instance=\"$instance\",sensor=\"Media Errors\"})",
+          "expr": "sum(lhm_storage_factor{instance=\"$instance\",sensor=\"Media Errors\"})",
           "interval": "",
           "legendFormat": "{{sensor}}",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -1730,6 +1754,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -1747,7 +1772,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "red",
@@ -1777,11 +1802,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -1790,7 +1816,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "label_replace(label_replace(label_replace(ohm_cpu_load_percent{instance=\"$instance\", sensor!=\"CPU Total\"}, \"_sensor\", \"${1}0$2$3\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}$2$3\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
+          "expr": "label_replace(label_replace(label_replace(lhm_cpu_load_percent{instance=\"$instance\", sensor!=\"CPU Total\"}, \"_sensor\", \"${1}0$2$3\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}$2$3\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
           "format": "time_series",
           "instant": false,
           "interval": "",
@@ -1837,6 +1863,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -1854,7 +1881,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "red",
@@ -1882,26 +1909,31 @@
           ],
           "displayMode": "table",
           "placement": "right",
-          "showLegend": true
+          "showLegend": true,
+          "sortBy": "Name",
+          "sortDesc": false
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_cpu_watts{instance=\"$instance\"}",
+          "expr": "lhm_cpu_power_watts{instance=\"$instance\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
           "legendFormat": "{{sensor}}",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -1945,6 +1977,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -1961,7 +1994,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "yellow",
@@ -2008,11 +2041,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -2021,12 +2055,12 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "label_replace(label_replace(label_replace(ohm_cpu_celsius{instance=\"$instance\"}, \"_sensor\", \"$3 ${1}0$2\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"$3 ${1}$2\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
+          "expr": "lhm_cpu_temperature_celsius{instance=\"$instance\"}",
           "format": "time_series",
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{_sensor}}",
+          "legendFormat": "{{sensor}}",
           "refId": "A"
         }
       ],
@@ -2077,6 +2111,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -2094,7 +2129,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               },
               {
                 "color": "red",
@@ -2125,11 +2160,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -2138,7 +2174,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "label_replace(label_replace(label_replace(ohm_cpu_volts{instance=\"$instance\"}, \"_sensor\", \"$3 ${1}0$2\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"$3 ${1}$2\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
+          "expr": "label_replace(label_replace(label_replace(lhm_cpu_voltage_volts{instance=\"$instance\"}, \"_sensor\", \"$3 ${1}0$2\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"$3 ${1}$2\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
@@ -2185,6 +2221,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -2201,7 +2238,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -2211,7 +2249,47 @@
           },
           "unit": "hertz"
         },
-        "overrides": []
+        "overrides": [
+          {
+            "__systemRef": "hideSeriesFrom",
+            "matcher": {
+              "id": "byNames",
+              "options": {
+                "mode": "exclude",
+                "names": [
+                  " (Effective) Core 16",
+                  " (Effective) Core 15",
+                  " (Effective) Core 14",
+                  " (Effective) Core 13",
+                  " (Effective) Core 12",
+                  " (Effective) Core 11",
+                  " (Effective) Core 10",
+                  " (Effective) Core 09",
+                  " (Effective) Core 08",
+                  " (Effective) Core 07",
+                  " (Effective) Core 06",
+                  " (Effective) Core 05",
+                  " (Effective) Core 04",
+                  " (Effective) Core 02",
+                  " (Effective) Core 01",
+                  " (Effective) Core 03"
+                ],
+                "prefix": "All except:",
+                "readOnly": true
+              }
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": false,
+                  "tooltip": true,
+                  "viz": true
+                }
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
         "h": 9,
@@ -2232,11 +2310,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -2244,7 +2323,7 @@
             "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_replace(label_replace(ohm_cpu_hertz{instance=\"$instance\"}, \"_sensor\", \"$3 ${1}0$2\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"$3 ${1}$2\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
+          "expr": "label_replace(label_replace(label_replace(lhm_cpu_clock_hertz{instance=\"$instance\"}, \"_sensor\", \"$3 ${1}0$2\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"$3 ${1}$2\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
           "format": "time_series",
           "instant": false,
           "intervalFactor": 1,
@@ -2303,6 +2382,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -2319,7 +2399,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -2349,11 +2430,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -2362,7 +2444,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_gpunvidia_load_percent{instance=\"$instance\",hw_instance=\"$gpu\"}",
+          "expr": "lhm_gpunvidia_load_percent{instance=\"$instance\",hw_instance=\"$gpu\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
@@ -2377,7 +2459,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_gpuati_load_percent{instance=\"$instance\",hw_instance=\"$gpu\"}",
+          "expr": "lhm_gpuamd_load_percent{instance=\"$instance\",hardware=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -2424,6 +2506,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -2440,7 +2523,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -2471,11 +2555,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -2484,22 +2569,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_gpunvidia_hertz{instance=\"$instance\",hw_instance=\"$gpu\"}",
-          "format": "time_series",
-          "instant": false,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "ohm_gpuati_hertz{instance=\"$instance\",hw_instance=\"$gpu\"}",
+          "expr": "lhm_gpuamd_clock_hertz{instance=\"$instance\",hardware=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "instant": false,
@@ -2546,6 +2616,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -2562,7 +2633,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -2593,11 +2665,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -2606,22 +2679,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_gpunvidia_watts{instance=\"$instance\",hw_instance=\"$gpu\"}",
-          "format": "time_series",
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "ohm_gpuati_watts{instance=\"$instance\",hw_instance=\"$gpu\"}",
+          "expr": "lhm_gpuamd_power_watts{instance=\"$instance\",hardware=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
@@ -2668,6 +2726,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -2684,11 +2743,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
-              },
-              {
-                "color": "red",
-                "value": 80
+                "color": "green",
+                "value": 0
               }
             ]
           },
@@ -2742,11 +2798,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -2755,7 +2812,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_gpunvidia_revolutions_per_minute{instance=\"$instance\",hw_instance=\"$gpu\"}",
+          "expr": "lhm_gpuamd_fan_rpms{instance=\"$instance\",hardware=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "instant": false,
@@ -2763,77 +2820,9 @@
           "intervalFactor": 1,
           "legendFormat": "Fan",
           "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "(max_over_time(ohm_gpunvidia_revolutions_per_minute{instance=\"$instance\"}[$__range]) / (max_over_time(ohm_gpunvidia_control_percent{instance=\"$instance\"}[$__range]) / 100)) * 0.9",
-          "format": "time_series",
-          "hide": false,
-          "instant": true,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "High RPM",
-          "range": false,
-          "refId": "C"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "ohm_gpuati_revolutions_per_minute{instance=\"$instance\",hw_instance=\"$gpu\"}",
-          "format": "time_series",
-          "hide": false,
-          "instant": false,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "Fan",
-          "refId": "B"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "editorMode": "code",
-          "exemplar": false,
-          "expr": "(max_over_time(ohm_gpuati_revolutions_per_minute{instance=\"$instance\"}[$__range]) / (max_over_time(ohm_gpuati_control_percent{instance=\"$instance\"}[$__range]) / 100)) * 0.9",
-          "format": "time_series",
-          "hide": false,
-          "instant": true,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "High RPM",
-          "range": false,
-          "refId": "D"
         }
       ],
       "title": "Fan",
-      "transformations": [
-        {
-          "id": "configFromData",
-          "options": {
-            "applyTo": {
-              "id": "byFrameRefID",
-              "options": "A"
-            },
-            "configRefId": "C",
-            "mappings": [
-              {
-                "fieldName": "High RPM",
-                "handlerKey": "threshold1"
-              }
-            ]
-          }
-        }
-      ],
       "type": "timeseries"
     },
     {
@@ -2871,6 +2860,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -2887,7 +2877,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -2917,11 +2908,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
@@ -2930,22 +2922,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_gpunvidia_celsius{instance=\"$instance\",hw_instance=\"$gpu\"}",
-          "format": "time_series",
-          "instant": false,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "ohm_gpuati_celsius{instance=\"$instance\",hw_instance=\"$gpu\"}",
+          "expr": "lhm_gpuamd_temperature_celsius{instance=\"$instance\",hardware=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "instant": false,
@@ -2992,6 +2969,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -3008,128 +2986,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "binBps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 9,
-        "w": 12,
-        "x": 12,
-        "y": 59
-      },
-      "id": 121,
-      "options": {
-        "legend": {
-          "calcs": [
-            "mean",
-            "max"
-          ],
-          "displayMode": "table",
-          "placement": "right",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "pluginVersion": "11.3.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "ohm_gpunvidia_bytes_per_second{instance=\"$instance\",hw_instance=\"$gpu\"}",
-          "format": "time_series",
-          "instant": false,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "ohm_gpuati_bytes_per_second{instance=\"$instance\",hw_instance=\"$gpu\"}",
-          "format": "time_series",
-          "hide": false,
-          "instant": false,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
-          "refId": "B"
-        }
-      ],
-      "title": "Data Rate",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "mimir"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "links": [],
-          "mappings": [],
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -3144,8 +3002,8 @@
       "gridPos": {
         "h": 9,
         "w": 12,
-        "x": 0,
-        "y": 68
+        "x": 12,
+        "y": 59
       },
       "id": 122,
       "options": {
@@ -3159,26 +3017,13 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "exemplar": true,
-          "expr": "ohm_gpunvidia_bytes{instance=\"$instance\"}",
-          "format": "time_series",
-          "instant": false,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
-          "refId": "A"
-        },
         {
           "datasource": {
             "type": "prometheus",
@@ -3186,7 +3031,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_gpuati_bytes{instance=\"$instance\",hw_instance=\"$gpu\"}",
+          "expr": "lhm_gpuamd_smalldata_bytes{instance=\"$instance\",hardware=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "instant": false,
@@ -3205,7 +3050,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 77
+        "y": 94
       },
       "id": 41,
       "panels": [],
@@ -3227,6 +3072,9 @@
             "cellOptions": {
               "type": "auto"
             },
+            "footer": {
+              "reducers": []
+            },
             "inspect": false
           },
           "mappings": [],
@@ -3234,7 +3082,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "#EAB839",
@@ -3287,7 +3136,8 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "green"
+                      "color": "green",
+                      "value": 0
                     },
                     {
                       "color": "#EAB839",
@@ -3393,7 +3243,8 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "green"
+                      "color": "green",
+                      "value": 0
                     },
                     {
                       "color": "#EAB839",
@@ -3446,7 +3297,8 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "green"
+                      "color": "green",
+                      "value": 0
                     },
                     {
                       "color": "red",
@@ -3479,32 +3331,25 @@
         "h": 7,
         "w": 24,
         "x": 0,
-        "y": 78
+        "y": 95
       },
       "id": 43,
       "options": {
         "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "fields": "",
-          "reducer": [
-            "sum"
-          ],
-          "show": false
-        },
         "frameIndex": 1,
         "showHeader": true,
         "sortBy": []
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "max by (hardware,hw_instance) (ohm_hdd_celsius{instance=\"$instance\"})",
+          "expr": "max by (hardware) (lhm_storage_temperature_celsius {instance=\"$instance\"})",
           "format": "table",
           "instant": true,
           "interval": "",
@@ -3516,8 +3361,9 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_hdd_bytes{instance=\"$instance\",sensor=\"Data Read\"}",
+          "expr": "lhm_storage_data_bytes {instance=\"$instance\",sensor=\"Data Read\"}",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -3530,8 +3376,9 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_hdd_bytes{instance=\"$instance\",sensor=\"Data Written\"}",
+          "expr": "lhm_storage_data_bytes {instance=\"$instance\",sensor=\"Data Written\"}",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -3544,8 +3391,9 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum by (hardware,hw_instance) (increase(ohm_hdd_bytes{instance=\"$instance\",sensor=\"Data Read\"}[$__range]))",
+          "expr": "sum by (hardware) (increase(lhm_storage_data_bytes {instance=\"$instance\",sensor=\"Data Read\"}[$__range]))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -3558,8 +3406,9 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum by (hardware,hw_instance) (increase(ohm_hdd_bytes{instance=\"$instance\",sensor=\"Data Written\"}[$__range]))",
+          "expr": "sum by (hardware) (increase(lhm_storage_data_bytes {instance=\"$instance\",sensor=\"Data Written\"}[$__range]))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -3572,42 +3421,15 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_hdd_load_percent{instance=\"$instance\",sensor=\"Used Space\"}",
+          "expr": "lhm_storage_load_percent {instance=\"$instance\",sensor=\"Used Space\"}",
           "format": "table",
           "hide": false,
           "instant": true,
           "interval": "",
           "legendFormat": "",
           "refId": "F"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "exemplar": true,
-          "expr": "ohm_hdd_factor{instance=\"$instance\",sensor=\"Power Cycles\"}",
-          "format": "table",
-          "hide": false,
-          "instant": true,
-          "interval": "",
-          "legendFormat": "",
-          "refId": "G"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "exemplar": true,
-          "expr": "ohm_hdd_factor{instance=\"$instance\",sensor=\"Media Errors\"}",
-          "format": "table",
-          "hide": false,
-          "instant": true,
-          "interval": "",
-          "legendFormat": "",
-          "refId": "H"
         }
       ],
       "title": "Drives",
@@ -3674,7 +3496,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 85
+        "y": 102
       },
       "id": 52,
       "panels": [],
@@ -3694,7 +3516,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue"
+                "color": "blue",
+                "value": 0
               }
             ]
           }
@@ -3705,7 +3528,7 @@
         "h": 5,
         "w": 12,
         "x": 0,
-        "y": 86
+        "y": 103
       },
       "id": 12,
       "options": {
@@ -3726,17 +3549,19 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_hdd_factor{instance=\"$instance\",hw_instance=\"$hdd\"}",
+          "expr": "lhm_storage_factor{instance=\"$instance\",hw_instance=\"$hdd\"}",
           "interval": "",
           "legendFormat": "{{sensor}}",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -3778,6 +3603,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -3793,7 +3619,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -3809,7 +3636,7 @@
         "h": 5,
         "w": 12,
         "x": 12,
-        "y": 86
+        "y": 103
       },
       "id": 65,
       "options": {
@@ -3820,22 +3647,25 @@
           "showLegend": false
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_hdd_celsius{instance=\"$instance\",hw_instance=\"$hdd\"}",
+          "expr": "lhm_storage_temperature_celsius{instance=\"$instance\",hardware=\"$hdd\"}",
           "hide": false,
           "interval": "",
           "legendFormat": "{{sensor}}",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -3876,6 +3706,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -3890,7 +3721,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -3906,7 +3738,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 91
+        "y": 108
       },
       "id": 58,
       "options": {
@@ -3917,22 +3749,25 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_hdd_load_percent{instance=\"$instance\",hw_instance=\"$hdd\",sensor=\"Total Activity\"}",
+          "expr": "lhm_storage_load_percent{instance=\"$instance\",hardware=\"$hdd\",sensor=\"Total Activity\"}",
           "hide": false,
           "interval": "",
           "legendFormat": "Total",
+          "range": true,
           "refId": "A"
         },
         {
@@ -3940,11 +3775,13 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_hdd_load_percent{instance=\"$instance\",hw_instance=\"$hdd\",sensor=\"Write Activity\"}",
+          "expr": "lhm_storage_load_percent {instance=\"$instance\",hardware=\"$hdd\",sensor=\"Write Activity\"}",
           "hide": false,
           "interval": "",
           "legendFormat": "Write",
+          "range": true,
           "refId": "B"
         }
       ],
@@ -3985,6 +3822,7 @@
               "type": "linear"
             },
             "showPoints": "auto",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -3999,7 +3837,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -4015,7 +3854,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 91
+        "y": 108
       },
       "id": 59,
       "options": {
@@ -4026,22 +3865,25 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_hdd_bytes_per_second{instance=\"$instance\",hw_instance=\"$hdd\",sensor=\"Read Rate\"}",
+          "expr": "lhm_storage_throughput_bytes_per_second {instance=\"$instance\",hardware=\"$hdd\",sensor=\"Read Rate\"}",
           "hide": false,
           "interval": "",
           "legendFormat": "Read",
+          "range": true,
           "refId": "A"
         },
         {
@@ -4049,11 +3891,13 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "-ohm_hdd_bytes_per_second{instance=\"$instance\",hw_instance=\"$hdd\",sensor=\"Write Rate\"}",
+          "expr": "-lhm_storage_throughput_bytes_per_second {instance=\"$instance\",hardware=\"$hdd\",sensor=\"Write Rate\"}",
           "hide": false,
           "interval": "",
           "legendFormat": "Write",
+          "range": true,
           "refId": "B"
         }
       ],
@@ -4066,7 +3910,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 113
+        "y": 200
       },
       "id": 130,
       "panels": [],
@@ -4108,6 +3952,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -4124,7 +3969,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               }
             ]
           },
@@ -4136,7 +3982,7 @@
         "h": 9,
         "w": 12,
         "x": 0,
-        "y": 114
+        "y": 201
       },
       "id": 136,
       "options": {
@@ -4150,19 +3996,21 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_superio_celsius{instance=\"$instance\"}",
+          "expr": "lhm_motherboard_temperature_celsius {instance=\"$instance\"}",
           "format": "time_series",
           "instant": false,
           "interval": "",
@@ -4208,6 +4056,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -4224,7 +4073,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -4240,7 +4090,7 @@
         "h": 9,
         "w": 12,
         "x": 12,
-        "y": 114
+        "y": 201
       },
       "id": 138,
       "options": {
@@ -4254,61 +4104,30 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_superio_revolutions_per_minute{instance=\"$instance\"}",
+          "expr": "lhm_motherboard_fan_rpms {instance=\"$instance\"}",
           "format": "time_series",
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
           "legendFormat": "{{sensor}}",
           "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "mimir"
-          },
-          "exemplar": true,
-          "expr": "(max(ohm_superio_revolutions_per_minute{instance=\"$instance\"}) / ignoring(sensor) (max(ohm_superio_control_percent{instance=\"$instance\"}) / 100)) * 0.9",
-          "format": "time_series",
-          "hide": false,
-          "instant": true,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "High RPM",
-          "refId": "C"
         }
       ],
       "title": "Fan",
-      "transformations": [
-        {
-          "id": "configFromData",
-          "options": {
-            "applyTo": {
-              "id": "byFrameRefID",
-              "options": "A"
-            },
-            "configRefId": "C",
-            "mappings": [
-              {
-                "fieldName": "High RPM",
-                "handlerKey": "threshold1"
-              }
-            ]
-          }
-        }
-      ],
       "type": "timeseries"
     },
     {
@@ -4322,11 +4141,13 @@
             "mode": "palette-classic"
           },
           "custom": {
+            "axisBorderShow": false,
             "axisCenteredZero": false,
             "axisColorMode": "text",
             "axisLabel": "",
             "axisPlacement": "auto",
             "barAlignment": 0,
+            "barWidthFactor": 0.6,
             "drawStyle": "line",
             "fillOpacity": 10,
             "gradientMode": "none",
@@ -4335,6 +4156,7 @@
               "tooltip": false,
               "viz": false
             },
+            "insertNulls": false,
             "lineInterpolation": "linear",
             "lineWidth": 1,
             "pointSize": 5,
@@ -4342,6 +4164,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -4358,7 +4181,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -4374,7 +4198,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 123
+        "y": 210
       },
       "id": 140,
       "options": {
@@ -4389,11 +4213,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "8.2.1",
+      "pluginVersion": "12.2.0",
       "repeat": "volts",
       "repeatDirection": "h",
       "targets": [
@@ -4402,12 +4227,14 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_superio_volts{instance=\"$instance\"}",
+          "expr": "lhm_motherboard_voltage_volts {instance=\"$instance\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
           "legendFormat": "{{sensor}}",
+          "range": true,
           "refId": "A"
         }
       ],
@@ -4420,7 +4247,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 132
+        "y": 219
       },
       "id": 30,
       "panels": [],
@@ -4443,6 +4270,9 @@
               "type": "auto"
             },
             "filterable": false,
+            "footer": {
+              "reducers": []
+            },
             "inspect": false
           },
           "mappings": [],
@@ -4450,7 +4280,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -4512,21 +4343,13 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 8,
+        "w": 24,
         "x": 0,
-        "y": 133
+        "y": 220
       },
       "id": 32,
       "options": {
         "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "fields": "",
-          "reducer": [
-            "sum"
-          ],
-          "show": false
-        },
         "frameIndex": 5,
         "showHeader": true,
         "sortBy": [
@@ -4536,15 +4359,16 @@
           }
         ]
       },
-      "pluginVersion": "11.3.0",
+      "pluginVersion": "12.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum by (hardware) (increase(ohm_nic_bytes{instance=\"$instance\",sensor=\"Data Downloaded\"}[$__range]))",
+          "expr": "sum by (hardware) (increase(lhm_network_data_bytes {instance=\"$instance\",sensor=\"Data Downloaded\"}[$__range]))",
           "format": "table",
           "instant": true,
           "interval": "",
@@ -4556,8 +4380,9 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "sum by (hardware) (increase(ohm_nic_bytes{instance=\"$instance\",sensor=\"Data Uploaded\"}[$__range]))",
+          "expr": "sum by (hardware) (increase(lhm_network_data_bytes {instance=\"$instance\",sensor=\"Data Uploaded\"}[$__range]))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -4570,8 +4395,9 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "ohm_nic_load_percent{instance=\"$instance\"}",
+          "expr": "lhm_network_load_percent {instance=\"$instance\"}",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -4591,12 +4417,19 @@
           "options": {
             "excludeByName": {
               "Time": true,
+              "Value #C": false,
               "__name__": true,
+              "family": true,
+              "host": true,
+              "hostname": true,
               "hw_instance": true,
+              "id": true,
               "instance": true,
               "job": true,
+              "node_kind": true,
               "sensor": true
             },
+            "includeByName": {},
             "indexByName": {},
             "renameByName": {
               "Value #A": "Download",
@@ -4620,11 +4453,13 @@
             "mode": "palette-classic"
           },
           "custom": {
+            "axisBorderShow": false,
             "axisCenteredZero": false,
             "axisColorMode": "text",
             "axisLabel": "",
             "axisPlacement": "auto",
             "barAlignment": 0,
+            "barWidthFactor": 0.6,
             "drawStyle": "line",
             "fillOpacity": 10,
             "gradientMode": "none",
@@ -4633,6 +4468,7 @@
               "tooltip": false,
               "viz": false
             },
+            "insertNulls": false,
             "lineInterpolation": "linear",
             "lineWidth": 1,
             "pointSize": 5,
@@ -4640,6 +4476,7 @@
               "type": "linear"
             },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": false,
             "stacking": {
               "group": "A",
@@ -4655,7 +4492,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -4671,7 +4509,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 141
+        "y": 228
       },
       "id": 34,
       "maxPerRow": 3,
@@ -4686,11 +4524,12 @@
           "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "none"
         }
       },
-      "pluginVersion": "8.2.0",
+      "pluginVersion": "12.2.0",
       "repeat": "network",
       "repeatDirection": "h",
       "targets": [
@@ -4699,10 +4538,12 @@
             "type": "prometheus",
             "uid": "mimir"
           },
-          "expr": "ohm_nic_bytes_per_second{instance=\"$instance\",hardware=~\"$network\",sensor=\"Download Speed\"}",
+          "editorMode": "code",
+          "expr": "lhm_network_throughput_bytes_per_second {instance=\"$instance\",hardware=~\"$network\",sensor=\"Download Speed\"}",
           "format": "time_series",
           "intervalFactor": 1,
           "legendFormat": "Download",
+          "range": true,
           "refId": "A"
         },
         {
@@ -4710,12 +4551,14 @@
             "type": "prometheus",
             "uid": "mimir"
           },
+          "editorMode": "code",
           "exemplar": true,
-          "expr": "-ohm_nic_bytes_per_second{instance=\"$instance\",hardware=~\"$network\",sensor=\"Upload Speed\"}",
+          "expr": "-lhm_network_throughput_bytes_per_second {instance=\"$instance\",hardware=~\"$network\",sensor=\"Upload Speed\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
           "legendFormat": "Upload",
+          "range": true,
           "refId": "B"
         }
       ],
@@ -4723,8 +4566,9 @@
       "type": "timeseries"
     }
   ],
+  "preload": false,
   "refresh": "1m",
-  "schemaVersion": 40,
+  "schemaVersion": 42,
   "tags": [],
   "templating": {
     "list": [
@@ -4734,13 +4578,14 @@
           "type": "prometheus",
           "uid": "mimir"
         },
-        "definition": "{__name__=~\"ohm_.*\"}",
+        "definition": "{__name__=~\"lhm_.*\"}",
         "includeAll": false,
         "name": "instance",
         "options": [],
         "query": {
-          "query": "{__name__=~\"ohm_.*\"}",
-          "refId": "StandardVariableQuery"
+          "qryType": 4,
+          "query": "{__name__=~\"lhm_.*\"}",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
         "regex": "/.*instance=\"([^\"]*).*/",
@@ -4752,17 +4597,18 @@
           "type": "prometheus",
           "uid": "mimir"
         },
-        "definition": "{__name__=~\"ohm_hdd_.*\",instance=\"$instance\"}",
+        "definition": "{__name__=~\"lhm_storage_.*\",instance=\"$instance\"}",
         "hide": 2,
         "includeAll": true,
         "name": "hdd",
         "options": [],
         "query": {
-          "query": "{__name__=~\"ohm_hdd_.*\",instance=\"$instance\"}",
-          "refId": "StandardVariableQuery"
+          "qryType": 4,
+          "query": "{__name__=~\"lhm_storage_.*\",instance=\"$instance\"}",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "/.*hardware=\"(?<text>[^\"]*)\".*hw_instance=\"(?<value>[^\"]*)\".*/",
+        "regex": "/.*hardware=\"(?<text>[^\"]*)\".*/",
         "type": "query"
       },
       {
@@ -4771,14 +4617,15 @@
           "type": "prometheus",
           "uid": "mimir"
         },
-        "definition": "{__name__=~\"ohm_nic_.*\",instance=\"$instance\"}",
+        "definition": "{__name__=~\"lhm_network_.*\",instance=\"$instance\"}",
         "hide": 2,
         "includeAll": true,
         "name": "network",
         "options": [],
         "query": {
-          "query": "{__name__=~\"ohm_nic_.*\",instance=\"$instance\"}",
-          "refId": "StandardVariableQuery"
+          "qryType": 4,
+          "query": "{__name__=~\"lhm_network_.*\",instance=\"$instance\"}",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
         "regex": "/.*hardware=\"([^\"]*).*/",
@@ -4790,14 +4637,15 @@
           "type": "prometheus",
           "uid": "mimir"
         },
-        "definition": "{__name__=~\"ohm_cpu_.*\",instance=\"$instance\"}",
+        "definition": "{__name__=~\"lhm_cpu_.*\",instance=\"$instance\"}",
         "hide": 2,
         "includeAll": true,
         "name": "cpu",
         "options": [],
         "query": {
-          "query": "{__name__=~\"ohm_cpu_.*\",instance=\"$instance\"}",
-          "refId": "StandardVariableQuery"
+          "qryType": 4,
+          "query": "{__name__=~\"lhm_cpu_.*\",instance=\"$instance\"}",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
         "regex": "/.*hardware=\"([^\"]*).*/",
@@ -4809,17 +4657,18 @@
           "type": "prometheus",
           "uid": "mimir"
         },
-        "definition": "{__name__=~\"ohm_gpu.*\",instance=\"$instance\"}",
+        "definition": "{__name__=~\"lhm_gpu.*\",instance=\"$instance\"}",
         "hide": 2,
         "includeAll": true,
         "name": "gpu",
         "options": [],
         "query": {
-          "query": "{__name__=~\"ohm_gpu.*\",instance=\"$instance\"}",
-          "refId": "StandardVariableQuery"
+          "qryType": 4,
+          "query": "{__name__=~\"lhm_gpu.*\",instance=\"$instance\"}",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "/.*hardware=\"(?<text>[^\"]*)\".*hw_instance=\"(?<value>[^\"]*)\".*/",
+        "regex": "/.*hardware=\"(?<text>[^\"]*)\"/",
         "type": "query"
       }
     ]
@@ -4830,8 +4679,7 @@
   },
   "timepicker": {},
   "timezone": "",
-  "title": "OhmGraphite",
+  "title": "LibreHardwareMonitor",
   "uid": "EEQD4wv7z",
-  "version": 8,
-  "weekStart": ""
+  "version": 1
 }
