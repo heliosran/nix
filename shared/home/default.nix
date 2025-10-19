@@ -233,70 +233,81 @@
     git = {
       enable = true;
 
-      userName = "K900";
-      userEmail = "me@0upti.me";
+      settings = {
+        user = {
+          name = "K900";
+          email = "me@0upti.me";
+        };
 
-      aliases = {
-        a = "add";
-        br = "branch";
-        cc = "commit -v";
-        ci = "commit -a -v";
-        co = "checkout";
-        d = "diff";
-        st = "status -s";
-
-        ls = ''log --pretty=format:"%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]" --decorate'';
-        ll = ''log --pretty=format:"%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]" --decorate --numstat'';
-
-        filelog = "log -u";
-        fl = "log -u";
-
-        dl = "!git ll -1";
-
-        dr = ''!f() { git diff "$1"^.."$1"; }; f'';
-
-        fixup = "commit --fixup HEAD";
-        fix = "rebase -i --autosquash";
-
-        rhh = "reset --hard HEAD";
-        alias = "config --get-regexp ^alias\\.";
-
-        slurp = ''!f() { git add "$@"; git absorb --and-rebase; }; f'';
-      };
-
-      extraConfig = {
         color.ui = "auto";
-        diff.algorithm = "histogram";
-        merge.conflictstyle = "zdiff3";
-        credential.helper = "store";
-        init.defaultBranch = "main";
 
-        branch.autosetuprebase = "always";
-        pull.rebase = "merges";
-        rebase.autostash = true;
-        rebase.updateRefs = true;
+        alias = {
+          a = "add";
+          br = "branch";
+          cc = "commit -v";
+          ci = "commit -a -v";
+          co = "checkout";
+          d = "diff";
+          st = "status -s";
+
+          ls = ''log --pretty=format:"%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]" --decorate'';
+          ll = ''log --pretty=format:"%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]" --decorate --numstat'';
+
+          filelog = "log -u";
+          fl = "log -u";
+
+          dl = "!git ll -1";
+
+          dr = ''!f() { git diff "$1"^.."$1"; }; f'';
+
+          fixup = "commit --fixup HEAD";
+          fix = "rebase -i --autosquash";
+
+          rhh = "reset --hard HEAD";
+          alias = "config --get-regexp ^alias\\.";
+
+          slurp = ''!f() { git add "$@"; git absorb --and-rebase; }; f'';
+        };
+
+        branch = {
+          autosetuprebase = "always";
+          sort = "-committerdate";
+        };
 
         fetch = {
           prune = true;
           recurseSubmodules = true;
         };
+        pull.rebase = "merges";
 
-        commit.verbose = true;
-        rerere.enabled = true;
-
-        branch.sort = "-committerdate";
-        tag.sort = "-taggerdate";
-        log.date = "iso";
+        rebase = {
+          autostash = true;
+          updateRefs = true;
+        };
 
         push = {
           default = "current";
           autosetupremote = true;
+          recurseSubmodules = false;
         };
 
+        tag.sort = "-taggerdate";
+        log.date = "iso";
+
+        diff = {
+          algorithm = "histogram";
+          submodule = "log";
+        };
+        merge.conflictstyle = "zdiff3";
+        rerere.enabled = true;
+
+        init.defaultBranch = "main";
+        credential.helper = "store";
+
+        commit.verbose = true;
+
         submodule.recurse = true;
-        push.recurseSubmodules = false;
         status.submoduleSummary = true;
-        diff.submodule = "log";
 
         url = {
           "ssh://aur@aur.archlinux.org/".insteadOf = "aur:";
