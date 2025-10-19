@@ -3,8 +3,8 @@
         scrape "sayaka" {
           name = "sayaka"
           targets = [
-            // ohmgraphite
-    			  {"__address__" = "sayaka-w:9182"},
+            // LHM
+    			  {"__address__" = "sayaka-w:8085"},
             // wmi-exporter
     			  {"__address__" = "sayaka-w:9183"},
     		  ]
