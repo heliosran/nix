@@ -292,8 +292,8 @@
       patches =
         p: with p; {
           nixpkgs = [
-            # Plasma 6.5 beta
-            (npr 444055 "sha256-j42iBwYhL7bcN5XS7iNZX9Uu//y/7wm4YCHyME1VEfM=")
+            # Plasma 6.5
+            (npr 444055 "sha256-2NgeQuhfA0SyTHn/Cq6yTo9uk6PNumwvSgDsej7fW/U=")
             # Jellyfin 10.11
             (npr 453777 "sha256-kqXFavqGQOOxeNf+NOPAJSME7qBd9dqAvcXCFwZtEwQ=")
           ];
