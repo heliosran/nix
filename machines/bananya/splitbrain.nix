@@ -75,6 +75,7 @@
           jsonpath = "$[*]";
         }
         { url = "https://community.antifilter.download/list/community.lst"; }
+        { url = "https://core.telegram.org/resources/cidr.txt"; }
       ];
 
       domain_lists = [
