@@ -26,6 +26,7 @@
         # blocked things
         { name = "8bitdo.com"; }
         { name = "anker.com"; }
+        { name = "arenanetworks.com"; }
         { name = "azureedge.net"; }
         { name = "battle.net"; }
         { name = "blizzard.com"; }
@@ -46,6 +47,7 @@
         { name = "msedge.net"; }
         { name = "msn.com"; }
         { name = "mtgarena.com"; }
+        { name = "ncplatform.net"; }
         { name = "nexusmods.com"; }
         { name = "nixos.org"; }
         { name = "notion.so"; }
