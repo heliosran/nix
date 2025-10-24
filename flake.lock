@@ -53,6 +53,38 @@
         "type": "github"
       }
     },
+    "arcana": {
+      "inputs": {
+        "flake-compat": [
+          "flake-compat"
+        ],
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nix-github-actions": [
+          "nix-github-actions"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "stable": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1761031608,
+        "narHash": "sha256-8+KZf6irFErZ9Nme0uGsUDxaRDMTg5A30ebXEL82Fqo=",
+        "ref": "refs/heads/main",
+        "rev": "1b31328a1c7a04e3ccb370822ffcab3b87516bc8",
+        "revCount": 618,
+        "type": "git",
+        "url": "https://git.dgnum.eu/DGNum/arcana.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.dgnum.eu/DGNum/arcana.git"
+      }
+    },
     "attic": {
       "inputs": {
         "crane": [
@@ -142,38 +174,6 @@
         "owner": "0upti.me",
         "repo": "chinatsu",
         "type": "gitlab"
-      }
-    },
-    "colmena": {
-      "inputs": {
-        "flake-compat": [
-          "flake-compat"
-        ],
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nix-github-actions": [
-          "nix-github-actions"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "stable": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1755272288,
-        "narHash": "sha256-ypTPb2eKcOBbOoyvPV0j4ZOXs4kayo73/2KI456QnE0=",
-        "owner": "zhaofengli",
-        "repo": "colmena",
-        "rev": "5bf4ce6a24adba74a5184f4a9bef01d545a09473",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zhaofengli",
-        "repo": "colmena",
-        "type": "github"
       }
     },
     "crane": {
@@ -931,9 +931,9 @@
       "inputs": {
         "aagl": "aagl",
         "agenix": "agenix",
+        "arcana": "arcana",
         "bootis": "bootis",
         "chinatsu": "chinatsu",
-        "colmena": "colmena",
         "crane": "crane",
         "ecuador": "ecuador",
         "fenix": "fenix",

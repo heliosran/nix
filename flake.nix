@@ -249,8 +249,8 @@
       };
     };
 
-    colmena = {
-      url = "github:zhaofengli/colmena";
+    arcana = {
+      url = "git+https://git.dgnum.eu/DGNum/arcana.git";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         stable.follows = "nixpkgs";
@@ -300,7 +300,7 @@
       devShells.x86_64-linux.default = pkgs.mkShellNoCC {
         packages = [
           inputs.agenix.packages.x86_64-linux.agenix
-          (inputs.colmena.packages.x86_64-linux.colmena.override {
+          (inputs.arcana.packages.x86_64-linux.arcana.override {
             inherit (inputs.lix.packages.x86_64-linux) nix-eval-jobs;
           })
           pkgs.cachix
@@ -330,7 +330,7 @@
         };
       };
 
-      nixosConfigurations = inputs.self.colmenaHive.nodes;
+      nixosConfigurations = inputs.self.arcanaHive.nodes;
 
       allMachines =
         let
@@ -342,7 +342,7 @@
         in
         pkgs.linkFarm "all-machines" links;
 
-      colmenaHive = inputs.colmena.lib.makeHive {
+      arcanaHive = inputs.arcana.lib.makeHive {
         meta = hiveMeta;
 
         # Home desktop
