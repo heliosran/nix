@@ -289,13 +289,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        p: with p; {
-          nixpkgs = [
-            # Jellyfin 10.11
-            (npr 453777 "sha256-kqXFavqGQOOxeNf+NOPAJSME7qBd9dqAvcXCFwZtEwQ=")
-          ];
-        };
+      # patches =
+      #   p: with p; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
