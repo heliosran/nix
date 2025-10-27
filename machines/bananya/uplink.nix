@@ -95,7 +95,14 @@
                 Bandwidth = "1G";
                 NAT = true;
                 PriorityQueueingPreset = "diffserv4";
-                OverheadBytes = 44; # FIXME: GPON???
+                # ref: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-pon-series/216230-understand-gpon-technology.html
+                OverheadBytes =
+                  5 # GEM frame header
+                  + 6 # dst MAC
+                  + 6 # src MAC
+                  + 2 # ethertype
+                  + 4 # FCS
+                ;
                 FlowIsolationMode = "triple";
               };
             };
