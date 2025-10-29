@@ -71,6 +71,8 @@
               "2a02:6b8::feed:0ff"
               "2a02:6b8:0:1::feed:0ff"
             ];
+            forward-first = true;
+            forward-tls-upstream = true;
           }
         ];
 
