@@ -27,9 +27,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # FIXME: unpin
     rust-overlay = {
-      url = "github:K900/rust-overlay/fetchurl-oof";
+      url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
