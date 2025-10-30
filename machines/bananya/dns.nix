@@ -66,10 +66,10 @@
           {
             name = ".";
             forward-addr = [
-              "77.88.8.8"
-              "77.88.8.1"
-              "2a02:6b8::feed:0ff"
-              "2a02:6b8:0:1::feed:0ff"
+              "77.88.8.8@853#common.dot.dns.yandex.net"
+              "77.88.8.1@853#common.dot.dns.yandex.net"
+              "2a02:6b8::feed:0ff@853#common.dot.dns.yandex.net"
+              "2a02:6b8:0:1::feed:0ff@853#common.dot.dns.yandex.net"
             ];
             forward-first = true;
             forward-tls-upstream = true;
