@@ -59,6 +59,7 @@ in
   users.users.marina = {
     isNormalUser = true;
     description = "Марина";
+    hashedPassword = "$y$j9T$yjjxQg61icwHaT8WdxvrW/$hevaCpb0RLZKRwWg5SDQqvRMF7QoMhh/uRkoxeVykeA";
     openssh.authorizedKeys.keys = [ keys.k900 ];
     extraGroups = [
       "adbusers"
