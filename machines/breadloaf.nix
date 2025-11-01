@@ -133,4 +133,6 @@ in
     flatpak.enable = true;
     printing.drivers = [ pkgs.gutenprint ];
   };
+
+  systemd.user.services."app-org.kde.krdpserver".enable = true;
 }
