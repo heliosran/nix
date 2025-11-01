@@ -123,6 +123,7 @@ in
         };
 
         oidc = {
+          expiry = 0; # do not auto expire nodes
           only_start_if_oidc_is_available = true;
           issuer = "https://auth.0upti.me/oauth2/openid/headscale";
           client_id = "headscale";
