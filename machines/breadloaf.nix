@@ -106,10 +106,7 @@ in
     };
   };
 
-  services.displayManager = {
-    autoLogin.user = lib.mkForce "marina";
-    defaultSession = lib.mkForce "plasmax11";
-  };
+  services.displayManager.autoLogin.user = lib.mkForce "marina";
 
   i18n = {
     defaultLocale = lib.mkForce "ru_RU.UTF-8";
