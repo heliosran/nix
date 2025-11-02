@@ -250,7 +250,7 @@
     };
 
     arcana = {
-      url = "git+https://git.dgnum.eu/DGNum/arcana.git";
+      url = "git+https://git.afnix.fr/arcana/arcana.git";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         stable.follows = "nixpkgs";
