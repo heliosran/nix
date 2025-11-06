@@ -22,6 +22,24 @@ views:
         show_name: true
         show_state: true
         show_icon: true
+        entity: automation.feed_cat
+        name: Feed cat
+        icon: mdi:cat
+        state_content:
+          - state
+          - last_triggered
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.pet_feeder_quick_feed
+          data: {}
+        hold_action:
+          action: toggle
+      - type: entity
+        show_name: true
+        show_state: true
+        show_icon: true
         entity: binary_sensor.pet_feeder_problem
         show_entity_picture: false
         visibility:
