@@ -23,7 +23,7 @@ in
 
     # avoid very slow rebuilds
     (final: _: {
-      electron_36 = final.electron_36-bin;
+      electron_37 = final.electron_37-bin;
     })
 
     (final: _: {
