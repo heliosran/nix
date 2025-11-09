@@ -27,7 +27,7 @@
       nix-init
       nix-tree
       nixfmt
-      nix-output-monitor
+      inputs.nix-output-monitor.packages.${pkgs.stdenv.hostPlatform.system}.default
       hydra-check
 
       gitoxide

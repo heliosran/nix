@@ -260,6 +260,15 @@
       };
     };
 
+    nix-output-monitor = {
+      url = "github:maralorn/nix-output-monitor";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        git-hooks.follows = "pre-commit-hooks";
+        flake-utils.follows = "flake-utils";
+      };
+    };
+
     plasma-keyboard = {
       type = "gitlab";
       host = "invent.kde.org";

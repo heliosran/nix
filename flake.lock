@@ -679,6 +679,32 @@
         "type": "github"
       }
     },
+    "nix-output-monitor": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "git-hooks": [
+          "pre-commit-hooks"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1762664639,
+        "narHash": "sha256-QwEVaUxvXEdx5icIZZYQQjvJO5j0+GeWtJvCJ/LZwpA=",
+        "owner": "maralorn",
+        "repo": "nix-output-monitor",
+        "rev": "698e6f3afdc9d68dd65d84df7b030499dbfaf84b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "maralorn",
+        "repo": "nix-output-monitor",
+        "type": "github"
+      }
+    },
     "nix2container": {
       "flake": false,
       "locked": {
@@ -950,6 +976,7 @@
         "lix": "lix",
         "nix-github-actions": "nix-github-actions",
         "nix-index-database": "nix-index-database",
+        "nix-output-monitor": "nix-output-monitor",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "plasma-keyboard": "plasma-keyboard",
