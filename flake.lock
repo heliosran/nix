@@ -300,11 +300,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1762694693,
-        "narHash": "sha256-kamsMwXOdcCNPxEv2/jDjAIANL5CJwbanE3ACHHsEIY=",
+        "lastModified": 1762778404,
+        "narHash": "sha256-3keFtswd2/2U03kCDRm8nvDyXfjIntrO+mkoVXKz/vo=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "a90bf768eae7f8961415671a3b99a54c43217930",
+        "rev": "68a156245279b0f39c8ec6afdbeb3d127e8e2888",
         "type": "github"
       },
       "original": {
@@ -776,11 +776,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1762764003,
-        "narHash": "sha256-RoM+NITjaC+sE5m4IHvqJoJFcZJMPsvf1Uc/vivx0BY=",
+        "lastModified": 1762776305,
+        "narHash": "sha256-XC1XZfZ8Vu5tciMFy8qO5Z6owEWT+r2BvcJ/RlN7xLc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "4b06c7e4a5bcbd714480fbaadc9698db6cf0f8b9",
+        "rev": "9a5bf4990005f2b1e8b9303480057f22f9c215f6",
         "type": "github"
       },
       "original": {
@@ -849,11 +849,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1762274591,
-        "narHash": "sha256-Vbhluvk15qwiyNDyPd9tjJh9gxIfUjbKVT79c05Pd3I=",
+        "lastModified": 1762784320,
+        "narHash": "sha256-odsk96Erywk5hs0dhArF38zb7Oe0q6LZ70gXbxAPKno=",
         "owner": "nix-community",
         "repo": "plasma-manager",
-        "rev": "6296d7100cc84b2ff732b7c103a50c2856974cf6",
+        "rev": "7911a0f8a44c7e8b29d031be3149ee8943144321",
         "type": "github"
       },
       "original": {
