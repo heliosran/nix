@@ -26,12 +26,6 @@ in
       electron_37 = final.electron_37-bin;
     })
 
-    (final: _: {
-      plasma-keyboard = final.kdePackages.callPackage ../../hacks/plasma-keyboard.nix {
-        src = inputs.plasma-keyboard;
-      };
-    })
-
     # FIXME: horrible hack for
     # - https://github.com/kanidm/kanidm/issues/3597
     # - https://github.com/opencloud-eu/desktop/issues/246

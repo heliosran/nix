@@ -821,24 +821,6 @@
         "type": "github"
       }
     },
-    "plasma-keyboard": {
-      "flake": false,
-      "locked": {
-        "host": "invent.kde.org",
-        "lastModified": 1762653386,
-        "narHash": "sha256-P70q6w4/cqkxoaUHMpfGCN7RC3KPCKpzRMHXL7zrKio=",
-        "owner": "plasma",
-        "repo": "plasma-keyboard",
-        "rev": "4d979d9e8968f223c22ace8f71da0e15cff83c39",
-        "type": "gitlab"
-      },
-      "original": {
-        "host": "invent.kde.org",
-        "owner": "plasma",
-        "repo": "plasma-keyboard",
-        "type": "gitlab"
-      }
-    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -979,7 +961,6 @@
         "nix-output-monitor": "nix-output-monitor",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
-        "plasma-keyboard": "plasma-keyboard",
         "plasma-manager": "plasma-manager",
         "pre-commit-hooks": "pre-commit-hooks",
         "rust-overlay": "rust-overlay",

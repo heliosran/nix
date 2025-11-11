@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   environment.systemPackages = [
-    pkgs.plasma-keyboard
+    pkgs.kdePackages.plasma-keyboard
     # for the kcm
     pkgs.qt6.qtvirtualkeyboard
   ];

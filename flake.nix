@@ -269,14 +269,6 @@
       };
     };
 
-    plasma-keyboard = {
-      type = "gitlab";
-      host = "invent.kde.org";
-      owner = "plasma";
-      repo = "plasma-keyboard";
-      flake = false;
-    };
-
     i2csfp = {
       url = "github:ericwoud/i2csfp";
       flake = false;
