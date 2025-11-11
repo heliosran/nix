@@ -34,6 +34,8 @@
 
     ./0uptime-api.nix
     ./0uptime-ui.nix
+
+    # ../../utils/upgrade-postgres.nix
   ];
 
   networking = {
