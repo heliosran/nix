@@ -15,7 +15,7 @@
   }
 
   {
-    hw-address = "2C:3B:70:AA:14:71";
+    hw-address = "2C:C6:82:FF:34:09";
     hostname = "gura";
     ip-address = "192.168.1.3";
   }
