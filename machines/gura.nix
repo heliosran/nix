@@ -21,8 +21,7 @@
       updater.splash = "jovian";
     };
     decky-loader = {
-      # FIXME: breaks on latest client beta
-      # enable = true;
+      enable = true;
       package = pkgs.decky-loader-prerelease;
     };
     devices.steamdeck = {
