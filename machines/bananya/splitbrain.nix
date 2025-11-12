@@ -61,6 +61,7 @@
         { name = "steamdb.info"; }
         { name = "storeedgefd.dsx.mp.microsoft.com"; }
         { name = "theaudiodb.com"; }
+        { name = "themoviedb.org"; }
         { name = "thetvdb.com"; }
         { name = "twitch.tv"; }
         { name = "update.code.visualstudio.com"; }
