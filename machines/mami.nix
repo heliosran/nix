@@ -11,13 +11,6 @@ in
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
 
-    kernelPatches = [
-      {
-        name = "z13-fixes";
-        patch = ../hacks/z13.patch;
-      }
-    ];
-
     kernelModules = [ "kvm-amd" ];
     kernelParams = [
       # workaround for https://gitlab.freedesktop.org/drm/amd/-/issues/4193
