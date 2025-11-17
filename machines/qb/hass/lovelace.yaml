@@ -114,6 +114,26 @@ views:
                       - boost
                       - sleep
                       - away
+          - type: horizontal-stack
+            cards:
+              - type: tile
+                entity: cover.blinds1
+                show_entity_picture: false
+                hide_state: false
+                vertical: false
+                tap_action:
+                  action: toggle
+                features:
+                  - type: cover-position
+                features_position: bottom
+              - type: tile
+                entity: cover.blinds2
+                vertical: false
+                tap_action:
+                  action: toggle
+                features:
+                  - type: cover-position
+                features_position: bottom
       - type: vertical-stack
         cards:
           - type: custom:decluttering-card
