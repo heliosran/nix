@@ -21,11 +21,9 @@
 
       substituters = [
         "https://cache.nixos.org"
-        "https://0uptime.cachix.org"
       ];
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "0uptime.cachix.org-1:ctw8yknBLg9cZBdqss+5krAem0sHYdISkw/IFdRbYdE="
       ];
 
       connect-timeout = 5;
