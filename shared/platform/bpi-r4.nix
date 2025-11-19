@@ -75,19 +75,6 @@ let
       }
     ];
   };
-
-  # mt7996-firmware =
-  #   let
-  #     mtk-feed = pkgs.fetchFromGitiles {
-  #       url = "https://git01.mediatek.com/plugins/gitiles/openwrt/feeds/mtk-openwrt-feeds/";
-  #       rev = "f871412c04be6b382ff7cb58dc7ef434249e03d1";
-  #       hash = "sha256-2a5/02ZLOoSehdzfIvX5uTncZMKW7HaqqiOk1kX8Jjo=";
-  #     };
-  #   in
-  #   pkgs.runCommand "mt7996-firmware" { } ''
-  #     mkdir -p $out/lib/firmware/mediatek/
-  #     cp -r ${mtk-feed}/autobuild/unified/filogic/mac80211/24.10/files/package/kernel/mt76/src/firmware/mt7996/ $out/lib/firmware/mediatek/
-  #   '';
 in
 {
   boot = {
@@ -114,10 +101,22 @@ in
     growPartition = true;
   };
 
+  nixpkgs.overlays = [
+    # FIXME: remove in next update
+    (_: prev: {
+      linux-firmware = prev.linux-firmware.overrideAttrs (old: {
+        version = old.version + "-unstable-2025-11-19";
+        src = old.src.override {
+          rev = "8b9fd78478acacccd0cde109b4a3550969f33bbb";
+          tag = null;
+          hash = "sha256-RUc60tQA+1mVZ3bLH14Bn76aDz00nNQkQZ/cHT3o5IM=";
+        };
+      });
+    })
+  ];
+
   hardware = {
     firmware = [
-      # FIXME: breaks steamdeck somehow???
-      # (lib.hiPrio mt7996-firmware)
       pkgs.linux-firmware
     ];
 
