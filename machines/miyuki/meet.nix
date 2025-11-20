@@ -38,6 +38,7 @@
         LIVEKIT_API_URL = "https://meet.0upti.me/livekit";
         LIVEKIT_API_KEY = "meet";
         FRONTEND_IS_SILENT_LOGIN_ENABLED = "0";
+        SESSION_COOKIE_AGE = toString (30 * 24 * 60 * 60);
       };
 
       environmentFile = "/run/agenix/meet";
