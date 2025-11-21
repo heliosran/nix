@@ -11,8 +11,6 @@
     inputs.nixos-wsl.nixosModules.wsl
   ];
 
-  boot.bootspec.enable = false;
-
   wsl = {
     enable = true;
     defaultUser = "k900";
