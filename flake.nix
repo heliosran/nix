@@ -290,11 +290,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   p: with p; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # qbt newlines
+            (npr 464372 "sha256-Q3CdPYd14JvKe5EchMHq9/b0ok4qMlLEKGRNa6sXvWk=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
