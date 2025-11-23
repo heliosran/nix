@@ -26,6 +26,7 @@ in
     ./media/ksmbd.nix
     ./media/lidarr.nix
     ./media/prowlarr.nix
+    ./media/qbittorrent.nix
     ./media/radarr.nix
     ./media/sonarr.nix
     ./media/transmission.nix

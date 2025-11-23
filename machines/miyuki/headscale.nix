@@ -56,6 +56,7 @@ let
 
       # Ahoy
       "bt"
+      "qui"
       "prowlarr"
       "sonarr"
       "radarr"

@@ -110,6 +110,11 @@ with keys;
     k900
   ];
 
+  "qui.age".publicKeys = [
+    index
+    k900
+  ];
+
   "bananya-wireless-password.age".publicKeys = [
     bananya
     k900
