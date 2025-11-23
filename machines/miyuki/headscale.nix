@@ -55,7 +55,6 @@ let
       "jellyfin"
 
       # Ahoy
-      "bt"
       "qui"
       "prowlarr"
       "sonarr"
