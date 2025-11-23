@@ -29,7 +29,6 @@ in
     ./media/qbittorrent.nix
     ./media/radarr.nix
     ./media/sonarr.nix
-    ./media/transmission.nix
     ./media/yggdrasil.nix
 
     ./opencloud.nix
