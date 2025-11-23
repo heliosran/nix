@@ -26,6 +26,10 @@
             AddTrackersEnabled = true;
             AdditionalTrackers = builtins.readFile "${inputs.trackerlist}/trackers_all.txt";
             AnnounceToAllTrackers = true;
+            MaxActiveDownloads = 50;
+            MaxActiveUploads = 50;
+            MaxActiveCheckingTorrents = 50;
+            MaxActiveTorrents = 100;
           };
         };
         Preferences.WebUI.LocalHostAuth = false;
