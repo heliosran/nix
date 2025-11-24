@@ -34,6 +34,7 @@
         { name = "bsky.network"; }
         { name = "bsky.social"; }
         { name = "bt4gprx.com"; }
+        { name = "btdig.com"; }
         { name = "cachix.org"; }
         { name = "cdn.winget.microsoft.com"; }
         { name = "crates.io"; }
@@ -43,6 +44,7 @@
         { name = "gitlab.freedesktop.org"; }
         { name = "gog.com"; }
         { name = "invent.kde.org"; }
+        { name = "jpopsuki.eu"; }
         { name = "live.com"; }
         { name = "msedge.net"; }
         { name = "msn.com"; }
