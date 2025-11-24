@@ -569,11 +569,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1763968935,
-        "narHash": "sha256-Xtcw+3Gy9sCch+cgrajTfsgfgPL3IDXqwoDy5+pK8N8=",
+        "lastModified": 1763978174,
+        "narHash": "sha256-+Sq7omJ1AlfsKwziAlzXVKKffCbeuLuUsJ63V725/zw=",
         "ref": "refs/heads/main",
-        "rev": "395fe681274f2b09b4f337c61760c1eda2771f66",
-        "revCount": 18599,
+        "rev": "26de2b79c2918a1b6e0dbacc5cae323df0f37a0c",
+        "revCount": 18600,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
@@ -855,11 +855,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1763741496,
-        "narHash": "sha256-uIRqs/H18YEtMOn1OkbnPH+aNTwXKx+iU3qnxEkVUd0=",
+        "lastModified": 1763984553,
+        "narHash": "sha256-zkbEsU9YFhz7FVzEpIETMpvzB/oKHGEFP21otHe5y5c=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "20e71a403c5de9ce5bd799031440da9728c1cda1",
+        "rev": "54a9ece994e2ad689085849d507a78e888456613",
         "type": "github"
       },
       "original": {
@@ -1048,11 +1048,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1763831750,
-        "narHash": "sha256-84LFvgGQSJJ12FPNSiuHjlHSwcEp9enkGh5tGRtw9w8=",
+        "lastModified": 1763985453,
+        "narHash": "sha256-vUqODgLIjeyHN7DP8dVx7oH9yB/L8qcxpN//4EmMQcM=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "ca2ce884882a9a96fa996823b99247a55efb9567",
+        "rev": "89cd40c646ec5b12e5c20c0e18f082e7629d4819",
         "type": "github"
       },
       "original": {
