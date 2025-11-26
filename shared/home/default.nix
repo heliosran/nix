@@ -7,9 +7,7 @@
 {
   home = {
     # DO NOT try this at home
-    # FIXME
-    # stateVersion = lib.trivial.release;
-    stateVersion = "25.11";
+    stateVersion = lib.trivial.release;
 
     packages = with pkgs; [
       # used by micro
