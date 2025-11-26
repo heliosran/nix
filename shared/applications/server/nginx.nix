@@ -38,6 +38,7 @@
     services = {
       nginx = {
         enable = true;
+        enableQuicBPF = true;
 
         recommendedOptimisation = true;
         recommendedTlsSettings = true;
@@ -49,12 +50,14 @@
 
         statusPage = true;
 
+        # Status page doesn't need acme
+        virtualHosts.localhost = {
+          enableACME = lib.mkForce false;
+          forceSSL = lib.mkForce false;
+        };
+
         # give Nginx access to our certs
         group = "acme";
-
-        appendConfig = ''
-          worker_processes auto;
-        '';
 
         appendHttpConfig = ''
           access_log syslog:server=unix:/dev/log,severity=debug;
@@ -63,13 +66,6 @@
         eventsConfig = ''
           worker_connections 2048;
         '';
-
-        # Required for QUIC with workers
-        virtualHosts.localhost = {
-          reuseport = true;
-          enableACME = lib.mkForce false;
-          forceSSL = lib.mkForce false;
-        };
       };
 
       logrotate.enable = false;
