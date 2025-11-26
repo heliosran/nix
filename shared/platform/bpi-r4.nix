@@ -101,20 +101,6 @@ in
     growPartition = true;
   };
 
-  nixpkgs.overlays = [
-    # FIXME: remove in next update
-    (_: prev: {
-      linux-firmware = prev.linux-firmware.overrideAttrs (old: {
-        version = old.version + "-unstable-2025-11-19";
-        src = old.src.override {
-          rev = "8b9fd78478acacccd0cde109b4a3550969f33bbb";
-          tag = null;
-          hash = "sha256-RUc60tQA+1mVZ3bLH14Bn76aDz00nNQkQZ/cHT3o5IM=";
-        };
-      });
-    })
-  ];
-
   hardware = {
     firmware = [
       pkgs.linux-firmware
