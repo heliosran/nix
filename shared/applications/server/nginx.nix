@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, ... }:
 {
   options.services.nginx = {
     upstreams = lib.mkOption {
@@ -70,8 +70,6 @@
           enableACME = lib.mkForce false;
           forceSSL = lib.mkForce false;
         };
-
-        package = pkgs.nginxQuic;
       };
 
       logrotate.enable = false;
