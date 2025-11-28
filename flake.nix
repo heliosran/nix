@@ -294,7 +294,7 @@
         p: with p; {
           nixpkgs = [
             # Gear 25.12
-            (npr 464987 "sha256-T0bF+ILN+7Jpqpgw04vXiGiVYI933fKdsi70B7uQkkc=")
+            (npr 464987 "sha256-n1aanY+HYJXC6WeSVRPdbI8RdLYsI2ClyGAw6hoszDU=")
           ];
         };
     }; {
