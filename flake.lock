@@ -300,11 +300,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1764890215,
-        "narHash": "sha256-fsyfoizKPdWpKCwvBciQqh+KN+v7bQ3CTmaI9r/4yFo=",
+        "lastModified": 1764938401,
+        "narHash": "sha256-j24LN0Ykp+uYc90YkalkEJcjYhB9WrrqPQSCB/YCYBY=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "358a2509ca21cbee789713f1bdce40c8af33f73b",
+        "rev": "8216a516da7b31dc9b2b11a5a8a6d1ee3c1aa98d",
         "type": "github"
       },
       "original": {
