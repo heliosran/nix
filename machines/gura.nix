@@ -98,8 +98,6 @@
     pkgs.protonplus
 
     pkgs.switchfin
-
-    pkgs.gale
   ];
 
   powerManagement.cpuFreqGovernor = "schedutil";
