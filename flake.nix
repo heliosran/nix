@@ -295,6 +295,8 @@
           nixpkgs = [
             # Gear 25.12
             (npr 464987 "sha256-OndJinkdTqVXhigOFhotD4O9aQPiEeIQI7nfLj8xHeI=")
+            # qui 1.9.1
+            (npr 469583 "sha256-gQ+cPoYi3Izqo80uGg15mGfYKM2ygvwMNeAoJFrQj1o=")
           ];
         };
     }; {
