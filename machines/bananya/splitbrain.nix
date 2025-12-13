@@ -43,6 +43,8 @@
         { name = "gitlab.com"; }
         { name = "gitlab.freedesktop.org"; }
         { name = "gog.com"; }
+        { name = "hetzner.cloud"; }
+        { name = "hetzner.com"; }
         { name = "invent.kde.org"; }
         { name = "jpopsuki.eu"; }
         { name = "live.com"; }
