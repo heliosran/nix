@@ -21,7 +21,7 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
-  "id": 61,
+  "id": 80,
   "links": [],
   "panels": [
     {
@@ -116,7 +116,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -125,7 +125,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_cpu_load_percent{instance=\"$instance\",sensor=\"CPU Total\"}",
+          "expr": "lhm_cpu_load_percent{instance=\"$instance\",sensorName=\"CPU Total\"}",
           "interval": "",
           "legendFormat": "",
           "range": true,
@@ -214,7 +214,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -223,7 +223,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_memory_load_percent{instance=\"$instance\",sensor=\"Memory\", hardware=\"Total Memory\"}",
+          "expr": "lhm_memory_load_percent{instance=\"$instance\",sensorName=\"Memory\", hardwareName=\"Total Memory\"}",
           "interval": "",
           "legendFormat": "__auto",
           "range": true,
@@ -312,7 +312,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -321,7 +321,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "max(lhm_storage_load_percent{instance=\"$instance\",sensor=\"Total Activity\"})",
+          "expr": "max(lhm_storage_load_percent{instance=\"$instance\",sensorName=\"Total Activity\"})",
           "instant": true,
           "interval": "",
           "legendFormat": "",
@@ -422,7 +422,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -431,7 +431,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "max(lhm_storage_load_percent{instance=\"$instance\",sensor=\"Used Space\"})",
+          "expr": "max(lhm_storage_load_percent{instance=\"$instance\",sensorName=\"Used Space\"})",
           "instant": true,
           "interval": "",
           "legendFormat": "",
@@ -503,7 +503,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -512,10 +512,10 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(increase(lhm_storage_data_bytes{instance=\"$instance\", sensor=\"Data Read\"}[$__range]))",
+          "expr": "sum(increase(lhm_storage_data_bytes{instance=\"$instance\", sensorName=\"Data read\"}[$__range]))",
           "hide": false,
           "interval": "",
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "B"
         }
@@ -573,7 +573,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -582,10 +582,10 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(increase(lhm_storage_data_bytes{instance=\"$instance\", sensor=\"Data Written\"}[$__range]))",
+          "expr": "sum(increase(lhm_storage_data_bytes{instance=\"$instance\", sensorName=\"Data written\"}[$__range]))",
           "hide": false,
           "interval": "",
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "B"
         }
@@ -643,7 +643,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -655,7 +655,7 @@
           "expr": "sum(lhm_network_throughput_bytes_per_second{instance=\"$instance\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "refId": "A"
         }
       ],
@@ -740,7 +740,7 @@
               {
                 "id": "custom.cellOptions",
                 "value": {
-                  "mode": "lcd",
+                  "mode": "gradient",
                   "type": "gauge"
                 }
               }
@@ -748,27 +748,25 @@
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "__.*"
+              "id": "byName",
+              "options": "hardwareName"
             },
             "properties": [
               {
-                "id": "custom.hideFrom.viz",
-                "value": true
+                "id": "custom.width",
+                "value": 264
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "Hardware"
+              "options": "Name"
             },
             "properties": [
               {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-text"
-                }
+                "id": "custom.width",
+                "value": 235
               }
             ]
           }
@@ -786,9 +784,14 @@
         "enablePagination": false,
         "frameIndex": 0,
         "showHeader": true,
-        "sortBy": []
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Value"
+          }
+        ]
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -797,7 +800,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "label_replace(label_replace(label_join({instance=\"$instance\",__name__=~\"lhm_.*_celsius\"}, \"Hardware\", \" \", \"hardware\", \"sensor\"), \"__SensorGroup\", \"$1$2\", \"sensor\", \"(.*)#[0-9]*(.*)\"), \"__SensorID\", \"$2\", \"sensor\", \"(.*#)([0-9]*)(.*)\")",
+          "expr": "label_replace(label_join({instance=\"$instance\", __name__=~\"lhm_.*_celsius\"}, \"name\", \" \", \"hardwareName\", \"sensorName\"), \"name\", \"$1\", \"name\", \"(.*) Temperature\")",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -809,121 +812,30 @@
       "title": "Temperature",
       "transformations": [
         {
-          "id": "convertFieldType",
-          "options": {
-            "conversions": [
-              {
-                "destinationType": "number",
-                "targetField": "__SensorID"
-              }
-            ],
-            "fields": {}
-          }
-        },
-        {
           "id": "organize",
           "options": {
             "excludeByName": {
-              "SensorGroup": false,
-              "SensorID": false,
-              "SensorTMP": false,
               "Time": true,
-              "Value": false,
               "__name__": true,
-              "family": true,
-              "hardware": false,
+              "hardwareAlias": true,
+              "hardwareId": true,
+              "hardwareName": true,
               "host": true,
               "hostname": true,
-              "hw_instance": true,
-              "id": true,
               "instance": true,
               "job": true,
               "node_kind": true,
-              "sensor": true
+              "sensorAlias": true,
+              "sensorId": true,
+              "sensorName": true
             },
             "includeByName": {},
-            "indexByName": {
-              "Hardware": 3,
-              "Time": 0,
-              "Value": 8,
-              "__SensorGroup": 9,
-              "__SensorID": 10,
-              "__name__": 1,
-              "hardware": 2,
-              "hw_instance": 4,
-              "instance": 5,
-              "job": 6,
-              "sensor": 7
-            },
+            "indexByName": {},
             "renameByName": {
-              "Value": "Temperature",
-              "Value #A": "Temperature",
-              "hardware": "__Hardware",
-              "hw_instance": "",
-              "job": "",
-              "sensor": "Sensor"
+              "hardwareId": "",
+              "name": "Name",
+              "sensorName": ""
             }
-          }
-        },
-        {
-          "disabled": true,
-          "id": "partitionByValues",
-          "options": {
-            "fields": [
-              "Hardware",
-              "SensorGroup"
-            ]
-          }
-        },
-        {
-          "id": "sortBy",
-          "options": {
-            "fields": {},
-            "sort": [
-              {
-                "field": "__SensorID"
-              }
-            ]
-          }
-        },
-        {
-          "id": "sortBy",
-          "options": {
-            "fields": {},
-            "sort": [
-              {
-                "field": "__SensorGroup"
-              }
-            ]
-          }
-        },
-        {
-          "id": "sortBy",
-          "options": {
-            "fields": {},
-            "sort": [
-              {
-                "field": "__Hardware"
-              }
-            ]
-          }
-        },
-        {
-          "id": "filterByValue",
-          "options": {
-            "filters": [
-              {
-                "config": {
-                  "id": "substring",
-                  "options": {
-                    "value": "Distance"
-                  }
-                },
-                "fieldName": "Hardware"
-              }
-            ],
-            "match": "any",
-            "type": "exclude"
           }
         }
       ],
@@ -978,7 +890,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -987,9 +899,9 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(increase(lhm_network_data_bytes{instance=\"$instance\",sensor=\"Data Downloaded\"}[$__range]))",
+          "expr": "sum(increase(lhm_network_data_bytes{instance=\"$instance\",sensorName=\"Data Downloaded\"}[$__range]))",
           "interval": "",
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         }
@@ -1047,7 +959,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1056,9 +968,9 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(increase(lhm_network_data_bytes{instance=\"$instance\",sensor=\"Data Uploaded\"}[$__range]))",
+          "expr": "sum(increase(lhm_network_data_bytes{instance=\"$instance\",sensorName=\"Data Uploaded\"}[$__range]))",
           "interval": "",
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         }
@@ -1116,7 +1028,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1128,7 +1040,7 @@
           "expr": "sum(lhm_storage_throughput_bytes_per_second{instance=\"$instance\"})",
           "instant": false,
           "interval": "",
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "refId": "A"
         }
       ],
@@ -1214,7 +1126,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1223,9 +1135,9 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_gpuamd_load_percent {instance=\"$instance\",sensor=\"GPU Core\"}",
+          "expr": "lhm_gpuamd_load_percent {instance=\"$instance\",sensorName=\"GPU Core\"}",
           "interval": "",
-          "legendFormat": "{{hardware}}",
+          "legendFormat": "{{hardwareName}}",
           "range": true,
           "refId": "A"
         }
@@ -1312,7 +1224,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1321,7 +1233,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_gpuamd_load_percent{instance=\"$instance\", sensor=\"GPU Memory\"}",
+          "expr": "lhm_gpuamd_load_percent{instance=\"$instance\", sensorName=\"GPU Memory\"}",
           "interval": "",
           "legendFormat": "",
           "range": true,
@@ -1410,7 +1322,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1508,7 +1420,7 @@
         "text": {},
         "valueMode": "color"
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1617,7 +1529,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1625,7 +1537,7 @@
             "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "lhm_cpu_power_watts{instance=\"$instance\", sensor=~\".*Package\"} + on(instance) lhm_gpuamd_power_watts{instance=\"$instance\", sensor=~\".*Package\"}",
+          "expr": "lhm_cpu_power_watts{instance=\"$instance\", sensorName=~\".*Package\"} + on(instance) lhm_gpuamd_power_watts{instance=\"$instance\", sensorName=~\".*Package\"}",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -1687,7 +1599,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1696,9 +1608,9 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(lhm_storage_factor{instance=\"$instance\",sensor=\"Media Errors\"})",
+          "expr": "lhm_storage_factor{instance=\"$instance\", sensorName=\"Media errors\"}",
           "interval": "",
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         }
@@ -1799,7 +1711,9 @@
           ],
           "displayMode": "table",
           "placement": "right",
-          "showLegend": true
+          "showLegend": true,
+          "sortBy": "Name",
+          "sortDesc": false
         },
         "tooltip": {
           "hideZeros": false,
@@ -1807,7 +1721,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1816,12 +1730,12 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "label_replace(label_replace(label_replace(lhm_cpu_load_percent{instance=\"$instance\", sensor!=\"CPU Total\"}, \"_sensor\", \"${1}0$2$3\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}$2$3\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
+          "expr": "lhm_cpu_load_percent{instance=\"$instance\", hardwareId=\"$cpu\", sensorName!~\"(CPU Total|CPU Core Max)\"}",
           "format": "time_series",
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{_sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         }
@@ -1919,7 +1833,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -1928,11 +1842,11 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_cpu_power_watts{instance=\"$instance\"}",
+          "expr": "lhm_cpu_power_watts{instance=\"$instance\", hardwareId=\"$cpu\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         }
@@ -2046,7 +1960,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -2055,12 +1969,12 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_cpu_temperature_celsius{instance=\"$instance\"}",
+          "expr": "lhm_cpu_temperature_celsius{instance=\"$instance\", hardwareId=\"$cpu\"}",
           "format": "time_series",
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "refId": "A"
         }
       ],
@@ -2157,7 +2071,9 @@
           ],
           "displayMode": "table",
           "placement": "right",
-          "showLegend": true
+          "showLegend": true,
+          "sortBy": "Name",
+          "sortDesc": false
         },
         "tooltip": {
           "hideZeros": false,
@@ -2165,7 +2081,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -2174,11 +2090,11 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "label_replace(label_replace(label_replace(lhm_cpu_voltage_volts{instance=\"$instance\"}, \"_sensor\", \"$3 ${1}0$2\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"$3 ${1}$2\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
+          "expr": "lhm_cpu_voltage_volts{instance=\"$instance\", hardwareId=\"$cpu\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{_sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         }
@@ -2257,22 +2173,22 @@
               "options": {
                 "mode": "exclude",
                 "names": [
-                  " (Effective) Core 16",
-                  " (Effective) Core 15",
-                  " (Effective) Core 14",
-                  " (Effective) Core 13",
-                  " (Effective) Core 12",
-                  " (Effective) Core 11",
-                  " (Effective) Core 10",
-                  " (Effective) Core 09",
-                  " (Effective) Core 08",
-                  " (Effective) Core 07",
-                  " (Effective) Core 06",
-                  " (Effective) Core 05",
-                  " (Effective) Core 04",
-                  " (Effective) Core 02",
-                  " (Effective) Core 01",
-                  " (Effective) Core 03"
+                  "Core 1 (Effective)",
+                  "Core 2 (Effective)",
+                  "Core 3 (Effective)",
+                  "Core 4 (Effective)",
+                  "Core 5 (Effective)",
+                  "Core 6 (Effective)",
+                  "Core 7 (Effective)",
+                  "Core 8 (Effective)",
+                  "Core 9 (Effective)",
+                  "Core 10 (Effective)",
+                  "Core 11 (Effective)",
+                  "Core 12 (Effective)",
+                  "Core 13 (Effective)",
+                  "Core 14 (Effective)",
+                  "Core 15 (Effective)",
+                  "Core 16 (Effective)"
                 ],
                 "prefix": "All except:",
                 "readOnly": true
@@ -2307,7 +2223,9 @@
           ],
           "displayMode": "table",
           "placement": "right",
-          "showLegend": true
+          "showLegend": true,
+          "sortBy": "Name",
+          "sortDesc": false
         },
         "tooltip": {
           "hideZeros": false,
@@ -2315,7 +2233,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -2323,11 +2241,11 @@
             "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "label_replace(label_replace(label_replace(lhm_cpu_clock_hertz{instance=\"$instance\"}, \"_sensor\", \"$3 ${1}0$2\", \"sensor\", \"(.*?)(\\\\d{1})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"$3 ${1}$2\", \"sensor\", \"(.*?)(\\\\d{2})([^\\\\d]+\\\\d|\\\\d{0}|[^\\\\d]+)\"), \"_sensor\", \"${1}\", \"sensor\", \"([^\\\\d]*?)\")",
+          "expr": "lhm_cpu_clock_hertz{instance=\"$instance\", hardwareId=\"$cpu\"}",
           "format": "time_series",
           "instant": false,
           "intervalFactor": 1,
-          "legendFormat": "{{_sensor}}",
+          "legendFormat": "{{sensorName}}",
           "refId": "A"
         }
       ],
@@ -2435,7 +2353,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -2444,11 +2362,11 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_gpunvidia_load_percent{instance=\"$instance\",hw_instance=\"$gpu\"}",
+          "expr": "lhm_gpunvidia_load_percent{instance=\"$instance\",hardwareId=\"$gpu\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         },
@@ -2459,12 +2377,12 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_gpuamd_load_percent{instance=\"$instance\",hardware=\"$gpu\"}",
+          "expr": "lhm_gpuamd_load_percent{instance=\"$instance\",hardwareId=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "B"
         }
@@ -2560,7 +2478,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -2569,13 +2487,13 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_gpuamd_clock_hertz{instance=\"$instance\",hardware=\"$gpu\"}",
+          "expr": "lhm_gpuamd_clock_hertz{instance=\"$instance\",hardwareId=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "refId": "B"
         }
       ],
@@ -2670,7 +2588,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -2679,12 +2597,12 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_gpuamd_power_watts{instance=\"$instance\",hardware=\"$gpu\"}",
+          "expr": "lhm_gpuamd_power_watts{instance=\"$instance\",hardwareId=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "B"
         }
@@ -2803,7 +2721,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -2812,7 +2730,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_gpuamd_fan_rpms{instance=\"$instance\",hardware=\"$gpu\"}",
+          "expr": "lhm_gpuamd_fan_rpm{instance=\"$instance\",hardwareId=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "instant": false,
@@ -2913,7 +2831,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -2922,13 +2840,13 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_gpuamd_temperature_celsius{instance=\"$instance\",hardware=\"$gpu\"}",
+          "expr": "lhm_gpuamd_temperature_celsius{instance=\"$instance\",hardwareId=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "refId": "B"
         }
       ],
@@ -3022,7 +2940,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -3031,13 +2949,13 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_gpuamd_smalldata_bytes{instance=\"$instance\",hardware=\"$gpu\"}",
+          "expr": "lhm_gpuamd_smalldata_bytes{instance=\"$instance\",hardwareId=\"$gpu\"}",
           "format": "time_series",
           "hide": false,
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "refId": "B"
         }
       ],
@@ -3336,11 +3254,11 @@
       "id": 43,
       "options": {
         "cellHeight": "sm",
-        "frameIndex": 1,
+        "frameIndex": 0,
         "showHeader": true,
         "sortBy": []
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -3349,7 +3267,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "max by (hardware) (lhm_storage_temperature_celsius {instance=\"$instance\"})",
+          "expr": "max by (hardwareId) (lhm_storage_temperature_celsius {instance=\"$instance\"})",
           "format": "table",
           "instant": true,
           "interval": "",
@@ -3363,7 +3281,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_storage_data_bytes {instance=\"$instance\",sensor=\"Data Read\"}",
+          "expr": "lhm_storage_data_bytes {instance=\"$instance\",sensorName=\"Data read\"}",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -3378,7 +3296,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_storage_data_bytes {instance=\"$instance\",sensor=\"Data Written\"}",
+          "expr": "lhm_storage_data_bytes {instance=\"$instance\",sensorName=\"Data written\"}",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -3393,7 +3311,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum by (hardware) (increase(lhm_storage_data_bytes {instance=\"$instance\",sensor=\"Data Read\"}[$__range]))",
+          "expr": "sum by (hardwareId) (increase(lhm_storage_data_bytes {instance=\"$instance\",sensorName=\"Data read\"}[$__range]))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -3408,7 +3326,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum by (hardware) (increase(lhm_storage_data_bytes {instance=\"$instance\",sensor=\"Data Written\"}[$__range]))",
+          "expr": "sum by (hardwareId) (increase(lhm_storage_data_bytes {instance=\"$instance\",sensorName=\"Data written\"}[$__range]))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -3423,7 +3341,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_storage_load_percent {instance=\"$instance\",sensor=\"Used Space\"}",
+          "expr": "lhm_storage_load_percent {instance=\"$instance\",sensorName=\"Used space\"}",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -3439,16 +3357,13 @@
           "options": {
             "include": {
               "names": [
-                "hardware",
-                "hw_instance",
                 "Value #A",
                 "Value #B",
                 "Value #C",
                 "Value #D",
                 "Value #E",
-                "Value #F",
-                "Value #G",
-                "Value #H"
+                "hardwareId",
+                "hardwareName"
               ]
             }
           }
@@ -3460,18 +3375,18 @@
         {
           "id": "organize",
           "options": {
-            "excludeByName": {},
+            "excludeByName": {
+              "hardwareId": true
+            },
+            "includeByName": {},
             "indexByName": {
-              "Value #A": 9,
-              "Value #B": 4,
-              "Value #C": 5,
-              "Value #D": 2,
-              "Value #E": 3,
-              "Value #F": 8,
-              "Value #G": 6,
-              "Value #H": 7,
-              "hardware": 0,
-              "hw_instance": 1
+              "Value #A": 5,
+              "Value #B": 3,
+              "Value #C": 4,
+              "Value #D": 1,
+              "Value #E": 2,
+              "hardwareId": 6,
+              "hardwareName": 0
             },
             "renameByName": {
               "Value #A": "Temperature",
@@ -3483,6 +3398,7 @@
               "Value #G": "Power Cycles",
               "Value #H": "Media Errors",
               "hardware": "Hardware",
+              "hardwareName": "Name",
               "hw_instance": "HW Instance"
             }
           }
@@ -3549,7 +3465,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -3558,9 +3474,9 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_storage_factor{instance=\"$instance\",hw_instance=\"$hdd\"}",
+          "expr": "lhm_storage_factor{instance=\"$instance\",hardwareId=\"$hdd\"}",
           "interval": "",
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         }
@@ -3652,7 +3568,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -3661,10 +3577,10 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_storage_temperature_celsius{instance=\"$instance\",hardware=\"$hdd\"}",
+          "expr": "lhm_storage_temperature_celsius{instance=\"$instance\",hardwareId=\"$hdd\"}",
           "hide": false,
           "interval": "",
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         }
@@ -3754,7 +3670,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -3763,7 +3679,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_storage_load_percent{instance=\"$instance\",hardware=\"$hdd\",sensor=\"Total Activity\"}",
+          "expr": "lhm_storage_load_percent{instance=\"$instance\",hardwareId=\"$hdd\",sensorName=\"Total Activity\"}",
           "hide": false,
           "interval": "",
           "legendFormat": "Total",
@@ -3777,7 +3693,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_storage_load_percent {instance=\"$instance\",hardware=\"$hdd\",sensor=\"Write Activity\"}",
+          "expr": "lhm_storage_load_percent {instance=\"$instance\",hardwareId=\"$hdd\",sensorName=\"Write Activity\"}",
           "hide": false,
           "interval": "",
           "legendFormat": "Write",
@@ -3870,7 +3786,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -3879,7 +3795,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_storage_throughput_bytes_per_second {instance=\"$instance\",hardware=\"$hdd\",sensor=\"Read Rate\"}",
+          "expr": "lhm_storage_throughput_bytes_per_second {instance=\"$instance\",hardwareId=\"$hdd\",sensorName=\"Read Rate\"}",
           "hide": false,
           "interval": "",
           "legendFormat": "Read",
@@ -3893,7 +3809,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "-lhm_storage_throughput_bytes_per_second {instance=\"$instance\",hardware=\"$hdd\",sensor=\"Write Rate\"}",
+          "expr": "-lhm_storage_throughput_bytes_per_second {instance=\"$instance\",hardwareId=\"$hdd\",sensorName=\"Write Rate\"}",
           "hide": false,
           "interval": "",
           "legendFormat": "Write",
@@ -4001,7 +3917,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -4015,7 +3931,7 @@
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "refId": "A"
         }
       ],
@@ -4109,7 +4025,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -4118,12 +4034,12 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "lhm_motherboard_fan_rpms {instance=\"$instance\"}",
+          "expr": "lhm_motherboard_fan_rpm {instance=\"$instance\"}",
           "format": "time_series",
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "refId": "A"
         }
       ],
@@ -4218,7 +4134,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "repeat": "volts",
       "repeatDirection": "h",
       "targets": [
@@ -4233,7 +4149,7 @@
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "{{sensor}}",
+          "legendFormat": "{{sensorName}}",
           "range": true,
           "refId": "A"
         }
@@ -4359,7 +4275,7 @@
           }
         ]
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "targets": [
         {
           "datasource": {
@@ -4368,7 +4284,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum by (hardware) (increase(lhm_network_data_bytes {instance=\"$instance\",sensor=\"Data Downloaded\"}[$__range]))",
+          "expr": "sum by (hardwareId) (increase(lhm_network_data_bytes {instance=\"$instance\",sensorName=\"Data Downloaded\"}[$__range]))",
           "format": "table",
           "instant": true,
           "interval": "",
@@ -4382,7 +4298,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum by (hardware) (increase(lhm_network_data_bytes {instance=\"$instance\",sensor=\"Data Uploaded\"}[$__range]))",
+          "expr": "sum by (hardwareId) (increase(lhm_network_data_bytes {instance=\"$instance\",sensorName=\"Data Uploaded\"}[$__range]))",
           "format": "table",
           "hide": false,
           "instant": true,
@@ -4420,6 +4336,8 @@
               "Value #C": false,
               "__name__": true,
               "family": true,
+              "hardwareAlias": true,
+              "hardwareId": true,
               "host": true,
               "hostname": true,
               "hw_instance": true,
@@ -4427,15 +4345,36 @@
               "instance": true,
               "job": true,
               "node_kind": true,
-              "sensor": true
+              "sensor": true,
+              "sensorAlias": true,
+              "sensorId": true,
+              "sensorName": true
             },
             "includeByName": {},
-            "indexByName": {},
+            "indexByName": {
+              "Time": 0,
+              "Value #A": 3,
+              "Value #B": 4,
+              "Value #C": 15,
+              "__name__": 5,
+              "hardwareAlias": 6,
+              "hardwareId": 1,
+              "hardwareName": 2,
+              "host": 7,
+              "hostname": 8,
+              "instance": 9,
+              "job": 10,
+              "node_kind": 11,
+              "sensorAlias": 12,
+              "sensorId": 13,
+              "sensorName": 14
+            },
             "renameByName": {
               "Value #A": "Download",
               "Value #B": "Upload",
               "Value #C": "Load",
-              "hardware": "NIC"
+              "hardware": "NIC",
+              "hardwareName": "Name"
             }
           }
         }
@@ -4529,7 +4468,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "12.2.0",
+      "pluginVersion": "12.3.0",
       "repeat": "network",
       "repeatDirection": "h",
       "targets": [
@@ -4539,7 +4478,7 @@
             "uid": "mimir"
           },
           "editorMode": "code",
-          "expr": "lhm_network_throughput_bytes_per_second {instance=\"$instance\",hardware=~\"$network\",sensor=\"Download Speed\"}",
+          "expr": "lhm_network_throughput_bytes_per_second {instance=\"$instance\",hardwareId=\"$network\",sensorName=\"Download Speed\"}",
           "format": "time_series",
           "intervalFactor": 1,
           "legendFormat": "Download",
@@ -4553,7 +4492,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "-lhm_network_throughput_bytes_per_second {instance=\"$instance\",hardware=~\"$network\",sensor=\"Upload Speed\"}",
+          "expr": "-lhm_network_throughput_bytes_per_second {instance=\"$instance\",hardwareId=\"$network\",sensorName=\"Upload Speed\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
@@ -4608,7 +4547,7 @@
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "/.*hardware=\"(?<text>[^\"]*)\".*/",
+        "regex": "/hardwareId=\"(?<value>[^\"]+)|hardwareName=\"(?<text>[^\"]+)/g",
         "type": "query"
       },
       {
@@ -4628,7 +4567,7 @@
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "/.*hardware=\"([^\"]*).*/",
+        "regex": "/hardwareId=\"(?<value>[^\"]+)|hardwareName=\"(?<text>[^\"]+)/g",
         "type": "query"
       },
       {
@@ -4648,7 +4587,7 @@
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "/.*hardware=\"([^\"]*).*/",
+        "regex": "/hardwareId=\"(?<value>[^\"]+)|hardwareName=\"(?<text>[^\"]+)/g",
         "type": "query"
       },
       {
@@ -4668,7 +4607,7 @@
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 2,
-        "regex": "/.*hardware=\"(?<text>[^\"]*)\"/",
+        "regex": "/hardwareId=\"(?<value>[^\"]+)|hardwareName=\"(?<text>[^\"]+)/g",
         "type": "query"
       }
     ]
