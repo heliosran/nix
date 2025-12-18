@@ -85,7 +85,7 @@ in
 
   environment.systemPackages = [
     pkgs.vial
-    pkgs.orca-slicer
+    # pkgs.orca-slicer
   ];
 
   programs.corectrl.enable = true;
