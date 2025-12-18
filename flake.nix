@@ -296,7 +296,7 @@
             # faust update
             (npr 471911 "sha256-46elf1tamA3Hs9GuYHWqqwMhlM8/+TPdoA98Np+Oqkk=")
             # akkoma update
-            (npr 471946 "sha256-Th1wzqsAkkhOkRBKB2fAUmjg60h/FRmvz58bH7wN1T8=")
+            (npr 469295 "sha256-rdnt5FpcXzcKk6VQ8HrIPcP/PjM9NTT7Qy5EhcHpPjE=")
           ];
         };
     }; {
