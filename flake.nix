@@ -290,11 +290,15 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   p: with p; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # faust update
+            (npr 471911 "sha256-46elf1tamA3Hs9GuYHWqqwMhlM8/+TPdoA98Np+Oqkk=")
+            # akkoma update
+            (npr 471946 "sha256-Th1wzqsAkkhOkRBKB2fAUmjg60h/FRmvz58bH7wN1T8=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
