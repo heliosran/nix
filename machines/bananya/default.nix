@@ -32,7 +32,7 @@
     pkgs.conntrack-tools
     pkgs.ethtool
     pkgs.i2c-tools
-    pkgs.wol
+    pkgs.python313Packages.wakeonlan
 
     (pkgs.callPackage ../../hacks/i2csfp.nix { src = inputs.i2csfp; })
   ];
