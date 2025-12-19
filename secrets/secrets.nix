@@ -129,7 +129,7 @@ with keys;
     miyuki
   ];
 
-  "mimir-bot-token.age".publicKeys = [
+  "mimir-fallback-config.age".publicKeys = [
     k900
     qb
   ];

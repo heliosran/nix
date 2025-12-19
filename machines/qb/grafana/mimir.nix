@@ -13,7 +13,7 @@ let
       '';
 in
 {
-  age.secrets.mimir-bot-token.file = ../../../secrets/mimir-bot-token.age;
+  age.secrets.mimir-fallback-config.file = ../../../secrets/mimir-fallback-config.age;
 
   services = {
     mimir = {
@@ -54,25 +54,7 @@ in
         alertmanager = {
           # FIXME: WHAT https://github.com/grafana/mimir/issues/2910
           sharding_ring.replication_factor = 2;
-          fallback_config_file = pkgs.writers.writeYAML "alertmanager.yaml" {
-            route = {
-              group_by = [ "alertname" ];
-              receiver = "telegram";
-            };
-            receivers = [
-              {
-                name = "telegram";
-                telegram_configs = [
-                  {
-                    bot_token_file = "/run/credentials/mimir.service/bot-token";
-                    chat_id = 200667964;
-                    message = "{{ range $i, $a := .Alerts }}<b>{{ $a.Labels.alertname | html }}</b>: {{ $a.Status | html }} - {{ $a.Annotations.summary | html }}\n{{ end }}";
-                    parse_mode = "HTML";
-                  }
-                ];
-              }
-            ];
-          };
+          fallback_config_file = "/run/credentials/mimir.service/fallback-config";
         };
         alertmanager_storage.backend = "filesystem";
 
@@ -96,7 +78,7 @@ in
       after = [ "network-online.target" ];
 
       serviceConfig = {
-        LoadCredential = [ "bot-token:/run/agenix/mimir-bot-token" ];
+        LoadCredential = [ "fallback-config:/run/agenix/mimir-fallback-config" ];
       };
     };
 
