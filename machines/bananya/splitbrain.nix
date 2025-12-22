@@ -63,6 +63,7 @@
         { name = "ryujinx.app"; }
         { name = "starrails.com"; }
         { name = "steamdb.info"; }
+        { name = "steamos.cloud"; }
         { name = "storeedgefd.dsx.mp.microsoft.com"; }
         { name = "theaudiodb.com"; }
         { name = "themoviedb.org"; }
