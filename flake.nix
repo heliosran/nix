@@ -251,13 +251,7 @@
 
     arcana = {
       url = "git+https://git.afnix.fr/arcana/arcana.git";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        stable.follows = "nixpkgs";
-        nix-github-actions.follows = "nix-github-actions";
-        flake-compat.follows = "flake-compat";
-        flake-utils.follows = "flake-utils";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-output-monitor = {
