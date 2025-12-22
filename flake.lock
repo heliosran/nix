@@ -13,11 +13,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1766342086,
-        "narHash": "sha256-iPboz211i+Mh35j3dBTpMUUOZsM2lh3AaEzgWO8ztDo=",
+        "lastModified": 1766424259,
+        "narHash": "sha256-ikKwd1/8rLIz8I+B8kwLaNwW5Hh75bkgGRalC+gEpw0=",
         "owner": "ezKEa",
         "repo": "aagl-gtk-on-nix",
-        "rev": "94e190586de66bfd60ee27e36e47da915617fcdb",
+        "rev": "37c289121c7ed44f723c326b6c079cd8aaeb35cf",
         "type": "github"
       },
       "original": {
@@ -780,11 +780,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1766408211,
-        "narHash": "sha256-cNlbCxbYphbtIB4OKNWfQ4kwCNkpm+KdKa+ghKPqy5o=",
+        "lastModified": 1766428950,
+        "narHash": "sha256-SVy2JrbnW43Pgmi4kK2LQQGIpZKUbTF1iA9G1tOfrpM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a6b73876785fa658451bf6daa90496e47a80db74",
+        "rev": "b715e74ab2018e6b428492cd71a958c8cf75f36e",
         "type": "github"
       },
       "original": {
