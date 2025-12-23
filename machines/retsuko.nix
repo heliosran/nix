@@ -83,6 +83,9 @@
       pkgs.go
       pkgs.socat
       pkgs.qemu_kvm
+
+      pkgs.kubectl
+      pkgs.vault
     ];
   };
 }
