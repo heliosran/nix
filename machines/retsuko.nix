@@ -85,7 +85,7 @@
       pkgs.qemu_kvm
 
       pkgs.kubectl
-      pkgs.vault
+      (pkgs.openbao.override { withUi = false; })
     ];
   };
 }
