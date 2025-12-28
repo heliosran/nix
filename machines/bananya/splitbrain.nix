@@ -77,7 +77,7 @@
 
       address_lists = [
         {
-          url = "https://reestr.rublacklist.net/api/v3/ips/";
+          url = "https://registry.ctreserve.de/api/v3/ips/";
           jsonpath = "$[*]";
         }
         { url = "https://community.antifilter.download/list/community.lst"; }
@@ -86,15 +86,15 @@
 
       domain_lists = [
         # {
-        #   url = "https://reestr.rublacklist.net/api/v3/domains/";
+        #   url = "https://registry.ctreserve.de/api/v3/domains/";
         #   jsonpath = "$[*]";
         # }
         {
-          url = "https://reestr.rublacklist.net/api/v3/ct-domains/";
+          url = "https://registry.ctreserve.de/api/v3/ct-domains/";
           jsonpath = "$[*]";
         }
         {
-          url = "https://reestr.rublacklist.net/api/v3/dpi/";
+          url = "https://registry.ctreserve.de/api/v3/dpi/";
           jsonpath = "$[*].domains[*]";
           preload = true;
         }
