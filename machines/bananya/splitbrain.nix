@@ -76,9 +76,8 @@
       ];
 
       address_lists = [
-        {
-          url = "https://antifilter.download/list/allyouneed.lst";
-        }
+        { url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/ipsum.lst"; }
+        { url = "https://github.com/1andrevich/Re-filter-lists/blob/main/community_ips.lst"; }
         { url = "https://community.antifilter.download/list/community.lst"; }
         { url = "https://core.telegram.org/resources/cidr.txt"; }
       ];
@@ -88,12 +87,13 @@
         #   url = "https://registry.ctreserve.de/api/v3/domains/";
         #   jsonpath = "$[*]";
         # }
-        {
-          url = "https://antifilter.download/list/domains.lst";
-        }
+        { url = "https://antifilter.download/list/domains.lst"; }
         {
           url = "https://community.antifilter.download/list/domains.lst";
           preload = true;
+        }
+        {
+          url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/ooni_domains.lst";
         }
         {
           url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/community.lst";
