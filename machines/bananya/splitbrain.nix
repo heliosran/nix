@@ -77,8 +77,7 @@
 
       address_lists = [
         {
-          url = "https://registry.ctreserve.de/api/v3/ips/";
-          jsonpath = "$[*]";
+          url = "https://antifilter.download/list/allyouneed.lst";
         }
         { url = "https://community.antifilter.download/list/community.lst"; }
         { url = "https://core.telegram.org/resources/cidr.txt"; }
@@ -90,13 +89,7 @@
         #   jsonpath = "$[*]";
         # }
         {
-          url = "https://registry.ctreserve.de/api/v3/ct-domains/";
-          jsonpath = "$[*]";
-        }
-        {
-          url = "https://registry.ctreserve.de/api/v3/dpi/";
-          jsonpath = "$[*].domains[*]";
-          preload = true;
+          url = "https://antifilter.download/list/domains.lst";
         }
         {
           url = "https://community.antifilter.download/list/domains.lst";
