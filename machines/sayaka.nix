@@ -73,14 +73,14 @@ in
     };
   }
   // mapNtfs {
-    "c" = "windows_root";
-    "d" = "work";
-    "e" = "backups";
-    "f" = "media";
-    "g" = "games1";
-    "h" = "games2";
-    "i" = "games3";
-    "j" = "games4";
+    # "c" = "windows_root";
+    # "d" = "work";
+    # "e" = "backups";
+    # "f" = "media";
+    # "g" = "games1";
+    # "h" = "games2";
+    # "i" = "games3";
+    # "j" = "games4";
   };
 
   environment.systemPackages = [
