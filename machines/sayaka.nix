@@ -59,8 +59,11 @@ in
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/nixos_root";
-      fsType = "btrfs";
-      options = [ "compress=zstd" ];
+      fsType = "bcachefs";
+      options = [
+        "version_upgrade=compatible"
+        "discard"
+      ];
     };
 
     "/boot" = {
