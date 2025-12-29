@@ -76,8 +76,10 @@
       ];
 
       address_lists = [
-        { url = "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/refs/heads/main/ipsum.lst"; }
+        { url = "https://antifilter.network/download/ip.lst"; }
+        { url = "https://antifilter.network/download/ip6.lst"; }
         { url = "https://github.com/1andrevich/Re-filter-lists/blob/main/community_ips.lst"; }
+        { url = "https://antifilter.network/downloads/custom.lst"; }
         { url = "https://community.antifilter.download/list/community.lst"; }
         { url = "https://core.telegram.org/resources/cidr.txt"; }
       ];
