@@ -284,13 +284,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        p: with p; {
-          nixpkgs = [
-            # Lix module
-            (npr 469067 "sha256-agzKGFHB80uJ5aHe70UEsFNt5ubWWcH1ucrYKQ/T/y4=")
-          ];
-        };
+      # patches =
+      #  p: with p; {
+      #    nixpkgs = [
+      #    ];
+      #  };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
