@@ -39,6 +39,13 @@
           # don't cache servfail if network is down
           infra-keep-probing = true;
 
+          # give more time for slow queries
+          discard-timeout = 5000;
+
+          # more metrics
+          extended-statistics = true;
+          statistics-cumulative = true;
+
           # rice
           # https://unbound.docs.nlnetlabs.nl/en/latest/topics/core/performance.html
           num-threads = 4;
