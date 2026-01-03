@@ -1,4 +1,47 @@
 {
+  "__elements": {},
+  "__inputs": [
+    {
+      "description": "",
+      "label": "victoriametrics",
+      "name": "DS_VICTORIAMETRICS",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus",
+      "type": "datasource"
+    }
+  ],
+  "__requires": [
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "type": "grafana",
+      "version": "11.5.0-219443"
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "type": "datasource",
+      "version": "1.0.0"
+    },
+    {
+      "id": "stat",
+      "name": "Stat",
+      "type": "panel",
+      "version": ""
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "type": "panel",
+      "version": ""
+    },
+    {
+      "id": "timeseries",
+      "name": "Time series",
+      "type": "panel",
+      "version": ""
+    }
+  ],
   "annotations": {
     "list": [
       {
@@ -12,26 +55,14 @@
         "iconColor": "rgba(0, 211, 255, 1)",
         "name": "Annotations & Alerts",
         "type": "dashboard"
-      },
-      {
-        "datasource": {
-          "type": "prometheus",
-          "uid": "${ds}"
-        },
-        "enable": true,
-        "expr": "sum(changes(postgres_start_time_seconds{hostname=\"$hostname\",service_id=\"$postgres\"}[$__interval])) by(hostname, service_id)",
-        "hide": false,
-        "iconColor": "yellow",
-        "name": "restarts",
-        "textFormat": "{{service_id}} restarted"
       }
     ]
   },
-  "description": "PostgreSQL dashboard for pgSCV metrics (Prometheus version, pgSCV v1.0.0 edition)",
+  "description": "PostgreSQL dashboard for pgSCV metrics (Prometheus version, pgSCV v0.14.0 edition)",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
-  "id": 7,
+  "id": null,
   "links": [
     {
       "asDropdown": true,
@@ -116,7 +147,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red"
+                "color": "red",
+                "value": null
               },
               {
                 "color": "green",
@@ -153,16 +185,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "postgres_up{hostname=\"$hostname\",service_id=\"$postgres\"}",
+          "expr": "postgres_up{instance=\"$instance\",service_id=\"$postgres\"}",
           "instant": true,
           "interval": "",
           "legendFormat": "response time",
@@ -175,7 +207,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Current role of PostgreSQL node (Primary or Replica).",
       "fieldConfig": {
@@ -202,7 +234,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               },
               {
                 "color": "light-blue",
@@ -239,16 +272,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "postgres_recovery_info{hostname=\"$hostname\",service_id=\"$postgres\"}",
+          "expr": "postgres_recovery_info{instance=\"$instance\",service_id=\"$postgres\"}",
           "instant": true,
           "interval": "",
           "legendFormat": "statements",
@@ -261,7 +294,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Rate of successfully executed statements per second.",
       "fieldConfig": {
@@ -274,7 +307,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               },
               {
                 "color": "yellow",
@@ -319,16 +353,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}[$interval]))",
+          "expr": "sum(rate(postgres_statements_calls_total{instance=\"$instance\",service_id=\"$postgres\",user!~\"^$exclude$\"}[1m]))",
           "instant": true,
           "interval": "",
           "legendFormat": "statements",
@@ -341,7 +375,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of log messages rate (per minute) with severity higher than LOG (e.g. WARNING, ERROR, FATAL and PANIC).",
       "fieldConfig": {
@@ -355,7 +389,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "yellow",
@@ -396,16 +430,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(rate(postgres_log_messages_total{level!=\"log\",hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
+          "expr": "sum(rate(postgres_log_messages_total{level!=\"log\",instance=\"$instance\",service_id=\"$postgres\"}[1m]))",
           "instant": false,
           "interval": "",
           "legendFormat": "response time",
@@ -418,7 +452,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Average response time calculated using time of executed statements.",
       "fieldConfig": {
@@ -431,7 +465,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               },
               {
                 "color": "yellow",
@@ -472,16 +507,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(rate(postgres_statements_time_seconds_all_total{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}[$interval])) / sum(rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}[$interval]))",
+          "expr": "sum(rate(postgres_statements_time_seconds_all_total{instance=\"$instance\",service_id=\"$postgres\",user!~\"^$exclude$\"}[1m])) / sum(rate(postgres_statements_calls_total{instance=\"$instance\",service_id=\"$postgres\",user!~\"^$exclude$\"}[1m]))",
           "instant": false,
           "interval": "",
           "legendFormat": "response time",
@@ -494,7 +529,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Current longest transaction activity, initiated by clients or background service (e.g. autovacuum).",
       "fieldConfig": {
@@ -508,7 +543,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "yellow",
@@ -549,16 +584,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "max(postgres_activity_max_seconds{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"})",
+          "expr": "max(postgres_activity_max_seconds{instance=\"$instance\",service_id=\"$postgres\",user!~\"^$exclude$\"})",
           "instant": false,
           "interval": "",
           "legendFormat": "response time",
@@ -571,7 +606,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of connected clients.",
       "fieldConfig": {
@@ -585,7 +620,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "#EAB839",
@@ -630,16 +665,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(postgres_activity_connections_in_flight{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"})",
+          "expr": "sum(postgres_activity_connections_in_flight{instance=\"$instance\",service_id=\"$postgres\",user!~\"^$exclude$\"})",
           "instant": false,
           "interval": "",
           "legendFormat": "response time",
@@ -652,7 +687,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of invalid indexed in cluster. See Tables panel for more detail.",
       "fieldConfig": {
@@ -666,7 +701,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "red",
@@ -703,16 +738,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "count(postgres_index_scans_total{hostname=\"$hostname\",service_id=\"$postgres\",isvalid=\"false\"}) or on() vector(0)",
+          "expr": "count(postgres_index_scans_total{instance=\"$instance\",service_id=\"$postgres\",isvalid=\"false\"}) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -725,7 +760,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of inactive replication slots.",
       "fieldConfig": {
@@ -739,7 +774,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "red",
@@ -776,16 +811,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "count(postgres_replication_slot_wal_retain_bytes{hostname=\"$hostname\",service_id=\"$postgres\",active=\"false\"}) or on() vector(0)",
+          "expr": "count(postgres_replication_slot_wal_retain_bytes{instance=\"$instance\",service_id=\"$postgres\",active=\"false\"}) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -798,7 +833,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of rollbacks. See \"Client activity\" dashboard for more detail. Select primary node.",
       "fieldConfig": {
@@ -812,7 +847,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "yellow",
@@ -857,16 +892,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_xact_rollbacks_total{hostname=\"$hostname\",service_id=\"$postgres\",database!~\"^$exclude$\",user!~\"^$exclude$\"}[1m])) or on() vector(0)",
+          "expr": "sum(increase(postgres_database_xact_rollbacks_total{instance=\"$instance\",service_id=\"$postgres\",database!~\"^$exclude$\",user!~\"^$exclude$\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -879,7 +914,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of conflicts per minute. See the documentation for the pg_stat_database view for more details.",
       "fieldConfig": {
@@ -893,7 +928,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "red",
@@ -930,16 +965,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_conflicts_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])) or on() vector(0)",
+          "expr": "sum(increase(postgres_database_conflicts_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -952,7 +987,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of deadlocks occurred. See \"Deadlocks, per minute\" dashboard for more detail.",
       "fieldConfig": {
@@ -966,7 +1001,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "red",
@@ -1003,16 +1038,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_deadlocks_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])) or on() vector(0)",
+          "expr": "sum(increase(postgres_database_deadlocks_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -1025,7 +1060,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of checksum failures occurred per minute.",
       "fieldConfig": {
@@ -1039,7 +1074,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "red",
@@ -1076,16 +1111,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_checksum_failures_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])) or on() vector(0)",
+          "expr": "sum(increase(postgres_database_checksum_failures_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -1098,7 +1133,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of sessions established to this database and closed by reason abandoned, fatal or killed. See \"Session activity\" dashboard for more detail.",
       "fieldConfig": {
@@ -1112,7 +1147,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "yellow",
@@ -1157,16 +1192,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_sessions_total{hostname=\"$hostname\",service_id=\"$postgres\",reason=~\"abandoned|fatal|killed\",database!~\"^$exclude$\"}[1m])) or on() vector(0)",
+          "expr": "sum(increase(postgres_database_sessions_total{instance=\"$instance\",service_id=\"$postgres\",reason=~\"abandoned|fatal|killed\",database!~\"^$exclude$\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -1179,7 +1214,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Shows if the vacuum/autovacuum process is running. See the \"Vacuum maintenance\" section for more detail.",
       "fieldConfig": {
@@ -1214,7 +1249,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "light-blue",
@@ -1251,16 +1286,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum by (service_id) (postgres_activity_vacuums_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"}) or on() vector(0)",
+          "expr": "sum by (service_id) (postgres_activity_vacuums_in_flight{instance=\"$instance\",service_id=\"$postgres\"}) or on() vector(0)",
           "instant": true,
           "interval": "",
           "legendFormat": "vacuum",
@@ -1273,7 +1308,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Total number of SSL connections.",
       "fieldConfig": {
@@ -1287,7 +1322,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "#EAB839",
@@ -1332,16 +1367,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(postgres_stat_ssl_conn_number{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}) or on() vector(0)",
+          "expr": "sum(postgres_stat_ssl_conn_number{instance=\"$instance\",service_id=\"$postgres\",user!~\"^$exclude$\"}) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "response time",
@@ -1354,7 +1389,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Number of times an error occurred during the initial table synchronization (use logical replication).",
       "fieldConfig": {
@@ -1368,7 +1403,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "dark-red",
@@ -1405,16 +1440,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_stat_subscription_error_count{hostname=\"$hostname\",service_id=\"$postgres\",type=\"sync\"}[1m])) or on() vector(0)",
+          "expr": "sum(increase(postgres_stat_subscription_error_count{instance=\"$instance\",service_id=\"$postgres\",type=\"sync\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "sync",
@@ -1427,7 +1462,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${ds}"
+        "uid": "${DS_VICTORIAMETRICS}"
       },
       "description": "Number of times an error occurred while applying changes (use logical replication).",
       "fieldConfig": {
@@ -1441,7 +1476,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "dark-red",
@@ -1478,16 +1513,16 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "12.3.1",
+      "pluginVersion": "11.5.0-219443",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_stat_subscription_error_count{hostname=\"$hostname\",service_id=\"$postgres\",type=\"apply\"}[1m])) or on() vector(0)",
+          "expr": "sum(increase(postgres_stat_subscription_error_count{instance=\"$instance\",service_id=\"$postgres\",type=\"apply\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "apply",
@@ -1601,16 +1636,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval]))",
+              "expr": "sum(rate(postgres_statements_calls_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
               "interval": "",
               "legendFormat": "statements",
               "range": true,
@@ -1623,7 +1658,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(rate(postgres_database_xact_commits_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval]))",
+              "expr": "sum(rate(postgres_database_xact_commits_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
               "hide": false,
               "interval": "",
               "legendFormat": "commits",
@@ -1633,11 +1668,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(rate(postgres_database_xact_rollbacks_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval]))",
+              "expr": "sum(rate(postgres_database_xact_rollbacks_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
               "hide": false,
               "interval": "",
               "legendFormat": "rollbacks",
@@ -1651,7 +1686,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "description": "The most longest activity produced by connected clients and background services.",
           "fieldConfig": {
@@ -1726,16 +1761,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, max by (user) (postgres_activity_max_seconds{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
+              "expr": "topk(5, max by (user) (postgres_activity_max_seconds{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
               "interval": "",
               "legendFormat": "{{user}}",
               "range": true,
@@ -1748,7 +1783,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "description": "States of connections established by clients (doesn't include states of background services).",
           "fieldConfig": {
@@ -1897,7 +1932,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 25
+            "y": 209
           },
           "id": 11,
           "options": {
@@ -1914,16 +1949,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (state) (postgres_activity_connections_in_flight{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"})",
+              "expr": "sum by (state) (postgres_activity_connections_in_flight{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"})",
               "interval": "",
               "legendFormat": "{{state}}",
               "range": true,
@@ -1936,7 +1971,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "description": "States of connections by database/user/state (without idle* state and autovacuum)",
           "fieldConfig": {
@@ -2085,7 +2120,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 25
+            "y": 209
           },
           "id": 92,
           "options": {
@@ -2102,16 +2137,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "postgres_activity_connections_in_flight{hostname=\"$hostname\",service_id=\"$postgres\",state!~\"^(idle|idlexact)\",database=~\"$database\",user!~\"^(autovacuum|worker).*\",user!~\"^$exclude$\"}",
+              "expr": "postgres_activity_connections_in_flight{instance=\"$instance\",service_id=\"$postgres\",state!~\"^(idle|idlexact)\",database=~\"$database\",user!~\"^(autovacuum|worker).*\",user!~\"^$exclude$\"}",
               "interval": "",
               "legendFormat": "{{database}}/{{user}}/{{state}}",
               "range": true,
@@ -2124,7 +2159,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "description": "Total number of sessions established to this database and closed by each reason. See the documentation for the pg_stat_database view for more details. Require PostgreSQL v14+",
           "fieldConfig": {
@@ -2272,7 +2307,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 33
+            "y": 281
           },
           "id": 95,
           "options": {
@@ -2294,11 +2329,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (database,reason) (increase(postgres_database_sessions_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
+              "expr": "sum by (database,reason) (increase(postgres_database_sessions_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
               "interval": "",
               "legendFormat": "{{database}}/{{reason}}",
               "range": true,
@@ -2307,11 +2342,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (database) (increase(postgres_database_sessions_all_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
+              "expr": "sum by (database) (increase(postgres_database_sessions_all_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
               "hide": false,
               "interval": "",
               "legendFormat": "{{database}}/TOTAL",
@@ -2321,11 +2356,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (service_id) (increase(postgres_database_sessions_all_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
+              "expr": "sum by (service_id) (increase(postgres_database_sessions_all_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
               "hide": false,
               "interval": "",
               "legendFormat": "TOTAL",
@@ -2472,7 +2507,7 @@
             "h": 8,
             "w": 9,
             "x": 0,
-            "y": 634
+            "y": 1050
           },
           "id": 78,
           "options": {
@@ -2489,15 +2524,15 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
-              "expr": "sum by (level) (increase(postgres_log_messages_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
+              "expr": "sum by (level) (increase(postgres_log_messages_total{instance=\"$instance\",service_id=\"$postgres\"}[1m]))",
               "instant": false,
               "legendFormat": "__auto",
               "range": true,
@@ -2585,7 +2620,7 @@
             "h": 8,
             "w": 9,
             "x": 9,
-            "y": 634
+            "y": 1050
           },
           "id": 80,
           "options": {
@@ -2602,15 +2637,15 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
-              "expr": "postgres_log_directory_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_log_directory_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
               "instant": false,
               "legendFormat": "{{path}}",
               "range": true,
@@ -2656,7 +2691,7 @@
             "h": 8,
             "w": 6,
             "x": 18,
-            "y": 634
+            "y": 1050
           },
           "id": 83,
           "options": {
@@ -2671,15 +2706,15 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": false,
-              "expr": "sum by (name,setting) (postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=~\"logging_collector|log_directory|log_filename\"})",
+              "expr": "sum by (name,setting) (postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=~\"logging_collector|log_directory|log_filename\"})",
               "format": "table",
               "instant": true,
               "interval": "",
@@ -2778,7 +2813,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 67
+            "y": 1051
           },
           "id": 19,
           "options": {
@@ -2795,16 +2830,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, (rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
+              "expr": "topk(5, (rate(postgres_statements_calls_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
               "interval": "",
               "legendFormat": "{{database}}/{{user}}/{{query}}",
               "range": true,
@@ -2875,7 +2910,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 67
+            "y": 1051
           },
           "id": 20,
           "options": {
@@ -2892,16 +2927,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, (rate(postgres_statements_rows_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
+              "expr": "topk(5, (rate(postgres_statements_rows_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
               "interval": "",
               "legendFormat": "{{database}}/{{user}}/{{query}}",
               "range": true,
@@ -2973,7 +3008,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 75
+            "y": 1171
           },
           "id": 21,
           "options": {
@@ -2990,16 +3025,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, (rate(postgres_statements_time_seconds_all_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
+              "expr": "topk(5, (rate(postgres_statements_time_seconds_all_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
               "interval": "",
               "legendFormat": "{{database}}/{{user}}/{{query}}",
               "range": true,
@@ -3071,7 +3106,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 75
+            "y": 1171
           },
           "id": 22,
           "options": {
@@ -3088,16 +3123,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, sum without (mode) (rate(postgres_statements_time_seconds_total{mode=~\"ioread|iowrite\",hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
+              "expr": "topk(5, sum without (mode) (rate(postgres_statements_time_seconds_total{mode=~\"ioread|iowrite\",instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
               "interval": "",
               "legendFormat": "{{database}}/{{user}}/{{query}}",
               "range": true,
@@ -3182,7 +3217,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 660
+            "y": 3348
           },
           "id": 27,
           "options": {
@@ -3199,15 +3234,15 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-217209",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": true,
-              "expr": "sum by (type) (postgres_activity_wait_events_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "expr": "sum by (type) (postgres_activity_wait_events_in_flight{instance=\"$instance\",service_id=\"$postgres\"})",
               "interval": "",
               "legendFormat": "{{ mode }}",
               "refId": "A"
@@ -3277,7 +3312,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 660
+            "y": 3348
           },
           "id": 28,
           "options": {
@@ -3294,15 +3329,15 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-217209",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": true,
-              "expr": "topk(5, postgres_activity_wait_events_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "expr": "topk(5, postgres_activity_wait_events_in_flight{instance=\"$instance\",service_id=\"$postgres\"})",
               "interval": "",
               "legendFormat": "{{ type }}:{{ event }}",
               "refId": "A"
@@ -3372,7 +3407,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 668
+            "y": 3356
           },
           "id": 26,
           "options": {
@@ -3389,15 +3424,15 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-217209",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": true,
-              "expr": "postgres_locks_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_locks_in_flight{instance=\"$instance\",service_id=\"$postgres\"}",
               "interval": "",
               "legendFormat": "{{ mode }}",
               "refId": "A"
@@ -3484,7 +3519,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 668
+            "y": 3356
           },
           "id": 29,
           "options": {
@@ -3501,16 +3536,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-217209",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(increase(postgres_database_deadlocks_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
+              "expr": "sum(increase(postgres_database_deadlocks_total{instance=\"$instance\",service_id=\"$postgres\"}[1m]))",
               "interval": "",
               "legendFormat": "deadlocks",
               "range": true,
@@ -3596,7 +3631,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 465
+            "y": 21
           },
           "id": 41,
           "options": {
@@ -3613,15 +3648,15 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": true,
-              "expr": "sum by (client_addr) (postgres_replication_lag_all_bytes{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "expr": "sum by (client_addr) (postgres_replication_lag_all_bytes{instance=\"$instance\",service_id=\"$postgres\"})",
               "interval": "",
               "legendFormat": "{{ client_addr }}",
               "refId": "A"
@@ -3692,7 +3727,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 465
+            "y": 21
           },
           "id": 38,
           "options": {
@@ -3709,15 +3744,15 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": true,
-              "expr": "sum by (client_addr) (postgres_replication_lag_all_seconds{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "expr": "sum by (client_addr) (postgres_replication_lag_all_seconds{instance=\"$instance\",service_id=\"$postgres\"})",
               "interval": "",
               "legendFormat": "{{ client_addr }}",
               "refId": "A"
@@ -3743,7 +3778,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "description": "",
           "fieldConfig": {
@@ -3767,7 +3802,8 @@
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "#346f36cc"
+                    "color": "#346f36cc",
+                    "value": null
                   }
                 ]
               }
@@ -3803,7 +3839,7 @@
             "h": 4,
             "w": 24,
             "x": 0,
-            "y": 466
+            "y": 22
           },
           "id": 127,
           "options": {
@@ -3818,16 +3854,16 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "max by (subname) (postgres_stat_subscription_id{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "expr": "max by (subname) (postgres_stat_subscription_id{instance=\"$instance\",service_id=\"$postgres\"})",
               "format": "table",
               "hide": true,
               "instant": true,
@@ -3839,11 +3875,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "max by (subname) (postgres_stat_subscription_pid{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "expr": "max by (subname) (postgres_stat_subscription_pid{instance=\"$instance\",service_id=\"$postgres\"})",
               "format": "table",
               "hide": true,
               "instant": true,
@@ -3855,11 +3891,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "max by (subname) (postgres_stat_subscription_received_lsn{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "expr": "max by (subname) (postgres_stat_subscription_received_lsn{instance=\"$instance\",service_id=\"$postgres\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -3871,10 +3907,10 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": false,
-              "expr": "max by (subname) (postgres_stat_subscription_reported_lsn{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "expr": "max by (subname) (postgres_stat_subscription_reported_lsn{instance=\"$instance\",service_id=\"$postgres\"})",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -3886,11 +3922,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "max by (subname) (postgres_stat_subscription_msg_send_time{hostname=\"$hostname\",service_id=\"$postgres\"}) * 1000",
+              "expr": "max by (subname) (postgres_stat_subscription_msg_send_time{instance=\"$instance\",service_id=\"$postgres\"}) * 1000",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -3902,11 +3938,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "max by (subname) (postgres_stat_subscription_msg_recv_time{hostname=\"$hostname\",service_id=\"$postgres\"}) * 1000",
+              "expr": "max by (subname) (postgres_stat_subscription_msg_recv_time{instance=\"$instance\",service_id=\"$postgres\"}) * 1000",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -3918,11 +3954,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "max by (subname) (postgres_stat_subscription_reported_time{hostname=\"$hostname\",service_id=\"$postgres\"}) * 1000",
+              "expr": "max by (subname) (postgres_stat_subscription_reported_time{instance=\"$instance\",service_id=\"$postgres\"}) * 1000",
               "format": "table",
               "hide": false,
               "instant": true,
@@ -4062,7 +4098,7 @@
             "h": 8,
             "w": 9,
             "x": 0,
-            "y": 327
+            "y": 35
           },
           "id": 33,
           "options": {
@@ -4079,19 +4115,17 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
-              "editorMode": "code",
               "exemplar": true,
-              "expr": "rate(postgres_wal_written_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
+              "expr": "rate(postgres_wal_written_bytes_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])",
               "interval": "",
               "legendFormat": "WAL",
-              "range": true,
               "refId": "A"
             }
           ],
@@ -4187,42 +4221,9 @@
                   {
                     "id": "color",
                     "value": {
-                      "fixedColor": "yellow",
+                      "fixedColor": "dark-red",
                       "mode": "fixed"
                     }
-                  },
-                  {
-                    "id": "custom.lineStyle",
-                    "value": {
-                      "dash": [
-                        10,
-                        10
-                      ],
-                      "fill": "dash"
-                    }
-                  }
-                ]
-              },
-              {
-                "matcher": {
-                  "id": "byName",
-                  "options": "Limit by max_slot_wal_keep_size"
-                },
-                "properties": [
-                  {
-                    "id": "color",
-                    "value": {
-                      "fixedColor": "red",
-                      "mode": "fixed"
-                    }
-                  },
-                  {
-                    "id": "custom.lineWidth",
-                    "value": 2
-                  },
-                  {
-                    "id": "custom.fillOpacity",
-                    "value": 0
                   }
                 ]
               }
@@ -4232,7 +4233,7 @@
             "h": 8,
             "w": 9,
             "x": 9,
-            "y": 327
+            "y": 35
           },
           "id": 35,
           "options": {
@@ -4249,16 +4250,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "postgres_wal_directory_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_wal_directory_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
               "interval": "",
               "legendFormat": "WAL size",
               "range": true,
@@ -4270,25 +4271,12 @@
                 "uid": "${ds}"
               },
               "editorMode": "code",
-              "expr": "postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=\"max_wal_size\"}",
+              "expr": "postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=\"max_wal_size\"}",
               "hide": false,
               "instant": false,
               "legendFormat": "Limit by max_wal_size",
               "range": true,
               "refId": "B"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${ds}"
-              },
-              "editorMode": "code",
-              "expr": "postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=\"max_slot_wal_keep_size\"}",
-              "hide": false,
-              "instant": false,
-              "legendFormat": "Limit by max_slot_wal_keep_size",
-              "range": true,
-              "refId": "C"
             }
           ],
           "title": "WAL directory size",
@@ -4297,7 +4285,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "description": "WAL settings",
           "fieldConfig": {
@@ -4330,7 +4318,7 @@
             "h": 8,
             "w": 6,
             "x": 18,
-            "y": 327
+            "y": 35
           },
           "id": 87,
           "options": {
@@ -4345,15 +4333,15 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": false,
-              "expr": "sum by (name,setting) (postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=~\"(max|min)_wal_size|max_slot_wal_keep_size|full_page_writes|wal_keep_(size|segments)|wal_(compression|level|log_hints)\"})",
+              "expr": "sum by (name,setting) (postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=~\"(max|min)_wal_size|max_slot_wal_keep_size|full_page_writes|wal_keep_(size|segments)|wal_(compression|level|log_hints)\"})",
               "format": "table",
               "instant": true,
               "interval": "",
@@ -4465,7 +4453,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 488
+            "y": 100
           },
           "id": 34,
           "options": {
@@ -4482,15 +4470,15 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": true,
-              "expr": "postgres_archiver_lag_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_archiver_lag_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
               "interval": "",
               "legendFormat": "bytes",
               "refId": "A"
@@ -4561,7 +4549,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 488
+            "y": 100
           },
           "id": 42,
           "options": {
@@ -4578,19 +4566,17 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
-              "editorMode": "code",
               "exemplar": true,
-              "expr": "increase(postgres_archiver_archived_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
+              "expr": "increase(postgres_archiver_archived_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])",
               "interval": "",
               "legendFormat": "archived",
-              "range": true,
               "refId": "A"
             },
             {
@@ -4598,13 +4584,11 @@
                 "type": "prometheus",
                 "uid": "${ds}"
               },
-              "editorMode": "code",
               "exemplar": true,
-              "expr": "increase(postgres_archiver_failed_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
+              "expr": "increase(postgres_archiver_failed_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])",
               "hide": false,
               "interval": "",
               "legendFormat": "failed",
-              "range": true,
               "refId": "B"
             }
           ],
@@ -4614,7 +4598,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "description": "Important: when WAL archiving is disabled, metrics will not be collected.",
           "fieldConfig": {
@@ -4660,7 +4644,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 520
+            "y": 108
           },
           "id": 85,
           "options": {
@@ -4675,7 +4659,7 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
@@ -4683,7 +4667,7 @@
                 "uid": "${ds}"
               },
               "exemplar": false,
-              "expr": "sum by (name,setting) (postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=~\"archive_.+\"})",
+              "expr": "sum by (name,setting) (postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=~\"archive_.+\"})",
               "format": "table",
               "instant": true,
               "interval": "",
@@ -4736,7 +4720,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "description": "Total number of automatic and user-initiated vacuum operations.",
           "fieldConfig": {
@@ -4868,7 +4852,7 @@
             "h": 8,
             "w": 9,
             "x": 0,
-            "y": 489
+            "y": 37
           },
           "id": 46,
           "options": {
@@ -4885,16 +4869,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "postgres_activity_vacuums_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_activity_vacuums_in_flight{instance=\"$instance\",service_id=\"$postgres\"}",
               "interval": "",
               "legendFormat": "{{ type }}",
               "range": true,
@@ -4906,7 +4890,7 @@
                 "uid": "${ds}"
               },
               "editorMode": "code",
-              "expr": "postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=\"autovacuum_max_workers\"}",
+              "expr": "postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=\"autovacuum_max_workers\"}",
               "hide": false,
               "instant": false,
               "legendFormat": "Limit by autovacuum_max_workers",
@@ -4920,7 +4904,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${ds}"
+            "uid": "${DS_VICTORIAMETRICS}"
           },
           "description": "The top-most vacuumed tables.",
           "fieldConfig": {
@@ -4979,7 +4963,7 @@
             "h": 8,
             "w": 9,
             "x": 9,
-            "y": 489
+            "y": 37
           },
           "id": 47,
           "options": {
@@ -4996,19 +4980,17 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
-              "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, increase(postgres_table_maintenance_total{type=\"autovacuum\",hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
+              "expr": "topk(5, increase(postgres_table_maintenance_total{type=\"autovacuum\",instance=\"$instance\",service_id=\"$postgres\"}[1m]))",
               "interval": "",
               "legendFormat": "{{ table }}",
-              "range": true,
               "refId": "A"
             }
           ],
@@ -5051,7 +5033,7 @@
             "h": 8,
             "w": 6,
             "x": 18,
-            "y": 489
+            "y": 37
           },
           "id": 86,
           "options": {
@@ -5066,15 +5048,15 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": false,
-              "expr": "sum by (name,setting) (postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=~\"^(auto)?vacuum.+\"})",
+              "expr": "sum by (name,setting) (postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=~\"^(auto)?vacuum.+\"})",
               "format": "table",
               "instant": true,
               "interval": "",
@@ -5218,7 +5200,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 497
+            "y": 77
           },
           "id": 48,
           "options": {
@@ -5235,16 +5217,16 @@
               "sort": "asc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "postgres_xacts_left_before_wraparound{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_xacts_left_before_wraparound{instance=\"$instance\",service_id=\"$postgres\"}",
               "interval": "",
               "legendFormat": "{{ xid_from }}",
               "range": true,
@@ -5362,7 +5344,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 505
+            "y": 85
           },
           "id": 88,
           "options": {
@@ -5379,16 +5361,16 @@
               "sort": "asc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "postgres_activity_vacuums_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"}/on(service_id, hostname) group_left() postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\", name=\"autovacuum_max_workers\"}",
+              "expr": "postgres_activity_vacuums_in_flight{instance=\"$instance\",service_id=\"$postgres\"}/on(service_id, instance) group_left() postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\", name=\"autovacuum_max_workers\"}",
               "interval": "",
               "legendFormat": "{{ type }}",
               "range": true,
@@ -5504,7 +5486,7 @@
             "h": 8,
             "w": 9,
             "x": 0,
-            "y": 338
+            "y": 118
           },
           "id": 52,
           "options": {
@@ -5521,19 +5503,17 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
-              "editorMode": "code",
               "exemplar": true,
-              "expr": "increase(postgres_checkpoints_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
+              "expr": "increase(postgres_checkpoints_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])",
               "interval": "",
               "legendFormat": "{{ checkpoint }}",
-              "range": true,
               "refId": "A"
             }
           ],
@@ -5677,7 +5657,7 @@
             "h": 8,
             "w": 9,
             "x": 9,
-            "y": 338
+            "y": 118
           },
           "id": 53,
           "options": {
@@ -5694,16 +5674,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "rate(postgres_written_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
+              "expr": "rate(postgres_written_bytes_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])",
               "interval": "",
               "legendFormat": "{{ process }}",
               "range": true,
@@ -5714,27 +5694,23 @@
                 "type": "prometheus",
                 "uid": "${ds}"
               },
-              "editorMode": "code",
               "exemplar": true,
-              "expr": "rate(postgres_wal_written_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
+              "expr": "rate(postgres_wal_written_bytes_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])",
               "hide": false,
               "interval": "",
               "legendFormat": "wal",
-              "range": true,
               "refId": "B"
             },
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
-              "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(rate(postgres_database_temp_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
+              "expr": "sum(rate(postgres_database_temp_bytes_total{instance=\"$instance\",service_id=\"$postgres\"}[1m]))",
               "hide": false,
               "interval": "",
               "legendFormat": "tempfiles",
-              "range": true,
               "refId": "C"
             }
           ],
@@ -5777,7 +5753,7 @@
             "h": 8,
             "w": 6,
             "x": 18,
-            "y": 338
+            "y": 118
           },
           "id": 122,
           "options": {
@@ -5792,16 +5768,16 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by (name,setting) (postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=~\"(bgwriter|checkpoint)_.*\"})",
+              "expr": "sum by (name,setting) (postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=~\"(bgwriter|checkpoint)_.*\"})",
               "format": "table",
               "instant": true,
               "interval": "",
@@ -5912,7 +5888,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 743
+            "y": 2017
           },
           "id": 102,
           "options": {
@@ -5929,16 +5905,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
               "range": true,
@@ -5947,11 +5923,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5961,11 +5937,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5975,11 +5951,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5989,11 +5965,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_read_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6065,7 +6041,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 743
+            "y": 2017
           },
           "id": 104,
           "options": {
@@ -6082,16 +6058,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
               "range": true,
@@ -6100,11 +6076,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6114,11 +6090,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6128,11 +6104,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6142,11 +6118,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_write_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6218,7 +6194,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 751
+            "y": 2025
           },
           "id": 107,
           "options": {
@@ -6235,16 +6211,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6254,11 +6230,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6268,11 +6244,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6282,11 +6258,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6296,11 +6272,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
+              "expr": "sum(increase(postgres_stat_io_read_time{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6372,7 +6348,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 751
+            "y": 2025
           },
           "id": 108,
           "options": {
@@ -6389,16 +6365,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6408,11 +6384,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6422,11 +6398,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6436,11 +6412,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6450,11 +6426,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
+              "expr": "sum(increase(postgres_stat_io_write_time{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6526,7 +6502,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 759
+            "y": 2033
           },
           "id": 109,
           "options": {
@@ -6543,16 +6519,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval])*8192)>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m])*8192)>0",
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
               "range": true,
@@ -6561,11 +6537,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval])*8192)>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m])*8192)>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6575,11 +6551,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval])*8192)>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m])*8192)>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6589,11 +6565,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval])*8192)>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m])*8192)>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6603,11 +6579,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval])*8192)>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_writebacks{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m])*8192)>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6679,7 +6655,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 759
+            "y": 2033
           },
           "id": 119,
           "options": {
@@ -6696,16 +6672,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
               "range": true,
@@ -6714,11 +6690,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6728,11 +6704,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6742,11 +6718,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6756,11 +6732,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_extend_bytes{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6832,7 +6808,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 767
+            "y": 2041
           },
           "id": 105,
           "options": {
@@ -6849,16 +6825,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
               "range": true,
@@ -6867,11 +6843,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6881,11 +6857,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6895,11 +6871,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6909,11 +6885,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_evictions{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6985,7 +6961,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 767
+            "y": 2041
           },
           "id": 106,
           "options": {
@@ -7002,16 +6978,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
               "range": true,
@@ -7020,11 +6996,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -7034,11 +7010,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -7048,11 +7024,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -7062,11 +7038,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_fsyncs{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -7138,7 +7114,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 775
+            "y": 2049
           },
           "id": 120,
           "options": {
@@ -7155,16 +7131,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
               "range": true,
@@ -7173,11 +7149,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -7187,11 +7163,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -7201,11 +7177,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -7215,11 +7191,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_reuses{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -7291,7 +7267,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 775
+            "y": 2049
           },
           "id": 110,
           "options": {
@@ -7308,16 +7284,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
               "range": true,
@@ -7326,11 +7302,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{instance=\"$instance\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -7340,11 +7316,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -7354,11 +7330,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{instance=\"$instance\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -7368,11 +7344,11 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_hits{instance=\"$instance\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -7458,7 +7434,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 792
+            "y": 132
           },
           "id": 117,
           "options": {
@@ -7475,16 +7451,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_flushes{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_flushes{instance=\"$instance\",service_id=\"$postgres\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -7555,7 +7531,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 792
+            "y": 132
           },
           "id": 118,
           "options": {
@@ -7572,16 +7548,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_truncates{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_truncates{instance=\"$instance\",service_id=\"$postgres\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -7652,7 +7628,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 800
+            "y": 140
           },
           "id": 112,
           "options": {
@@ -7669,16 +7645,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_hit{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_hit{instance=\"$instance\",service_id=\"$postgres\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -7749,7 +7725,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 800
+            "y": 140
           },
           "id": 113,
           "options": {
@@ -7766,16 +7742,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_exists{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_exists{instance=\"$instance\",service_id=\"$postgres\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -7846,7 +7822,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 808
+            "y": 148
           },
           "id": 114,
           "options": {
@@ -7863,16 +7839,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_read{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_read{instance=\"$instance\",service_id=\"$postgres\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -7943,7 +7919,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 808
+            "y": 148
           },
           "id": 115,
           "options": {
@@ -7960,16 +7936,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_written{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_written{instance=\"$instance\",service_id=\"$postgres\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -8040,7 +8016,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 816
+            "y": 156
           },
           "id": 116,
           "options": {
@@ -8057,16 +8033,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_zeroed{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_zeroed{instance=\"$instance\",service_id=\"$postgres\"}[1m]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -8152,7 +8128,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 825
+            "y": 41
           },
           "id": 65,
           "options": {
@@ -8169,15 +8145,15 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": true,
-              "expr": "postgres_tablespace_directory_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_tablespace_directory_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
               "interval": "",
               "legendFormat": "{{ tablespace }}",
               "refId": "A"
@@ -8188,7 +8164,7 @@
                 "uid": "${ds}"
               },
               "exemplar": true,
-              "expr": "postgres_wal_directory_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_wal_directory_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
               "hide": false,
               "interval": "",
               "legendFormat": "wal",
@@ -8197,10 +8173,10 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "exemplar": true,
-              "expr": "postgres_log_directory_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_log_directory_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
               "hide": false,
               "interval": "",
               "legendFormat": "log",
@@ -8272,7 +8248,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 825
+            "y": 41
           },
           "id": 66,
           "options": {
@@ -8289,16 +8265,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, postgres_database_size_bytes{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"})",
+              "expr": "topk(5, postgres_database_size_bytes{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"})",
               "interval": "",
               "legendFormat": "{{ database }}",
               "range": true,
@@ -8370,7 +8346,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 833
+            "y": 49
           },
           "id": 69,
           "options": {
@@ -8387,16 +8363,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, postgres_table_size_bytes{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"})",
+              "expr": "topk(5, postgres_table_size_bytes{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"})",
               "interval": "",
               "legendFormat": "{{ database }}/{{ schema }}.{{ table }}",
               "range": true,
@@ -8468,7 +8444,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 833
+            "y": 49
           },
           "id": 70,
           "options": {
@@ -8485,16 +8461,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, postgres_index_size_bytes{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"})",
+              "expr": "topk(5, postgres_index_size_bytes{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"})",
               "interval": "",
               "legendFormat": "{{ database }}/{{ schema }}.{{ table }}.{{ index }}",
               "range": true,
@@ -8566,7 +8542,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 841
+            "y": 57
           },
           "id": 67,
           "options": {
@@ -8583,16 +8559,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, increase(postgres_database_temp_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
+              "expr": "topk(5, increase(postgres_database_temp_bytes_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
               "interval": "",
               "legendFormat": "{{ database }}",
               "range": true,
@@ -8664,7 +8640,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 841
+            "y": 57
           },
           "id": 68,
           "options": {
@@ -8681,16 +8657,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "postgres_temp_bytes_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "expr": "postgres_temp_bytes_in_flight{instance=\"$instance\",service_id=\"$postgres\"}",
               "interval": "",
               "legendFormat": "{{ tablespace }}",
               "range": true,
@@ -8762,7 +8738,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 849
+            "y": 65
           },
           "id": 123,
           "options": {
@@ -8779,16 +8755,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "postgres_schema_system_catalog_bytes{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}",
+              "expr": "postgres_schema_system_catalog_bytes{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"}",
               "interval": "",
               "legendFormat": "{{ database }}",
               "range": true,
@@ -8874,7 +8850,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 134
+            "y": 214
           },
           "id": 57,
           "options": {
@@ -8891,16 +8867,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_seq_tup_read_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
+              "expr": "topk(5, rate(postgres_table_seq_tup_read_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -8972,7 +8948,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 134
+            "y": 214
           },
           "id": 60,
           "options": {
@@ -8989,16 +8965,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_tuples_inserted_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
+              "expr": "topk(5, rate(postgres_table_tuples_inserted_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -9070,7 +9046,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 142
+            "y": 222
           },
           "id": 89,
           "options": {
@@ -9087,16 +9063,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_seq_scan_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
+              "expr": "topk(5, rate(postgres_table_seq_scan_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -9168,7 +9144,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 142
+            "y": 222
           },
           "id": 59,
           "options": {
@@ -9185,16 +9161,16 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.5.0-219443",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_tuples_updated_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
+              "expr": "topk(5, rate(postgres_table_tuples_updated_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -9222,7 +9198,6 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
-                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -9266,7 +9241,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 150
+            "y": 230
           },
           "id": 58,
           "options": {
@@ -9277,22 +9252,21 @@
               "showLegend": true
             },
             "tooltip": {
-              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "7.5.7",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, postgres_table_tuples_dead_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"})",
+              "expr": "topk(5, postgres_table_tuples_dead_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"})",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -9320,7 +9294,6 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
-                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -9364,7 +9337,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 150
+            "y": 230
           },
           "id": 61,
           "options": {
@@ -9375,22 +9348,21 @@
               "showLegend": true
             },
             "tooltip": {
-              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "7.5.7",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_tuples_deleted_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
+              "expr": "topk(5, rate(postgres_table_tuples_deleted_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -9418,7 +9390,6 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
-                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -9462,7 +9433,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 158
+            "y": 238
           },
           "id": 94,
           "options": {
@@ -9473,22 +9444,21 @@
               "showLegend": true
             },
             "tooltip": {
-              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "7.5.7",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(10, postgres_table_tuples_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"})",
+              "expr": "topk(10, postgres_table_tuples_total{instance=\"$instance\",service_id=\"$postgres\",database=~\"$database\"})",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -9551,7 +9521,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 158
+            "y": 238
           },
           "id": 93,
           "options": {
@@ -9566,16 +9536,16 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.6.0-227265",
+          "pluginVersion": "11.1.0",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${ds}"
+                "uid": "${DS_VICTORIAMETRICS}"
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by (database, schema, table, index) (postgres_index_scans_total{hostname=\"$hostname\",service_id=\"$postgres\",isvalid=\"false\",database=~\"$database\"})",
+              "expr": "sum by (database, schema, table, index) (postgres_index_scans_total{instance=\"$instance\",service_id=\"$postgres\",isvalid=\"false\",database=~\"$database\"})",
               "format": "table",
               "instant": true,
               "interval": "",
@@ -9631,19 +9601,15 @@
       "type": "row"
     }
   ],
-  "preload": false,
   "refresh": "1m",
-  "schemaVersion": 42,
+  "schemaVersion": 40,
   "tags": [
     "pgSCV"
   ],
   "templating": {
     "list": [
       {
-        "current": {
-          "text": "${ds}",
-          "value": "${ds}"
-        },
+        "current": {},
         "includeAll": false,
         "label": "DS",
         "name": "ds",
@@ -9655,22 +9621,19 @@
       },
       {
         "allValue": ".*",
-        "current": {
-          "text": "localhost:9890",
-          "value": "localhost:9890"
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${ds}"
+          "uid": "${DS_VICTORIAMETRICS}"
         },
-        "definition": "label_values(pgscv_services_registered_total{service=\"postgres\"},hostname)",
+        "definition": "label_values(pgscv_services_registered_total{service=\"postgres\"},instance)",
         "includeAll": false,
-        "label": "Hostname",
-        "name": "hostname",
+        "label": "Instance",
+        "name": "instance",
         "options": [],
         "query": {
           "qryType": 1,
-          "query": "label_values(pgscv_services_registered_total{service=\"postgres\"},hostname)",
+          "query": "label_values(pgscv_services_registered_total{service=\"postgres\"},instance)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -9678,46 +9641,19 @@
         "type": "query"
       },
       {
-        "current": {
-          "text": "",
-          "value": ""
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${ds}"
+          "uid": "${DS_VICTORIAMETRICS}"
         },
-        "definition": "label_values(pgscv_services_registered_total{service=\"postgres\", hostname=\"$hostname\"},provider)",
-        "description": "",
-        "includeAll": false,
-        "label": "Provider",
-        "name": "provider",
-        "options": [],
-        "query": {
-          "qryType": 1,
-          "query": "label_values(pgscv_services_registered_total{service=\"postgres\", hostname=\"$hostname\"},provider)",
-          "refId": "PrometheusVariableQueryEditor-VariableQuery"
-        },
-        "refresh": 1,
-        "regex": "",
-        "type": "query"
-      },
-      {
-        "current": {
-          "text": "postgres",
-          "value": "postgres"
-        },
-        "datasource": {
-          "type": "prometheus",
-          "uid": "${ds}"
-        },
-        "definition": "label_values(pgscv_services_registered_total{hostname=\"$hostname\", service=\"postgres\", provider=\"$provider\"},service_id)",
+        "definition": "label_values(pgscv_services_registered_total{instance=\"$instance\", service=\"postgres\"},service_id)",
         "includeAll": false,
         "label": "PostgreSQL",
         "name": "postgres",
         "options": [],
         "query": {
           "qryType": 1,
-          "query": "label_values(pgscv_services_registered_total{hostname=\"$hostname\", service=\"postgres\", provider=\"$provider\"},service_id)",
+          "query": "label_values(pgscv_services_registered_total{instance=\"$instance\", service=\"postgres\"},service_id)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -9725,19 +9661,12 @@
         "type": "query"
       },
       {
-        "current": {
-          "text": [
-            "All"
-          ],
-          "value": [
-            "$__all"
-          ]
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${ds}"
+          "uid": "${DS_VICTORIAMETRICS}"
         },
-        "definition": "label_values(postgres_database_size_bytes{hostname=\"$hostname\", provider=\"$provider\", service_id=\"$postgres\"},database)",
+        "definition": "label_values(postgres_database_size_bytes{instance=\"$instance\"},database)",
         "includeAll": true,
         "label": "Database",
         "multi": true,
@@ -9745,7 +9674,7 @@
         "options": [],
         "query": {
           "qryType": 1,
-          "query": "label_values(postgres_database_size_bytes{hostname=\"$hostname\", provider=\"$provider\", service_id=\"$postgres\"},database)",
+          "query": "label_values(postgres_database_size_bytes{instance=\"$instance\"},database)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -9753,102 +9682,33 @@
         "type": "query"
       },
       {
-        "allValue": "postgres",
-        "allowCustomValue": false,
         "current": {
           "text": [
-            "All"
+            "pgscv"
           ],
           "value": [
-            "$__all"
+            "pgscv"
           ]
         },
-        "datasource": {
-          "type": "prometheus",
-          "uid": "${ds}"
-        },
-        "definition": "label_values(postgres_statements_calls_total{hostname=\"$hostname\", provider=\"$provider\", service_id=\"$postgres\"},user)",
-        "includeAll": true,
+        "description": "Exclude users",
+        "includeAll": false,
         "label": "Exclude",
         "multi": true,
         "name": "exclude",
-        "options": [],
-        "query": {
-          "qryType": 1,
-          "query": "label_values(postgres_statements_calls_total{hostname=\"$hostname\", provider=\"$provider\", service_id=\"$postgres\"},user)",
-          "refId": "PrometheusVariableQueryEditor-VariableQuery"
-        },
-        "refresh": 1,
-        "regex": "",
-        "sort": 1,
-        "type": "query"
-      },
-      {
-        "auto": true,
-        "auto_count": 200,
-        "auto_min": "1s",
-        "current": {
-          "text": "1m",
-          "value": "1m"
-        },
-        "description": "",
-        "label": "Interval",
-        "name": "interval",
         "options": [
           {
             "selected": false,
-            "text": "15s",
-            "value": "15s"
-          },
-          {
-            "selected": false,
-            "text": "30s",
-            "value": "30s"
+            "text": "postgres",
+            "value": "postgres"
           },
           {
             "selected": true,
-            "text": "1m",
-            "value": "1m"
-          },
-          {
-            "selected": false,
-            "text": "5m",
-            "value": "5m"
-          },
-          {
-            "selected": false,
-            "text": "15m",
-            "value": "15m"
-          },
-          {
-            "selected": false,
-            "text": "1h",
-            "value": "1h"
-          },
-          {
-            "selected": false,
-            "text": "6h",
-            "value": "6h"
-          },
-          {
-            "selected": false,
-            "text": "1d",
-            "value": "1d"
+            "text": "pgscv",
+            "value": "pgscv"
           }
         ],
-        "query": "15s,30s,1m,5m,15m,1h,6h,1d",
-        "refresh": 2,
-        "type": "interval"
-      },
-      {
-        "baseFilters": [],
-        "datasource": {
-          "type": "prometheus",
-          "uid": "${ds}"
-        },
-        "filters": [],
-        "name": "Filter",
-        "type": "adhoc"
+        "query": "postgres,pgscv",
+        "type": "custom"
       }
     ]
   },
@@ -9862,5 +9722,6 @@
   "timezone": "",
   "title": "pgSCV: PostgreSQL",
   "uid": "N6PwjKeGz",
-  "version": 1
+  "version": 37,
+  "weekStart": ""
 }
