@@ -80,9 +80,9 @@
   };
 
   environment.etc."alloy/kea.alloy".text = ''
-    scrape_url "kea" {
+    scrape_local "kea" {
       name = "kea"
-      url  = "localhost:9547"
+      port = 9547
     }
   '';
 

@@ -27,9 +27,9 @@
   };
 
   environment.etc."alloy/bitmagnet.alloy".text = ''
-    scrape_url "bitmagnet" {
+    scrape_local "bitmagnet" {
       name = "bitmagnet"
-      url  = "localhost:3333"
+      port = 3333
     }
   '';
 }

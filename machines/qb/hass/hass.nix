@@ -112,10 +112,10 @@
   };
 
   environment.etc."alloy/hass.alloy".text = ''
-    scrape_url "hass" {
+    scrape_local "hass" {
       name = "hass"
       metrics_path = "/api/prometheus"
-      url = "localhost:8123"
+      port = 8123
     }
   '';
 

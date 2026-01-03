@@ -110,9 +110,9 @@
   };
 
   environment.etc."alloy/scd4x.alloy".text = ''
-    scrape_url "scd4x" {
+    scrape_local "scd4x" {
       name = "scd4x"
-      url  = "localhost:9099"
+      port = 9099
     }
   '';
 }

@@ -27,9 +27,9 @@
   };
 
   environment.etc."alloy/miniflux.alloy".text = ''
-    scrape_url "miniflux" {
+    scrape_local "miniflux" {
       name = "miniflux"
-      url  = "localhost:7373"
+      port = 7373
     }
   '';
 

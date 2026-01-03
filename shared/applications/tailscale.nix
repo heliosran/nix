@@ -14,9 +14,11 @@
   networking.firewall.allowedUDPPorts = [ config.services.tailscale.port ];
 
   environment.etc."alloy/tailscale.alloy".text = ''
-    scrape_url "tailscale" {
+    scrape "tailscale" {
       name = "tailscale"
-      url  = "100.100.100.100"
+      targets = [
+        {"__address__" = "100.100.100.100", "instance" = constants.hostname},
+      ]
     }
   '';
 }

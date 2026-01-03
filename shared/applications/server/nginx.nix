@@ -80,9 +80,9 @@
     };
 
     environment.etc."alloy/nginx.alloy".text = ''
-      scrape_url "nginx" {
+      scrape_local "nginx" {
         name = "nginx"
-        url  = "localhost:9004"
+        port = 9004
       }
     '';
 

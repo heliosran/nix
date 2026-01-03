@@ -92,14 +92,14 @@
   };
 
   environment.etc."alloy/livekit.alloy".text = ''
-    scrape_url "livekit" {
+    scrape_local "livekit" {
       name = "livekit"
-      url  = "localhost:7883"
+      port = 7883
     }
 
-    scrape_url "livekit_ingress" {
+    scrape_local "livekit_ingress" {
       name = "livekit_ingress"
-      url  = "localhost:7884"
+      port = 7884
     }
   '';
 

@@ -112,9 +112,9 @@
   };
 
   environment.etc."alloy/unbound.alloy".text = ''
-    scrape_url "unbound" {
+    scrape_local "unbound" {
       name = "unbound"
-      url  = "localhost:9167"
+      port = 9167
     }
   '';
 

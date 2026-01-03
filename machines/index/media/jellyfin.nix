@@ -19,9 +19,9 @@
   };
 
   environment.etc."alloy/jellyfin.alloy".text = ''
-    scrape_url "jellyfin" {
+    scrape_local "jellyfin" {
       name = "jellyfin"
-      url  = "localhost:8096"
+      port = 8096
     }
   '';
 }

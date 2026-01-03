@@ -7,9 +7,9 @@
   services.ecuador.enable = true;
 
   environment.etc."alloy/ecuador.alloy".text = ''
-    scrape_url "ecuador" {
+    scrape_local "ecuador" {
       name = "ecuador"
-      url  = "localhost:9009"
+      port = 9009
     }
   '';
 }

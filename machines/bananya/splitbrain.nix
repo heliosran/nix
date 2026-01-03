@@ -121,9 +121,9 @@
   };
 
   environment.etc."alloy/splitbrain.alloy".text = ''
-    scrape_url "splitbrain" {
+    scrape_local "splitbrain" {
       name = "splitbrain"
-      url  = "localhost:53535"
+      port = 53535
     }
   '';
 }

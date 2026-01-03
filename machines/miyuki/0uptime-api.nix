@@ -58,9 +58,9 @@
   };
 
   environment.etc."alloy/api.alloy".text = ''
-    scrape_url "zero_uptime_api" {
+    scrape_local "zero_uptime_api" {
       name = "zero-uptime-api"
-      url  = "localhost:9006"
+      port = 9006
     }
   '';
 }
