@@ -12,10 +12,22 @@
         "iconColor": "rgba(0, 211, 255, 1)",
         "name": "Annotations & Alerts",
         "type": "dashboard"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${ds}"
+        },
+        "enable": true,
+        "expr": "sum(changes(postgres_start_time_seconds{hostname=\"$hostname\",service_id=\"$postgres\"}[$__interval])) by(hostname, service_id)",
+        "hide": false,
+        "iconColor": "yellow",
+        "name": "restarts",
+        "textFormat": "{{service_id}} restarted"
       }
     ]
   },
-  "description": "PostgreSQL dashboard for pgSCV metrics (Prometheus version, pgSCV 0.12.0 edition)",
+  "description": "PostgreSQL dashboard for pgSCV metrics (Prometheus version, pgSCV v1.0.0 edition)",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -45,7 +57,7 @@
       "title": "pgSCV Wiki",
       "tooltip": "",
       "type": "link",
-      "url": " https://github.com/CHERTS/pgscv/wiki"
+      "url": " https://github.com/cherts/pgscv/wiki"
     },
     {
       "asDropdown": false,
@@ -57,7 +69,7 @@
       "title": "Found a bug?",
       "tooltip": "",
       "type": "link",
-      "url": " https://github.com/CHERTS/pgscv/issues"
+      "url": " https://github.com/cherts/pgscv/issues"
     }
   ],
   "panels": [
@@ -141,7 +153,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -227,7 +239,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -307,7 +319,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -316,7 +328,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}[1m]))",
+          "expr": "sum(rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}[$interval]))",
           "instant": true,
           "interval": "",
           "legendFormat": "statements",
@@ -342,7 +354,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "yellow",
@@ -383,7 +396,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -392,7 +405,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(rate(postgres_log_messages_total{level!=\"log\",hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))",
+          "expr": "sum(rate(postgres_log_messages_total{level!=\"log\",hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
           "instant": false,
           "interval": "",
           "legendFormat": "response time",
@@ -459,7 +472,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -468,7 +481,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(rate(postgres_statements_time_seconds_all_total{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}[1m])) / sum(rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}[1m]))",
+          "expr": "sum(rate(postgres_statements_time_seconds_all_total{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}[$interval])) / sum(rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}[$interval]))",
           "instant": false,
           "interval": "",
           "legendFormat": "response time",
@@ -494,7 +507,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "yellow",
@@ -535,7 +549,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -570,7 +584,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "#EAB839",
@@ -615,7 +630,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -650,7 +665,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -687,7 +703,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -696,7 +712,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "count(postgres_index_scans_total{hostname=\"$hostname\",service_id=\"$postgres\",isvalid=\"false\"})",
+          "expr": "count(postgres_index_scans_total{hostname=\"$hostname\",service_id=\"$postgres\",isvalid=\"false\"}) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -722,7 +738,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -759,7 +776,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -768,7 +785,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "count(postgres_replication_slot_wal_retain_bytes{hostname=\"$hostname\",service_id=\"$postgres\",active=\"false\"})",
+          "expr": "count(postgres_replication_slot_wal_retain_bytes{hostname=\"$hostname\",service_id=\"$postgres\",active=\"false\"}) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -794,7 +811,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "yellow",
@@ -839,7 +857,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -848,7 +866,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_xact_rollbacks_total{hostname=\"$hostname\",service_id=\"$postgres\",database!~\"^$exclude$\",user!~\"^$exclude$\"}[1m]))",
+          "expr": "sum(increase(postgres_database_xact_rollbacks_total{hostname=\"$hostname\",service_id=\"$postgres\",database!~\"^$exclude$\",user!~\"^$exclude$\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -874,7 +892,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -911,7 +930,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -920,7 +939,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_conflicts_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))",
+          "expr": "sum(increase(postgres_database_conflicts_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -946,7 +965,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -983,7 +1003,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -992,7 +1012,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_deadlocks_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))",
+          "expr": "sum(increase(postgres_database_deadlocks_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -1018,7 +1038,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "red",
@@ -1055,7 +1076,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -1064,7 +1085,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_checksum_failures_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))",
+          "expr": "sum(increase(postgres_database_checksum_failures_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -1090,7 +1111,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "yellow",
@@ -1135,7 +1157,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -1144,7 +1166,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum(increase(postgres_database_sessions_total{hostname=\"$hostname\",service_id=\"$postgres\",reason=~\"abandoned|fatal|killed\",database!~\"^$exclude$\"}[1m]))",
+          "expr": "sum(increase(postgres_database_sessions_total{hostname=\"$hostname\",service_id=\"$postgres\",reason=~\"abandoned|fatal|killed\",database!~\"^$exclude$\"}[1m])) or on() vector(0)",
           "instant": false,
           "interval": "",
           "legendFormat": "count",
@@ -1191,7 +1213,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": 0
               },
               {
                 "color": "light-blue",
@@ -1228,7 +1251,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "11.6.0-227265",
+      "pluginVersion": "12.3.1",
       "targets": [
         {
           "datasource": {
@@ -1237,7 +1260,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum by (service_id) (postgres_activity_vacuums_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"})",
+          "expr": "sum by (service_id) (postgres_activity_vacuums_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"}) or on() vector(0)",
           "instant": true,
           "interval": "",
           "legendFormat": "vacuum",
@@ -1245,6 +1268,233 @@
         }
       ],
       "title": "Vacuum",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "description": "Total number of SSL connections.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "#EAB839",
+                "value": 100
+              },
+              {
+                "color": "orange",
+                "value": 500
+              },
+              {
+                "color": "red",
+                "value": 1200
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 12,
+        "y": 11
+      },
+      "id": 128,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "sum(postgres_stat_ssl_conn_number{hostname=\"$hostname\",service_id=\"$postgres\",user!~\"^$exclude$\"}) or on() vector(0)",
+          "instant": false,
+          "interval": "",
+          "legendFormat": "response time",
+          "refId": "A"
+        }
+      ],
+      "title": "SSL connections",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "description": "Number of times an error occurred during the initial table synchronization (use logical replication).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 16,
+        "y": 11
+      },
+      "id": 125,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "sum(increase(postgres_stat_subscription_error_count{hostname=\"$hostname\",service_id=\"$postgres\",type=\"sync\"}[1m])) or on() vector(0)",
+          "instant": false,
+          "interval": "",
+          "legendFormat": "sync",
+          "refId": "A"
+        }
+      ],
+      "title": "Subscription errors (sync)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${ds}"
+      },
+      "description": "Number of times an error occurred while applying changes (use logical replication).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 20,
+        "y": 11
+      },
+      "id": 124,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "sum(increase(postgres_stat_subscription_error_count{hostname=\"$hostname\",service_id=\"$postgres\",type=\"apply\"}[1m])) or on() vector(0)",
+          "instant": false,
+          "interval": "",
+          "legendFormat": "apply",
+          "refId": "A"
+        }
+      ],
+      "title": "Subscription errors (apply)",
       "type": "stat"
     },
     {
@@ -1360,7 +1610,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
+              "expr": "sum(rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval]))",
               "interval": "",
               "legendFormat": "statements",
               "range": true,
@@ -1373,7 +1623,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(rate(postgres_database_xact_commits_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
+              "expr": "sum(rate(postgres_database_xact_commits_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval]))",
               "hide": false,
               "interval": "",
               "legendFormat": "commits",
@@ -1387,7 +1637,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(rate(postgres_database_xact_rollbacks_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m]))",
+              "expr": "sum(rate(postgres_database_xact_rollbacks_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval]))",
               "hide": false,
               "interval": "",
               "legendFormat": "rollbacks",
@@ -2118,6 +2368,7 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "bars",
                 "fillOpacity": 100,
                 "gradientMode": "none",
@@ -2221,7 +2472,7 @@
             "h": 8,
             "w": 9,
             "x": 0,
-            "y": 2213
+            "y": 634
           },
           "id": 78,
           "options": {
@@ -2232,12 +2483,13 @@
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "7.5.7",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -2245,7 +2497,7 @@
                 "uid": "${ds}"
               },
               "editorMode": "code",
-              "expr": "sum by (level) (increase(postgres_log_messages_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))",
+              "expr": "sum by (level) (increase(postgres_log_messages_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
               "instant": false,
               "legendFormat": "__auto",
               "range": true,
@@ -2273,6 +2525,7 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -2332,7 +2585,7 @@
             "h": 8,
             "w": 9,
             "x": 9,
-            "y": 2213
+            "y": 634
           },
           "id": 80,
           "options": {
@@ -2343,12 +2596,13 @@
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "7.5.7",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -2358,7 +2612,7 @@
               "editorMode": "code",
               "expr": "postgres_log_directory_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
               "instant": false,
-              "legendFormat": "__auto",
+              "legendFormat": "{{path}}",
               "range": true,
               "refId": "A"
             }
@@ -2399,10 +2653,10 @@
             "overrides": []
           },
           "gridPos": {
-            "h": 5,
+            "h": 8,
             "w": 6,
             "x": 18,
-            "y": 2213
+            "y": 634
           },
           "id": 83,
           "options": {
@@ -2417,7 +2671,7 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.0.0",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -2524,7 +2778,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 1251
+            "y": 67
           },
           "id": 19,
           "options": {
@@ -2541,7 +2795,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -2550,7 +2804,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, (rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
+              "expr": "topk(5, (rate(postgres_statements_calls_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
               "interval": "",
               "legendFormat": "{{database}}/{{user}}/{{query}}",
               "range": true,
@@ -2621,7 +2875,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 1251
+            "y": 67
           },
           "id": 20,
           "options": {
@@ -2638,7 +2892,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -2647,7 +2901,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, (rate(postgres_statements_rows_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
+              "expr": "topk(5, (rate(postgres_statements_rows_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
               "interval": "",
               "legendFormat": "{{database}}/{{user}}/{{query}}",
               "range": true,
@@ -2719,7 +2973,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 1779
+            "y": 75
           },
           "id": 21,
           "options": {
@@ -2736,7 +2990,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -2745,7 +2999,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, (rate(postgres_statements_time_seconds_all_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
+              "expr": "topk(5, (rate(postgres_statements_time_seconds_all_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
               "interval": "",
               "legendFormat": "{{database}}/{{user}}/{{query}}",
               "range": true,
@@ -2817,7 +3071,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 1779
+            "y": 75
           },
           "id": 22,
           "options": {
@@ -2834,7 +3088,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -2843,7 +3097,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, sum without (mode) (rate(postgres_statements_time_seconds_total{mode=~\"ioread|iowrite\",hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[1m])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
+              "expr": "topk(5, sum without (mode) (rate(postgres_statements_time_seconds_total{mode=~\"ioread|iowrite\",hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}[$interval])) + on(database,user,queryid) group_left(query) (0 * postgres_statements_query_info{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\",user!~\"^$exclude$\"}))",
               "interval": "",
               "legendFormat": "{{database}}/{{user}}/{{query}}",
               "range": true,
@@ -2928,7 +3182,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 1180
+            "y": 660
           },
           "id": 27,
           "options": {
@@ -2945,7 +3199,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -3023,7 +3277,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 1180
+            "y": 660
           },
           "id": 28,
           "options": {
@@ -3040,7 +3294,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -3118,7 +3372,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 1188
+            "y": 668
           },
           "id": 26,
           "options": {
@@ -3135,7 +3389,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -3230,7 +3484,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 1188
+            "y": 668
           },
           "id": 29,
           "options": {
@@ -3247,7 +3501,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -3256,7 +3510,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(increase(postgres_database_deadlocks_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))",
+              "expr": "sum(increase(postgres_database_deadlocks_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
               "interval": "",
               "legendFormat": "deadlocks",
               "range": true,
@@ -3298,6 +3552,7 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -3341,7 +3596,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 1872
+            "y": 465
           },
           "id": 41,
           "options": {
@@ -3352,12 +3607,13 @@
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "7.5.7",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -3392,6 +3648,7 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -3435,7 +3692,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 1872
+            "y": 465
           },
           "id": 38,
           "options": {
@@ -3446,12 +3703,13 @@
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "7.5.7",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -3480,6 +3738,251 @@
         "x": 0,
         "y": 21
       },
+      "id": 126,
+      "panels": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "center",
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "filterable": true,
+                "inspect": false
+              },
+              "links": [],
+              "mappings": [],
+              "max": 2.5,
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#346f36cc"
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": "/.*LSN/"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "hex"
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": "/.*Time/"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "dateTimeAsLocal"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 24,
+            "x": 0,
+            "y": 466
+          },
+          "id": 127,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": [
+                "sum"
+              ],
+              "show": false
+            },
+            "showHeader": true
+          },
+          "pluginVersion": "11.6.0-227265",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "max by (subname) (postgres_stat_subscription_id{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "format": "table",
+              "hide": true,
+              "instant": true,
+              "interval": "",
+              "legendFormat": "",
+              "queryType": "measurements",
+              "refId": "E"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "max by (subname) (postgres_stat_subscription_pid{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "format": "table",
+              "hide": true,
+              "instant": true,
+              "interval": "",
+              "legendFormat": "",
+              "queryType": "measurements",
+              "refId": "F"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "max by (subname) (postgres_stat_subscription_received_lsn{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "format": "table",
+              "hide": false,
+              "instant": true,
+              "interval": "",
+              "legendFormat": "",
+              "queryType": "measurements",
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "exemplar": false,
+              "expr": "max by (subname) (postgres_stat_subscription_reported_lsn{hostname=\"$hostname\",service_id=\"$postgres\"})",
+              "format": "table",
+              "hide": false,
+              "instant": true,
+              "interval": "",
+              "legendFormat": "",
+              "queryType": "measurements",
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "max by (subname) (postgres_stat_subscription_msg_send_time{hostname=\"$hostname\",service_id=\"$postgres\"}) * 1000",
+              "format": "table",
+              "hide": false,
+              "instant": true,
+              "interval": "",
+              "legendFormat": "",
+              "queryType": "measurements",
+              "refId": "C"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "max by (subname) (postgres_stat_subscription_msg_recv_time{hostname=\"$hostname\",service_id=\"$postgres\"}) * 1000",
+              "format": "table",
+              "hide": false,
+              "instant": true,
+              "interval": "",
+              "legendFormat": "",
+              "queryType": "measurements",
+              "refId": "D"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "max by (subname) (postgres_stat_subscription_reported_time{hostname=\"$hostname\",service_id=\"$postgres\"}) * 1000",
+              "format": "table",
+              "hide": false,
+              "instant": true,
+              "interval": "",
+              "legendFormat": "",
+              "queryType": "measurements",
+              "refId": "G"
+            }
+          ],
+          "title": "",
+          "transformations": [
+            {
+              "id": "seriesToColumns",
+              "options": {
+                "byField": "subname"
+              }
+            },
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {
+                  "Time": true,
+                  "Time 1": true,
+                  "Time 2": true,
+                  "Time 3": true,
+                  "Time 4": true,
+                  "Time 5": true,
+                  "Time 6": true,
+                  "Time 7": true,
+                  "Value #C": false
+                },
+                "includeByName": {},
+                "indexByName": {},
+                "renameByName": {
+                  "Value #A": "ReceiveLSN",
+                  "Value #B": "ReportedLSN",
+                  "Value #C": "MsgSendTime",
+                  "Value #D": "MsgRecvTime",
+                  "Value #E": "SubID",
+                  "Value #F": "SubPID",
+                  "Value #G": "ReportedTime",
+                  "subname": "Subscription"
+                }
+              }
+            }
+          ],
+          "type": "table"
+        }
+      ],
+      "title": "Logical replication",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 22
+      },
       "id": 37,
       "panels": [
         {
@@ -3487,7 +3990,7 @@
             "type": "prometheus",
             "uid": "${ds}"
           },
-          "description": "Amount of WAL generated or received by Postgres hostname.",
+          "description": "Amount of WAL generated or received by Postgres instance.",
           "fieldConfig": {
             "defaults": {
               "color": {
@@ -3500,6 +4003,7 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -3558,7 +4062,7 @@
             "h": 8,
             "w": 9,
             "x": 0,
-            "y": 2201
+            "y": 327
           },
           "id": 33,
           "options": {
@@ -3569,22 +4073,25 @@
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "7.5.7",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
                 "uid": "${ds}"
               },
+              "editorMode": "code",
               "exemplar": true,
-              "expr": "rate(postgres_wal_written_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])",
+              "expr": "rate(postgres_wal_written_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
               "interval": "",
               "legendFormat": "WAL",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -3609,6 +4116,7 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -3650,7 +4158,7 @@
               {
                 "matcher": {
                   "id": "byName",
-                  "options": "size"
+                  "options": "WAL size"
                 },
                 "properties": [
                   {
@@ -3661,6 +4169,62 @@
                     }
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Limit by max_wal_size"
+                },
+                "properties": [
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 2
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 0
+                  },
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineStyle",
+                    "value": {
+                      "dash": [
+                        10,
+                        10
+                      ],
+                      "fill": "dash"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Limit by max_slot_wal_keep_size"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "red",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 2
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 0
+                  }
+                ]
               }
             ]
           },
@@ -3668,7 +4232,7 @@
             "h": 8,
             "w": 9,
             "x": 9,
-            "y": 2201
+            "y": 327
           },
           "id": 35,
           "options": {
@@ -3679,23 +4243,52 @@
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "7.5.7",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
                 "uid": "${ds}"
               },
+              "editorMode": "code",
               "exemplar": true,
               "expr": "postgres_wal_directory_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
               "interval": "",
-              "legendFormat": "size",
+              "legendFormat": "WAL size",
+              "range": true,
               "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "expr": "postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=\"max_wal_size\"}",
+              "hide": false,
+              "instant": false,
+              "legendFormat": "Limit by max_wal_size",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "expr": "postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=\"max_slot_wal_keep_size\"}",
+              "hide": false,
+              "instant": false,
+              "legendFormat": "Limit by max_slot_wal_keep_size",
+              "range": true,
+              "refId": "C"
             }
           ],
           "title": "WAL directory size",
@@ -3737,7 +4330,7 @@
             "h": 8,
             "w": 6,
             "x": 18,
-            "y": 2201
+            "y": 327
           },
           "id": 87,
           "options": {
@@ -3752,7 +4345,7 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.1.0",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -3806,7 +4399,337 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 22
+        "y": 23
+      },
+      "id": 44,
+      "panels": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "description": "Total amount of WAL segments (in bytes) which are not archived yet.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "bytes"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 488
+          },
+          "id": 34,
+          "options": {
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.0-227265",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "exemplar": true,
+              "expr": "postgres_archiver_lag_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
+              "interval": "",
+              "legendFormat": "bytes",
+              "refId": "A"
+            }
+          ],
+          "title": "WAL archiving lag, bytes",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "description": "Total amount of WAL segments processed per minute.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "bytes"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 488
+          },
+          "id": 42,
+          "options": {
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.0-227265",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "increase(postgres_archiver_archived_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
+              "interval": "",
+              "legendFormat": "archived",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "increase(postgres_archiver_failed_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "failed",
+              "range": true,
+              "refId": "B"
+            }
+          ],
+          "title": "WAL archiving, per minute",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "description": "Important: when WAL archiving is disabled, metrics will not be collected.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "color-text"
+                },
+                "filterable": false,
+                "inspect": false
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "none"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "name"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 220
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 520
+          },
+          "id": 85,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": [
+                "sum"
+              ],
+              "show": false
+            },
+            "showHeader": true
+          },
+          "pluginVersion": "11.6.0-227265",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "exemplar": false,
+              "expr": "sum by (name,setting) (postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=~\"archive_.+\"})",
+              "format": "table",
+              "instant": true,
+              "interval": "",
+              "legendFormat": "",
+              "refId": "A"
+            }
+          ],
+          "title": "WAL archiving settings",
+          "transformations": [
+            {
+              "id": "filterFieldsByName",
+              "options": {
+                "include": {
+                  "names": [
+                    "name",
+                    "setting"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {},
+                "includeByName": {},
+                "indexByName": {},
+                "renameByName": {
+                  "name": "Name",
+                  "setting": "Value"
+                }
+              }
+            }
+          ],
+          "type": "table"
+        }
+      ],
+      "title": "WAL archiving",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 24
       },
       "id": 50,
       "panels": [
@@ -3911,6 +4834,33 @@
                     }
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Limit by autovacuum_max_workers"
+                },
+                "properties": [
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 2
+                  },
+                  {
+                    "id": "custom.drawStyle",
+                    "value": "line"
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 0
+                  },
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-red",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -3918,7 +4868,7 @@
             "h": 8,
             "w": 9,
             "x": 0,
-            "y": 47
+            "y": 489
           },
           "id": 46,
           "options": {
@@ -3942,11 +4892,26 @@
                 "type": "prometheus",
                 "uid": "${ds}"
               },
+              "editorMode": "code",
               "exemplar": true,
               "expr": "postgres_activity_vacuums_in_flight{hostname=\"$hostname\",service_id=\"$postgres\"}",
               "interval": "",
               "legendFormat": "{{ type }}",
+              "range": true,
               "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "expr": "postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=\"autovacuum_max_workers\"}",
+              "hide": false,
+              "instant": false,
+              "legendFormat": "Limit by autovacuum_max_workers",
+              "range": true,
+              "refId": "B"
             }
           ],
           "title": "Vacuums",
@@ -4014,7 +4979,7 @@
             "h": 8,
             "w": 9,
             "x": 9,
-            "y": 47
+            "y": 489
           },
           "id": 47,
           "options": {
@@ -4038,10 +5003,12 @@
                 "type": "prometheus",
                 "uid": "${ds}"
               },
+              "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, increase(postgres_table_maintenance_total{type=\"autovacuum\",hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))",
+              "expr": "topk(5, increase(postgres_table_maintenance_total{type=\"autovacuum\",hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
               "interval": "",
               "legendFormat": "{{ table }}",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -4084,7 +5051,7 @@
             "h": 8,
             "w": 6,
             "x": 18,
-            "y": 47
+            "y": 489
           },
           "id": 86,
           "options": {
@@ -4251,7 +5218,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 55
+            "y": 497
           },
           "id": 48,
           "options": {
@@ -4395,7 +5362,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 63
+            "y": 505
           },
           "id": 88,
           "options": {
@@ -4441,7 +5408,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 23
+        "y": 25
       },
       "id": 55,
       "panels": [
@@ -4535,9 +5502,9 @@
           },
           "gridPos": {
             "h": 8,
-            "w": 12,
+            "w": 9,
             "x": 0,
-            "y": 1256
+            "y": 338
           },
           "id": 52,
           "options": {
@@ -4554,17 +5521,19 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
                 "type": "prometheus",
                 "uid": "${ds}"
               },
+              "editorMode": "code",
               "exemplar": true,
-              "expr": "increase(postgres_checkpoints_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])",
+              "expr": "increase(postgres_checkpoints_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
               "interval": "",
               "legendFormat": "{{ checkpoint }}",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -4706,9 +5675,9 @@
           },
           "gridPos": {
             "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 1256
+            "w": 9,
+            "x": 9,
+            "y": 338
           },
           "id": 53,
           "options": {
@@ -4725,7 +5694,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -4734,7 +5703,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "rate(postgres_written_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])",
+              "expr": "rate(postgres_written_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
               "interval": "",
               "legendFormat": "{{ process }}",
               "range": true,
@@ -4745,11 +5714,13 @@
                 "type": "prometheus",
                 "uid": "${ds}"
               },
+              "editorMode": "code",
               "exemplar": true,
-              "expr": "rate(postgres_wal_written_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])",
+              "expr": "rate(postgres_wal_written_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval])",
               "hide": false,
               "interval": "",
               "legendFormat": "wal",
+              "range": true,
               "refId": "B"
             },
             {
@@ -4757,16 +5728,114 @@
                 "type": "prometheus",
                 "uid": "${ds}"
               },
+              "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(rate(postgres_database_temp_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))",
+              "expr": "sum(rate(postgres_database_temp_bytes_total{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))",
               "hide": false,
               "interval": "",
               "legendFormat": "tempfiles",
+              "range": true,
               "refId": "C"
             }
           ],
           "title": "Background writes",
           "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "description": "Checkpoint and bgwriter settings.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "color-text"
+                },
+                "filterable": false,
+                "inspect": false
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "none"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 6,
+            "x": 18,
+            "y": 338
+          },
+          "id": 122,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": [
+                "sum"
+              ],
+              "show": false
+            },
+            "showHeader": true
+          },
+          "pluginVersion": "11.6.0-227265",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "sum by (name,setting) (postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=~\"(bgwriter|checkpoint)_.*\"})",
+              "format": "table",
+              "instant": true,
+              "interval": "",
+              "legendFormat": "",
+              "refId": "A"
+            }
+          ],
+          "title": "Checkpoint/Bgwriter settings",
+          "transformations": [
+            {
+              "id": "filterFieldsByName",
+              "options": {
+                "include": {
+                  "names": [
+                    "name",
+                    "setting"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {},
+                "includeByName": {},
+                "indexByName": {},
+                "renameByName": {
+                  "name": "Name",
+                  "setting": "Value"
+                }
+              }
+            }
+          ],
+          "type": "table"
         }
       ],
       "title": "Background writes",
@@ -4778,7 +5847,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 24
+        "y": 26
       },
       "id": 103,
       "panels": [
@@ -4843,7 +5912,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 713
+            "y": 743
           },
           "id": 102,
           "options": {
@@ -4869,7 +5938,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
               "range": true,
@@ -4882,7 +5951,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -4896,7 +5965,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -4910,7 +5979,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -4924,7 +5993,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_read_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -4996,7 +6065,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 713
+            "y": 743
           },
           "id": 104,
           "options": {
@@ -5022,7 +6091,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
               "range": true,
@@ -5035,7 +6104,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5049,7 +6118,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5063,7 +6132,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5077,7 +6146,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_write_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -5149,7 +6218,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 753
+            "y": 751
           },
           "id": 107,
           "options": {
@@ -5175,7 +6244,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5189,7 +6258,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5203,7 +6272,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5217,7 +6286,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5231,7 +6300,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}))>0",
+              "expr": "sum(increase(postgres_stat_io_read_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -5303,7 +6372,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 753
+            "y": 751
           },
           "id": 108,
           "options": {
@@ -5329,7 +6398,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5343,7 +6412,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5357,7 +6426,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5371,7 +6440,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}))>0",
+              "expr": "sum by (backend_type,context) (increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5385,7 +6454,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum(increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}))>0",
+              "expr": "sum(increase(postgres_stat_io_write_time{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -5457,7 +6526,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 761
+            "y": 759
           },
           "id": 109,
           "options": {
@@ -5483,7 +6552,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}*8192[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval])*8192)>0",
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
               "range": true,
@@ -5496,7 +6565,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}*8192[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval])*8192)>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5510,7 +6579,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}*8192[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval])*8192)>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5524,7 +6593,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}*8192[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval])*8192)>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5538,7 +6607,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}*8192[1m]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_writebacks{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval])*8192)>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -5610,7 +6679,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 761
+            "y": 759
           },
           "id": 119,
           "options": {
@@ -5636,7 +6705,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
               "range": true,
@@ -5649,7 +6718,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5663,7 +6732,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -5677,7 +6746,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5691,7 +6760,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_extend_bytes{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -5763,7 +6832,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 769
+            "y": 767
           },
           "id": 105,
           "options": {
@@ -5789,7 +6858,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
               "range": true,
@@ -5802,7 +6871,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5816,7 +6885,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5830,7 +6899,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5844,7 +6913,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_evictions{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -5916,7 +6985,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 769
+            "y": 767
           },
           "id": 106,
           "options": {
@@ -5942,7 +7011,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
               "range": true,
@@ -5955,7 +7024,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5969,7 +7038,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5983,7 +7052,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -5997,7 +7066,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_fsyncs{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6069,7 +7138,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 777
+            "y": 775
           },
           "id": 120,
           "options": {
@@ -6095,7 +7164,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
               "range": true,
@@ -6108,7 +7177,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6122,7 +7191,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6136,7 +7205,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6150,7 +7219,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_reuses{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6222,7 +7291,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 777
+            "y": 775
           },
           "id": 110,
           "options": {
@@ -6248,7 +7317,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"autovacuum.*\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
               "range": true,
@@ -6261,7 +7330,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=~\"background.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6275,7 +7344,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"client backend\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{backend_type}}/{{context}}",
@@ -6289,7 +7358,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[1m]))>0",
+              "expr": "sum by (backend_type,context) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type=\"checkpointer\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "{{ backend_type }}/{{ context }}",
@@ -6303,7 +7372,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (backend_type) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[1m]))>0",
+              "expr": "sum by (backend_type) (rate(postgres_stat_io_hits{hostname=\"$hostname\",service_id=\"$postgres\",backend_type!~\"checkpointer|client backend.*|background.*|autovacuum.*\"}[$interval]))>0",
               "hide": false,
               "interval": "",
               "legendFormat": "Other",
@@ -6324,7 +7393,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 25
+        "y": 27
       },
       "id": 111,
       "panels": [
@@ -6389,7 +7458,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 714
+            "y": 792
           },
           "id": 117,
           "options": {
@@ -6415,7 +7484,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_flushes{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_flushes{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -6486,7 +7555,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 714
+            "y": 792
           },
           "id": 118,
           "options": {
@@ -6512,7 +7581,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_truncates{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_truncates{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -6583,7 +7652,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 722
+            "y": 800
           },
           "id": 112,
           "options": {
@@ -6609,7 +7678,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_hit{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_hit{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -6680,7 +7749,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 722
+            "y": 800
           },
           "id": 113,
           "options": {
@@ -6706,7 +7775,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_exists{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_exists{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -6777,7 +7846,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 730
+            "y": 808
           },
           "id": 114,
           "options": {
@@ -6803,7 +7872,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_read{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_read{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -6874,7 +7943,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 730
+            "y": 808
           },
           "id": 115,
           "options": {
@@ -6900,7 +7969,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_written{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_written{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -6971,7 +8040,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 738
+            "y": 816
           },
           "id": 116,
           "options": {
@@ -6997,7 +8066,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "sum by (name) (rate(postgres_stat_slru_blks_zeroed{hostname=\"$hostname\",service_id=\"$postgres\"}[1m]))>0",
+              "expr": "sum by (name) (rate(postgres_stat_slru_blks_zeroed{hostname=\"$hostname\",service_id=\"$postgres\"}[$interval]))>0",
               "interval": "",
               "legendFormat": "{{name}}",
               "range": true,
@@ -7017,7 +8086,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 26
+        "y": 28
       },
       "id": 72,
       "panels": [
@@ -7026,7 +8095,7 @@
             "type": "prometheus",
             "uid": "${ds}"
           },
-          "description": "Disk space usage by Postgres hostname.",
+          "description": "Disk space usage by Postgres instance.",
           "fieldConfig": {
             "defaults": {
               "color": {
@@ -7083,7 +8152,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 1386
+            "y": 825
           },
           "id": 65,
           "options": {
@@ -7100,7 +8169,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -7203,7 +8272,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 1386
+            "y": 825
           },
           "id": 66,
           "options": {
@@ -7220,7 +8289,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -7301,7 +8370,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 1410
+            "y": 833
           },
           "id": 69,
           "options": {
@@ -7318,7 +8387,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -7399,7 +8468,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 1410
+            "y": 833
           },
           "id": 70,
           "options": {
@@ -7416,7 +8485,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -7497,7 +8566,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 1418
+            "y": 841
           },
           "id": 67,
           "options": {
@@ -7514,7 +8583,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -7595,7 +8664,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 1418
+            "y": 841
           },
           "id": 68,
           "options": {
@@ -7612,7 +8681,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -7630,6 +8699,104 @@
           ],
           "title": "Temporary files in-flight",
           "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "description": "System catalog size in bytes.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "normal"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "bytes"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 849
+          },
+          "id": 123,
+          "options": {
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.0-227265",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "postgres_schema_system_catalog_bytes{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}",
+              "interval": "",
+              "legendFormat": "{{ database }}",
+              "range": true,
+              "refId": "A"
+            }
+          ],
+          "title": "System catalog",
+          "type": "timeseries"
         }
       ],
       "title": "Disk space usage",
@@ -7641,7 +8808,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 27
+        "y": 29
       },
       "id": 63,
       "panels": [
@@ -7707,7 +8874,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 2034
+            "y": 134
           },
           "id": 57,
           "options": {
@@ -7724,7 +8891,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -7733,7 +8900,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_seq_tup_read_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
+              "expr": "topk(5, rate(postgres_table_seq_tup_read_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -7805,7 +8972,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 2034
+            "y": 134
           },
           "id": 60,
           "options": {
@@ -7822,7 +8989,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -7831,7 +8998,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_tuples_inserted_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
+              "expr": "topk(5, rate(postgres_table_tuples_inserted_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -7903,7 +9070,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 2042
+            "y": 142
           },
           "id": 89,
           "options": {
@@ -7920,7 +9087,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -7929,7 +9096,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_seq_scan_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
+              "expr": "topk(5, rate(postgres_table_seq_scan_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -8001,7 +9168,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 2042
+            "y": 142
           },
           "id": 59,
           "options": {
@@ -8018,7 +9185,7 @@
               "sort": "desc"
             }
           },
-          "pluginVersion": "11.5.0-217209",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -8027,7 +9194,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_tuples_updated_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
+              "expr": "topk(5, rate(postgres_table_tuples_updated_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -8055,6 +9222,7 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -8098,7 +9266,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 2050
+            "y": 150
           },
           "id": 58,
           "options": {
@@ -8109,12 +9277,13 @@
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "7.5.7",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -8151,6 +9320,7 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -8194,7 +9364,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 2050
+            "y": 150
           },
           "id": 61,
           "options": {
@@ -8205,12 +9375,13 @@
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "7.5.7",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -8219,7 +9390,7 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "topk(5, rate(postgres_table_tuples_deleted_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[1m]))",
+              "expr": "topk(5, rate(postgres_table_tuples_deleted_total{hostname=\"$hostname\",service_id=\"$postgres\",database=~\"$database\"}[$interval]))",
               "interval": "",
               "legendFormat": "{{database}}/{{schema}}.{{table}}",
               "range": true,
@@ -8247,6 +9418,7 @@
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -8290,7 +9462,7 @@
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 2058
+            "y": 158
           },
           "id": 94,
           "options": {
@@ -8301,12 +9473,13 @@
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "maxHeight": 600,
               "mode": "multi",
               "sort": "desc"
             }
           },
-          "pluginVersion": "7.5.7",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -8378,7 +9551,7 @@
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 2058
+            "y": 158
           },
           "id": 93,
           "options": {
@@ -8393,7 +9566,7 @@
             },
             "showHeader": true
           },
-          "pluginVersion": "11.1.0",
+          "pluginVersion": "11.6.0-227265",
           "targets": [
             {
               "datasource": {
@@ -8456,337 +9629,11 @@
       ],
       "title": "Tables",
       "type": "row"
-    },
-    {
-      "collapsed": true,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 28
-      },
-      "id": 44,
-      "panels": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${ds}"
-          },
-          "description": "Total amount of WAL segments (in bytes) which are not archived yet.",
-          "fieldConfig": {
-            "defaults": {
-              "color": {
-                "mode": "palette-classic"
-              },
-              "custom": {
-                "axisBorderShow": false,
-                "axisCenteredZero": false,
-                "axisColorMode": "text",
-                "axisLabel": "",
-                "axisPlacement": "auto",
-                "barAlignment": 0,
-                "barWidthFactor": 0.6,
-                "drawStyle": "line",
-                "fillOpacity": 10,
-                "gradientMode": "none",
-                "hideFrom": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": false
-                },
-                "insertNulls": false,
-                "lineInterpolation": "linear",
-                "lineWidth": 1,
-                "pointSize": 5,
-                "scaleDistribution": {
-                  "type": "linear"
-                },
-                "showPoints": "never",
-                "spanNulls": false,
-                "stacking": {
-                  "group": "A",
-                  "mode": "none"
-                },
-                "thresholdsStyle": {
-                  "mode": "off"
-                }
-              },
-              "mappings": [],
-              "min": 0,
-              "thresholds": {
-                "mode": "absolute",
-                "steps": [
-                  {
-                    "color": "green"
-                  }
-                ]
-              },
-              "unit": "bytes"
-            },
-            "overrides": []
-          },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 1388
-          },
-          "id": 34,
-          "options": {
-            "legend": {
-              "calcs": [],
-              "displayMode": "list",
-              "placement": "bottom",
-              "showLegend": true
-            },
-            "tooltip": {
-              "hideZeros": false,
-              "maxHeight": 600,
-              "mode": "multi",
-              "sort": "desc"
-            }
-          },
-          "pluginVersion": "11.5.0-217209",
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${ds}"
-              },
-              "exemplar": true,
-              "expr": "postgres_archiver_lag_bytes{hostname=\"$hostname\",service_id=\"$postgres\"}",
-              "interval": "",
-              "legendFormat": "bytes",
-              "refId": "A"
-            }
-          ],
-          "title": "WAL archiving lag, bytes",
-          "type": "timeseries"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${ds}"
-          },
-          "description": "Total amount of WAL segments processed per minute.",
-          "fieldConfig": {
-            "defaults": {
-              "color": {
-                "mode": "palette-classic"
-              },
-              "custom": {
-                "axisBorderShow": false,
-                "axisCenteredZero": false,
-                "axisColorMode": "text",
-                "axisLabel": "",
-                "axisPlacement": "auto",
-                "barAlignment": 0,
-                "barWidthFactor": 0.6,
-                "drawStyle": "line",
-                "fillOpacity": 10,
-                "gradientMode": "none",
-                "hideFrom": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": false
-                },
-                "insertNulls": false,
-                "lineInterpolation": "linear",
-                "lineWidth": 1,
-                "pointSize": 5,
-                "scaleDistribution": {
-                  "type": "linear"
-                },
-                "showPoints": "never",
-                "spanNulls": false,
-                "stacking": {
-                  "group": "A",
-                  "mode": "none"
-                },
-                "thresholdsStyle": {
-                  "mode": "off"
-                }
-              },
-              "mappings": [],
-              "min": 0,
-              "thresholds": {
-                "mode": "absolute",
-                "steps": [
-                  {
-                    "color": "green"
-                  }
-                ]
-              },
-              "unit": "bytes"
-            },
-            "overrides": []
-          },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 1388
-          },
-          "id": 42,
-          "options": {
-            "legend": {
-              "calcs": [],
-              "displayMode": "list",
-              "placement": "bottom",
-              "showLegend": true
-            },
-            "tooltip": {
-              "hideZeros": false,
-              "maxHeight": 600,
-              "mode": "multi",
-              "sort": "desc"
-            }
-          },
-          "pluginVersion": "11.5.0-217209",
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${ds}"
-              },
-              "exemplar": true,
-              "expr": "increase(postgres_archiver_archived_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])",
-              "interval": "",
-              "legendFormat": "archived",
-              "refId": "A"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${ds}"
-              },
-              "exemplar": true,
-              "expr": "increase(postgres_archiver_failed_total{hostname=\"$hostname\",service_id=\"$postgres\"}[1m])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "failed",
-              "refId": "B"
-            }
-          ],
-          "title": "WAL archiving, per minute",
-          "type": "timeseries"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${ds}"
-          },
-          "description": "Important: when WAL archiving is disabled, metrics will not be collected.",
-          "fieldConfig": {
-            "defaults": {
-              "color": {
-                "mode": "thresholds"
-              },
-              "custom": {
-                "align": "auto",
-                "cellOptions": {
-                  "type": "color-text"
-                },
-                "filterable": false,
-                "inspect": false
-              },
-              "mappings": [],
-              "thresholds": {
-                "mode": "absolute",
-                "steps": [
-                  {
-                    "color": "green"
-                  }
-                ]
-              },
-              "unit": "none"
-            },
-            "overrides": [
-              {
-                "matcher": {
-                  "id": "byName",
-                  "options": "name"
-                },
-                "properties": [
-                  {
-                    "id": "custom.width",
-                    "value": 220
-                  }
-                ]
-              }
-            ]
-          },
-          "gridPos": {
-            "h": 8,
-            "w": 24,
-            "x": 0,
-            "y": 1396
-          },
-          "id": 85,
-          "options": {
-            "cellHeight": "sm",
-            "footer": {
-              "countRows": false,
-              "fields": "",
-              "reducer": [
-                "sum"
-              ],
-              "show": false
-            },
-            "showHeader": true
-          },
-          "pluginVersion": "11.5.0-217209",
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${ds}"
-              },
-              "exemplar": false,
-              "expr": "sum by (name,setting) (postgres_service_settings_info{hostname=\"$hostname\",service_id=\"$postgres\",name=~\"archive_.+\"})",
-              "format": "table",
-              "instant": true,
-              "interval": "",
-              "legendFormat": "",
-              "refId": "A"
-            }
-          ],
-          "title": "WAL archiving settings",
-          "transformations": [
-            {
-              "id": "filterFieldsByName",
-              "options": {
-                "include": {
-                  "names": [
-                    "name",
-                    "setting"
-                  ]
-                }
-              }
-            },
-            {
-              "id": "organize",
-              "options": {
-                "excludeByName": {},
-                "includeByName": {},
-                "indexByName": {},
-                "renameByName": {
-                  "name": "Name",
-                  "setting": "Value"
-                }
-              }
-            }
-          ],
-          "type": "table"
-        }
-      ],
-      "title": "WAL archiving",
-      "type": "row"
     }
   ],
   "preload": false,
   "refresh": "1m",
-  "schemaVersion": 41,
+  "schemaVersion": 42,
   "tags": [
     "pgSCV"
   ],
@@ -8794,7 +9641,7 @@
     "list": [
       {
         "current": {
-          "text": "victoriametrics",
+          "text": "${ds}",
           "value": "${ds}"
         },
         "includeAll": false,
@@ -8809,8 +9656,8 @@
       {
         "allValue": ".*",
         "current": {
-          "text": "pgscv:9890",
-          "value": "pgscv:9890"
+          "text": "localhost:9890",
+          "value": "localhost:9890"
         },
         "datasource": {
           "type": "prometheus",
@@ -8818,7 +9665,7 @@
         },
         "definition": "label_values(pgscv_services_registered_total{service=\"postgres\"},hostname)",
         "includeAll": false,
-        "label": "hostname",
+        "label": "Hostname",
         "name": "hostname",
         "options": [],
         "query": {
@@ -8832,21 +9679,45 @@
       },
       {
         "current": {
-          "text": "postgres17",
-          "value": "postgres17"
+          "text": "",
+          "value": ""
         },
         "datasource": {
           "type": "prometheus",
           "uid": "${ds}"
         },
-        "definition": "label_values(pgscv_services_registered_total{hostname=\"$hostname\", service=\"postgres\"},service_id)",
+        "definition": "label_values(pgscv_services_registered_total{service=\"postgres\", hostname=\"$hostname\"},provider)",
+        "description": "",
+        "includeAll": false,
+        "label": "Provider",
+        "name": "provider",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(pgscv_services_registered_total{service=\"postgres\", hostname=\"$hostname\"},provider)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "postgres",
+          "value": "postgres"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${ds}"
+        },
+        "definition": "label_values(pgscv_services_registered_total{hostname=\"$hostname\", service=\"postgres\", provider=\"$provider\"},service_id)",
         "includeAll": false,
         "label": "PostgreSQL",
         "name": "postgres",
         "options": [],
         "query": {
           "qryType": 1,
-          "query": "label_values(pgscv_services_registered_total{hostname=\"$hostname\", service=\"postgres\"},service_id)",
+          "query": "label_values(pgscv_services_registered_total{hostname=\"$hostname\", service=\"postgres\", provider=\"$provider\"},service_id)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -8866,7 +9737,7 @@
           "type": "prometheus",
           "uid": "${ds}"
         },
-        "definition": "label_values(postgres_database_size_bytes{hostname=\"$hostname\"},database)",
+        "definition": "label_values(postgres_database_size_bytes{hostname=\"$hostname\", provider=\"$provider\", service_id=\"$postgres\"},database)",
         "includeAll": true,
         "label": "Database",
         "multi": true,
@@ -8874,7 +9745,7 @@
         "options": [],
         "query": {
           "qryType": 1,
-          "query": "label_values(postgres_database_size_bytes{hostname=\"$hostname\"},database)",
+          "query": "label_values(postgres_database_size_bytes{hostname=\"$hostname\", provider=\"$provider\", service_id=\"$postgres\"},database)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
         "refresh": 1,
@@ -8882,40 +9753,107 @@
         "type": "query"
       },
       {
+        "allValue": "postgres",
+        "allowCustomValue": false,
         "current": {
           "text": [
-            "postgres",
-            "pgscv"
+            "All"
           ],
           "value": [
-            "postgres",
-            "pgscv"
+            "$__all"
           ]
         },
-        "description": "Exclude users",
-        "includeAll": false,
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${ds}"
+        },
+        "definition": "label_values(postgres_statements_calls_total{hostname=\"$hostname\", provider=\"$provider\", service_id=\"$postgres\"},user)",
+        "includeAll": true,
         "label": "Exclude",
         "multi": true,
         "name": "exclude",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(postgres_statements_calls_total{hostname=\"$hostname\", provider=\"$provider\", service_id=\"$postgres\"},user)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "auto": true,
+        "auto_count": 200,
+        "auto_min": "1s",
+        "current": {
+          "text": "1m",
+          "value": "1m"
+        },
+        "description": "",
+        "label": "Interval",
+        "name": "interval",
         "options": [
           {
-            "selected": true,
-            "text": "postgres",
-            "value": "postgres"
+            "selected": false,
+            "text": "15s",
+            "value": "15s"
+          },
+          {
+            "selected": false,
+            "text": "30s",
+            "value": "30s"
           },
           {
             "selected": true,
-            "text": "pgscv",
-            "value": "pgscv"
+            "text": "1m",
+            "value": "1m"
+          },
+          {
+            "selected": false,
+            "text": "5m",
+            "value": "5m"
+          },
+          {
+            "selected": false,
+            "text": "15m",
+            "value": "15m"
+          },
+          {
+            "selected": false,
+            "text": "1h",
+            "value": "1h"
+          },
+          {
+            "selected": false,
+            "text": "6h",
+            "value": "6h"
+          },
+          {
+            "selected": false,
+            "text": "1d",
+            "value": "1d"
           }
         ],
-        "query": "postgres,pgscv",
-        "type": "custom"
+        "query": "15s,30s,1m,5m,15m,1h,6h,1d",
+        "refresh": 2,
+        "type": "interval"
+      },
+      {
+        "baseFilters": [],
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${ds}"
+        },
+        "filters": [],
+        "name": "Filter",
+        "type": "adhoc"
       }
     ]
   },
   "time": {
-    "from": "now-3h",
+    "from": "now-1h",
     "to": "now"
   },
   "timepicker": {
@@ -8923,6 +9861,6 @@
   },
   "timezone": "",
   "title": "pgSCV: PostgreSQL",
-  "uid": "feeiw0mdvpvr4c",
-  "version": 6
+  "uid": "N6PwjKeGz",
+  "version": 1
 }
