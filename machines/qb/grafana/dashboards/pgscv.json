@@ -4,7 +4,7 @@
     {
       "description": "",
       "label": "victoriametrics",
-      "name": "DS_VICTORIAMETRICS",
+      "name": "ds",
       "pluginId": "prometheus",
       "pluginName": "Prometheus",
       "type": "datasource"
@@ -190,7 +190,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -207,7 +207,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Current role of PostgreSQL node (Primary or Replica).",
       "fieldConfig": {
@@ -277,7 +277,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -294,7 +294,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Rate of successfully executed statements per second.",
       "fieldConfig": {
@@ -358,7 +358,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -375,7 +375,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of log messages rate (per minute) with severity higher than LOG (e.g. WARNING, ERROR, FATAL and PANIC).",
       "fieldConfig": {
@@ -435,7 +435,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -452,7 +452,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Average response time calculated using time of executed statements.",
       "fieldConfig": {
@@ -512,7 +512,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -529,7 +529,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Current longest transaction activity, initiated by clients or background service (e.g. autovacuum).",
       "fieldConfig": {
@@ -589,7 +589,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -606,7 +606,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of connected clients.",
       "fieldConfig": {
@@ -670,7 +670,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -687,7 +687,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of invalid indexed in cluster. See Tables panel for more detail.",
       "fieldConfig": {
@@ -743,7 +743,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -760,7 +760,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of inactive replication slots.",
       "fieldConfig": {
@@ -816,7 +816,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -833,7 +833,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of rollbacks. See \"Client activity\" dashboard for more detail. Select primary node.",
       "fieldConfig": {
@@ -897,7 +897,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -914,7 +914,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of conflicts per minute. See the documentation for the pg_stat_database view for more details.",
       "fieldConfig": {
@@ -970,7 +970,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -987,7 +987,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of deadlocks occurred. See \"Deadlocks, per minute\" dashboard for more detail.",
       "fieldConfig": {
@@ -1043,7 +1043,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -1060,7 +1060,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of checksum failures occurred per minute.",
       "fieldConfig": {
@@ -1116,7 +1116,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -1133,7 +1133,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of sessions established to this database and closed by reason abandoned, fatal or killed. See \"Session activity\" dashboard for more detail.",
       "fieldConfig": {
@@ -1197,7 +1197,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -1214,7 +1214,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Shows if the vacuum/autovacuum process is running. See the \"Vacuum maintenance\" section for more detail.",
       "fieldConfig": {
@@ -1291,7 +1291,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -1308,7 +1308,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Total number of SSL connections.",
       "fieldConfig": {
@@ -1372,7 +1372,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -1389,7 +1389,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Number of times an error occurred during the initial table synchronization (use logical replication).",
       "fieldConfig": {
@@ -1445,7 +1445,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -1462,7 +1462,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_VICTORIAMETRICS}"
+        "uid": "${ds}"
       },
       "description": "Number of times an error occurred while applying changes (use logical replication).",
       "fieldConfig": {
@@ -1518,7 +1518,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -1641,7 +1641,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -1668,7 +1668,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -1686,7 +1686,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "description": "The most longest activity produced by connected clients and background services.",
           "fieldConfig": {
@@ -1766,7 +1766,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -1783,7 +1783,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "description": "States of connections established by clients (doesn't include states of background services).",
           "fieldConfig": {
@@ -1954,7 +1954,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -1971,7 +1971,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "description": "States of connections by database/user/state (without idle* state and autovacuum)",
           "fieldConfig": {
@@ -2142,7 +2142,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -2159,7 +2159,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "description": "Total number of sessions established to this database and closed by each reason. See the documentation for the pg_stat_database view for more details. Require PostgreSQL v14+",
           "fieldConfig": {
@@ -2329,7 +2329,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -2342,7 +2342,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -2356,7 +2356,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -2529,7 +2529,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "sum by (level) (increase(postgres_log_messages_total{instance=\"$instance\",service_id=\"$postgres\"}[1m]))",
@@ -2642,7 +2642,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "expr": "postgres_log_directory_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
@@ -2711,7 +2711,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": false,
               "expr": "sum by (name,setting) (postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=~\"logging_collector|log_directory|log_filename\"})",
@@ -2835,7 +2835,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -2932,7 +2932,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -3030,7 +3030,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -3128,7 +3128,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -3239,7 +3239,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "sum by (type) (postgres_activity_wait_events_in_flight{instance=\"$instance\",service_id=\"$postgres\"})",
@@ -3334,7 +3334,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "topk(5, postgres_activity_wait_events_in_flight{instance=\"$instance\",service_id=\"$postgres\"})",
@@ -3429,7 +3429,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "postgres_locks_in_flight{instance=\"$instance\",service_id=\"$postgres\"}",
@@ -3541,7 +3541,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -3653,7 +3653,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "sum by (client_addr) (postgres_replication_lag_all_bytes{instance=\"$instance\",service_id=\"$postgres\"})",
@@ -3749,7 +3749,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "sum by (client_addr) (postgres_replication_lag_all_seconds{instance=\"$instance\",service_id=\"$postgres\"})",
@@ -3778,7 +3778,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "description": "",
           "fieldConfig": {
@@ -3859,7 +3859,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": false,
@@ -3875,7 +3875,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": false,
@@ -3891,7 +3891,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": false,
@@ -3907,7 +3907,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": false,
               "expr": "max by (subname) (postgres_stat_subscription_reported_lsn{instance=\"$instance\",service_id=\"$postgres\"})",
@@ -3922,7 +3922,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": false,
@@ -3938,7 +3938,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": false,
@@ -3954,7 +3954,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": false,
@@ -4120,7 +4120,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "rate(postgres_wal_written_bytes_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])",
@@ -4255,7 +4255,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -4285,7 +4285,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "description": "WAL settings",
           "fieldConfig": {
@@ -4338,7 +4338,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": false,
               "expr": "sum by (name,setting) (postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=~\"(max|min)_wal_size|max_slot_wal_keep_size|full_page_writes|wal_keep_(size|segments)|wal_(compression|level|log_hints)\"})",
@@ -4475,7 +4475,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "postgres_archiver_lag_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
@@ -4571,7 +4571,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "increase(postgres_archiver_archived_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])",
@@ -4598,7 +4598,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "description": "Important: when WAL archiving is disabled, metrics will not be collected.",
           "fieldConfig": {
@@ -4720,7 +4720,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "description": "Total number of automatic and user-initiated vacuum operations.",
           "fieldConfig": {
@@ -4874,7 +4874,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -4904,7 +4904,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_VICTORIAMETRICS}"
+            "uid": "${ds}"
           },
           "description": "The top-most vacuumed tables.",
           "fieldConfig": {
@@ -4985,7 +4985,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "topk(5, increase(postgres_table_maintenance_total{type=\"autovacuum\",instance=\"$instance\",service_id=\"$postgres\"}[1m]))",
@@ -5053,7 +5053,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": false,
               "expr": "sum by (name,setting) (postgres_service_settings_info{instance=\"$instance\",service_id=\"$postgres\",name=~\"^(auto)?vacuum.+\"})",
@@ -5222,7 +5222,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -5366,7 +5366,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -5508,7 +5508,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "increase(postgres_checkpoints_total{instance=\"$instance\",service_id=\"$postgres\"}[1m])",
@@ -5679,7 +5679,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -5704,7 +5704,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "sum(rate(postgres_database_temp_bytes_total{instance=\"$instance\",service_id=\"$postgres\"}[1m]))",
@@ -5773,7 +5773,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": false,
@@ -5910,7 +5910,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -5923,7 +5923,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -5937,7 +5937,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -5951,7 +5951,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -5965,7 +5965,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6063,7 +6063,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6076,7 +6076,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6090,7 +6090,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6104,7 +6104,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6118,7 +6118,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6216,7 +6216,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6230,7 +6230,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6244,7 +6244,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6258,7 +6258,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6272,7 +6272,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6370,7 +6370,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6384,7 +6384,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6398,7 +6398,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6412,7 +6412,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6426,7 +6426,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6524,7 +6524,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6537,7 +6537,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6551,7 +6551,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6565,7 +6565,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6579,7 +6579,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6677,7 +6677,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6690,7 +6690,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6704,7 +6704,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6718,7 +6718,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6732,7 +6732,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6830,7 +6830,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6843,7 +6843,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6857,7 +6857,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6871,7 +6871,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6885,7 +6885,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6983,7 +6983,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -6996,7 +6996,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7010,7 +7010,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7024,7 +7024,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7038,7 +7038,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7136,7 +7136,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7149,7 +7149,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7163,7 +7163,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7177,7 +7177,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7191,7 +7191,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7289,7 +7289,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7302,7 +7302,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7316,7 +7316,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7330,7 +7330,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7344,7 +7344,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7456,7 +7456,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7553,7 +7553,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7650,7 +7650,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7747,7 +7747,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7844,7 +7844,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -7941,7 +7941,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -8038,7 +8038,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -8150,7 +8150,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "postgres_tablespace_directory_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
@@ -8173,7 +8173,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "exemplar": true,
               "expr": "postgres_log_directory_bytes{instance=\"$instance\",service_id=\"$postgres\"}",
@@ -8270,7 +8270,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -8368,7 +8368,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -8466,7 +8466,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -8564,7 +8564,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -8662,7 +8662,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -8760,7 +8760,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -8872,7 +8872,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -8970,7 +8970,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -9068,7 +9068,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -9166,7 +9166,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -9262,7 +9262,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -9358,7 +9358,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -9454,7 +9454,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": true,
@@ -9541,7 +9541,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "${DS_VICTORIAMETRICS}"
+                "uid": "${ds}"
               },
               "editorMode": "code",
               "exemplar": false,
@@ -9624,7 +9624,7 @@
         "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_VICTORIAMETRICS}"
+          "uid": "${ds}"
         },
         "definition": "label_values(pgscv_services_registered_total{service=\"postgres\"},instance)",
         "includeAll": false,
@@ -9644,7 +9644,7 @@
         "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_VICTORIAMETRICS}"
+          "uid": "${ds}"
         },
         "definition": "label_values(pgscv_services_registered_total{instance=\"$instance\", service=\"postgres\"},service_id)",
         "includeAll": false,
@@ -9664,7 +9664,7 @@
         "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_VICTORIAMETRICS}"
+          "uid": "${ds}"
         },
         "definition": "label_values(postgres_database_size_bytes{instance=\"$instance\"},database)",
         "includeAll": true,
