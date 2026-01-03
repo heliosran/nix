@@ -313,6 +313,13 @@
             nixfmt-rfc-style.enable = true;
             deadnix.enable = true;
             statix.enable = true;
+            pretty-format-json = {
+              enable = true;
+              args = [
+                "--autofix"
+                "--no-ensure-ascii"
+              ];
+            };
           };
         };
       };
