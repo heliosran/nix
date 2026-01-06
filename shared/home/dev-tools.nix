@@ -12,6 +12,7 @@
       bat
       dua
       lls
+      lurk
 
       wget # vscode server
 

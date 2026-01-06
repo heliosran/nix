@@ -18,7 +18,6 @@
       erdtree
       fd
       jq
-      lurk
       rsync
       trippy
 
