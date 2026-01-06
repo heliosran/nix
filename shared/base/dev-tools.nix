@@ -40,7 +40,6 @@
   };
 
   programs = {
-    adb.enable = true;
     command-not-found.enable = false; # replaced with nix-index
     nix-ld = {
       enable = true;

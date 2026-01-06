@@ -41,6 +41,8 @@
       ast-grep
 
       docker-compose
+
+      android-tools
     ];
   };
 
