@@ -137,6 +137,12 @@
     ip-address = "192.168.4.10";
   }
 
+  {
+    hw-address = "7C:E9:13:04:BD:D9";
+    hostname = "anker";
+    ip-address = "192.168.4.11";
+  }
+
   # x.254.0/24: management ports
   {
     hw-address = "8C:A6:82:70:27:C0";
