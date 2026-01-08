@@ -16,7 +16,6 @@
         "flakes"
       ];
 
-      builders-use-substitutes = true;
       log-lines = 9999;
 
       substituters = [
