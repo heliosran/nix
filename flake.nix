@@ -284,11 +284,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #  p: with p; {
-      #    nixpkgs = [
-      #    ];
-      #  };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # KDE Gear 25.12.1
+            (npr 478102 "sha256-Pr4igl0Ly23DvdSOOkA7V9m/nEc1Zv6nHO/Ax3n/poE=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
