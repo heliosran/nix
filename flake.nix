@@ -284,11 +284,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   p: with p; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # KDE Frameworks 6.22
+            (npr 478711 "sha256-avRffJppcgFYxaLSr9qTwHMsIqGK2dFSMfiKek+mtC0=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
