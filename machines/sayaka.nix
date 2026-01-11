@@ -45,10 +45,7 @@ in
   };
 
   services = {
-    hardware.openrgb = {
-      enable = true;
-      package = pkgs.callPackage ../hacks/openrgb-qt6.nix { };
-    };
+    hardware.openrgb.enable = true;
     # udev rules for keyboard
     udev.packages = [
       pkgs.vial
