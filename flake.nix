@@ -262,11 +262,6 @@
         flake-utils.follows = "flake-utils";
       };
     };
-
-    i2csfp = {
-      url = "github:ericwoud/i2csfp";
-      flake = false;
-    };
   };
 
   nixConfig = {

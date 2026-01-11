@@ -452,22 +452,6 @@
         "type": "github"
       }
     },
-    "i2csfp": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1767902220,
-        "narHash": "sha256-T2uwyvFtJ1srcxCdowwDd8UcwUk/kt2aa3mjI9Lk5jE=",
-        "owner": "ericwoud",
-        "repo": "i2csfp",
-        "rev": "95df5e68b46d89dbd32d184d09c17b45b2a6e7fb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ericwoud",
-        "repo": "i2csfp",
-        "type": "github"
-      }
-    },
     "jovian": {
       "flake": false,
       "locked": {
@@ -955,7 +939,6 @@
         "flake-utils": "flake-utils",
         "grapevine": "grapevine",
         "home-manager": "home-manager",
-        "i2csfp": "i2csfp",
         "jovian": "jovian",
         "lanzaboote": "lanzaboote",
         "linux-bpi-r4": "linux-bpi-r4",

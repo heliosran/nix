@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ pkgs, ... }:
 {
   imports = [
     ../../shared/platform/bpi-r4.nix
@@ -33,7 +33,5 @@
     pkgs.ethtool
     pkgs.i2c-tools
     pkgs.python313Packages.wakeonlan
-
-    (pkgs.callPackage ../../hacks/i2csfp.nix { src = inputs.i2csfp; })
   ];
 }
