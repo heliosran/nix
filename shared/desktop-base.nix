@@ -92,10 +92,7 @@
     };
 
     displayManager = {
-      sddm = {
-        enable = true;
-        wayland.enable = true;
-      };
+      plasma-login-manager.enable = true;
       defaultSession = "plasma";
       autoLogin = {
         enable = true;

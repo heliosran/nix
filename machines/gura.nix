@@ -33,7 +33,7 @@
   };
 
   services = {
-    displayManager.sddm.enable = lib.mkForce false;
+    displayManager.plasma-login-manager.enable = lib.mkForce false;
     flatpak.enable = true;
 
     # HACK for https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/4599
