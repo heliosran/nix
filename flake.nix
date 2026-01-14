@@ -282,10 +282,6 @@
       patches =
         p: with p; {
           nixpkgs = [
-            # Plasma 6.5.5 (required for 6.6)
-            (npr 479711 "sha256-ItYv2ES/lHy2g53VOn6M4f2gTc4vAZZZZ2gKMNrm1is=")
-            # p-w-p 1.20 (required for 6.6)
-            (npr 479723 "sha256-ZJ1DrJ0eJn5NOGKl+cNGiLJHuoqvLfcKxX/ammaWvv8=")
             # Plasma 6.6 beta
             (npr 479797 "sha256-0YQH2P7N3zuN2oJpeD6lX6PPwkDj+sPXhrDDT2hvOMQ=")
           ];
