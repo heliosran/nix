@@ -166,29 +166,6 @@
       };
     };
 
-    grapevine = {
-      type = "gitlab";
-      host = "gitlab.computer.surgery";
-      owner = "matrix";
-      repo = "grapevine";
-      ref = "lambda/sss";
-      inputs = {
-        attic.inputs = {
-          crane.follows = "crane";
-          flake-compat.follows = "flake-compat";
-          flake-parts.follows = "flake-parts";
-          nix-github-actions.follows = "nix-github-actions";
-          nixpkgs.follows = "nixpkgs";
-          nixpkgs-stable.follows = "nixpkgs";
-        };
-        crane.follows = "crane";
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
-        flake-compat.follows = "flake-compat";
-        fenix.follows = "fenix";
-      };
-    };
-
     lix = {
       url = "git+https://gerrit.lix.systems/lix";
       inputs = {

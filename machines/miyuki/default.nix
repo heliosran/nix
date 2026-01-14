@@ -16,7 +16,7 @@
 
     ./akkoma.nix
 
-    ./grapevine
+    ./matrix
     ./kanidm.nix
     ./vaultwarden.nix
 

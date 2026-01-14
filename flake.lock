@@ -74,42 +74,6 @@
         "url": "https://git.afnix.fr/arcana/arcana.git"
       }
     },
-    "attic": {
-      "inputs": {
-        "crane": [
-          "crane"
-        ],
-        "flake-compat": [
-          "flake-compat"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nix-github-actions": [
-          "nix-github-actions"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "nixpkgs-stable": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1752217044,
-        "narHash": "sha256-5TomR72rn4q+5poQcN6EnanxeXKqJSqWVAoDAFN0lUc=",
-        "owner": "zhaofengli",
-        "repo": "attic",
-        "rev": "24fad0622fc9404c69e83bab7738359c5be4988e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zhaofengli",
-        "ref": "main",
-        "repo": "attic",
-        "type": "github"
-      }
-    },
     "bootis": {
       "inputs": {
         "flake-utils": [
@@ -394,44 +358,6 @@
         "type": "github"
       }
     },
-    "grapevine": {
-      "inputs": {
-        "attic": "attic",
-        "crane": [
-          "crane"
-        ],
-        "fenix": [
-          "fenix"
-        ],
-        "flake-compat": [
-          "flake-compat"
-        ],
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nix-filter": "nix-filter",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rocksdb": "rocksdb"
-      },
-      "locked": {
-        "host": "gitlab.computer.surgery",
-        "lastModified": 1766411984,
-        "narHash": "sha256-0pfK/wxppN2w/1PtL/bvZrw9t9JTjPZn8xWtZPnYB1Q=",
-        "owner": "matrix",
-        "repo": "grapevine",
-        "rev": "06c3c083a2302cf964ca38f018dbded7f5adb88c",
-        "type": "gitlab"
-      },
-      "original": {
-        "host": "gitlab.computer.surgery",
-        "owner": "matrix",
-        "ref": "lambda/sss",
-        "repo": "grapevine",
-        "type": "gitlab"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -608,22 +534,6 @@
       "original": {
         "owner": "nmattia",
         "repo": "naersk",
-        "type": "github"
-      }
-    },
-    "nix-filter": {
-      "locked": {
-        "lastModified": 1731533336,
-        "narHash": "sha256-oRam5PS1vcrr5UPgALW0eo1m/5/pls27Z/pabHNy2Ms=",
-        "owner": "numtide",
-        "repo": "nix-filter",
-        "rev": "f7653272fd234696ae94229839a99b73c9ab7de0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "ref": "main",
-        "repo": "nix-filter",
         "type": "github"
       }
     },
@@ -906,23 +816,6 @@
         "type": "github"
       }
     },
-    "rocksdb": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1752084860,
-        "narHash": "sha256-mKh6zsmxsiUix4LX+npiytmKvLbo6WNA9y4Ns/EY+bE=",
-        "owner": "facebook",
-        "repo": "rocksdb",
-        "rev": "410c5623195ecbe4699b9b5a5f622c7325cec6fe",
-        "type": "github"
-      },
-      "original": {
-        "owner": "facebook",
-        "ref": "v10.4.2",
-        "repo": "rocksdb",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "aagl": "aagl",
@@ -937,7 +830,6 @@
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
-        "grapevine": "grapevine",
         "home-manager": "home-manager",
         "jovian": "jovian",
         "lanzaboote": "lanzaboote",
