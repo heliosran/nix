@@ -25,6 +25,7 @@
 
         # blocked things
         { name = "8bitdo.com"; }
+        { name = "afnix.fr"; }
         { name = "anker.com"; }
         { name = "arenanetworks.com"; }
         { name = "azureedge.net"; }
@@ -48,6 +49,7 @@
         { name = "invent.kde.org"; }
         { name = "jpopsuki.eu"; }
         { name = "live.com"; }
+        { name = "lix.systems"; }
         { name = "msedge.net"; }
         { name = "msn.com"; }
         { name = "mtgarena.com"; }
@@ -62,6 +64,7 @@
         { name = "proxy.golang.org"; }
         { name = "ryujinx.app"; }
         { name = "starrails.com"; }
+        { name = "staticwars.com"; }
         { name = "steamdb.info"; }
         { name = "steamos.cloud"; }
         { name = "storeedgefd.dsx.mp.microsoft.com"; }
