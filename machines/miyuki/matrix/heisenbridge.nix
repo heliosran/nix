@@ -7,7 +7,7 @@
   };
 
   systemd.services.heisenbridge.after = [
-    "grapevine.service"
+    "continuwuity.service"
     "nginx.service"
   ];
 
