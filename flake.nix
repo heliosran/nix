@@ -261,8 +261,6 @@
           nixpkgs = [
             # Plasma 6.6 beta
             (npr 479797 "sha256-6WvIzb0XcW1+61dEKpSiqnP8uxhIvltixauwAZXT+Z0=")
-            # lemmy dep reduction
-            (npr 480671 "sha256-MXll6YNqx/xQMH26DwgpSo+08R5sx65KcV0UuDN5PdA=")
           ];
         };
     }; {
