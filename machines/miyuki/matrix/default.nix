@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   imports = [
     ./federation-monitoring
@@ -7,6 +8,9 @@
   services = {
     matrix-continuwuity = {
       enable = true;
+      package = pkgs.matrix-continuwuity.overrideAttrs (old: {
+        patches = old.patches or [ ] ++ [ ../../../hacks/continuwuity-introspection.patch ];
+      });
       settings = {
         global = {
           server_name = "0upti.me";
