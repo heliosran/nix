@@ -261,6 +261,8 @@
           nixpkgs = [
             # Plasma 6.6 beta
             (npr 479797 "sha256-6WvIzb0XcW1+61dEKpSiqnP8uxhIvltixauwAZXT+Z0=")
+            # libinput cleanup
+            (npr 481409 "sha256-1hikwj9zpxd1E8nrXv5/+gd7A9n1Y+ZBOl7fc13ExcU=")
           ];
         };
     }; {
