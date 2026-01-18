@@ -34,7 +34,4 @@
       };
     };
   };
-
-  # FIXME: remove after fixed in nixpkgs
-  systemd.services.continuwuity.serviceConfig.Type = "notify";
 }
