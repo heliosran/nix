@@ -227,7 +227,7 @@
     };
 
     arcana = {
-      url = "git+https://git.afnix.fr/arcana/arcana.git";
+      url = "git+https://git.afnix.fr/arcana/arcana.git?rev=bb6ffc0ee854b5690ed80a06d75302058cc2daa5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

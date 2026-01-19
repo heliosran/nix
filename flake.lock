@@ -61,15 +61,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1768749409,
-        "narHash": "sha256-ASSw5PlR8RWHs11ZQ5t4C8LTZBUoDvvqI7TT7UgCY24=",
-        "ref": "refs/heads/main",
-        "rev": "c3a98201ac3ab056a94e796502d7f0ef17b27d1d",
-        "revCount": 627,
+        "lastModified": 1766655682,
+        "narHash": "sha256-sv4tsl/ZLIRyH5zaGqXRBXMV1K6NcVEIwHJhLPKWFD8=",
+        "rev": "bb6ffc0ee854b5690ed80a06d75302058cc2daa5",
+        "revCount": 622,
         "type": "git",
         "url": "https://git.afnix.fr/arcana/arcana.git"
       },
       "original": {
+        "rev": "bb6ffc0ee854b5690ed80a06d75302058cc2daa5",
         "type": "git",
         "url": "https://git.afnix.fr/arcana/arcana.git"
       }
