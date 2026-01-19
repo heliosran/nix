@@ -284,7 +284,7 @@
         pre-commit-check = inputs.pre-commit-hooks.lib.x86_64-linux.run {
           src = ./.;
           hooks = {
-            nixfmt-rfc-style.enable = true;
+            nixfmt.enable = true;
             deadnix.enable = true;
             statix.enable = true;
             pretty-format-json = {
