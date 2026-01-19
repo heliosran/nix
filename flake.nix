@@ -295,6 +295,7 @@
               ];
             };
           };
+          package = pkgs.prek;
         };
       };
 
