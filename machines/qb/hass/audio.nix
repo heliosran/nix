@@ -1,4 +1,16 @@
 { pkgs, ... }:
+let
+  alsa-ucm-conf' = pkgs.runCommand "opi5max-ucm-conf" { } ''
+    cp -r --no-preserve=all ${pkgs.alsa-ucm-conf} $out
+
+    # add armbian configs
+    mkdir -p $out/share/alsa/ucm2/Rockchip/es8388
+    cp -r ${../../../hacks/opi5max-ucm}/* $out/share/alsa/ucm2/Rockchip/es8388
+    ln -s $out/share/alsa/ucm2/Rockchip/es8388/es8388.conf $out/share/alsa/ucm2/conf.d/simple-card/rk3588-es8388.conf 
+  '';
+
+  extraEnv.ALSA_CONFIG_UCM2 = "${alsa-ucm-conf'}/share/alsa/ucm2";
+in
 {
   services.pipewire = {
     enable = true;
@@ -12,24 +24,16 @@
     ];
   };
 
+  environment.variables = extraEnv;
+
   systemd.services = {
-    # FIXME: write a real UCM profile for this
-    amixer-hack = {
-      before = [ "pipewire.service" ];
-      after = [ "sound.target" ];
+    pipewire = {
       wantedBy = [ "multi-user.target" ];
-
-      path = [ pkgs.alsa-utils ];
-
-      script = ''
-        amixer -c Analog sset "PCM" 100%
-        amixer -c Analog sset "Output 1" 100%
-      '';
-
-      serviceConfig.Type = "oneshot";
+      environment = extraEnv;
     };
-
-    pipewire.wantedBy = [ "multi-user.target" ];
-    wireplumber.wantedBy = [ "multi-user.target" ];
+    wireplumber = {
+      wantedBy = [ "multi-user.target" ];
+      environment = extraEnv;
+    };
   };
 }

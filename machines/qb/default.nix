@@ -100,6 +100,23 @@
           };
         '';
       }
+
+      {
+        name = "opi5max-audio";
+        dtsText = ''
+          /dts-v1/;
+          /plugin/;
+
+          / {
+            compatible = "xunlong,orangepi-5-max";
+          };
+
+          &analog_sound {
+            label = "rk3588-es8388";
+          };
+        '';
+      }
+
     ];
   };
 
