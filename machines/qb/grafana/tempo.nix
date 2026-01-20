@@ -40,10 +40,13 @@
     "nginx.service"
   ];
 
-  systemd.services.tempo.after = [
-    "network-online.target"
-    "mimir.service"
-  ];
+  systemd.services.tempo = {
+    wants = [ "network-online.target" ];
+    after = [
+      "network-online.target"
+      "mimir.service"
+    ];
+  };
 
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 4318 ];
 }
