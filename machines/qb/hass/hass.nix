@@ -119,5 +119,7 @@
     }
   '';
 
+  systemd.services.home-assistant.after = [ "flashmq.service" ];
+
   users.users.hass.extraGroups = [ "pipewire" ];
 }
