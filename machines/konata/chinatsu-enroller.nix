@@ -11,9 +11,12 @@
     };
   };
 
-  systemd.timers.chinatsu-enroller = {
-    description = "Sync enrolled devices";
-    wantedBy = [ "timers.target" ];
-    timerConfig.OnUnitActiveSec = "5min";
+  systemd = {
+    services.chinatsu-enroller.after = [ "tailscale.service" ];
+    timers.chinatsu-enroller = {
+      description = "Sync enrolled devices";
+      wantedBy = [ "timers.target" ];
+      timerConfig.OnUnitActiveSec = "5min";
+    };
   };
 }

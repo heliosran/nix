@@ -35,5 +35,10 @@
     };
   };
 
+  systemd.services.alloy.after = [
+    "tempo.service"
+    "nginx.service"
+  ];
+
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 4318 ];
 }
