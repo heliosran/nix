@@ -60,8 +60,8 @@ let
   '';
 
   kernel = crossPkgs.buildLinux {
-    version = "6.18.6";
-    modDirVersion = "6.18.6";
+    version = "6.18.7";
+    modDirVersion = "6.18.7";
     src = inputs.linux-bpi-r4;
 
     kernelPatches = [
