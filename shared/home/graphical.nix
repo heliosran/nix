@@ -30,7 +30,7 @@
       ];
 
       enabledExtensions = with spicePkgs.extensions; [
-        beautifulLyrics
+        # beautifulLyrics
         goToSong
         history
       ];
