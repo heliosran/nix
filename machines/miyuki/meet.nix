@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
   age.secrets = {
     meet.file = ../../secrets/meet.age;
@@ -46,6 +46,29 @@
 
     livekit = {
       redis.port = 6379;
+      settings.rtc = {
+        use_external_ip = true;
+        turn_servers = [
+          {
+            host = "turn.0upti.me";
+            port = 3478;
+            protocol = "tcp";
+            secret = "beep";
+          }
+          {
+            host = "turn.0upti.me";
+            port = 3478;
+            protocol = "udp";
+            secret = "beep";
+          }
+          {
+            host = "turn.0upti.me";
+            port = 5349;
+            protocol = "tls";
+            secret = "beep";
+          }
+        ];
+      };
       ingress = {
         enable = true;
         openFirewall.rtc = true;
@@ -57,19 +80,14 @@
         };
         environmentFile = "/run/agenix/meet-livekit-ingress";
       };
+    };
 
-      settings.turn =
-        let
-          certsDirectory = config.security.acme.certs."turn.0upti.me".directory;
-        in
-        {
-          enabled = true;
-          domain = "turn.0upti.me";
-          tls_port = 5349;
-          udp_port = 3479;
-          cert_file = "${certsDirectory}/cert.pem";
-          key_file = "${certsDirectory}/key.pem";
-        };
+    coturn = {
+      enable = true;
+      cert = "/var/lib/acme/turn.0upti.me/fullchain.pem";
+      pkey = "/var/lib/acme/turn.0upti.me/key.pem";
+      use-auth-secret = true;
+      static-auth-secret = "beep";
     };
 
     nginx.virtualHosts."meet.0upti.me".locations."/whip" = {
@@ -84,9 +102,9 @@
     redis.package = pkgs.valkey;
   };
 
-  security.acme.certs."turn.0upti.me".reloadServices = [ "livekit.service" ];
+  security.acme.certs."turn.0upti.me".reloadServices = [ "coturn.service" ];
 
-  systemd.services.livekit = {
+  systemd.services.coturn = {
     after = [ "acme-turn.0upti.me.service" ];
     serviceConfig.SupplementaryGroups = [ "acme" ];
   };
@@ -104,7 +122,10 @@
   '';
 
   networking.firewall = {
-    allowedTCPPorts = [ 5349 ];
-    allowedUDPPorts = [ 3479 ];
+    allowedTCPPorts = [
+      3478
+      5349
+    ];
+    allowedUDPPorts = [ 3478 ];
   };
 }

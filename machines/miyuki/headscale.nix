@@ -140,7 +140,7 @@ in
           enabled = true;
           region_code = "de";
           region_name = "0upti.me";
-          stun_listen_addr = "0.0.0.0:3478";
+          stun_listen_addr = "0.0.0.0:3479";
           ipv4 = "152.53.250.14";
           ipv6 = "2a0a:4cc0:c0:a7d3::1";
         };
@@ -175,7 +175,7 @@ in
   ];
 
   networking.firewall = {
-    allowedUDPPorts = [ 3478 ];
+    allowedUDPPorts = [ 3479 ];
     interfaces.tailscale0.allowedTCPPorts = [ 9092 ];
   };
 
