@@ -23,7 +23,7 @@ in
 
     # avoid very slow rebuilds
     (final: _: {
-      electron_37 = final.electron_37-bin;
+      electron_39 = final.electron_39-bin;
     })
 
     # FIXME: horrible hack for
