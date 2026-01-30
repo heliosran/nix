@@ -13,6 +13,7 @@
   services = {
     qbittorrent = {
       enable = true;
+      package = pkgs.qbittorrent-nox.overrideAttrs { separateDebugInfo = true; };
       webuiPort = 8082;
       extraArgs = [ "--confirm-legal-notice" ];
       user = "media";
