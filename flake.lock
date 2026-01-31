@@ -483,11 +483,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1769869948,
-        "narHash": "sha256-5G2nqMrpF/W1QbCP14Hm1xsl1Ip+HNF2QCGeelsPrVI=",
+        "lastModified": 1769879364,
+        "narHash": "sha256-PIyaAhu6DR2NZQVz4r9dG/yydd6sK+2FX5FovrwMfPE=",
         "ref": "refs/heads/main",
-        "rev": "17f1bcfd2cfb07d6bcf258df067f0e8ca998f79c",
-        "revCount": 18873,
+        "rev": "98d0215ca202d57249c9b479202ebf8c87b9faf3",
+        "revCount": 18874,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
