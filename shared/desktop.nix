@@ -7,10 +7,7 @@
 
   home-manager.users.k900.imports = [ ./home/graphical.nix ];
 
-  programs.wireshark = {
-    enable = true;
-    package = pkgs.wireshark-qt;
-  };
+  programs.wireshark.enable = true;
 
   services = {
     printing = {
