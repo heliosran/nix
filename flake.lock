@@ -116,11 +116,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1765700723,
-        "narHash": "sha256-EtSN5abIIF6b/1vBCLNkKOjFJXQCv9Csa+zUCvBik8Q=",
+        "lastModified": 1769947047,
+        "narHash": "sha256-dTZa+lQ8Fb4Fcspjx4ipizoZXDAfMinJAeAFCFB69mU=",
         "owner": "0upti.me",
         "repo": "chinatsu",
-        "rev": "605a7fb01d773eeef071f4eb817ff2edd02c6512",
+        "rev": "35ed0b5eb7db5d356debf03ad6185e0db75f7ce1",
         "type": "gitlab"
       },
       "original": {
@@ -268,11 +268,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1769901598,
-        "narHash": "sha256-LdXTVT1buRl8gFcqaO+luOD7nzllvkfj//0lMetw2+k=",
+        "lastModified": 1769944836,
+        "narHash": "sha256-c8I7SjcU0Qn1exWexyxikRjJPk+8bcoz/YTa9kpQA3g=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "4bb9e3e26b72c5f596226e380edbdad490706b02",
+        "rev": "c4c973dda2b99b25c1420d948a566b4043e20f16",
         "type": "github"
       },
       "original": {
@@ -803,11 +803,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1763716960,
-        "narHash": "sha256-PUlomle4klGbnZr0wOn8z61Mbt7tXh6Yp3hZ9/CQkq0=",
+        "lastModified": 1769936401,
+        "narHash": "sha256-kwCOegKLZJM9v/e/7cqwg1p/YjjTAukKPqmxKnAZRgA=",
         "owner": "pyproject-nix",
         "repo": "pyproject.nix",
-        "rev": "d6c61dbe0be75e2f4cf0efcdc62428175be4cfb5",
+        "rev": "b0d513eeeebed6d45b4f2e874f9afba2021f7812",
         "type": "github"
       },
       "original": {
@@ -1026,11 +1026,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1763659333,
-        "narHash": "sha256-J82tKGAOQ/mv8edogn86u7moTBjuncWj1ILe5mRzLAo=",
+        "lastModified": 1769945058,
+        "narHash": "sha256-Nx6o9Ql8uu8YlPtwXa0Zs2Mvr5araCfI8H5sIDu3RO4=",
         "owner": "pyproject-nix",
         "repo": "uv2nix",
-        "rev": "6d893fa1cdb7a4523bcab3d41e77ed06affb75c6",
+        "rev": "c6b0d0803e8622a5c1190154087107251e54903b",
         "type": "github"
       },
       "original": {
@@ -1076,11 +1076,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1763216540,
-        "narHash": "sha256-5rpnVc7DYYAHOQE3GXTF1W6llHOzqHMPKKQPgSS4oE8=",
+        "lastModified": 1769946762,
+        "narHash": "sha256-DlSkY0Y8goXKWWvuyGwezzdaE0fzrqfhqN6V6w4DUiE=",
         "owner": "0upti.me",
         "repo": "api",
-        "rev": "95cddb64f470480290f30e79d8aaeb51696ed62a",
+        "rev": "d8c0997e04c7bad98d256fd96ea06df582db6ac0",
         "type": "gitlab"
       },
       "original": {
@@ -1102,11 +1102,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1763216635,
-        "narHash": "sha256-nyzohiPLzLiN4QHh/Amq06SD/9lzHKQ1KsugPPfPrP0=",
+        "lastModified": 1769947151,
+        "narHash": "sha256-lDMWJmlB6obBedPtFe8dRXRRykmUX6racdWrcHOo6hA=",
         "owner": "0upti.me",
         "repo": "ui",
-        "rev": "a21a463e369c9ed2765ba178803b32cba0b449a7",
+        "rev": "70ef6b6110cd51e2069338d7d0e9c60d2ddbb319",
         "type": "gitlab"
       },
       "original": {
