@@ -11,7 +11,7 @@
           add_header Cache-Control "public, no-cache, must-revalidate";
         '';
       };
-      "~* \.(css|js|jpg|png)$" = {
+      "~* \\.(css|js|jpg|png)$" = {
         extraConfig = ''
           expires 30d;
           add_header Pragma public;
