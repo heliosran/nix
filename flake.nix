@@ -182,8 +182,7 @@
     };
 
     aagl = {
-      # FIXME: unpin
-      url = "github:K900/aagl-gtk-on-nix";
+      url = "github:ezKEa/aagl-gtk-on-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
