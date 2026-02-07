@@ -19,6 +19,7 @@
     ./routing.nix
     ./splitbrain.nix
     ./uplink.nix
+    ./upnp.nix
   ];
 
   networking.useDHCP = false;

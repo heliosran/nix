@@ -259,6 +259,8 @@
       patches =
         p: with p; {
           nixpkgs = [
+            # miniupnpd igdv2
+            (npr 488104 "sha256-d44LYjqdGpFVjW/6PIWk6s5ZXCekXGo71aDSejl7oEE=")
             # Plasma 6.6 beta
             (npr 479797 "sha256-aF0zA52Gmg2Yfxvd6EaqUJ3gepKKCQ2pbA/l1mzpfj8=")
           ];
