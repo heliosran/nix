@@ -1,6 +1,12 @@
 { pkgs, utils, ... }:
 {
   networking = {
+    firewall = {
+      filterForward = true;
+      extraForwardRules = ''
+        iifname "br-lan" accept;
+      '';
+    };
     nftables = {
       enable = true;
       checkRuleset = false; # doesn't support flowtables
