@@ -6,6 +6,7 @@ in
   imports = [
     ../../shared/platform/cm3588-nas.nix
     ../../shared/server.nix
+    ../../shared/homenet.nix
 
     ../../shared/applications/server/acme.nix
     ../../shared/applications/server/nginx.nix

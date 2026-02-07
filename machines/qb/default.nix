@@ -3,6 +3,7 @@
   imports = [
     ../../shared/platform/orangepi5max.nix
     ../../shared/server.nix
+    ../../shared/homenet.nix
 
     ../../shared/applications/server/acme.nix
     ../../shared/applications/server/nginx.nix
