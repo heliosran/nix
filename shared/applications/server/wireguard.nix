@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -13,6 +14,8 @@ let
 in
 {
   boot = {
+    # FIXME: unpin
+    kernelPackages = lib.mkForce pkgs.linuxKernel.packages.linux_6_18;
     extraModulePackages = [ config.boot.kernelPackages.amneziawg ];
     kernelModules = [ "amneziawg" ];
   };
