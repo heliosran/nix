@@ -125,6 +125,7 @@
     allowedTCPPorts = [
       3478
       5349
+      7881
     ];
     allowedUDPPorts = [ 3478 ];
   };
