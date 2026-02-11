@@ -22,7 +22,10 @@
     lanzaboote.enable = true;
   };
 
-  networking.networkmanager.plugins = lib.mkForce [ pkgs.networkmanager-openvpn ];
+  networking.networkmanager.plugins = lib.mkForce [
+    pkgs.networkmanager-openconnect
+    pkgs.networkmanager-openvpn
+  ];
 
   hardware = {
     cpu.intel.updateMicrocode = true;
@@ -81,6 +84,7 @@
     systemPackages = [
       pkgs.file
       pkgs.go
+      pkgs.gopls
       pkgs.socat
       pkgs.qemu_kvm
 
