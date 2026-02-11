@@ -84,6 +84,14 @@
 
     coturn = {
       enable = true;
+      listening-ips = [
+        "152.53.250.14"
+        "2a0a:4cc0:c0:a7d3::1"
+      ];
+      relay-ips = [
+        "152.53.250.14"
+        "2a0a:4cc0:c0:a7d3::1"
+      ];
       cert = "/var/lib/acme/turn.0upti.me/fullchain.pem";
       pkey = "/var/lib/acme/turn.0upti.me/key.pem";
       use-auth-secret = true;
