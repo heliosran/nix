@@ -5,6 +5,7 @@
     ../../shared/server.nix
 
     ../../shared/applications/server/acme.nix
+    ../../shared/applications/server/mtg.nix
     ../../shared/applications/server/nginx.nix
 
     ../../shared/applications/monitoring
