@@ -41,12 +41,7 @@ in
   ];
 
   boot = {
-    tmp = {
-      useTmpfs = true;
-      # make sure we can fit builds
-      # this is fine because at least some of it will live in zram
-      tmpfsSize = "100%";
-    };
+    tmp.useTmpfs = true;
 
     initrd.systemd = {
       enable = true;
