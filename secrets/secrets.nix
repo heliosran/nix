@@ -149,6 +149,12 @@ with keys;
     miyuki
   ];
 
+  "mtg.age".publicKeys = [
+    k900
+    konata
+    miyuki
+  ];
+
   "zero-uptime-api.age".publicKeys = [
     k900
     miyuki
