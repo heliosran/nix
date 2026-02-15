@@ -66,12 +66,6 @@
             protocol = "udp";
             secret = "beep";
           }
-          {
-            host = "turn.0upti.me";
-            port = 5349;
-            protocol = "tls";
-            secret = "beep";
-          }
         ];
       };
       ingress = {
@@ -87,20 +81,32 @@
       };
     };
 
-    coturn = {
+    turn-rs = {
       enable = true;
-      listening-ips = [
-        "152.53.250.14"
-        "2a0a:4cc0:c0:a7d3::1"
-      ];
-      relay-ips = [
-        "152.53.250.14"
-        "2a0a:4cc0:c0:a7d3::1"
-      ];
-      cert = "/var/lib/acme/turn.0upti.me/fullchain.pem";
-      pkey = "/var/lib/acme/turn.0upti.me/key.pem";
-      use-auth-secret = true;
-      static-auth-secret = "beep";
+      settings = {
+        server = {
+          realm = "0upti.me";
+          interfaces = [
+            {
+              listen = "152.53.250.14:3478";
+              transport = "tcp";
+            }
+            {
+              listen = "152.53.250.14:3478";
+              transport = "udp";
+            }
+            {
+              listen = "[2a0a:4cc0:c0:a7d3::1]:3478";
+              transport = "tcp";
+            }
+            {
+              listen = "[2a0a:4cc0:c0:a7d3::1]:3478";
+              transport = "udp";
+            }
+          ];
+        };
+        auth.static-auth-secret = "beep";
+      };
     };
 
     nginx.virtualHosts."meet.0upti.me".locations."/whip" = {
@@ -113,13 +119,6 @@
     };
 
     redis.package = pkgs.valkey;
-  };
-
-  security.acme.certs."turn.0upti.me".reloadServices = [ "coturn.service" ];
-
-  systemd.services.coturn = {
-    after = [ "acme-turn.0upti.me.service" ];
-    serviceConfig.SupplementaryGroups = [ "acme" ];
   };
 
   environment.etc."alloy/livekit.alloy".text = ''
@@ -137,7 +136,6 @@
   networking.firewall = {
     allowedTCPPorts = [
       3478
-      5349
       7881
     ];
     allowedUDPPorts = [ 3478 ];
