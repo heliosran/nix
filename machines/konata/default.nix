@@ -4,17 +4,17 @@
     ../../shared/platform/hetzner.nix
     ../../shared/server.nix
 
-    ../../shared/applications/server/acme.nix
-    ../../shared/applications/server/mtg.nix
+    ../../shared/applications/server/acme
+    ../../shared/applications/server/mtg
     ../../shared/applications/server/nginx.nix
 
     ../../shared/applications/monitoring
 
     ../../shared/applications/tailscale.nix
 
-    ../../shared/applications/server/wireguard.nix
+    ../../shared/applications/server/wireguard
 
-    ./chinatsu-enroller.nix
+    ./chinatsu-enroller
 
     ./factorio.nix
 

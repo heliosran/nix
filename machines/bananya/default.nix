@@ -14,11 +14,11 @@
     ./dns.nix
     ./downlink.nix
     ./ecuador.nix
-    ./hostapd.nix
+    ./hostapd
     ./interfaces.nix
     ./routing.nix
     ./splitbrain.nix
-    ./uplink.nix
+    ./uplink
     ./upnp.nix
   ];
 

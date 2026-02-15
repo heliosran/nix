@@ -59,13 +59,13 @@ in
 {
   imports = [ ./default.nix ];
 
-  age.secrets.urlwatch.file = ../../../secrets/urlwatch.age;
+  age.secrets."urlwatch/config".file = ./secrets/config.age;
 
   services.urlwatch = {
     enable = true;
     schedule = "*:0/15";
 
-    settingsFile = "\${CREDENTIALS_DIRECTORY}/urlwatch.yaml";
+    settingsFile = "\${CREDENTIALS_DIRECTORY}/config.yaml";
 
     jobs = [
       {
@@ -110,5 +110,6 @@ in
     ];
   };
 
-  systemd.services.urlwatch.serviceConfig.LoadCredential = "urlwatch.yaml:/run/agenix/urlwatch";
+  systemd.services.urlwatch.serviceConfig.LoadCredential =
+    "config.yaml:/run/agenix/urlwatch/config.age";
 }

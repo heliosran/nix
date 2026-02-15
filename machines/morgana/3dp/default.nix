@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 {
-  age.secrets.moonraker = {
-    file = ../../../secrets/moonraker.age;
+  age.secrets."moonraker/secrets" = {
+    file = ./secrets/secrets.age;
     owner = "moonraker";
   };
 
@@ -156,7 +156,7 @@
   };
 
   systemd.tmpfiles.settings.moonraker."/var/lib/moonraker/moonraker.secrets".L.argument =
-    "/run/agenix/moonraker";
+    "/run/agenix/moonraker/secrets";
 
   # allow webrtc
   networking.firewall = {

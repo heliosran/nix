@@ -8,7 +8,7 @@ in
     ../../shared/server.nix
     ../../shared/homenet.nix
 
-    ../../shared/applications/server/acme.nix
+    ../../shared/applications/server/acme
     ../../shared/applications/server/nginx.nix
     ../../shared/applications/server/postgres.nix
 
@@ -16,7 +16,7 @@ in
 
     ../../shared/applications/tailscale.nix
 
-    ./oauth2-proxy.nix
+    ./oauth2-proxy
 
     ./media/bazarr.nix
     ./media/bitmagnet.nix
@@ -27,13 +27,13 @@ in
     ./media/ksmbd.nix
     ./media/lidarr.nix
     ./media/prowlarr.nix
-    ./media/qbittorrent.nix
+    ./media/qbittorrent
     ./media/radarr.nix
     ./media/sonarr.nix
     ./media/yggdrasil.nix
 
     ./opencloud.nix
-    ./paperless.nix
+    ./paperless
 
     # ../../utils/upgrade-postgres.nix
   ];

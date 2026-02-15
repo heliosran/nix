@@ -5,7 +5,7 @@
     ../../shared/server.nix
     ../../shared/homenet.nix
 
-    ../../shared/applications/server/acme.nix
+    ../../shared/applications/server/acme
     ../../shared/applications/server/nginx.nix
     ../../shared/applications/server/postgres.nix
 
@@ -13,15 +13,15 @@
 
     ../../shared/applications/tailscale.nix
 
-    ./oauth2-proxy.nix
+    ./oauth2-proxy
 
-    ./grafana/grafana.nix
-    ./grafana/loki.nix
-    ./grafana/mimir.nix
-    ./grafana/tempo.nix
+    ./grafana
+    ./loki.nix
+    ./mimir
+    ./tempo.nix
 
-    ./grafana/scrape_akane.nix
-    ./grafana/scrape_sayaka.nix
+    ./scrape_akane.nix
+    ./scrape_sayaka.nix
 
     inputs.scd4x-exporter.nixosModules.default
 

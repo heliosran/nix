@@ -13,7 +13,7 @@
       enable = true;
 
       provider = "oidc";
-      keyFile = "/run/agenix/oauth2_proxy_secrets";
+      keyFile = "/run/agenix/oauth2-proxy/secrets";
 
       cookie.domain = ".0upti.me";
       email.domains = [ "*" ];

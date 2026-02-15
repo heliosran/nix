@@ -3,7 +3,7 @@
     ../../shared/platform/orangepi3b.nix
     ../../shared/server.nix
 
-    ../../shared/applications/server/acme.nix
+    ../../shared/applications/server/acme
     ../../shared/applications/server/nginx.nix
 
     ../../shared/applications/monitoring
@@ -11,7 +11,7 @@
     ../../shared/applications/tailscale.nix
 
     ./3dp
-    ./oauth2-proxy.nix
+    ./oauth2-proxy
   ];
 
   networking = {

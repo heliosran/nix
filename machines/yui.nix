@@ -4,7 +4,7 @@
     ../shared/platform/rpi4.nix
     ../shared/server.nix
 
-    ../shared/applications/server/acme.nix
+    ../shared/applications/server/acme
     ../shared/applications/server/nginx.nix
 
     ../shared/applications/monitoring
@@ -41,7 +41,7 @@
     };
 
     # if we're stuck, it's probably OOM
-    watchdog.runtimeTime = "15s";
+    settings.Manager.RuntimeWatchdogSec = "15s";
   };
 
   environment.systemPackages = with pkgs; [

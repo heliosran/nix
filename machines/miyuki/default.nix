@@ -4,8 +4,8 @@
     ../../shared/platform/netcup.nix
     ../../shared/server.nix
 
-    ../../shared/applications/server/acme.nix
-    ../../shared/applications/server/mtg.nix
+    ../../shared/applications/server/acme
+    ../../shared/applications/server/mtg
     ../../shared/applications/server/nginx.nix
     ../../shared/applications/server/postgres.nix
 
@@ -13,27 +13,27 @@
 
     ../../shared/applications/tailscale.nix
 
-    ../../shared/applications/server/wireguard.nix
+    ../../shared/applications/server/wireguard
 
-    ./akkoma.nix
+    ./akkoma
 
     ./matrix
     ./kanidm.nix
-    ./vaultwarden.nix
+    ./vaultwarden
 
     ./lemmy.nix
 
-    ./headscale.nix
+    ./headscale
 
-    ./miniflux.nix
+    ./miniflux
 
-    ./chinatsu.nix
+    ./chinatsu
 
     ./fileserver.nix
 
-    ./meet.nix
+    ./meet
 
-    ./0uptime-api.nix
+    ./0uptime-api
     ./0uptime-ui.nix
 
     # ../../utils/upgrade-postgres.nix
