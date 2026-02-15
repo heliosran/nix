@@ -48,6 +48,11 @@
       redis.port = 6379;
       settings.rtc = {
         use_external_ip = true;
+        interfaces.excludes = [
+          "wg0"
+          "awg0"
+          "tailscale0"
+        ];
         turn_servers = [
           {
             host = "turn.0upti.me";
