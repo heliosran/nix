@@ -353,8 +353,8 @@
         };
 
         # Personal laptop (old)
-        yuki = mkSystem { hostname = "yuki"; };
-        yuki-wsl = mkWslSystem { hostname = "yuki"; };
+        # yuki = mkSystem { hostname = "yuki"; };
+        # yuki-wsl = mkWslSystem { hostname = "yuki"; };
 
         # Steam Deck
         gura = mkSystem { hostname = "gura"; };
@@ -366,10 +366,10 @@
         miyuki = mkSystem { hostname = "miyuki"; };
 
         # Raspberry Pi 4 SBC
-        yui = mkSystem {
-          hostname = "yui";
-          system = "aarch64-linux";
-        };
+        # yui = mkSystem {
+        #   hostname = "yui";
+        #   system = "aarch64-linux";
+        # };
 
         # Orange Pi 5 SBC
         qb = mkSystem {
@@ -384,10 +384,10 @@
         };
 
         # Orange Pi 3B SBC
-        morgana = mkSystem {
-          hostname = "morgana";
-          system = "aarch64-linux";
-        };
+        # morgana = mkSystem {
+        #   hostname = "morgana";
+        #   system = "aarch64-linux";
+        # };
 
         # Banana Pi R4 router
         bananya = mkSystem {
