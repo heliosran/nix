@@ -127,7 +127,7 @@ in
           only_start_if_oidc_is_available = true;
           issuer = "https://auth.0upti.me/oauth2/openid/headscale";
           client_id = "headscale";
-          client_secret_path = "/run/agenix/headscale_client_secret";
+          client_secret_path = "/run/agenix/headscale/oidc-client-secret";
           scope = [
             "openid"
             "profile"
