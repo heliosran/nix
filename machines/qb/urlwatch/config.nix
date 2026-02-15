@@ -110,6 +110,5 @@ in
     ];
   };
 
-  systemd.services.urlwatch.serviceConfig.LoadCredential =
-    "config.yaml:/run/agenix/urlwatch/config.age";
+  systemd.services.urlwatch.serviceConfig.LoadCredential = "config.yaml:/run/agenix/urlwatch/config";
 }
