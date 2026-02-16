@@ -29,6 +29,7 @@
         };
 
         hardware-offload = {
+          enable = false;
           name = "hardware-offload";
           family = "inet";
           content = ''
@@ -49,6 +50,7 @@
         };
 
         software-offload = {
+          enable = false;
           name = "software-offload";
           family = "inet";
           content = ''
