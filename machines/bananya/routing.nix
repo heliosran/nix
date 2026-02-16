@@ -29,7 +29,6 @@
         };
 
         hardware-offload = {
-          enable = false;
           name = "hardware-offload";
           family = "inet";
           content = ''
@@ -42,15 +41,14 @@
 
             chain forward {
               type filter hook forward priority filter + 2; policy accept;
-              ip protocol { tcp, udp } flow add @f counter;
-              ip6 nexthdr { tcp, udp } flow add @f counter;
+              ip protocol { tcp } flow add @f counter;
+              ip6 nexthdr { tcp } flow add @f counter;
               counter;
             }
           '';
         };
 
         software-offload = {
-          enable = false;
           name = "software-offload";
           family = "inet";
           content = ''
@@ -62,8 +60,8 @@
 
             chain forward {
               type filter hook forward priority filter + 3; policy accept;
-              ip protocol { tcp, udp } flow add @f counter;
-              ip6 nexthdr { tcp, udp } flow add @f counter;
+              ip protocol { tcp } flow add @f counter;
+              ip6 nexthdr { tcp } flow add @f counter;
               counter;
             }
           '';
