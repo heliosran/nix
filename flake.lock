@@ -268,11 +268,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1771197805,
-        "narHash": "sha256-/hFuemHw5kZ/rMFojeAE36n8LskbXffSgtu//J1AwMg=",
+        "lastModified": 1771207003,
+        "narHash": "sha256-lPT9lr7wvH6ueBnPslXDcjIo/rSbobccA1n8w5z96Uw=",
         "owner": "nix-community",
         "repo": "flake-firefox-nightly",
-        "rev": "e4d24c98eb869636c694c4b3ac3f0b30b3df3db5",
+        "rev": "f6cdfa3f7dc0c089263d8d7a31315e9c6d840614",
         "type": "github"
       },
       "original": {
@@ -674,11 +674,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1771201589,
-        "narHash": "sha256-3DyQgXx2nftgMOfnrEGwkN02ZBrhmHoR7RPJu/EOits=",
+        "lastModified": 1771223136,
+        "narHash": "sha256-+P48ndxI9ndG+dpHF56vvmi2UoOit3f82Z7oAHVLAdU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "47739901c2333bf2af2e67b18fce7862005744e0",
+        "rev": "925ce5cd312dae26abe0fb4f9bc174100b3b0071",
         "type": "github"
       },
       "original": {
@@ -878,11 +878,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1771125043,
-        "narHash": "sha256-ldf/s49n6rOAxl7pYLJGGS1N/assoHkCOWdEdLyNZkc=",
+        "lastModified": 1771211437,
+        "narHash": "sha256-lcNK438i4DGtyA+bPXXyVLHVmJjYpVKmpux9WASa3ro=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "4912f951a26dc8142b176be2c2ad834319dc06e8",
+        "rev": "c62195b3d6e1bb11e0c2fb2a494117d3b55d410f",
         "type": "github"
       },
       "original": {
@@ -927,11 +927,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1770846656,
-        "narHash": "sha256-wdYpo8++TqKp3GdRgLFykjuIVW1m9GlUnxID2FG74cE=",
+        "lastModified": 1771209550,
+        "narHash": "sha256-svwIVz6OENbSEHFgDRWqgQiCGqq5sHB9epQOaaBu+EE=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "40e65cfc4608402674e1efaac3fccce20d2a72d3",
+        "rev": "97bcf7010237914b84c71f58f1714f40421ba30b",
         "type": "github"
       },
       "original": {
