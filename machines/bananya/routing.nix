@@ -1,4 +1,3 @@
-{ pkgs, utils, ... }:
 {
   networking = {
     nftables = {
@@ -23,26 +22,8 @@
           family = "inet";
           content = ''
             chain mss-clamp {
-              type filter hook forward priority filter; policy accept;
+              type filter hook forward priority filter + 1; policy accept;
               tcp flags syn tcp option maxseg size set rt mtu;
-            }
-          '';
-        };
-
-        software-offload = {
-          name = "software-offload";
-          family = "inet";
-          content = ''
-            flowtable f {
-              hook ingress priority 0;
-              devices = { "wan", "wan-sfp" };
-              counter;
-            }
-
-            chain forward {
-              type filter hook forward priority 0; policy accept;
-              oifname { "wan", "wan-sfp" } meta l4proto { tcp, udp } flow offload @f counter;
-              counter;
             }
           '';
         };
@@ -53,14 +34,34 @@
           content = ''
             flowtable f {
               hook ingress priority 0;
-              devices = { "lan-sfp", "wan", "wan-sfp" };
+              devices = { "wan", "wan-sfp", "lan-sfp", "wl24g", "wl5g", "wl6g" };
               counter;
               flags offload;
             }
 
             chain forward {
-              type filter hook forward priority 0; policy accept;
-              oifname { "wan", "wan-sfp" } flow offload @f counter;
+              type filter hook forward priority filter + 2; policy accept;
+              ip protocol { tcp, udp } flow add @f counter;
+              ip6 nexthdr { tcp, udp } flow add @f counter;
+              counter;
+            }
+          '';
+        };
+
+        software-offload = {
+          name = "software-offload";
+          family = "inet";
+          content = ''
+            flowtable f {
+              hook ingress priority 0;
+              devices = { "wan", "wan-sfp", "awg", "lan-sfp", "wl24g", "wl5g", "wl6g" };
+              counter;
+            }
+
+            chain forward {
+              type filter hook forward priority filter + 3; policy accept;
+              ip protocol { tcp, udp } flow add @f counter;
+              ip6 nexthdr { tcp, udp } flow add @f counter;
               counter;
             }
           '';
@@ -108,35 +109,5 @@
       "--dpi-desync-ttl=1"
       "--dpi-desync-split-pos=1"
     ];
-  };
-
-  systemd.services.offload-bridge = rec {
-    after = [
-      "nftables.service"
-      (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device")
-    ]
-    ++
-      builtins.map
-        (
-          iface:
-          utils.escapeSystemdPath "/sys/devices/platform/soc/11300000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/net/${iface}.device"
-        )
-        [
-          "wl24g"
-          "wl5g"
-          "wl6g"
-        ];
-    wants = after;
-
-    wantedBy = [ "network.target" ];
-
-    serviceConfig.Type = "oneshot";
-
-    path = [ pkgs.nftables ];
-
-    script = ''
-      nft add flowtable inet software-offload f { devices = {"br-lan"} \; }
-      nft add flowtable inet hardware-offload f { devices = {"wl24g", "wl5g", "wl6g"} \; flags offload \; }
-    '';
   };
 }

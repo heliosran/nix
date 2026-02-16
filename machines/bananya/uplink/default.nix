@@ -65,8 +65,6 @@
             endpoint 152.53.250.14:51822 \
             persistent-keepalive 30 \
             allowed-ips 0.0.0.0/0,::/0
-
-          nft add flowtable inet software-offload f { devices = {"awg"} \; }
         '';
 
         preStop = ''

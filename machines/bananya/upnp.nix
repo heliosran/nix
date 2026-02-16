@@ -1,3 +1,4 @@
+{ utils, ... }:
 {
   services.miniupnpd = {
     enable = true;
@@ -8,6 +9,10 @@
       http_port = 40409
     '';
   };
+
+  systemd.services.miniupnpd.after = [
+    (utils.escapeSystemdPath "/sys/devices/virtual/net/br-lan.device")
+  ];
 
   networking = {
     nftables.tables.miniupnpd.content = ''
