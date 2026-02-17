@@ -33,6 +33,8 @@
 
     ./meet
 
+    ./urlwatch/config.nix
+
     ./0uptime-api
     ./0uptime-ui.nix
 

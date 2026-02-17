@@ -31,8 +31,6 @@
     ./hass/zigbee2mqtt.nix
     ./succ-proxy.nix
 
-    ./urlwatch/config.nix
-
     # ../../utils/upgrade-postgres.nix
   ];
 
