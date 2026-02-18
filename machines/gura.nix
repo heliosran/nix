@@ -90,7 +90,7 @@
   environment.systemPackages = [
     pkgs.steamdeck-firmware
 
-    pkgs.ryubing
+    pkgs.eden
     pkgs.steam-rom-manager
 
     pkgs.heroic
