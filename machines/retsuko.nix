@@ -88,7 +88,7 @@
       pkgs.socat
       pkgs.qemu_kvm
 
-      pkgs.kubectl
+      # pkgs.kubectl
       (pkgs.openbao.override { withUi = false; })
     ];
   };
