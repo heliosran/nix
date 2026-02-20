@@ -5,7 +5,7 @@
     ../../shared/server.nix
 
     ../../shared/applications/server/acme
-    ../../shared/applications/server/mtg
+    ../../shared/applications/server/telemt
     ../../shared/applications/server/nginx.nix
     ../../shared/applications/server/postgres.nix
 
