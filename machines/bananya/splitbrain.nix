@@ -39,6 +39,7 @@
         { name = "cachix.org"; }
         { name = "cdn.winget.microsoft.com"; }
         { name = "crates.io"; }
+        { name = "dolphin-emu.org"; }
         { name = "forkos.org"; }
         { name = "gamepass.com"; }
         { name = "gitlab.com"; }
