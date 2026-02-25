@@ -256,11 +256,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   p: with p; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # sddm/jovian fix
+            (npr 493975 "sha256-2w4t1vDUTlzrl5IlDkxO9Y0wX45Cf0oCK/Z/BCfSG7E=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
