@@ -93,7 +93,7 @@
 
     displayManager = {
       plasma-login-manager.enable = true;
-      defaultSession = "plasma";
+      defaultSession = lib.mkDefault "plasma";
       autoLogin = {
         enable = true;
         user = "k900";
