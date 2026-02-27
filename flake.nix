@@ -256,11 +256,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   p: with p; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # skip flaky psycopg tests
+            (npr 494547 "sha256-Q0mVU1dYEclqjst9jKs7Yj+AAjsPqaAK8LbpJNfBOdw=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
