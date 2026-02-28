@@ -19,4 +19,11 @@ in
   };
 
   networking.firewall.allowedTCPPorts = [ 3333 ];
+
+  environment.etc."alloy/telemt.alloy".text = ''
+    scrape_local "telemt" {
+      name = "telemt"
+      port = 9033
+    }
+  '';
 }
