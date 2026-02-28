@@ -62,7 +62,7 @@
           awg set awg \
             peer "4qLu8VJ2Lq/4mTSx9zY8IQwAs02dTvAB0zdySf2mimo=" \
             preshared-key /run/agenix/wireguard/private-key \
-            endpoint 152.53.250.14:51822 \
+            endpoint [2a01:4f9:c010:45c2::1]:51822 \
             persistent-keepalive 30 \
             allowed-ips 0.0.0.0/0,::/0
         '';
