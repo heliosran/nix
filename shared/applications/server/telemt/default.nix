@@ -14,6 +14,7 @@ in
       ExecStart = "${telemt}/bin/telemt %d/config.toml";
       DynamicUser = true;
       LoadCredential = [ "config.toml:/run/agenix/telemt/config" ];
+      StateDirectory = "telemt";
     };
   };
 
