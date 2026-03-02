@@ -35,10 +35,6 @@
   services = {
     displayManager.plasma-login-manager.enable = lib.mkForce false;
     flatpak.enable = true;
-
-    # HACK for https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/4599
-    pipewire.wireplumber.extraConfig.no-midi."wireplumber.profiles".main."monitor.alsa-midi" =
-      "disabled";
   };
 
   programs = {
