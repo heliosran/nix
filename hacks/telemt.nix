@@ -20,8 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "MTProxy for Telegram on Rust + Tokio";
     homepage = "https://github.com/telemt/telemt";
-    license = lib.licenses.unfree; # FIXME: nix-init did not find a license
-    maintainers = with lib.maintainers; [ ];
+    license = lib.licenses.unfree;
     mainProgram = "telemt";
   };
 })
