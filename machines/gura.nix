@@ -37,10 +37,7 @@
     flatpak.enable = true;
   };
 
-  programs = {
-    anime-game-launcher.enable = true;
-    honkers-railway-launcher.enable = true;
-  };
+  programs.anime-games-launcher.enable = true;
 
   boot.loader.bootis = {
     enable = true;
