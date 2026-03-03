@@ -90,18 +90,22 @@
             {
               listen = "152.53.250.14:3478";
               transport = "tcp";
+              external = "152.53.250.14:3478";
             }
             {
               listen = "152.53.250.14:3478";
               transport = "udp";
+              external = "152.53.250.14:3478";
             }
             {
               listen = "[2a0a:4cc0:c0:a7d3::1]:3478";
               transport = "tcp";
+              external = "[2a0a:4cc0:c0:a7d3::1]:3478";
             }
             {
               listen = "[2a0a:4cc0:c0:a7d3::1]:3478";
               transport = "udp";
+              external = "[2a0a:4cc0:c0:a7d3::1]:3478";
             }
           ];
         };
