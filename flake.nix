@@ -259,8 +259,6 @@
       patches =
         p: with p; {
           nixpkgs = [
-            # plasma 6.6.2
-            (npr 496197 "sha256-/LwiapjAkGU3SiEsk2jzARuYqTy2g1UUq41ca52wZ9k=")
           ];
           jovian = [
             # kernel 6.18
