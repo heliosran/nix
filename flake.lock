@@ -63,7 +63,6 @@
       "locked": {
         "lastModified": 1766655682,
         "narHash": "sha256-sv4tsl/ZLIRyH5zaGqXRBXMV1K6NcVEIwHJhLPKWFD8=",
-        "ref": "refs/heads/main",
         "rev": "bb6ffc0ee854b5690ed80a06d75302058cc2daa5",
         "revCount": 622,
         "type": "git",
