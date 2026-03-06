@@ -125,6 +125,11 @@
     redis.package = pkgs.valkey;
   };
 
+  systemd.services.turn-rs = {
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+  };
+
   environment.etc."alloy/livekit.alloy".text = ''
     scrape_local "livekit" {
       name = "livekit"
