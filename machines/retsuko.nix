@@ -49,7 +49,7 @@
     # https://www.reddit.com/r/Lenovo/comments/1qdlo9m/psa_thinkbook_16_g7_firmware_bug_sticky_volume/
     udev.extraHwdb = ''
       evdev:atkbd:dmi:*
-        KEYBOARD_KEY_ae=!volumeup
+        KEYBOARD_KEY_ae=!volumeup;
         KEYBOARD_KEY_b0=!volumedown;
     '';
   };
