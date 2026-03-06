@@ -160,11 +160,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1772782456,
-        "narHash": "sha256-UMqP2XWpXdiqjTmuKorGBvurj2hUV4jnMQM8rwcIovI=",
+        "lastModified": 1772783437,
+        "narHash": "sha256-ABuTdXtWucJUxRrIygF49F10siMgP0htQM62yBGMeXM=",
         "owner": "K900",
         "repo": "rust-cross-windows",
-        "rev": "b3699a9b5a175dfbf75b9276b922a3a4781aafba",
+        "rev": "a05c902cec7db15265dce188c6e8e0d5a4eb261c",
         "type": "gitlab"
       },
       "original": {
@@ -1050,11 +1050,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1772782482,
-        "narHash": "sha256-LVAHHHevfX77QDmKO0Gtq1J4AcwZ/gw02viHTOfiFko=",
+        "lastModified": 1772783483,
+        "narHash": "sha256-Kx32MqoKXSOJd8k9wMBE4HAiK+FV88vHunHGpwZHw+8=",
         "owner": "K900",
         "repo": "winhibit",
-        "rev": "06e4de370f29e7c265cc360dc78556a448c56999",
+        "rev": "34d0f6e911eb8de8587e449d8287cb75af0a6e7f",
         "type": "gitlab"
       },
       "original": {
