@@ -256,15 +256,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        p: with p; {
-          nixpkgs = [
-          ];
-          jovian = [
-            # kernel 6.18
-            (jpr 556 "sha256-e7SHprL5/BGU0y2lKGxhs7TNEgdAX0xI14YtjmNgRjA=")
-          ];
-        };
+      # patches =
+      #   p: with p; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
