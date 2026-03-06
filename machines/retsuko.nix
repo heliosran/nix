@@ -44,6 +44,14 @@
       pipewire."99-quantum"."context.properties"."default.clock.min-quantum" = 1024;
       pipewire-pulse."99-quantum"."pulse.properties"."pulse.min.quantum" = "1024/48000";
     };
+
+    # FIXME: sticky volume keys
+    # https://www.reddit.com/r/Lenovo/comments/1qdlo9m/psa_thinkbook_16_g7_firmware_bug_sticky_volume/
+    udev.extraHwdb = ''
+      evdev:atkbd:dmi:*
+        KEYBOARD_KEY_ae=!volumeup
+        KEYBOARD_KEY_b0=!volumedown;
+    '';
   };
 
   fileSystems = {
