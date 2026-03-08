@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "telemt";
-  version = "3.1.2";
+  version = "3.3.13";
 
   src = fetchFromGitHub {
     owner = "telemt";
     repo = "telemt";
     tag = finalAttrs.version;
-    hash = "sha256-yLQo3UBHPLRAIhYdrhzETLaBOBzR61zxvpWvtAxXGWg=";
+    hash = "sha256-QdlYhXBn6rlRkCJE+3+JzphQmJdvptiIzvY/mlebVOM=";
   };
 
-  cargoHash = "sha256-U53myepHEZhKI9O7xfJt3NWcVDiHhE+J0L2nCTSh/XU=";
+  cargoHash = "sha256-JfG4lFeQDekw0taNQknEQyw5sMyNZrtcL2qvz5K9u20=";
 
   meta = {
     description = "MTProxy for Telegram on Rust + Tokio";
