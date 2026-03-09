@@ -25,8 +25,8 @@
     }
 
     server {
-        listen 443;
-        listen [::]:443;
+        listen 443 so_keepalive=on;
+        listen [::]:443 so_keepalive=on;
         ssl_preread on;
         proxy_pass $target;
     }
