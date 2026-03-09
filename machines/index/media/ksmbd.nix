@@ -1,5 +1,6 @@
 { pkgs, ... }:
 {
+  boot.kernelModules = [ "ksmbd" ];
   environment.systemPackages = [ pkgs.ksmbd-tools ];
 
   systemd = {
