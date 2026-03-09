@@ -6,13 +6,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "telemt";
-  version = "3.3.13";
+  version = "3.3.14";
 
   src = fetchFromGitHub {
     owner = "telemt";
     repo = "telemt";
     tag = finalAttrs.version;
-    hash = "sha256-QdlYhXBn6rlRkCJE+3+JzphQmJdvptiIzvY/mlebVOM=";
+    hash = "sha256-rpYcqT70an7wK/6ZKPdPXLRfZCR79hJ747sGxXtQZ30=";
   };
 
   cargoHash = "sha256-JfG4lFeQDekw0taNQknEQyw5sMyNZrtcL2qvz5K9u20=";
