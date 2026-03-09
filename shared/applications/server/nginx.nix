@@ -54,6 +54,7 @@
         virtualHosts.localhost = {
           enableACME = lib.mkForce false;
           forceSSL = lib.mkForce false;
+          listen = [ { addr = "127.0.0.1"; } ];
         };
 
         # give Nginx access to our certs
