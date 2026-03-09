@@ -18,6 +18,8 @@
 
     ./factorio.nix
 
+    ./telemt-proxy.nix
+
     # ../../utils/upgrade-postgres.nix
   ];
 
