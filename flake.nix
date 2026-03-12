@@ -256,13 +256,11 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      patches =
-        p: with p; {
-          nixpkgs = [
-            # qbittorrent cleanups
-            (npr 499206 "sha256-WYEqc71SadZQ39W6er6stW1jCgLy45G+04bmYd9fecs=")
-          ];
-        };
+      # patches =
+      #   p: with p; {
+      #     nixpkgs = [
+      #     ];
+      #   };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
