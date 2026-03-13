@@ -38,6 +38,7 @@
     networks.netcup = {
       name = "ens3";
       DHCP = "ipv4";
+      linkConfig.RequiredFamilyForOnline = "both";
     };
   };
 }

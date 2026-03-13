@@ -38,6 +38,7 @@
         "fe80::1"
       ];
       routes = [ { Destination = "172.31.1.1"; } ];
+      linkConfig.RequiredFamilyForOnline = "both";
     };
   };
 }
