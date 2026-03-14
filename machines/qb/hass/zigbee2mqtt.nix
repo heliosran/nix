@@ -4,9 +4,9 @@
       enable = true;
       settings = {
         serial = {
-          port = "/dev/ttyUSB0";
-          adapter = "ember";
-          rtscts = false;
+          port = "/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0";
+          adapter = "zstack";
+          transmit_power = 20;
         };
         availability.enabled = true;
         frontend.enabled = true;
