@@ -255,7 +255,7 @@ decluttering_templates:
           styles: |-
             :host {
               align-self: start;
-              --size: 22px;
+              --icon-size: 22px;
               z-index: 1;
             }
         - type: button
@@ -267,7 +267,7 @@ decluttering_templates:
             key: BACK
           styles: |-
             :host {
-              --size: 28px;
+              --icon-size: 28px;
             }
         - type: button
           name: rewind
@@ -277,7 +277,7 @@ decluttering_templates:
             key: MEDIA_REWIND
           styles: |-
             :host {
-              --size: 22px;
+              --icon-size: 22px;
             }
         - type: button
           name: play_pause
@@ -287,7 +287,7 @@ decluttering_templates:
             key: MEDIA_PLAY_PAUSE
           styles: |-
             :host {
-              --size: 36px;
+              --icon-size: 36px;
             }
         - type: button
           name: fast_forward
@@ -297,7 +297,7 @@ decluttering_templates:
             key: MEDIA_FAST_FORWARD
           styles: |-
             :host {
-              --size: 22px;
+              --icon-size: 22px;
             }
         - type: slider
           name: slider
@@ -329,10 +329,10 @@ decluttering_templates:
               entity_id: '[[adb_id]]'
             perform_action: media_player.select_source
             data:
-              source: com.liskovsoft.smarttubetv.beta
+              source: io.gh.reisxd.tizentube.cobalt
           styles: |-
             :host {
-              --size: 22px;
+              --icon-size: 22px;
             }
         - type: button
           name: twitch
@@ -346,7 +346,7 @@ decluttering_templates:
               source: com.s0und.s0undtv
           styles: |-
             :host {
-              --size: 20px;
+              --icon-size: 20px;
             }
         - type: button
           name: jellyfin
@@ -360,7 +360,7 @@ decluttering_templates:
               source: org.jellyfin.androidtv
           styles: |-
             :host {
-              --size: 18px;
+              --icon-size: 18px;
             }
       styles: |-
         #row-1 {
