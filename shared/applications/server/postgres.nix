@@ -22,7 +22,7 @@
 
     pgscv = {
       enable = true;
-      logLevel = "debug";
+      logLevel = "info";
       settings = {
         services.postgres = {
           service_type = "postgres";

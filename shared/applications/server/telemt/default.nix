@@ -11,7 +11,7 @@ in
     wants = [ "network-online.target" ];
 
     serviceConfig = {
-      ExecStart = "${telemt}/bin/telemt %d/config.toml";
+      ExecStart = "${telemt}/bin/telemt %d/config.toml --log-level=silent";
       DynamicUser = true;
       LoadCredential = [ "config.toml:/run/agenix/telemt/config" ];
       StateDirectory = "telemt";
