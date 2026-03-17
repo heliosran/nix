@@ -15,6 +15,7 @@ in
       DynamicUser = true;
       LoadCredential = [ "config.toml:/run/agenix/telemt/config" ];
       StateDirectory = "telemt";
+      LimitNOFILE = "524288:524288";
     };
   };
 
