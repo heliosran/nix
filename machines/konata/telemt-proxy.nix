@@ -27,6 +27,10 @@
       }
     ];
 
+    appendConfig = ''
+      worker_rlimit_nofile 524288;
+    '';
+
     streamConfig = ''
       upstream telemt {
         server 127.0.0.1:3333;
@@ -36,8 +40,8 @@
       }
 
       map $ssl_preread_server_name $target {
-          server.vpn.0upti.me http;
-          default telemt;
+          0upti.me telemt;
+          default http;
       }
 
       server {
