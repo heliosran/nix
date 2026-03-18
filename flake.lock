@@ -116,11 +116,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1773829179,
-        "narHash": "sha256-A7llamfWlMv2nOVwsddFMHbwdkzOjJSWWUOTDDXcqqI=",
+        "lastModified": 1773848092,
+        "narHash": "sha256-Z5SchdeO1WW+wOfM1dIM0Spu1rkhr48RSxSquZkXias=",
         "owner": "0upti.me",
         "repo": "chinatsu",
-        "rev": "ff88412cd0ef2fa5045d4a3e83d9d6c4e2da7ef3",
+        "rev": "cad1e7e473cb98645c1806423bd147023863a884",
         "type": "gitlab"
       },
       "original": {
@@ -483,11 +483,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1773783522,
-        "narHash": "sha256-/oVZWC9cH5u4xsclNBVUO7eBPgSZfiNsLIq62t2YkDw=",
+        "lastModified": 1773840801,
+        "narHash": "sha256-BFijbNDCrfzpDdW+gNauP25QsTvEZ39dygWEI/RYeyY=",
         "ref": "refs/heads/main",
-        "rev": "f7d7b5d93fe037f734bf62f5d6c63e52584ce548",
-        "revCount": 19083,
+        "rev": "8294cd534b2f01ee967b28aa73fcab1535d62b3d",
+        "revCount": 19085,
         "type": "git",
         "url": "https://gerrit.lix.systems/lix"
       },
