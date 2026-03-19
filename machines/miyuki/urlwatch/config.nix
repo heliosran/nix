@@ -18,7 +18,7 @@ let
     command = "${lib.getExe msiScraper} '${filters}'";
     filter = [
       {
-        jq = ".result.downloads | del (.type_title, .os) | flatten | map({ download_title, download_version, download_release })";
+        jq = "try (.result.downloads | del (.type_title, .os) | flatten | map({ download_title, download_version, download_release })) catch .";
       }
       "format-json"
     ];
@@ -29,7 +29,7 @@ let
     name = "asus-${name}";
     url = "https://rog.asus.com/support/webapi/ProductV2/${url}";
     filter = [
-      { jq = "[ .Result.Obj[].Files[] | { Version, Title, Description } ]"; }
+      { jq = "try ([ .Result.Obj[].Files[] | { Version, Title, Description } ]) catch ."; }
       "format-json"
     ];
   };
@@ -51,7 +51,7 @@ let
       Type = toString type;
     };
     filter = [
-      { jq = "[ .list[] | { date, version, readme_en } ]"; }
+      { jq = "try ([ .list[] | { date, version, readme_en } ]) catch ."; }
       "format-json"
     ];
   };
