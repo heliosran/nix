@@ -71,7 +71,7 @@ in
 
   home-manager.users.marina = {
     imports = [ ../shared/home/graphical.nix ];
-    home.stateVersion = "24.05";
+    home.stateVersion = "26.05";
 
     programs = {
       firefox.package = lib.mkForce pkgs.firefox-bin;
@@ -126,7 +126,7 @@ in
       flags = [ "--accept-flake-config" ];
     };
 
-    stateVersion = lib.mkForce "24.05";
+    stateVersion = lib.mkForce "26.05";
   };
 
   services = {
