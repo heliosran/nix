@@ -256,11 +256,13 @@
       hostSystem = "x86_64-linux";
       inherit inputs;
 
-      # patches =
-      #   p: with p; {
-      #     nixpkgs = [
-      #     ];
-      #   };
+      patches =
+        p: with p; {
+          nixpkgs = [
+            # Qt 6.11
+            (npr 502680 "sha256-/cYO+pIbi0uiKd/Ylf7I+ff7mvU60QQ8q0dEueDCIf8=")
+          ];
+        };
     }; {
       legacyPackages.x86_64-linux = pkgs;
 
