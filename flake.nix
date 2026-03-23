@@ -261,6 +261,12 @@
           nixpkgs = [
             # Qt 6.11
             (npr 502680 "sha256-/cYO+pIbi0uiKd/Ylf7I+ff7mvU60QQ8q0dEueDCIf8=")
+            # netbird update prereq
+            (npr 502502 "sha256-4phJ1Bwj9jHPwFflIkXgXMBBHl/ffen24WYJEd4h1uI=")
+            # netbird update
+            (npr 502766 "sha256-U8tKmQseYAeAXXjgehBll6fzD+YfZIwuOxbEDtMnb1Y=")
+            # netbird ui fix
+            (npr 500798 "sha256-vZSfKk7au9UPnPyng7UeSKUUOPyEqeMsYxcqKPnrTGE=")
           ];
         };
     }; {
