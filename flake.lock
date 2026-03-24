@@ -116,11 +116,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1774336620,
-        "narHash": "sha256-rP5ZrzXxyOZVES6zQJ2oobyjZpAqRPZPNbbKv6cuNTI=",
+        "lastModified": 1774341217,
+        "narHash": "sha256-6INmo9yXUhqQgpqyx9/UINiO6hYpchAVP1wtNjrA7yc=",
         "owner": "0upti.me",
         "repo": "chinatsu",
-        "rev": "90193576743b7141c7a0e19ba6a5c225b0487a73",
+        "rev": "d7aaa1067df88728840ea54c5033d690d89ba6e8",
         "type": "gitlab"
       },
       "original": {
