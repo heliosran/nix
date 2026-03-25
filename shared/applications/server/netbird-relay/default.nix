@@ -60,4 +60,11 @@ in
     allowedTCPPorts = [ 4443 ];
     allowedUDPPorts = [ 4443 ];
   };
+
+  environment.etc."alloy/netbird-relay.alloy".text = ''
+    scrape_local "netbird-relay" {
+      name = "netbird-relay"
+      port = 9192
+    }
+  '';
 }

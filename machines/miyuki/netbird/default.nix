@@ -89,4 +89,16 @@
 
   systemd.services.netbird-management.environment.NETBIRD_STORE_ENGINE_POSTGRES_DSN =
     "postgres:///netbird?user=netbird&host=/run/postgresql";
+
+  environment.etc."alloy/netbird.alloy".text = ''
+    scrape_local "netbird-management" {
+      name = "netbird-management"
+      port = 9190
+    }
+
+    scrape_local "netbird-signal" {
+      name = "netbird-signal"
+      port = 9191
+    }
+  '';
 }
