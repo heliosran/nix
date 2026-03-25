@@ -71,6 +71,7 @@ in
           livekit = "livekit";
           netbird = "netbird";
         };
+        prometheus.listen = "127.0.0.1:9090";
       };
     };
 
@@ -90,5 +91,12 @@ in
       ];
       allowedUDPPorts = [ 3478 ];
     };
+
+    environment.etc."alloy/turn-rs.alloy".text = ''
+      scrape_local "turn-rs" {
+        name = "turn-rs"
+        port = 9090
+      }
+    '';
   };
 }
