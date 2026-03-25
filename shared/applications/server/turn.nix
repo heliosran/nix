@@ -93,7 +93,7 @@ in
     };
 
     environment.etc."alloy/turn-rs.alloy".text = ''
-      scrape_local "turn-rs" {
+      scrape_local "turn_rs" {
         name = "turn-rs"
         port = 9090
       }

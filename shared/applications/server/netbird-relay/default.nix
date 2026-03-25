@@ -62,7 +62,7 @@ in
   };
 
   environment.etc."alloy/netbird-relay.alloy".text = ''
-    scrape_local "netbird-relay" {
+    scrape_local "netbird_relay" {
       name = "netbird-relay"
       port = 9192
     }

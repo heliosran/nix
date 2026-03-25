@@ -91,12 +91,12 @@
     "postgres:///netbird?user=netbird&host=/run/postgresql";
 
   environment.etc."alloy/netbird.alloy".text = ''
-    scrape_local "netbird-management" {
+    scrape_local "netbird_management" {
       name = "netbird-management"
       port = 9190
     }
 
-    scrape_local "netbird-signal" {
+    scrape_local "netbird_signal" {
       name = "netbird-signal"
       port = 9191
     }
