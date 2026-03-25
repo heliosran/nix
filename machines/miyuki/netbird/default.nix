@@ -21,14 +21,12 @@
           DataStoreEncryptionKey._secret = "/run/agenix/netbird/data-store-encryption-key";
           Stuns =
             let
-              mkServer = host: [
-                {
-                  Proto = "udp";
-                  URI = "stun:${host}:3478";
-                  Username = "netbird";
-                  Password._secret = "/run/agenix/netbird/turn-password";
-                }
-              ];
+              mkServer = host: {
+                Proto = "udp";
+                URI = "stun:${host}:3478";
+                Username = "netbird";
+                Password._secret = "/run/agenix/netbird/turn-password";
+              };
             in
             map mkServer [
               "konata.r.0upti.me"
@@ -38,14 +36,12 @@
             Secret._secret = "/run/agenix/netbird/relay-secret";
             Turns =
               let
-                mkServer = host: [
-                  {
-                    Proto = "udp";
-                    URI = "turn:${host}:3478";
-                    Username = "netbird";
-                    Password._secret = "/run/agenix/netbird/turn-password";
-                  }
-                ];
+                mkServer = host: {
+                  Proto = "udp";
+                  URI = "turn:${host}:3478";
+                  Username = "netbird";
+                  Password._secret = "/run/agenix/netbird/turn-password";
+                };
               in
               map mkServer [
                 "konata.r.0upti.me"
