@@ -9,5 +9,8 @@
     };
   };
 
-  systemd.network.wait-online.ignoredInterfaces = [ "nb0" ];
+  systemd = {
+    network.wait-online.ignoredInterfaces = [ "nb0" ];
+    services.netbird.environment.NB_WG_KERNEL_DISABLED = "true";
+  };
 }

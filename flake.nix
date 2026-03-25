@@ -239,6 +239,11 @@
         flake-utils.follows = "flake-utils";
       };
     };
+
+    netbird-awg = {
+      url = "github:spikeyspik/netbird_awg";
+      flake = false;
+    };
   };
 
   nixConfig = {

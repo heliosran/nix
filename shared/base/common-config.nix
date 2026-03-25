@@ -38,6 +38,68 @@ in
         '';
       };
     })
+
+    # FIXME: hack hack horrible hack
+    (final: prev: {
+      netbird = prev.netbird.overrideAttrs (old: {
+        patches = old.patches or [ ] ++ [
+          (final.fetchpatch {
+            url = "file://${inputs.netbird-awg}/patches/netbird.patch";
+            excludes = [ "*.pb.go" ];
+            hash = "sha256-Xf4fE2tR4YWdeyqGSyPkxTl/A0n609ASqovBvi1z084=";
+          })
+        ];
+
+        nativeBuildInputs = old.nativeBuildInputs ++ [
+          final.perl
+          final.protobuf
+          final.protoc-gen-go
+          final.protoc-gen-go-grpc
+        ];
+
+        # patch things: https://github.com/spikeyspik/netbird_awg/blob/main/scripts/prepare_sources.sh
+        # regenerate protobufs: https://github.com/netbirdio/netbird/blob/main/shared/management/proto/generate.sh
+        postPatch = ''
+          while IFS= read -r file; do
+            perl -0pi -e 's#golang\.zx2c4\.com/wireguard/windows#github.com/amnezia-vpn/amneziawg-windows#g; s#golang\.zx2c4\.com/wireguard/(?!wgctrl)#github.com/amnezia-vpn/amneziawg-go/#g;' "$file"
+          done < <(find -name '*.go' -or -name 'go.mod')
+
+          pushd shared/management/proto
+          protoc -I ./ ./management.proto --go_out=../ --go-grpc_out=../
+          protoc -I ./ ./proxy_service.proto --go_out=../ --go-grpc_out=../
+          popd
+        '';
+
+        # fetch deps: https://github.com/spikeyspik/netbird_awg/blob/main/scripts/clone_sources.sh
+        passthru.overrideModAttrs = {
+          preBuild = ''
+            go mod edit -dropreplace=golang.zx2c4.com/wireguard
+            go mod edit -dropreplace=golang.zx2c4.com/wireguard/windows
+
+            go mod edit -droprequire=github.com/amnezia-vpn/amneziawg-windows
+            go get github.com/amnezia-vpn/amneziawg-windows@fc824535670226026b63c5a46adc1476ee33852f
+            go mod edit -droprequire=github.com/amnezia-vpn/amneziawg-go
+            go get github.com/amnezia-vpn/amneziawg-go@449d7cffd4adf86971bd679d0be5384b443e8be5
+            go mod tidy
+          '';
+
+          postInstall = ''
+            cp go.mod go.sum $out
+          '';
+        };
+
+        modPostBuild = ''
+          patch -d vendor/github.com/amnezia-vpn/amneziawg-go -p1 -i ${inputs.netbird-awg}/patches/amneziawg-go.patch
+        '';
+
+        vendorHash = "sha256-VYcJ4GoPJFwCVPysaQgSeiAfso+AulM8Q7ZRNSoy1jk=";
+
+        preBuild = ''
+          # replace go.mod with correct one
+          cp -f vendor/go.mod vendor/go.sum .
+        '';
+      });
+    })
   ];
 
   boot = {

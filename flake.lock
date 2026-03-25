@@ -537,6 +537,22 @@
         "type": "github"
       }
     },
+    "netbird-awg": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1773176923,
+        "narHash": "sha256-ygcXJ4xl5BzSA8Qg30HFneF3IQd8CevEMxZt2ngyME8=",
+        "owner": "spikeyspik",
+        "repo": "netbird_awg",
+        "rev": "ead5b5bae0d456a16762e17bedcbc0f909d5f831",
+        "type": "github"
+      },
+      "original": {
+        "owner": "spikeyspik",
+        "repo": "netbird_awg",
+        "type": "github"
+      }
+    },
     "nix-github-actions": {
       "inputs": {
         "nixpkgs": [
@@ -835,6 +851,7 @@
         "lanzaboote": "lanzaboote",
         "linux-bpi-r4": "linux-bpi-r4",
         "lix": "lix",
+        "netbird-awg": "netbird-awg",
         "nix-github-actions": "nix-github-actions",
         "nix-index-database": "nix-index-database",
         "nix-output-monitor": "nix-output-monitor",
