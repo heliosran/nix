@@ -23,7 +23,7 @@
 
           # private domains, don't DNSSEC
           domain-insecure = [
-            "ts.0upti.me."
+            "i.0upti.me."
             "home."
           ];
 
