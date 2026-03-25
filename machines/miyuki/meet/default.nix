@@ -83,7 +83,10 @@
               }
             ];
           in
-          mkServers "konata.r.0upti.me" ++ mkServers "miyuki.r.0upti.me";
+          builtins.concatMap mkServers [
+            "konata.r.0upti.me"
+            "miyuki.r.0upti.me"
+          ];
       };
       ingress = {
         enable = true;
