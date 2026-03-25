@@ -96,6 +96,7 @@
           ws_url = "ws://localhost:7880/";
           whip_port = 7882;
           prometheus_port = 7884;
+          http_relay_port = 7885;
         };
         environmentFile = "/run/agenix/livekit/ingress-secrets";
       };
