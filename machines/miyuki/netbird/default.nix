@@ -14,7 +14,6 @@
         metricsPort = 9190;
         turnDomain = "turn.0upti.me";
         dnsDomain = "nodes.nb.0upti.me";
-        disableSingleAccountMode = true;
         oidcConfigEndpoint = "https://auth.0upti.me/oauth2/openid/netbird/.well-known/openid-configuration";
 
         settings = {
