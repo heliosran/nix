@@ -187,7 +187,10 @@
     script = "${lib.getExe pkgs.tailscale} systray";
   };
 
-  users.users.k900.extraGroups = [ "pipewire" ];
+  users.users.k900.extraGroups = [
+    "pipewire"
+    "netbird"
+  ];
   home-manager.users.k900.imports = [ ./home/graphical-base.nix ];
 
   time.timeZone = "Europe/Moscow";
