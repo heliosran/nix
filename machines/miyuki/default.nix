@@ -24,6 +24,7 @@
     ./lemmy.nix
 
     ./headscale
+    ./netbird
 
     ./miniflux
 
