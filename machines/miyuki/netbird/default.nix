@@ -1,7 +1,8 @@
 {
   age.secrets = {
     "netbird/data-store-encryption-key".file = ./secrets/data-store-encryption-key.age;
-    "netbird/turn-secret".file = ./secrets/turn-secret.age;
+    "netbird/relay-secret".file = ./secrets/relay-secret.age;
+    "netbird/turn-password".file = ./secrets/turn-password.age;
   };
 
   services = {
@@ -12,28 +13,53 @@
 
       management = {
         metricsPort = 9190;
-        turnDomain = "turn.0upti.me";
+        turnDomain = "not-real.0upti.me";
         dnsDomain = "nodes.nb.0upti.me";
         oidcConfigEndpoint = "https://auth.0upti.me/oauth2/openid/netbird/.well-known/openid-configuration";
 
         settings = {
           DataStoreEncryptionKey._secret = "/run/agenix/netbird/data-store-encryption-key";
-          TURNConfig = {
-            Secret._secret = "/run/agenix/netbird/turn-secret";
-            Turns = [
-              {
-                Proto = "udp";
-                URI = "turn:turn.0upti.me:3478";
-                Username = "";
-                Password = null;
-              }
-              {
-                Proto = "tcp";
-                URI = "turn:turn.0upti.me:3478";
-                Username = "";
-                Password = null;
-              }
+          Stuns =
+            let
+              mkServer = host: [
+                {
+                  Proto = "udp";
+                  URI = "stun:${host}:3478";
+                  Username = "netbird";
+                  Password._secret = "/run/agenix/netbird/turn-password";
+                }
+              ];
+            in
+            map mkServer [
+              "konata.r.0upti.me"
+              "miyuki.r.0upti.me"
             ];
+          TURNConfig = {
+            Secret._secret = "/run/agenix/netbird/relay-secret";
+            Turns =
+              let
+                mkServer = host: [
+                  {
+                    Proto = "udp";
+                    URI = "turn:${host}:3478";
+                    Username = "netbird";
+                    Password._secret = "/run/agenix/netbird/turn-password";
+                  }
+                ];
+              in
+              map mkServer [
+                "konata.r.0upti.me"
+                "miyuki.r.0upti.me"
+              ];
+            CredentialsTTL = "12h";
+          };
+          Relay = {
+            Addresses = [
+              "rels://konata.r.0upti.me:4443"
+              "rels://miyuki.r.0upti.me:4443"
+            ];
+            Secret._secret = "/run/agenix/netbird/relay-secret";
+            CredentialsTTL = "12h";
           };
           StoreConfig.Engine = "postgres";
           DeviceAuthorizationFlow.ProviderConfig.Scope = "openid profile email groups";

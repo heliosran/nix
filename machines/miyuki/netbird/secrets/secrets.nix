@@ -6,5 +6,6 @@ let
 in
 {
   "data-store-encryption-key.age".publicKeys = keys;
-  "turn-secret.age".publicKeys = keys;
+  "relay-secret.age".publicKeys = keys;
+  "turn-password.age".publicKeys = keys;
 }

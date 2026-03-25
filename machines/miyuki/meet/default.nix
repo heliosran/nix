@@ -1,5 +1,9 @@
 { pkgs, ... }:
 {
+  imports = [
+    ../../../shared/applications/server/turn.nix
+  ];
+
   age.secrets = {
     "lasuite-meet/secrets".file = ./secrets/lasuite-meet/secrets.age;
     "livekit/ingress-secrets".file = ./secrets/livekit/ingress-secrets.age;
@@ -53,20 +57,33 @@
           "awg0"
           "tailscale0"
         ];
-        turn_servers = [
-          {
-            host = "turn.0upti.me";
-            port = 3478;
-            protocol = "tcp";
-            secret = "beep";
-          }
-          {
-            host = "turn.0upti.me";
-            port = 3478;
-            protocol = "udp";
-            secret = "beep";
-          }
-        ];
+        turn_servers =
+          let
+            mkServers = host: [
+              {
+                inherit host;
+                port = 3478;
+                protocol = "tcp";
+                username = "livekit";
+                credential = "livekit";
+              }
+              {
+                inherit host;
+                port = 5349;
+                protocol = "tls";
+                username = "livekit";
+                credential = "livekit";
+              }
+              {
+                inherit host;
+                port = 3478;
+                protocol = "udp";
+                username = "livekit";
+                credential = "livekit";
+              }
+            ];
+          in
+          mkServers "konata.r.0upti.me" ++ mkServers "miyuki.r.0upti.me";
       };
       ingress = {
         enable = true;
@@ -78,38 +95,6 @@
           prometheus_port = 7884;
         };
         environmentFile = "/run/agenix/livekit/ingress-secrets";
-      };
-    };
-
-    turn-rs = {
-      enable = true;
-      settings = {
-        server = {
-          realm = "0upti.me";
-          interfaces = [
-            {
-              listen = "152.53.250.14:3478";
-              transport = "tcp";
-              external = "152.53.250.14:3478";
-            }
-            {
-              listen = "152.53.250.14:3478";
-              transport = "udp";
-              external = "152.53.250.14:3478";
-            }
-            {
-              listen = "[2a0a:4cc0:c0:a7d3::1]:3478";
-              transport = "tcp";
-              external = "[2a0a:4cc0:c0:a7d3::1]:3478";
-            }
-            {
-              listen = "[2a0a:4cc0:c0:a7d3::1]:3478";
-              transport = "udp";
-              external = "[2a0a:4cc0:c0:a7d3::1]:3478";
-            }
-          ];
-        };
-        auth.static-auth-secret = "beep";
       };
     };
 
@@ -125,11 +110,6 @@
     redis.package = pkgs.valkey;
   };
 
-  systemd.services.turn-rs = {
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-  };
-
   environment.etc."alloy/livekit.alloy".text = ''
     scrape_local "livekit" {
       name = "livekit"
@@ -142,11 +122,5 @@
     }
   '';
 
-  networking.firewall = {
-    allowedTCPPorts = [
-      3478
-      7881
-    ];
-    allowedUDPPorts = [ 3478 ];
-  };
+  networking.firewall.allowedTCPPorts = [ 7881 ];
 }

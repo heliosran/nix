@@ -6,6 +6,7 @@
 
     ../../shared/applications/server/acme
     ../../shared/applications/server/telemt
+    ../../shared/applications/server/netbird-relay
     ../../shared/applications/server/nginx.nix
     ../../shared/applications/server/postgres.nix
 
@@ -64,5 +65,13 @@
     routes = [
       { Gateway = "fe80::1"; }
     ];
+  };
+
+  x."0uptime".turn = {
+    hostname = "miyuki.r.0upti.me";
+    addrs = {
+      v4 = "152.53.250.14";
+      v6 = "2a0a:4cc0:c0:a7d3::1";
+    };
   };
 }

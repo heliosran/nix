@@ -6,6 +6,7 @@
 
     ../../shared/applications/server/acme
     ../../shared/applications/server/telemt
+    ../../shared/applications/server/netbird-relay
     ../../shared/applications/server/nginx.nix
 
     ../../shared/applications/monitoring
@@ -42,6 +43,14 @@
         #!${pkgs.runtimeShell}
         ${lib.getExe pkgs.ethtool} -K enp1s0 rx-udp-gro-forwarding on rx-gro-list off
       '';
+    };
+  };
+
+  x."0uptime".turn = {
+    hostname = "konata.r.0upti.me";
+    addrs = {
+      v4 = "95.216.204.176";
+      v6 = "2a01:4f9:c010:45c2::1";
     };
   };
 }
