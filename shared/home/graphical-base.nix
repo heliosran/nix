@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  osConfig,
   pkgs,
   ...
 }:
@@ -231,6 +232,8 @@
       "mimeapps.list".force = true;
       "autostart/org.kde.yakuake.desktop".source =
         "${pkgs.kdePackages.yakuake}/share/applications/org.kde.yakuake.desktop";
+      "autostart/netbird.desktop".source =
+        "${osConfig.services.netbird.clients.default.wrapper}/share/applications/netbird.desktop";
     };
   };
 
