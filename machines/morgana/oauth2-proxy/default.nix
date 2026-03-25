@@ -11,8 +11,8 @@
     clientID = "morgana";
 
     nginx = {
-      domain = "morgana-auth.ts.0upti.me";
-      virtualHosts."go2rtc.ts.0upti.me".allowed_groups = [ "klipper_users@auth.0upti.me" ];
+      domain = "morgana-auth.i.0upti.me";
+      virtualHosts."go2rtc.i.0upti.me".allowed_groups = [ "klipper_users@auth.0upti.me" ];
     };
   };
 }

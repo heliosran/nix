@@ -16,7 +16,7 @@
     nginx = {
       upstreams.z2m.servers."127.0.0.1:8080" = { };
 
-      virtualHosts."z2m.ts.0upti.me".locations."/" = {
+      virtualHosts."z2m.i.0upti.me".locations."/" = {
         proxyPass = "http://z2m";
         proxyWebsockets = true;
       };

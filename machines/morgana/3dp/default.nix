@@ -92,14 +92,14 @@
 
         "webcam Camera" = rec {
           service = "iframe";
-          stream_url = "https://go2rtc.ts.0upti.me/stream.html?src=printer";
+          stream_url = "https://go2rtc.i.0upti.me/stream.html?src=printer";
           snapshot_url = stream_url;
           aspect_ratio = "16:9";
         };
 
         "power Plug" = {
           type = "homeassistant";
-          address = "hass.ts.0upti.me";
+          address = "hass.i.0upti.me";
           protocol = "https";
           port = 443;
           device = "switch.printer_plug";
@@ -133,7 +133,7 @@
 
     fluidd = {
       enable = true;
-      hostName = "fluidd.ts.0upti.me";
+      hostName = "fluidd.i.0upti.me";
     };
 
     go2rtc = {
@@ -148,7 +148,7 @@
     nginx = {
       clientMaxBodySize = "500M";
 
-      virtualHosts."go2rtc.ts.0upti.me".locations."/" = {
+      virtualHosts."go2rtc.i.0upti.me".locations."/" = {
         proxyPass = "http://localhost:1984";
         proxyWebsockets = true;
       };

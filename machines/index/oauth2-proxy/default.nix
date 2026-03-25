@@ -11,14 +11,14 @@
     clientID = "index";
 
     nginx = {
-      domain = "index-auth.ts.0upti.me";
+      domain = "index-auth.i.0upti.me";
       virtualHosts = {
-        "prowlarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
-        "sonarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
-        "radarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
-        "lidarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
-        "bazarr.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
-        "bitmagnet.ts.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
+        "prowlarr.i.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
+        "sonarr.i.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
+        "radarr.i.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
+        "lidarr.i.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
+        "bazarr.i.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
+        "bitmagnet.i.0upti.me".allowed_groups = [ "pirates@auth.0upti.me" ];
       };
     };
   };

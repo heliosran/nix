@@ -104,7 +104,7 @@
     nginx = {
       upstreams.hass.servers."127.0.0.1:8123" = { };
 
-      virtualHosts."hass.ts.0upti.me".locations."/" = {
+      virtualHosts."hass.i.0upti.me".locations."/" = {
         proxyPass = "http://hass";
         proxyWebsockets = true;
       };

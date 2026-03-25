@@ -8,7 +8,7 @@
     nginx = {
       upstreams.sonarr.servers."127.0.0.1:8989" = { };
 
-      virtualHosts."sonarr.ts.0upti.me".locations."/" = {
+      virtualHosts."sonarr.i.0upti.me".locations."/" = {
         proxyPass = "http://sonarr";
         proxyWebsockets = true;
       };

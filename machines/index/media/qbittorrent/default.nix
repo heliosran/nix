@@ -40,7 +40,7 @@
     nginx = {
       upstreams.qui.servers."127.0.0.1:7476" = { };
 
-      virtualHosts."qui.ts.0upti.me".locations."/" = {
+      virtualHosts."qui.i.0upti.me".locations."/" = {
         proxyPass = "http://qui";
         proxyWebsockets = true;
       };
@@ -60,7 +60,7 @@
       QUI__OIDC_ENABLED = "true";
       QUI__OIDC_ISSUER = "https://auth.0upti.me/oauth2/openid/qui";
       QUI__OIDC_CLIENT_ID = "qui";
-      QUI__OIDC_REDIRECT_URL = "https://qui.ts.0upti.me/api/auth/oidc/callback";
+      QUI__OIDC_REDIRECT_URL = "https://qui.i.0upti.me/api/auth/oidc/callback";
       QUI__OIDC_DISABLE_BUILT_IN_LOGIN = "true";
     };
 

@@ -7,7 +7,7 @@
   services = {
     paperless = {
       enable = true;
-      domain = "paperless.ts.0upti.me";
+      domain = "paperless.i.0upti.me";
       settings = {
         PAPERLESS_OCR_LANGUAGE = "rus+eng";
         PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";
@@ -18,7 +18,7 @@
     nginx = {
       upstreams.paperless.servers."127.0.0.1:28981" = { };
 
-      virtualHosts."paperless.ts.0upti.me".locations."/" = {
+      virtualHosts."paperless.i.0upti.me".locations."/" = {
         proxyPass = "http://paperless";
         proxyWebsockets = true;
 

@@ -11,10 +11,10 @@
     clientID = "qb";
 
     nginx = {
-      domain = "qb-auth.ts.0upti.me";
+      domain = "qb-auth.i.0upti.me";
       virtualHosts = {
-        "succ.ts.0upti.me".allowed_groups = [ "homeowners@auth.0upti.me" ];
-        "z2m.ts.0upti.me".allowed_groups = [ "homeowners@auth.0upti.me" ];
+        "succ.i.0upti.me".allowed_groups = [ "homeowners@auth.0upti.me" ];
+        "z2m.i.0upti.me".allowed_groups = [ "homeowners@auth.0upti.me" ];
       };
     };
   };

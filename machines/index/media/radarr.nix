@@ -8,7 +8,7 @@
     nginx = {
       upstreams.radarr.servers."127.0.0.1:7878" = { };
 
-      virtualHosts."radarr.ts.0upti.me".locations."/" = {
+      virtualHosts."radarr.i.0upti.me".locations."/" = {
         proxyPass = "http://radarr";
         proxyWebsockets = true;
       };

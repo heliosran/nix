@@ -63,7 +63,7 @@
     nginx = {
       upstreams.loki.servers."127.0.0.1:9090" = { };
 
-      virtualHosts."loki.ts.0upti.me".locations."/" = {
+      virtualHosts."loki.i.0upti.me".locations."/" = {
         proxyPass = "http://loki";
         proxyWebsockets = true;
       };

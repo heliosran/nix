@@ -5,7 +5,7 @@
       stateDir = "/media/Opencloud";
 
       environment = {
-        OC_URL = "https://opencloud.ts.0upti.me";
+        OC_URL = "https://opencloud.i.0upti.me";
         OC_OIDC_ISSUER = "https://auth.0upti.me/oauth2/openid/opencloud";
         OC_OIDC_CLIENT_ID = "opencloud";
         OC_EXCLUDE_RUN_SERVICES = "idp";
@@ -101,7 +101,7 @@
     nginx = {
       upstreams.opencloud.servers."127.0.0.1:9200" = { };
 
-      virtualHosts."opencloud.ts.0upti.me".locations."/" = {
+      virtualHosts."opencloud.i.0upti.me".locations."/" = {
         proxyPass = "http://opencloud";
         proxyWebsockets = true;
       };

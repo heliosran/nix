@@ -10,7 +10,7 @@ let
   renderService =
     { name, value }:
     {
-      name = "${value}.ts.0upti.me";
+      name = "${value}.i.0upti.me";
       type = "A";
       value = name;
     };
@@ -77,7 +77,7 @@ let
       builtins.attrValues
       lib.flatten
       (map (x: {
-        name = "${x}.ts.0upti.me";
+        name = "${x}.i.0upti.me";
         value = "100.100.100.100";
       }))
       lib.listToAttrs

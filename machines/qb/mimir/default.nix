@@ -65,7 +65,7 @@ in
     nginx = {
       upstreams.mimir.servers."127.0.0.1:9000" = { };
 
-      virtualHosts."mimir.ts.0upti.me".locations."/" = {
+      virtualHosts."mimir.i.0upti.me".locations."/" = {
         proxyPass = "http://mimir";
         proxyWebsockets = true;
       };

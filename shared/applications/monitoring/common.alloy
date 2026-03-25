@@ -18,7 +18,7 @@ declare "scrape" {
 
 	prometheus.remote_write "default" {
 		endpoint {
-			url = "https://mimir.ts.0upti.me/api/v1/push"
+			url = "https://mimir.i.0upti.me/api/v1/push"
 		}
 
 		external_labels = {
@@ -88,7 +88,7 @@ scrape "unix" {
 
 loki.write "default" {
 	endpoint {
-		url = "https://loki.ts.0upti.me/loki/api/v1/push"
+		url = "https://loki.i.0upti.me/loki/api/v1/push"
 	}
 }
 

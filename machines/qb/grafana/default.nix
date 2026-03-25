@@ -16,10 +16,10 @@
 
       settings = {
         server = {
-          domain = "grafana.ts.0upti.me";
+          domain = "grafana.i.0upti.me";
           http_addr = "127.0.0.1";
           http_port = 2342;
-          root_url = "https://grafana.ts.0upti.me/";
+          root_url = "https://grafana.i.0upti.me/";
         };
 
         database = {
@@ -134,7 +134,7 @@
     nginx = {
       upstreams.grafana.servers."127.0.0.1:2342" = { };
 
-      virtualHosts."grafana.ts.0upti.me".locations."/" = {
+      virtualHosts."grafana.i.0upti.me".locations."/" = {
         proxyPass = "http://grafana";
         proxyWebsockets = true;
       };

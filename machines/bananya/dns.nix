@@ -85,10 +85,8 @@
 
         stub-zone = [
           {
-            name = "ts.0upti.me.";
+            name = "i.0upti.me.";
             stub-addr = "100.100.100.100";
-            # fall back to global DNS for ts.0upti.me
-            stub-first = true;
           }
           {
             name = "home.";
