@@ -174,10 +174,15 @@ in
     "nginx.service"
   ];
 
-  networking.firewall = {
-    allowedUDPPorts = [ 3479 ];
-    interfaces.tailscale0.allowedTCPPorts = [ 9092 ];
-  };
+  networking.firewall.allowedUDPPorts = [ 3479 ];
 
-  environment.systemPackages = [ pkgs.headscale ];
+  environment = {
+    systemPackages = [ pkgs.headscale ];
+    etc."alloy/headscale.alloy".text = ''
+      scrape_local "headscale" {
+        name = "headscale"
+        port = 9092
+      }
+    '';
+  };
 }
