@@ -14,6 +14,7 @@ in
 
     ../../shared/applications/monitoring
 
+    ../../shared/applications/netbird-client.nix
     ../../shared/applications/tailscale.nix
 
     ./oauth2-proxy

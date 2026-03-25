@@ -9,6 +9,7 @@
 
     ../shared/applications/monitoring
 
+    ../shared/applications/netbird-client.nix
     ../shared/applications/tailscale.nix
   ];
 

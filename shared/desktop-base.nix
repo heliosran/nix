@@ -8,6 +8,7 @@
   imports = [
     ./base/common-config.nix
 
+    ./applications/netbird-client.nix
     ./applications/tailscale.nix
     ./applications/monitoring
 
