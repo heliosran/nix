@@ -56,6 +56,7 @@
           "wg0"
           "awg0"
           "tailscale0"
+          "nb0"
         ];
         turn_servers =
           let
