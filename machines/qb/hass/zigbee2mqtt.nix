@@ -10,6 +10,7 @@
         };
         availability.enabled = true;
         frontend.enabled = true;
+        advanced.channel = 25;
       };
     };
 
