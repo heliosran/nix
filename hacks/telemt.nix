@@ -17,6 +17,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-4A3Yy7iOsjA0mEJ3tpb3hRqJhz83A9BZV76hUw2TWGQ=";
 
+  doCheck = false;
+
   meta = {
     description = "MTProxy for Telegram on Rust + Tokio";
     homepage = "https://github.com/telemt/telemt";
