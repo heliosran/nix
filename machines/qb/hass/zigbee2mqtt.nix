@@ -6,11 +6,13 @@
         serial = {
           port = "/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0";
           adapter = "zstack";
-          transmit_power = 20;
         };
         availability.enabled = true;
         frontend.enabled = true;
-        advanced.channel = 25;
+        advanced = {
+          channel = 25;
+          transmit_power = 20;
+        };
       };
     };
 
