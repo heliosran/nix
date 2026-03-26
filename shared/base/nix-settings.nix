@@ -17,6 +17,7 @@
       ];
 
       log-lines = 9999;
+      log-format = "multiline-with-logs";
 
       substituters = [
         "https://cache.nixos.org"
