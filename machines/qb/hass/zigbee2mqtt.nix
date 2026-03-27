@@ -9,10 +9,7 @@
         };
         availability.enabled = true;
         frontend.enabled = true;
-        advanced = {
-          channel = 25;
-          transmit_power = 20;
-        };
+        advanced.transmit_power = 20;
       };
     };
 
