@@ -265,7 +265,7 @@
         p: with p; {
           nixpkgs = [
             # Qt 6.11
-            (npr 502680 "sha256-AdYZdxJeux/jiSfkU4Y3ErYWb7m3QgHHDohv4/uxuoc=")
+            (npr 502680 "sha256-U+nmc+B2FksCH2jqGLceJWypXK+GPDt9RbW0UzvDy8U=")
           ];
         };
     }; {
