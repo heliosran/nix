@@ -13,11 +13,7 @@ let
 in
 {
   boot = {
-    extraModulePackages = [
-      (config.boot.kernelPackages.amneziawg.overrideAttrs (old: {
-        patches = old.patches or [ ] ++ [ ../../../../hacks/awg-619.patch ];
-      }))
-    ];
+    extraModulePackages = [ config.boot.kernelPackages.amneziawg ];
     kernelModules = [ "amneziawg" ];
   };
 
