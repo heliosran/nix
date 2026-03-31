@@ -267,7 +267,7 @@
             # Qt 6.11
             (npr 502680 "sha256-U+nmc+B2FksCH2jqGLceJWypXK+GPDt9RbW0UzvDy8U=")
             # Gear 26.04
-            (npr 505357 "sha256-YpiQ+LGewAbLvoYwO9DPKaDKq8eW5CbFF0D47rXTDB8=")
+            (npr 505357 "sha256-f7WaE1M827KVf2P762ljzYfEhgCgZUoC4A47NgfesIk=")
           ];
         };
     }; {
